@@ -41,6 +41,21 @@ reserved selection once. Freeze the winner before independent OOS access. Keep
 failed candidates/results; no replacement using the same OOS outcomes. Expand
 research beyond AA only after current-source AA engineering acceptance.
 
+Legacy quarantine is dataset-specific. The two-stage runner checks the actual
+approved cohort manifest and its dates against preserved legacy exposure, rather
+than allowing an old global contamination flag to permanently block all later
+cohorts for the ticker. All Data, Features and engine-test gates still apply.
+An approval flag cannot relabel old development or protected old OOS as a fresh
+cohort. `python -m src.research_exposure --symbol AA` writes a metadata-only
+exposure review without opening prices or OOS results. A completed quarantine
+review does not approve an absent or uncollected dataset. Retrospective
+exploratory research requires a separately authorized protocol and cannot qualify
+a model for monitoring under the strict two-stage rules.
+The metadata-only `config/exposure_register.yaml` preserves known AA exposure in
+clean source checkouts even when private `locks/AA.json` is absent. When present,
+the lock must match its registered hash; deleting private files cannot erase the
+documented exposure. The register grants no data or strategy approval.
+
 ## Local execution
 
 Use `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Linux.

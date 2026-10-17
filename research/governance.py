@@ -16,7 +16,7 @@ def require_permission(role, tool, configuration=None):
         raise PermissionError(f'{role} may not use {tool}')
 
 
-def require_execution(stage, configuration=None, *, symbol=None):
+def require_execution(stage, configuration=None, *, symbol=None, dataset_scope=None, data_root=ROOT):
     cfg = configuration if configuration is not None else load_configuration()
     if cfg['configuration_approval'] != 'approved' or cfg['gates']['configuration'] != 'PASS':
         raise PermissionError('Configuration approval is pending; research execution blocked')
@@ -26,8 +26,26 @@ def require_execution(stage, configuration=None, *, symbol=None):
             raise PermissionError(f'{symbol} is not an active research symbol')
         scoped = cfg.get('symbol_gates',{}).get(symbol,{})
     migration = scoped.get('migration_status',cfg['split']['migration_status'])
+    if dataset_scope not in (None,'two_stage'):
+        raise PermissionError('Unknown research dataset scope')
     if migration != 'approved_clean_holdout':
-        raise PermissionError('Legacy split/OOS contamination review unresolved')
+        if dataset_scope == 'two_stage' and stage == 'strategy' and symbol:
+            # A documented old exposure must not permanently poison a different
+            # approved cohort. Resolve permission from the actual manifest,
+            # including the preserved exposure dates, never a caller's boolean.
+            from src.two_stage_data import configuration as two_stage_configuration,read_manifest
+            from src.research_exposure import review
+            policy,rules=two_stage_configuration()
+            evidence=review(symbol,root=data_root)
+            path=Path(data_root)/'data/two_stage'/symbol/'manifest.json'
+            if not path.is_file():
+                earliest=evidence.get('minimum_new_cohort_start') or evidence.get('prospective_start')
+                raise PermissionError(f'{symbol}: approved clean two-stage dataset unavailable; exposure review {evidence["status"]}; prospective start {earliest}; expected {path}')
+            if evidence['legacy'] is None:
+                raise PermissionError('Legacy exposure inventory missing; cannot authorize a cohort against an unresolved migration flag')
+            read_manifest(symbol,policy,rules,root=data_root)
+        else:
+            raise PermissionError('Legacy split/OOS contamination review unresolved')
     prerequisites = {
         'strategy': ('data','features','backtest_engine_tests'),
         'validation': ('data','features','backtest_engine_tests','strategy'),

@@ -9,6 +9,7 @@ import yaml
 from src.backtest import load_rules, validate_data
 from src.strategies.common import ROOT, fingerprint, validate_frame
 from src.earnings_filter import EarningsFilter
+from src.research_exposure import assert_unexposed_cohort
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -151,6 +152,7 @@ def read_manifest(symbol, config, rules, *, root=ROOT):
         selection_previously_used=False, earnings_point_in_time_verified=True)
     if any(manifest.get(k) != v for k, v in required.items()):
         raise PermissionError('Clean research/selection/OOS provenance and PIT earnings approval required')
+    assert_unexposed_cohort(manifest,root=root)
     if manifest.get('engine_sha256') != engine_hashes():
         raise PermissionError('Exact approved backtest engine source identifiers required')
     plan = partition_plan(manifest['total_session_count'], config, rules)

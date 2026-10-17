@@ -365,8 +365,9 @@ def run(symbol,folder,*,llm_response=None,resume=False,bounded=True,root=ROOT):
         if symbol not in policy['symbols']: raise PermissionError('Unknown research symbol')
         if (Path(root)/'data/two_stage'/symbol/'selection_consumed.json').exists():
             raise PermissionError('Selection has already been consumed; no further development against this partition')
-        # Legacy contamination/data failures cannot be bypassed by new configs.
-        require_execution('strategy',symbol=symbol)
+        # Authorize this dataset, not a permanent global verdict on the ticker.
+        # Manifest approval, legacy quarantine and all role gates still apply.
+        require_execution('strategy',symbol=symbol,dataset_scope='two_stage',data_root=root)
         manifest,plan,dates = read_manifest(symbol,policy,rules,root=root)
         research = load_partition(symbol,manifest,plan,dates,'research',rules,root=root)
         report['research_rows_loaded'] = len(research['bars'])

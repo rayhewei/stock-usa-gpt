@@ -331,9 +331,34 @@ def test_actual_aa_gates_are_not_bypassed_by_new_runner(tmp_path,monkeypatch):
     monkeypatch.setattr(pd,'read_parquet',forbidden)
     report = runner.run('AA',tmp_path/'blocked',root=tmp_path)
     assert report['status'] == 'BLOCKED' and report['oos_rows_loaded'] == 0 and report['selection_rows_loaded'] == 0
-    assert 'contamination' in report['error']
+    assert 'approved clean two-stage dataset unavailable' in report['error']
     for name in ('winner','independent_oos_validation','stage2_pattern_catalog'):
         assert json.loads((tmp_path/'blocked'/(name+'.json')).read_text())['status'] == 'NOT_RUN'
+
+
+def test_dataset_scoped_gate_accepts_distinct_clean_cohort_and_keeps_role_gates(fixture,tmp_path):
+    from research.governance import require_execution,load_configuration
+    root,manifest,_,_=make_manifest(tmp_path,fixture)
+    (root/'locks').mkdir()
+    lock=root/'locks/AA.json'
+    config=dict(active_symbol='AA',start='2017-01-01',oos_start='2018-01-01',end_exclusive='2019-01-01')
+    lock.write_text(json.dumps(dict(config=config)))
+    roles=deepcopy(load_configuration())
+    roles['symbol_gates']['AA']={'migration_status':'blocked_previously_used_observations',
+        'gates':dict(data='PASS',features='PASS',backtest_engine_tests='PASS')}
+    # The actual synthetic manifest is checked. The old global flag is not a
+    # permanent prohibition on this later, separately approved dataset.
+    require_execution('strategy',roles,symbol='AA',dataset_scope='two_stage',data_root=root)
+    roles['symbol_gates']['AA']['gates']['data']='NOT_PASSED'
+    with pytest.raises(PermissionError,match='data=PASS'):
+        require_execution('strategy',roles,symbol='AA',dataset_scope='two_stage',data_root=root)
+    roles['symbol_gates']['AA']['gates']['data']='PASS'
+    config['end_exclusive']='2021-01-01'
+    lock.write_text(json.dumps(dict(config=config)))
+    with pytest.raises(PermissionError,match='quarantined'):
+        require_execution('strategy',roles,symbol='AA',dataset_scope='two_stage',data_root=root)
+    with pytest.raises(PermissionError,match='contamination'):
+        require_execution('strategy',roles,symbol='AA')
 
 
 @pytest.mark.parametrize('side',['BULLISH','BEARISH'])
