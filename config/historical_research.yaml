@@ -1,6 +1,7 @@
 schema_version: 1
 mode: historical_development
 initial_symbol: AA
+symbols: [AA, AAL, AAOI, AAP, AAPL]
 as_of: '2026-10-17'
 lookback_calendar_years: 5
 split_from_research_rules: true

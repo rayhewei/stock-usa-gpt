@@ -5,7 +5,7 @@ import pandas as pd
 from bs4 import BeautifulSoup
 
 
-def publication(path,expected_headline):
+def publication(path,expected_headline,*,issuer='Alcoa'):
     content=Path(path).read_bytes();soup=BeautifulSoup(content,'html.parser')
     articles=[]
     for tag in soup.find_all('script',type='application/ld+json'):
@@ -22,7 +22,7 @@ def publication(path,expected_headline):
     if modified.tzinfo is None or modified<published:
         raise ValueError('Invalid publication revision timestamp')
     text=soup.get_text(' ',strip=True)
-    if 'Alcoa via Business Wire' not in text: raise ValueError('Issuer-wire attribution required')
+    if issuer+' via Business Wire' not in text: raise ValueError('Issuer-wire attribution required')
     links=[a['href'] for a in soup.find_all('a',href=True) if 'businesswire.com/news/home/' in a['href']]
     if not links: raise ValueError('Original wire identifier required')
     return dict(published=published.tz_convert('UTC'),known_at=modified.tz_convert('UTC'),text=text,wire_url=links[0],

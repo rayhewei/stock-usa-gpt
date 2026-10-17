@@ -5,7 +5,7 @@ from src import strategy_search as search
 from src.backtest import load_rules
 
 
-@pytest.mark.parametrize('symbol',['AA','AAL'])
+@pytest.mark.parametrize('symbol',['AA','AAL','AAOI','AAP','AAPL'])
 def test_authorized_symbols_reach_existing_execution_gate(symbol,tmp_path,monkeypatch):
     calls = []
     def gate(stage,**kwargs):
@@ -20,7 +20,7 @@ def test_authorized_symbols_reach_existing_execution_gate(symbol,tmp_path,monkey
     assert not (tmp_path/'studies.sqlite3').exists()
 
 
-@pytest.mark.parametrize('symbol',['AAOI','AAP','AAPL','MSFT'])
+@pytest.mark.parametrize('symbol',['MSFT'])
 def test_unapproved_symbols_remain_blocked(symbol,monkeypatch):
     monkeypatch.setattr(search,'require_execution',lambda *args,**kwargs:pytest.fail('Scope bypass'))
     with pytest.raises(PermissionError,match='outside the configured research symbol scope'):
@@ -39,5 +39,5 @@ def test_search_configuration_must_also_include_symbol(tmp_path,monkeypatch):
 
 def test_role_scope_matches_research_scope():
     roles = yaml.safe_load((search.ROOT/'config/roles.yaml').read_text())
-    assert roles['active_symbols']==load_rules()['symbol_scope']==['AA','AAL']
-    assert 'AAL' not in roles['queued_symbols']
+    assert roles['active_symbols']==load_rules()['symbol_scope']==['AA','AAL','AAOI','AAP','AAPL']
+    assert not set(roles['active_symbols']).intersection(roles['queued_symbols'])

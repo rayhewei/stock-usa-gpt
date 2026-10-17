@@ -37,8 +37,8 @@ class EarningsFilter:
         for row in events.to_dict('records'):
             interval=None
             if pd.isna(row['announcement_timestamp']):
-                if row.get('announcement_precision')!='after_close_interval':
-                    raise ValueError('Missing earnings timestamp or explicit after-close interval')
+                if row.get('announcement_precision') not in ('after_close_interval','premarket_interval'):
+                    raise ValueError('Missing earnings timestamp or explicit announcement interval')
                 lower,upper=aware(row['announcement_earliest']),aware(row['announcement_latest'])
                 if lower>=upper: raise ValueError('Invalid earnings announcement interval')
                 # The interval is [lower, upper). Never invent an exact release

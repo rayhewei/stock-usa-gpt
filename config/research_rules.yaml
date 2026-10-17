@@ -1,6 +1,6 @@
 schema_version: 1
 status: approved_development_configuration_data_gates_required
-symbol_scope: [AA, AAL]
+symbol_scope: [AA, AAL, AAOI, AAP, AAPL]
 data:
   maximum_history_years: 10
   exchange_calendar: XNYS

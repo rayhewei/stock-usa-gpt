@@ -43,11 +43,18 @@ def authorize_manifest(symbol,*,root=ROOT):
                   earnings_point_in_time_verified=True,clean_selection_eligible=False,clean_oos_eligible=False,monitoring_approved=False)
     if any(m.get(k)!=v for k,v in required.items()):raise PermissionError('Historical development approval/validation separation required')
     policy=yaml.safe_load((root/'config/historical_research.yaml').read_text())
+    if symbol not in policy.get('symbols',[policy.get('initial_symbol')]):
+        raise PermissionError('Symbol is outside historical research policy')
     expected,dates=historical_window(policy,load_rules(root/'config/research_rules.yaml'))
     if m.get('window')!=expected:raise PermissionError('Historical window differs from approved five-year policy')
     exposure=review(symbol,root=root)
     if exposure['legacy'] and pd.Timestamp(expected['development_end'])>=pd.Timestamp(exposure['legacy']['protected_oos_start']):
         raise PermissionError('Historical development would load the original protected OOS')
+    original=root/'data/development'/symbol/'manifest.json'
+    if original.exists():
+        original_metadata=json.loads(original.read_text())
+        if pd.Timestamp(expected['development_end'])>=pd.Timestamp(original_metadata['locked_oos_start']):
+            raise PermissionError('Historical development would load the original protected OOS from '+str(original))
     for key in ('data','features'):
         if m.get('approvals',{}).get(key)!='PASS':raise PermissionError('Historical package requires '+key+'=PASS')
     quality=(root/m['quality_report']['path']).resolve()

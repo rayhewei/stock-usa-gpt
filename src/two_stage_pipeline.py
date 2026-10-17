@@ -45,7 +45,6 @@ def main():
     verify_tests(args.test_report)
     if args.mode=='historical_development':
         if args.validate:parser.error('Historical research cannot authorize clean OOS validation; use an approved clean_two_stage cohort')
-        if args.symbol!='AA':parser.error('Prepare and approve each stock separately after AA historical research acceptance; this change enables AA only')
         from src.historical_research import run_research
         report,folder=run_research(args.symbol,args.test_report,args.output)
         print(json.dumps({'report':str(folder/'historical_summary.json'),**report},indent=2))

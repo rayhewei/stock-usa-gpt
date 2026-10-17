@@ -4,10 +4,10 @@ master: MASTER_AGENT.md
 active_symbols:
 - AA
 - AAL
-queued_symbols:
 - AAOI
 - AAP
 - AAPL
+queued_symbols: []
 configuration_approval: approved
 workflow:
 - data
