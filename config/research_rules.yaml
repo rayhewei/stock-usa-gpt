@@ -1,0 +1,78 @@
+schema_version: 1
+status: approved_development_configuration_data_gates_required
+symbol_scope: [AA, AAL]
+data:
+  maximum_history_years: 10
+  exchange_calendar: XNYS
+  timezone: America/New_York
+  price_provider: yahoo_chart
+  benchmarks: [SPY, XLB]
+  reject_interior_missing_sessions: true
+  quarantine_incomplete_terminal_bar: true
+  fill_missing_prices: false
+  require_historical_earnings_timestamps: true
+  require_independent_adjustment_verification: true
+earnings:
+  sessions_before: 2
+  sessions_after: 3
+  prevent_new_entries: true
+  existing_positions: exit_by_preceding_applicable_session_open
+  unknown_timestamp_action: block_research
+  historical_schedule_revision_policy: use_only_schedule_known_at_signal_time
+  full_session_rule: open_at_or_after_announcement
+  applicable_session: announcement_session_unless_after_close_or_nontrading_then_next
+  forced_exit: preceding_applicable_session_open
+  strict_point_in_time: true
+execution:
+  signal_time: after_session_close
+  earliest_fill: next_session_open
+  transaction_cost_bps_each_side: 10
+  slippage_bps_each_side: 5
+  brokerage_orders: forbidden
+  initial_capital: 100000.0
+  allocation_fraction: 0.95
+  annual_short_borrow_rate: 0.03
+  borrow_day_count: 365
+  short_proceeds: restricted_no_interest_no_reinvestment
+  missing_open: reject
+  final_position: OPEN_marked_at_final_close
+  signal_latency_ns: 1
+  cash_interest_rate: 0
+  insolvency: fail
+  raw_action_order: split_then_dividend_then_exit_then_entry
+  dividend_accounting: cash_credit_long_debit_short_on_ex_session
+classification:
+  success_min_directional_move: 0.15
+  partial_min_directional_move: 0.08
+  unresolved: OPEN
+  completed_denominator_excludes_open: true
+  directional_move_definition: long_exit_over_entry_minus_one_short_entry_over_exit_minus_one
+  net_return_reported_separately: true
+split:
+  development_fraction: 0.60
+  final_oos_fraction: 0.40
+  rounding: floor_development_remainder_oos
+  permit_previously_developed_rows_in_clean_oos: false
+  migration: prospective_plan_required_before_discovery
+development:
+  random_seed: 1729
+  maximum_trials: 20
+  validation: expanding_walk_forward
+  folds: 3
+  purge_policy: remove_trades_or_labels_crossing_fold_boundary
+  embargo_sessions: 5
+  parameter_bounds: must_be_frozen_in_candidate_search_specification
+validation:
+  qualification: every_completed_trade_SUCCESS_and_at_least_one_completed
+  low_evidence_below_completed_trades: 30
+  confidence_level: 0.95
+  qualification_and_evidence_are_separate: true
+  retune_after_oos: forbidden
+monitoring:
+  mode: disabled_until_independent_PASS_and_explicit_approval
+  slack_delivery: disabled_for_configuration_test
+  github_writes: disabled_for_configuration_test
+baseline:
+  fast_ma: 5
+  slow_ma: 20
+  parameter_search: forbidden

@@ -1,0 +1,12 @@
+schema_version: 1
+symbols: [SPY, XLB]
+provider: Yahoo Finance chart endpoint
+endpoint: https://query1.finance.yahoo.com/v8/finance/chart/{symbol}
+interval: 1d
+adjustment: provider_adjclose_with_raw_actions_preserved
+required_checks: [source_hash, symbol_currency, complete_exchange_sessions, positive_finite_ohlcv, adjusted_close, retrieval_timestamp]
+independent_source_verification: required_before_data_PASS
+purpose:
+  SPY: broad_US_equity_market_proxy
+  XLB: US_materials_sector_proxy
+approval_status: proposed_configuration

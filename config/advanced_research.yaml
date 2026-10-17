@@ -1,0 +1,22 @@
+schema_version: 1
+phase: P0
+# Fixed smoke-evaluation candidates; this is not an Optuna search budget.
+families: [event_meta_labeling, change_point, selective_prediction]
+seed_from_strategy_search: true
+maximum_candidates: 3
+calibration:
+  method: chronological_platt
+  fraction_of_training: 0.25
+  minimum_rows: 12
+events:
+  atr_threshold: 1.0
+  maximum_label_sessions: 10
+  ambiguous_bar: failure
+selection:
+  minimum_signal_coverage: 0.05
+  use_existing_hard_gates: true
+  prefer_architecture_only_after_independent_validation: true
+search:
+  enabled: false
+  require_full_test_suite_pass: true
+optional_later: [event_aware, time_series_foundation]

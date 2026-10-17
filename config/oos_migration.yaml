@@ -1,0 +1,18 @@
+schema_version: 1
+status: proposed_prospective_plan_not_a_clean_holdout_approval
+legacy_locks: preserve_without_overwrite
+legacy_development_end_exclusive: '2025-01-01'
+legacy_repartition_60_40: forbidden_due_to_537_previously_developed_rows
+proposed_research_start: '2020-01-01'
+proposed_development_end_exclusive: '2025-01-01'
+clean_oos_start: '2025-01-01'
+protocol:
+  - Keep original locked OOS observations out of all development and feature fitting.
+  - Count complete approved development sessions from 2020 through 2024.
+  - Set total target observations to ceil(development_sessions / 0.60).
+  - Set final OOS target to total target minus development sessions.
+  - Accumulate OOS observations prospectively until the frozen target is met.
+  - Require total sample span at most 10 years and exact floor-60-percent rounding.
+  - Resolve all historical exposure and source-quality issues before explicit user approval.
+  - Never describe a historical overlap as fresh OOS or use configuration tests to bypass this restriction.
+final_oos_evaluation: blocked_until_target_coverage_and_approval

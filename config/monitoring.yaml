@@ -1,0 +1,27 @@
+schema_version: 1
+symbols: [AA, AAL, AAOI, AAP, AAPL]
+enabled: false
+approved_registry: strategies/approved
+state_path: monitoring/state.sqlite3
+initial_state: establish_baseline_without_entry_alert
+missing_session_policy: fail_and_require_resynchronization
+feed:
+  mode: approved_hashed_package
+  local_root: data/monitoring
+  base_url_environment: STOCKGPT_FEED_BASE_URL
+  bearer_token_environment: STOCKGPT_FEED_TOKEN
+  maximum_age_hours: 6
+  timeout_seconds: 30
+slack:
+  transport: chatgpt_connector
+  requested_app: ChatGPT
+  requested_channel_id: D0C2MK8BDNW
+  unattended_bridge_configured: false
+  token_environment: STOCKGPT_SLACK_BOT_TOKEN
+  channel_environment: STOCKGPT_SLACK_CHANNEL_ID
+  timeout_seconds: 20
+  retry_uncertain_delivery: false
+github_state:
+  branch: stockgpt-monitoring-state
+  path: monitoring/state.sqlite3
+notifications: [BULLISH_ENTRY, BEARISH_ENTRY, TREND_EXIT, MATERIAL_FAILURE]
