@@ -31,11 +31,15 @@ def run_experiment(root=ROOT, *, symbol="AA"):
     archive.mkdir(parents=True,exist_ok=False)
     config_path = archive/'strategy_search.yaml'
     config_path.write_text(yaml.safe_dump(config,sort_keys=False),encoding='utf-8')
-    manifest = root/f'data/development/{symbol}/manifest.json'
+    historical=symbol=='AA' and (root/'config/historical_research.yaml').is_file()
+    manifest = root/f'data/{"historical_development" if historical else "development"}/{symbol}/manifest.json'
     roles_path = root/'config/roles.yaml'
     governance = yaml.safe_load(roles_path.read_text()) if roles_path.exists() else {}
     quality_path = root/f'reports/{symbol}_data_quality.json'
     quality = json.loads(quality_path.read_text()) if quality_path.exists() else {}
+    if historical and manifest.exists():
+        header=json.loads(manifest.read_text());quality_path=root/header['quality_report']['path']
+        quality=json.loads(quality_path.read_text())
     report = dict(status='NOT_STARTED',symbol=symbol,family='trend_following',attempted=0,best_candidate=None,
                   requested_maximum_trials=30,effective_maximum_trials=min(30,rules['development']['maximum_trials']),
                   seed=42,walk_forward_folds=3,maximum_runtime_minutes=30,
@@ -44,11 +48,13 @@ def run_experiment(root=ROOT, *, symbol="AA"):
                       critical_data_failures=quality.get('critical_failures',[]),development_manifest_exists=manifest.exists(),
                       recorded_configuration_approval=governance.get('configuration_approval'),
                       recorded_gates={**governance.get('gates',{}),**governance.get('symbol_gates',{}).get(symbol,{}).get('gates',{})},split_status=governance.get('symbol_gates',{}).get(symbol,{}).get('migration_status',governance.get('split',{}).get('migration_status'))),
-                  oos_evaluated=False)
+                  oos_evaluated=False,scope='historical_development_only' if historical else 'development_only',
+                  clean_oos_eligible=False if historical else None)
     trials,folds,candidate = [],[],None
     try:
         # This call executes the existing strict gates before reading market data.
-        result = run_search(config_path,symbol=symbol,manifest_path=manifest,output_dir=archive/'study')
+        result = run_search(config_path,symbol=symbol,manifest_path=manifest,output_dir=archive/'study',
+            dataset_scope='historical_development' if historical else None)
         report.update(status=result['status'],attempted=result['attempted'])
         trials = json.loads((archive/'study/all_trials.json').read_text())
         for trial in trials:

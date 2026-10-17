@@ -19,31 +19,46 @@ class EarningsFilter:
         columns={'event_id','announcement_timestamp','known_at','source'}
         if not columns.issubset(events.columns): raise ValueError('Missing earnings columns')
         if events.event_id.duplicated().any(): raise ValueError('Duplicate earnings event/version IDs')
-        for row in events.to_dict('records'):
-            event=aware(row['announcement_timestamp'])
-            try: known=aware(row['known_at'])
-            except (ValueError,TypeError):
-                if strict: raise ValueError('Missing earnings historical known-at timestamp')
-                self.warnings.append('Unknown historical schedule: ignored event; provisional')
-                continue
-            if not row['source']: raise ValueError('Earnings source required')
+        def window(event):
             day=pd.Timestamp(event.tz_convert(rules['data']['timezone']).date())
             applicable=calendar.date_to_session(day,direction='next')
             if calendar.is_session(day) and event>=calendar.session_close(applicable):
                 applicable=calendar.next_session(applicable)
             exit_session=calendar.previous_session(applicable)
             deadline=calendar.session_close(calendar.previous_session(exit_session))
-            # A full session must begin at/after the announcement to count.
             first=applicable
             while calendar.session_open(first)<event: first=calendar.next_session(first)
             resume=first
             for _ in range(rules['earnings']['sessions_after']): resume=calendar.next_session(resume)
             start=applicable
             for _ in range(rules['earnings']['sessions_before']): start=calendar.previous_session(start)
-            relevant=resume>=sessions[0] and start<=sessions[-1]
-            self.events.append({'known':known,'start':start,'resume':resume,'exit':exit_session,'event':event,
+            return dict(start=start,resume=resume,exit=exit_session,deadline=deadline)
+
+        for row in events.to_dict('records'):
+            interval=None
+            if pd.isna(row['announcement_timestamp']):
+                if row.get('announcement_precision')!='after_close_interval':
+                    raise ValueError('Missing earnings timestamp or explicit after-close interval')
+                lower,upper=aware(row['announcement_earliest']),aware(row['announcement_latest'])
+                if lower>=upper: raise ValueError('Invalid earnings announcement interval')
+                # The interval is [lower, upper). Never invent an exact release
+                # time from a conference-call time or backdate the actual release.
+                bounds=window(lower),window(upper-pd.Timedelta(nanoseconds=1))
+                if bounds[0]!=bounds[1]:
+                    raise ValueError('Earnings interval has ambiguous trading-session restrictions')
+                restriction=bounds[0];event=None;interval=[lower,upper]
+            else:
+                event=aware(row['announcement_timestamp']);restriction=window(event)
+            try: known=aware(row['known_at'])
+            except (ValueError,TypeError):
+                if strict: raise ValueError('Missing earnings historical known-at timestamp')
+                self.warnings.append('Unknown historical schedule: ignored event; provisional')
+                continue
+            if not row['source']: raise ValueError('Earnings source required')
+            relevant=restriction['resume']>=sessions[0] and restriction['start']<=sessions[-1]
+            self.events.append({'known':known,**restriction,'event':event,'announcement_interval':interval,
                                 'logical_id':row.get('logical_event_id',row['event_id']),
-                                'deadline':deadline,'relevant':relevant})
+                                'relevant':relevant})
         # Actual release times become public at release time. A prior dated notice
         # can already establish the required exit/blackout, without backdating the
         # actual release timestamp's availability to that earlier notice.

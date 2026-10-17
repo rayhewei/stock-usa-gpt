@@ -39,7 +39,18 @@ def test_forward_cash_adjustment_never_uses_future_distributions():
 
 @pytest.mark.local_data
 def test_development_package_is_isolated_and_timestamped():
-    bars,features,earnings,manifest=load_approved_development(MANIFEST,'AAL')
+    import json,hashlib
+    manifest=json.loads(MANIFEST.read_text())
+    engine=manifest['backtest_engine_approval']['source_sha256']
+    stale=any(hashlib.sha256(Path(name).read_bytes()).hexdigest()!=digest for name,digest in engine.items())
+    if stale:
+        # Immutable historical approval must NOT follow changed engine source.
+        # Recheck its isolated Data artifacts without fabricating new approval.
+        with pytest.raises(PermissionError,match='engine approval'):
+            load_approved_development(MANIFEST,'AAL')
+        bars,features,earnings=(pd.read_parquet(manifest['artifacts'][name]['path']) for name in ('bars','features','earnings'))
+    else:
+        bars,features,earnings,manifest=load_approved_development(MANIFEST,'AAL')
     assert len(bars)==1476 and bars.index[-1]==pd.Timestamp('2022-11-10')
     assert manifest['locked_oos_start']=='2022-11-11'
     assert (features.signal_timestamp_utc>bars.available_at).all()

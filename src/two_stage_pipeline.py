@@ -39,8 +39,17 @@ def main():
     parser.add_argument('--llm-response',type=Path)
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--validate',action='store_true',help='Dispatch independent OOS only for an unchanged frozen winner')
+    parser.add_argument('--mode',choices=['historical_development','clean_two_stage'],default='historical_development',
+        help='Five-year historical development is the default; clean two-stage competition requires a separately approved untouched cohort')
     args = parser.parse_args()
     verify_tests(args.test_report)
+    if args.mode=='historical_development':
+        if args.validate:parser.error('Historical research cannot authorize clean OOS validation; use an approved clean_two_stage cohort')
+        if args.symbol!='AA':parser.error('Prepare and approve each stock separately after AA historical research acceptance; this change enables AA only')
+        from src.historical_research import run_research
+        report,folder=run_research(args.symbol,args.test_report,args.output)
+        print(json.dumps({'report':str(folder/'historical_summary.json'),**report},indent=2))
+        return 0
     config,_ = configuration()
     if args.symbol != config['initial_symbol']:
         receipt = ROOT/'reports/two_stage/AA_engineering_acceptance.json'

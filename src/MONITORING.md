@@ -4,7 +4,32 @@ Status: engineering implementation, production disabled. No qualified strategy
 is presently registered. A historical 100% SUCCESS rate counts completed OOS
 trades only; it does not promise future accuracy or detection of every trend.
 
-## Prospective cohort
+## Historical research first
+
+`config/historical_research.yaml` is the current AA development policy: five
+calendar years through the latest completed session at its reproducible as-of
+date, then first-60% development only. On 2026-10-17 the window has 1,255 exchange
+sessions (2021-10-18 through 2026-10-16); 753 development sessions end 2024-10-15.
+Prior development reuse does not establish independent selection/OOS evidence.
+The original protected legacy OOS cannot be moved into development. The isolated
+historical loader binds Data/Features approvals, source hashes and window dates.
+
+The scheduled quarterly earnings calendar uses attributed issuer-wire UTC
+publication/revision timestamps. Current bodies are available at dateModified,
+not retroactively at datePublished. After-close notices preserve explicit time
+intervals; the earnings engine rejects an interval unless both endpoints imply
+identical execution/blackout boundaries. Exact release times are never guessed
+from conference-call times. Unscheduled preliminary news is retained separately;
+the calendar cannot anticipate those events. This scope and the recorded daily
+bar finalization assumption require explicit acceptance before production use.
+
+Run `python -m src.historical_research --symbol AA --test-report <fresh full-suite
+report>`. The Master CLI defaults to historical development. Explicit `--mode
+clean_two_stage` retains untouched selection/OOS requirements. Historical
+research cannot activate monitoring, grant clean OOS qualification or dispatch
+independent evaluation with `--validate`.
+
+## Optional prospective cohort for fresh independent evidence
 
 `config/prospective_collection.yaml` proposes 500 new XNYS sessions starting
 2026-10-19, shared across the five symbols and SPY/XLB. This is a preregistration

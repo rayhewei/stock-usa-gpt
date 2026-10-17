@@ -469,15 +469,21 @@ def execute_studies(config, rules, folder, identity, evaluator, *, timed_evaluat
         return summary
 
 
-def run_search(config_path=ROOT/'config/strategy_search.yaml', *, symbol=None, manifest_path=None, output_dir=None):
+def run_search(config_path=ROOT/'config/strategy_search.yaml', *, symbol=None, manifest_path=None, output_dir=None,dataset_scope=None):
     config, rules = load_search_config(config_path),load_rules()
     symbol = symbol or config['search']['first_symbol']
     if symbol not in rules['symbol_scope'] or symbol not in config['search']['symbols']:
         raise PermissionError(f'{symbol} is outside the configured research symbol scope')
     if not any(s['enabled'] for s in config['families'].values()): raise PermissionError('All families disabled')
-    require_execution('strategy',symbol=symbol)  # Before data files or studies are opened.
+    require_execution('strategy',symbol=symbol,dataset_scope=dataset_scope)  # Before data files or studies are opened.
     if manifest_path is None: raise PermissionError('Approved development-only manifest required')
-    bars,features,earnings,manifest = load_approved_development(manifest_path,symbol)
+    if dataset_scope=='historical_development':
+        from src.historical_research import load_development
+        expected=(ROOT/'data/historical_development'/symbol/'manifest.json').resolve()
+        if Path(manifest_path).resolve()!=expected:raise PermissionError('Historical manifest must use its isolated canonical path')
+        bars,features,earnings,manifest=load_development(symbol)
+    else:
+        bars,features,earnings,manifest = load_approved_development(manifest_path,symbol)
     # Invalid essential inputs stop the run, rather than spending a trial budget.
     validate_data(bars,rules)
     validate_frame(features,rules)

@@ -5,6 +5,17 @@ unchanged backtesting engine. Importing this module does not run research.
 The legacy runner is retained in `strategy_search_legacy.py` solely for its pinned
 historical regression tests; the CLI uses the new runner.
 
+AA defaults to the five-year historical development route. Use
+`python -m src.historical_research --symbol AA --test-report <fresh full-suite
+report>`, or `scripts/run_strategy_search.py --symbol AA --test-report <report>`.
+The approved package is isolated under data/historical_development/AA. Its exact
+first-60% dates, source/engine hashes and Data/Features approvals are verified.
+Reuse of old development data is permitted for development research, with no
+claim that exposed selection/OOS periods are clean. This permission cannot
+authorize independent validation or monitoring. The clean-development manifest
+route described below remains separately available with --dataset-scope
+clean_development and its original approval prerequisites.
+
 Run tests first with the project's virtual environment:
 
 ```powershell

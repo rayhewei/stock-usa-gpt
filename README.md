@@ -2,6 +2,25 @@
 
 ## Current research-to-monitoring path
 
+AA research now uses the **five calendar years ending at the configured as-of
+date**, through the latest completed session, rather than waiting for an all-new
+future cohort. `config/historical_research.yaml` defines this reproducible window.
+Only its first chronological 60% is loaded by the Strategy role. Previously used
+development observations may be researched again; exposed selection/OOS periods
+remain ineligible for independent qualification and monitoring.
+
+After the Data/Feature package and the full test suite pass:
+
+```powershell
+.venv/Scripts/python.exe -m src.historical_research --symbol AA --test-report <test_report.json>
+```
+
+The Master CLI defaults to this historical development route. Explicit
+`--mode clean_two_stage` retains the separate untouched-cohort competition and
+independent-validation route. The future collection proposal is optional for
+obtaining new independent evidence; it is not a prerequisite for historical
+development research.
+
 The two-stage research engine, independent validation and frozen-strategy
 promotion interfaces are implemented. No strategy is currently approved for
 monitoring. Previously examined AA history cannot become a new untouched

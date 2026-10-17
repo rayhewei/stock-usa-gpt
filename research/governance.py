@@ -26,10 +26,18 @@ def require_execution(stage, configuration=None, *, symbol=None, dataset_scope=N
             raise PermissionError(f'{symbol} is not an active research symbol')
         scoped = cfg.get('symbol_gates',{}).get(symbol,{})
     migration = scoped.get('migration_status',cfg['split']['migration_status'])
-    if dataset_scope not in (None,'two_stage'):
+    if dataset_scope not in (None,'two_stage','historical_development'):
         raise PermissionError('Unknown research dataset scope')
+    historical=None
+    if dataset_scope=='historical_development':
+        if stage!='strategy' or not symbol:
+            raise PermissionError('Historical development approval cannot authorize validation or monitoring')
+        from src.historical_research import authorize_manifest
+        historical,_=authorize_manifest(symbol,root=data_root)
     if migration != 'approved_clean_holdout':
-        if dataset_scope == 'two_stage' and stage == 'strategy' and symbol:
+        if historical is not None:
+            pass  # Dataset approval permits development reuse, never clean OOS.
+        elif dataset_scope == 'two_stage' and stage == 'strategy' and symbol:
             # A documented old exposure must not permanently poison a different
             # approved cohort. Resolve permission from the actual manifest,
             # including the preserved exposure dates, never a caller's boolean.
@@ -54,6 +62,8 @@ def require_execution(stage, configuration=None, *, symbol=None, dataset_scope=N
     if stage not in prerequisites:
         raise PermissionError('Unknown gated execution stage')
     gates = {**cfg['gates'],**scoped.get('gates',{})}
+    if historical is not None:
+        gates.update(historical['approvals'])
     for gate in prerequisites[stage]:
         if gates[gate] != 'PASS':
             raise PermissionError(f'{stage} requires {gate}=PASS')
