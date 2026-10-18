@@ -38,9 +38,9 @@ def main():
     parser.add_argument('--test-report',type=Path,required=True)
     parser.add_argument('--llm-response',type=Path)
     parser.add_argument('--resume',action='store_true')
-    parser.add_argument('--validate',action='store_true',help='Dispatch independent OOS only for an unchanged frozen winner')
-    parser.add_argument('--mode',choices=['historical_development','clean_two_stage'],default='historical_development',
-        help='Five-year historical development is the default; clean two-stage competition requires a separately approved untouched cohort')
+    parser.add_argument('--validate',action='store_true',help='Legacy option; Bayesian winners require the separate prospective validation command')
+    parser.add_argument('--mode',choices=['historical_development','clean_two_stage'],default='clean_two_stage',
+        help='Bayesian two-stage research is the default; the original historical development runner remains explicitly selectable')
     args = parser.parse_args()
     verify_tests(args.test_report)
     if args.mode=='historical_development':
@@ -50,6 +50,8 @@ def main():
         print(json.dumps({'report':str(folder/'historical_summary.json'),**report},indent=2))
         return 0
     config,_ = configuration()
+    if args.validate and config['execution'].get('bayesian',{}).get('future_evaluation')=='prospective_only':
+        parser.error('Use src.prospective_validation to preregister and independently evaluate a frozen Bayesian winner on genuinely new data')
     if args.symbol != config['initial_symbol']:
         receipt = ROOT/'reports/two_stage/AA_engineering_acceptance.json'
         if not receipt.exists(): parser.error('AA end-to-end engineering acceptance is required before expanding symbols')

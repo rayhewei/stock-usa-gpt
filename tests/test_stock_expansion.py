@@ -25,7 +25,7 @@ def test_master_dispatches_requested_stock_through_dataset_gate(symbol,tmp_path,
     from src import two_stage_pipeline as pipeline,historical_research as historical
     calls=[];monkeypatch.setattr(pipeline,'verify_tests',lambda p:None)
     monkeypatch.setattr(historical,'run_research',lambda s,t,o:(calls.append(s) or {'status':'SYNTHETIC_DISPATCH'},tmp_path))
-    monkeypatch.setattr(sys,'argv',['master','--symbol',symbol,'--test-report','SYNTHETIC_TEST_REPORT'])
+    monkeypatch.setattr(sys,'argv',['master','--mode','historical_development','--symbol',symbol,'--test-report','SYNTHETIC_TEST_REPORT'])
     assert pipeline.main()==0 and calls==[symbol]
 
 

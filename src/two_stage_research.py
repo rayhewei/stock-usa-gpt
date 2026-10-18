@@ -28,7 +28,7 @@ from src.research_provenance import environment_versions
 def version_snapshot():
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
             for directory in ('src','research','scripts','config','agents')
-            for p in (ROOT/directory).rglob('*') if p.suffix in ('.py','.yaml','.md')}
+            for p in (ROOT/directory).rglob('*') if p.suffix in ('.py','.yaml','.md','.json')}
 
 
 def construct(spec, policy, rules, config):
@@ -147,6 +147,26 @@ def _worker(result_queue,args):
     except BaseException: result_queue.put(('error',traceback.format_exc()))
 
 
+def _discovery_worker(result_queue,args,keywords):
+    try:result_queue.put(('ok',discover(*args,**keywords)))
+    except BaseException:result_queue.put(('error',traceback.format_exc()))
+
+
+def bounded_discovery(seconds,*args,**keywords):
+    if seconds<=0:raise TimeoutError('Discovery runtime cap exhausted')
+    context=mp.get_context('spawn');channel=context.Queue()
+    worker=context.Process(target=_discovery_worker,args=(channel,args,keywords));worker.start()
+    try:
+        try:status,result=channel.get(timeout=seconds)
+        except queue.Empty:raise TimeoutError('Discovery exceeded remaining Stage 2 runtime')
+        if status!='ok':raise ValueError(result)
+        return result
+    finally:
+        worker.join(timeout=.1)
+        if worker.is_alive():worker.terminate();worker.join()
+        channel.close()
+
+
 def bounded_research(seconds,*args):
     if seconds <= 0: raise TimeoutError('Stage computation budget exhausted')
     context = mp.get_context('spawn')
@@ -164,84 +184,11 @@ def bounded_research(seconds,*args):
         channel.close()
 
 
-def stage_trials(stage,data,policy,rules,config,folder,*,patterns=None,bounded=True):
-    folder = Path(folder)
-    folder.mkdir(parents=True,exist_ok=True)
-    contract = fingerprint(dict(stage=stage,data=hashlib.sha256(data['features'].to_csv().encode()).hexdigest(),
-        policy=policy,rules=rules,config=config,sources=version_snapshot()))
-    storage = 'sqlite:///'+(folder/'study.sqlite3').resolve().as_posix()
-    study = optuna.create_study(study_name=stage+'_'+contract[:16],storage=storage,load_if_exists=True,
-        direction='maximize',sampler=optuna.samplers.TPESampler(seed=rules['development']['random_seed']))
-    contract_file = folder/'contract.json'
-    if contract_file.exists() and json.loads(contract_file.read_text())['sha256'] != contract:
-        raise PermissionError('Cannot resume a study after source/data/configuration changes')
-    write_json(contract_file,{'sha256':contract})
-    # After interruption, keep evidence and fail orphaned RUNNING trials rather
-    # than rerunning their IDs. Completed trials are never evaluated twice.
-    for trial in study.get_trials(states=(optuna.trial.TrialState.RUNNING,)):
-        study.tell(trial.number,state=optuna.trial.TrialState.FAIL)
-    maximum = policy[stage]['maximum_trials']
-    candidates = []
-    if stage == 'stage2':
-        available = [p for p in patterns if p.get('program') and p.get('evidence') != 'INSUFFICIENT_MATCHED_EVIDENCE']
-        available.sort(key=lambda p:(p.get('adjusted_qvalue') if p.get('adjusted_qvalue') is not None else 1.,-p.get('frequency',0),p['id']))
-        seen = set()
-        available = available[:policy['stage2'].get('maximum_hypotheses',len(available))]
-        for p in available:
-            for refinement in range(policy['stage2']['maximum_refinements_per_hypothesis']+1):
-                program = deepcopy(p['program'])
-                if refinement:
-                    holdings = policy['stage2'].get('holding_candidates',[program['maximum_holding_sessions']])
-                    program['maximum_holding_sessions'] = holdings[min(refinement,len(holdings)-1)]
-                key = fingerprint(program)
-                if key not in seen:
-                    candidates.append(dict(kind='program',program=program,hypothesis_id=p['id'],refinement=refinement))
-                    seen.add(key)
-                    if len(candidates) >= policy['stage2'].get('maximum_compiled',1000): break
-            if len(candidates) >= policy['stage2'].get('maximum_compiled',1000): break
-    spent = sum(max(0.,(t.datetime_complete-t.datetime_start).total_seconds()) for t in study.trials if t.datetime_complete and t.datetime_start)
-    stop = time.monotonic()+max(0.,policy['execution']['maximum_minutes_per_stage']*60-spent)
-    history = []
-    for number in range(len(study.trials), maximum):
-        if time.monotonic() >= stop: break
-        if stage == 'stage2' and number >= len(candidates): break
-        trial = study.ask()
-        if stage == 'stage1':
-            family = policy['stage1']['families'][number % len(policy['stage1']['families'])]
-            try: spec = dict(kind='family',family=family,parameters=sample_parameters(trial,family,config))
-            except Exception as exc:
-                trial.set_user_attr('failure',str(exc)); study.tell(trial,state=optuna.trial.TrialState.FAIL); continue
-        else: spec = candidates[number]
-        trial.set_user_attr('specification',spec)
-        target = folder/f'trial_{trial.number:04d}'
-        try:
-            args = (spec,data,policy,rules,config,target)
-            metric = bounded_research(stop-time.monotonic(),*args) if bounded else evaluate_research(*args)
-            trial.set_user_attr('metrics',metric)
-            if metric['eligible']: study.tell(trial,metric['score'])
-            else: study.tell(trial,state=optuna.trial.TrialState.PRUNED)
-        except Exception as exc:
-            trial.set_user_attr('failure',f'{type(exc).__name__}: {exc}')
-            study.tell(trial,state=optuna.trial.TrialState.FAIL)
-            target.mkdir(parents=True,exist_ok=True)
-            write_json(target/'failure.json',dict(error=str(exc),traceback=traceback.format_exc(),specification=spec))
-            if isinstance(exc,TimeoutError): break
-    for trial in study.trials:
-        history.append(dict(trial=trial.number,state=trial.state.name,specification=trial.user_attrs.get('specification'),
-            metrics=trial.user_attrs.get('metrics'),failure=trial.user_attrs.get('failure'),
-            artifacts=str(folder/f'trial_{trial.number:04d}')))
-    write_json(folder/'all_trials.json',history)
-    if stage == 'stage2':
-        tested = {r['specification'].get('hypothesis_id') for r in history if r.get('specification')}
-        write_json(folder/'hypothesis_dispositions.json',[dict(id=p['id'],
-            status='TESTED' if p['id'] in tested else 'NOT_TESTED',
-            reason=None if p['id'] in tested else 'Invalid/insufficient matched evidence or configured hypothesis, compilation, refinement or trial budget') for p in patterns])
-    pd.DataFrame([dict(trial=r['trial'],state=r['state'],family=(r['specification'] or {}).get('family','generated_program'),
-        hypothesis=(r['specification'] or {}).get('hypothesis_id'),score=(r['metrics'] or {}).get('score'),
-        completed_trades=(r['metrics'] or {}).get('completed_trades'),failure=r['failure']) for r in history]).to_csv(folder/'leaderboard.csv',index=False)
-    write_json(folder/'regime_report.json',{str(r['trial']):(r['metrics'] or {}).get('regime_metrics') for r in history})
-    eligible = [r for r in history if r['metrics'] and r['metrics']['eligible']]
-    return max(eligible,key=lambda r:r['metrics']['score'],default=None),history
+def stage_trials(stage,data,policy,rules,config,folder,*,patterns=None,bounded=True,research_agent=None):
+    from src.bayesian_research import optimize_stage
+    return optimize_stage(stage,data,policy,rules,config,folder,patterns=patterns,
+        evaluate=evaluate_research,bounded_evaluate=bounded_research,source_snapshot=version_snapshot,
+        bounded=bounded,research_agent=research_agent)
 
 
 def freeze_finalist(stage,trial,research,manifest,dates,policy,rules,config,folder,*,benchmark_only=False):
@@ -253,6 +200,7 @@ def freeze_finalist(stage,trial,research,manifest,dates,policy,rules,config,fold
     model = fit_spec(trial['specification'],research['features'],dates[-1],policy,rules,config)
     model.save(destination/'model')
     record = dict(stage=stage,symbol=manifest['symbol'],benchmark_only=benchmark_only,trial=trial['trial'],specification=trial['specification'],research_metrics=trial['metrics'],
+        validation_mode='prospective_only',
         model_directory=str(destination/'model'),model_sha256=hashlib.sha256((destination/'model/strategy.joblib').read_bytes()).hexdigest(),
         source_sha256=version_snapshot(),rules_sha256=fingerprint(rules),config_sha256=fingerprint(policy),
         data_manifest_sha256=fingerprint(manifest),seed=rules['development']['random_seed'],environment=environment_versions(),
@@ -349,6 +297,9 @@ def run(symbol,folder,*,llm_response=None,resume=False,bounded=True,root=ROOT):
     folder = Path(folder)
     folder.mkdir(parents=True,exist_ok=resume)
     policy,rules = configuration()
+    # Per-stock ledger is shared by resumed/new run directories. Changing output
+    # folders cannot reset evaluations, API calls or reserved monetary budgets.
+    policy['execution']['budget_path']=str(Path(root)/'data/research_budgets'/symbol/'ledger.sqlite3')
     config = load_search_config()
     config['search']['random_seed'] = rules['development']['random_seed']
     report = dict(status='RUNNING',symbol=symbol,started_at=datetime.now(timezone.utc).isoformat(),
@@ -358,8 +309,8 @@ def run(symbol,folder,*,llm_response=None,resume=False,bounded=True,root=ROOT):
         monitoring_activated=False,brokerage_orders=0)
     if resume and (folder/'execution.json').exists():
         previous = json.loads((folder/'execution.json').read_text())
-        if previous['sources'] != report['sources'] or previous['symbol'] != symbol:
-            raise PermissionError('Resume requires unchanged source/configuration and symbol')
+        if previous['sources'] != report['sources'] or previous['symbol'] != symbol or previous['environment']!=report['environment']:
+            raise PermissionError('Resume requires unchanged source/configuration, environment and symbol')
     write_json(folder/'execution.json',report)
     try:
         if symbol not in policy['symbols']: raise PermissionError('Unknown research symbol')
@@ -384,7 +335,15 @@ def run(symbol,folder,*,llm_response=None,resume=False,bounded=True,root=ROOT):
                 if response_file.read_bytes() != content: raise PermissionError('Cannot replace recorded LLM proposals in a resumed run')
             else:
                 with response_file.open('xb') as stream: stream.write(content)
-        catalog = discover(prefix,policy,rules,config,llm_response=llm_response)
+        from src.research_budget import ResearchBudget
+        from src.bayesian_research import limits
+        resources=ResearchBudget(policy['execution']['budget_path'],limits(policy))
+        resources.start_clock('stage2')
+        try:
+            catalog = (bounded_discovery(resources.remaining_seconds('stage2'),prefix,policy,rules,config,llm_response=llm_response)
+                if bounded else discover(prefix,policy,rules,config,llm_response=llm_response))
+            if resources.remaining_seconds('stage2')<=0:raise TimeoutError('Discovery runtime cap exceeded')
+        finally:resources.stop_clock('stage2');write_json(folder/'resource_report.json',resources.snapshot())
         write_json(folder/'stage2_pattern_catalog.json',catalog)
         write_json(folder/'hypothesis_history.json',catalog['patterns'])
         write_json(folder/'generated_strategy_specifications.json',[r for r in catalog['patterns'] if r.get('program')])

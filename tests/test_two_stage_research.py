@@ -35,8 +35,8 @@ def fixture():
 def test_user_files_parse_and_stricter_outer_rules_win(fixture):
     d,f,policy,rules,config = fixture
     assert policy['selection']['fraction_of_development'] == .25
-    assert policy['stage1']['maximum_trials']+policy['stage2']['maximum_trials'] == rules['development']['maximum_trials']
-    assert len(policy['compatibility_warnings']) == 3
+    assert {s:policy[s]['maximum_trials'] for s in ('stage1','stage2')} == rules['development']['two_stage_maximum_evaluations']
+    assert len(policy['compatibility_warnings']) == 2
     assert len(policy['stage1']['families']) == 6
     prompt = Path('agents/TWO_STAGE_AGENT_PROMPT.md').read_text()
     for heading in ('Stage 1','Stage 2','Competition and validation','Roles','Per-stock deliverables'): assert heading in prompt
@@ -202,7 +202,7 @@ def test_discovery_catalog_is_quantified_reproducible_and_has_actual_matrix_prof
     catalog = discover(prefix,policy,rules,config)
     assert catalog['scope'] == 'initial_research_training_prefix_only'
     assert catalog['methods']['matrix_profile_motifs'] == 'EXECUTED'
-    assert catalog['methods']['llm_hypotheses'] == 'WAITING_FOR_ACTUAL_LLM_RESPONSE'
+    assert catalog['methods']['llm_hypotheses'] == 'OPTIONAL_NOT_CONNECTED'
     assert catalog['catalog_sha256'] == discover(prefix.copy(),policy,rules,config)['catalog_sha256']
     for row in catalog['patterns']:
         if row.get('program'):
@@ -384,6 +384,9 @@ def test_independent_oos_evaluation_consumes_once_and_never_fits(fixture,tmp_pat
     trial = dict(trial=0,specification=dict(kind='program',program=specification(
         binary('gt',feature('momentum_20'),constant(0)),horizon=20)),metrics={'eligible':True})
     record = runner.freeze_finalist('stage2',trial,research,manifest,dates,policy,rules,config,tmp_path/'run')
+    # Explicit synthetic coverage of the preserved legacy OOS evaluator.
+    # Bayesian prospective-only winners are separately tested as rejected here.
+    record['validation_mode']='legacy_locked_oos'
     winner = dict(status='FROZEN_WINNER',symbol='AA',winner={'finalist':record},evidence='SYNTHETIC_ENGINEERING_ONLY')
     (tmp_path/'run/frozen_finalists.json').write_text(json.dumps([record]))
     claim_selection('AA',[record],root=root)

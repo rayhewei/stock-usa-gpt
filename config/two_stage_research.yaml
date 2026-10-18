@@ -26,7 +26,8 @@ stage_1_fixed_benchmark:
     - machine_learning
     - rule_discovery
     - hybrid
-  max_trials_per_family: 30
+  max_trials_per_family: 100
+  max_evaluations: 400
   save_all_trials: true
   create_failure_diagnostics: true
 
@@ -59,9 +60,11 @@ stage_2_autonomous_invention:
     - abstention_rules
   max_pattern_candidates: 60
   max_hypotheses: 30
-  max_compiled_strategies: 20
+  max_compiled_strategies: 60
   max_refinement_rounds: 2
-  max_trials_per_invented_strategy: 25
+  max_trials_per_invented_strategy: 60
+  max_evaluations: 1200
+  llm_required: false
   maximum_holding_days_candidates: [20, 60, 120]
   reject_unsafe_generated_code: true
   require_executable_strategy_spec: true
@@ -99,3 +102,23 @@ operations:
   live_brokerage_orders: false
   write_artifacts_to: reports/two_stage
   github_actions_entrypoint: python -m src.two_stage_pipeline
+  bayesian_optimization:
+    optimizer: tpe
+    startup_trials: 10
+    gp_max_continuous_dimensions: 5
+    gp_justification: null
+    multi_objective: false
+    multi_objective_justification: null
+    objectives: [mean_net_return, max_drawdown, fold_instability, complexity]
+    minimum_signal_coverage: 0.05
+    trials_before_agent_feedback: 10
+    constant_relative_radius: 0.5
+    constant_absolute_radius: 0.01
+    maximum_parameter_dimensions: 24
+    max_runtime_minutes:
+      stage1: 120
+      stage2: 360
+      per_stock: 480
+    max_api_calls_per_stock: 0
+    max_cost_usd_per_stock: 0.0
+    future_evaluation: prospective_only

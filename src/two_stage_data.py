@@ -32,6 +32,8 @@ def configuration():
     raw = yaml.load((ROOT/'config/two_stage_research.yaml').read_text(),Loader=UniqueKeyLoader)
     rules = load_rules()
     config = normalize_configuration(raw,rules)
+    from src.bayesian_research import settings
+    settings(config)
     architecture = yaml.load((ROOT/'config/research_architecture.yaml').read_text(),Loader=UniqueKeyLoader)
     if architecture['orchestrators'] != 1 or architecture['invention']['restricted_to_named_families'] is not False or architecture['invention']['allow_evaluation_code_changes'] is not False:
         raise PermissionError('One orchestrator, open invention and fixed evaluation code required')
@@ -48,7 +50,10 @@ def configuration():
         raise ValueError('Reserved selection must be a proper minority of development')
     if not all(config['selection'][k] is True for k in ('gap_from_research_rules','require_clean_reservation_approval','consume_once')):
         raise PermissionError('Clean reservation, embargo and single-use selection required')
-    if sum(config[s]['maximum_trials'] for s in ('stage1','stage2')) > rules['development']['maximum_trials']:
+    limits=rules['development'].get('two_stage_maximum_evaluations')
+    if limits and any(config[s]['maximum_trials']>limits[s] for s in ('stage1','stage2')):
+        raise ValueError('Stage evaluation budgets exceed research_rules.yaml')
+    if not limits and sum(config[s]['maximum_trials'] for s in ('stage1','stage2'))>rules['development']['maximum_trials']:
         raise ValueError('Combined stage budgets exceed research_rules.yaml')
     if any(type(config[s]['maximum_trials']) is not int or config[s]['maximum_trials'] < 1 for s in ('stage1','stage2')):
         raise ValueError('Positive bounded stage budgets required')
@@ -86,11 +91,14 @@ def normalize_configuration(raw,rules):
         if type(value) is not int or value <= 0: raise ValueError('Positive integer research budgets required')
     if type(two['max_refinement_rounds']) is not int or two['max_refinement_rounds'] < 0:
         raise ValueError('Nonnegative refinement budget required')
+    if type(two.get('llm_required',True)) is not bool:raise ValueError('Explicit LLM requirement boolean required')
     holdings = two['maximum_holding_days_candidates']
     if not holdings or any(type(v) is not int or not 1 <= v <= 252 for v in holdings):
         raise ValueError('Holding candidates must be bounded positive session counts')
-    outer = rules['development']['maximum_trials']
-    first = min(outer//2,one['max_trials_per_family']*len(one['families']))
+    caps=rules['development'].get('two_stage_maximum_evaluations')
+    outer = sum(caps.values()) if caps else rules['development']['maximum_trials']
+    first = min(caps['stage1'],one.get('max_evaluations',caps['stage1'])) if caps else min(outer//2,one['max_trials_per_family']*len(one['families']))
+    second=min(caps['stage2'],two.get('max_evaluations',caps['stage2'])) if caps else outer-first
     if first < len(one['families']) or outer-first < 1:
         raise ValueError('Outer trial budget cannot cover the configured families and invention')
     aliases = {'matrix_profile_motifs':'matrix_profile_motifs','anomaly_detection':'anomaly_detection',
@@ -103,7 +111,7 @@ def normalize_configuration(raw,rules):
     if not one['enabled'] or not two['enabled'] or two['unrestricted_strategy_family_names'] is not True:
         raise ValueError('Both stages and open strategy-family invention required')
     warnings = []
-    if one['max_trials_per_family']*len(one['families'])+two['max_compiled_strategies']*two['max_trials_per_invented_strategy'] > outer:
+    if not caps and one['max_trials_per_family']*len(one['families'])+two['max_compiled_strategies']*two['max_trials_per_invented_strategy'] > outer:
         warnings.append(f'Research rules cap all research at {outer} trials: effective Stage 1={first}, Stage 2={outer-first}; configured per-family/per-program values remain upper bounds.')
     if selection['low_evidence_below_completed_trades'] < rules['validation']['low_evidence_below_completed_trades']:
         warnings.append('LOW_EVIDENCE remains below 30 completed trades per research rules; configured 5-trade threshold cannot establish confidence.')
@@ -114,16 +122,17 @@ def normalize_configuration(raw,rules):
         selection=dict(fraction_of_development=splits['selection_fraction_within_development'],gap_from_research_rules=True,
             require_clean_reservation_approval=True,consume_once=True,maximum_finalists_per_stage=1,minimum_signal_coverage=.05),
         stage1=dict(maximum_trials=first,families=one['families'],max_trials_per_family=one['max_trials_per_family'],optional_later=[]),
-        stage2=dict(maximum_trials=min(outer-first,two['max_compiled_strategies']*two['max_trials_per_invented_strategy']),
+        stage2=dict(maximum_trials=min(second,two['max_compiled_strategies']*two['max_trials_per_invented_strategy']),
             maximum_refinements_per_hypothesis=two['max_refinement_rounds'],discovery_horizon_sessions=5,
             minimum_pattern_occurrences=5,maximum_patterns_per_method=max(1,two['max_pattern_candidates']//len(methods)),
             maximum_patterns=two['max_pattern_candidates'],maximum_hypotheses=two['max_hypotheses'],
             maximum_compiled=two['max_compiled_strategies'],max_trials_per_invented_strategy=two['max_trials_per_invented_strategy'],
             holding_candidates=holdings,matched_control_exclusion_sessions=5,methods=methods,
-            llm=dict(required=True,proposals_file=None,protocol='catalog_bound_json_proposals')),
+            llm=dict(required=two.get('llm_required',True),proposals_file=None,protocol='catalog_bound_json_proposals')),
         program=dict(maximum_nodes=40,maximum_depth=8,maximum_lookback=200,maximum_holding_sessions=max(holdings),
                      model_estimators=32,model_depth=3),
-        execution=dict(maximum_minutes_per_stage=30,automatic_oos_after_freeze=False,activate_monitoring=False))
+        execution=dict(maximum_minutes_per_stage=30,automatic_oos_after_freeze=False,activate_monitoring=False,
+            bayesian=operations.get('bayesian_optimization')))
 
 
 def partition_plan(total, config, rules):

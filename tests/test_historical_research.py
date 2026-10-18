@@ -129,7 +129,7 @@ def test_publication_requires_explicit_timezone_and_matching_source(tmp_path):
     with pytest.raises(ValueError,match='headline'):publication(path,'Different article')
 
 
-def test_master_defaults_to_historical_research_without_opening_selection(tmp_path,monkeypatch):
+def test_master_explicit_historical_mode_never_opens_selection(tmp_path,monkeypatch):
     import sys
     from src import historical_research as historical,two_stage_pipeline as pipeline
     calls=[]
@@ -137,7 +137,7 @@ def test_master_defaults_to_historical_research_without_opening_selection(tmp_pa
     monkeypatch.setattr(historical,'run_research',lambda symbol,report,output:(calls.append(symbol) or {'status':'SYNTHETIC_DISPATCH_TEST'},tmp_path))
     def forbidden(*a,**kw):raise AssertionError('Historical dispatch must not enter clean selection/OOS workflow')
     monkeypatch.setattr(pipeline,'run',forbidden)
-    monkeypatch.setattr(sys,'argv',['master','--symbol','AA','--test-report','SYNTHETIC_TEST_REPORT'])
+    monkeypatch.setattr(sys,'argv',['master','--mode','historical_development','--symbol','AA','--test-report','SYNTHETIC_TEST_REPORT'])
     assert pipeline.main()==0 and calls==['AA']
 
 
@@ -145,6 +145,6 @@ def test_master_historical_mode_cannot_dispatch_oos_validation(monkeypatch):
     import sys
     from src import two_stage_pipeline as pipeline
     monkeypatch.setattr(pipeline,'verify_tests',lambda path:None)
-    monkeypatch.setattr(sys,'argv',['master','--symbol','AA','--test-report','SYNTHETIC_TEST_REPORT','--validate'])
+    monkeypatch.setattr(sys,'argv',['master','--mode','historical_development','--symbol','AA','--test-report','SYNTHETIC_TEST_REPORT','--validate'])
     with pytest.raises(SystemExit) as error:pipeline.main()
     assert error.value.code==2

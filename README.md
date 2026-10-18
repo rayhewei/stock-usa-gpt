@@ -2,6 +2,14 @@
 
 ## Current research-to-monitoring path
 
+The Master CLI now defaults to **Bayesian two-stage research**: up to 400
+established-family TPE trials and 1,200 invented-strategy trials per stock.
+Invented executable structures have bounded conditional spaces, deduplication,
+diagnostic feedback and controlled refinement. Runtime caps are 120/360 minutes
+for the stages and 480 minutes per stock. Unattended API calls and spending default
+to zero. Winners require preregistered new prospective captures for independent
+evaluation; no automatic monitoring or trades. See `src/BAYESIAN_RESEARCH.md`.
+
 AA research now uses the **five calendar years ending at the configured as-of
 date**, through the latest completed session, rather than waiting for an all-new
 future cohort. `config/historical_research.yaml` defines this reproducible window.
@@ -15,9 +23,9 @@ After the Data/Feature package and the full test suite pass:
 .venv/Scripts/python.exe -m src.historical_research --symbol AA --test-report <test_report.json>
 ```
 
-The Master CLI defaults to this historical development route. Explicit
-`--mode clean_two_stage` retains the separate untouched-cohort competition and
-independent-validation route. The future collection proposal is optional for
+Explicit `--mode historical_development` retains the original bounded historical
+development route. The default `--mode clean_two_stage` requires the separate
+approved research/selection partition. The future collection proposal is optional for
 obtaining new independent evidence; it is not a prerequisite for historical
 development research.
 

@@ -171,7 +171,7 @@ def discover(frame, policy, rules, search_config, *, llm_response=None):
                     gate = binary('lt',feature('atr_fraction'),constant(float(frame.atr_fraction.quantile(.8))))
                     add(method,binary('and',entry,gate),str(i))
             elif method == 'llm_hypotheses':
-                status[method] = 'WAITING_FOR_ACTUAL_LLM_RESPONSE'
+                status[method] = 'WAITING_FOR_ACTUAL_LLM_RESPONSE' if policy['stage2']['llm']['required'] else 'OPTIONAL_NOT_CONNECTED'
                 continue
             else: raise ValueError('Unsupported discovery method '+method)
             status[method] = 'EXECUTED' if len(records) > before else 'NO_PATTERNS'

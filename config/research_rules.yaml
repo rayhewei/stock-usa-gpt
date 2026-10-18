@@ -57,6 +57,10 @@ split:
 development:
   random_seed: 1729
   maximum_trials: 20
+  # Separately authorized Bayesian two-stage ceilings; legacy searches retain 20.
+  two_stage_maximum_evaluations:
+    stage1: 400
+    stage2: 1200
   validation: expanding_walk_forward
   folds: 3
   purge_policy: remove_trades_or_labels_crossing_fold_boundary

@@ -14,7 +14,7 @@ from src.strategy_search import load_approved_development
 
 def source_hashes():
     files = [p for directory in ('src', 'research', 'config', 'tests', 'scripts')
-             for p in (ROOT/directory).rglob('*') if p.suffix in ('.py', '.yaml')]
+             for p in (ROOT/directory).rglob('*') if p.suffix in ('.py', '.yaml', '.json')]
     return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
 
 

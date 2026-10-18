@@ -19,7 +19,7 @@ from src.research_provenance import environment_versions
 def source_hashes():
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
             for directory in ('src','research','scripts','config','agents')
-            for p in (ROOT/directory).rglob('*') if p.suffix in ('.py','.yaml','.md')}
+            for p in (ROOT/directory).rglob('*') if p.suffix in ('.py','.yaml','.md','.json')}
 
 
 def audit_ledger(result,bars,signals,rules):
@@ -103,6 +103,8 @@ def validate_winner(winner_path,output,*,root=ROOT):
             report['reason'] = 'No frozen selected winner; OOS remains unopened'
             return report
         record = winner['winner']['finalist']
+        if record.get('validation_mode')=='prospective_only':
+            raise PermissionError('This Bayesian winner requires new prospective data; historical OOS evaluation is disabled')
         rules = load_rules()
         if record['source_sha256'] != source_hashes() or record['rules_sha256'] != fingerprint(rules):
             raise PermissionError('Frozen source/rules changed')
