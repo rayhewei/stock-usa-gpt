@@ -1,0 +1,15 @@
+schema_version: 1
+mode: historical_development
+initial_symbol: AA
+symbols: [AA, AAL, AAOI, AAP, AAPL]
+as_of: '2026-10-17'
+lookback_calendar_years: 5
+split_from_research_rules: true
+data_quality: strict
+earnings_calendar_scope: scheduled_quarterly_results
+unscheduled_news: retain_separately_and_disclose_no_advance_blackout_guarantee
+reuse_previously_developed_rows_for_development: true
+require_untouched_data_for_independent_selection_and_oos: true
+permit_clean_oos_claim_from_exposed_rows: false
+monitoring_activation: false
+prospective_collection_required_for_development: false

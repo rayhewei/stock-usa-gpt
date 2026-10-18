@@ -1,0 +1,249 @@
+{
+  "version": "aa-causal-features-v1",
+  "feature_count": 39,
+  "features": {
+    "return_1": {
+      "formula": "adjusted_close[t]/adjusted_close[t-1]-1",
+      "lookback_bars": 2,
+      "minimum_observations": 2,
+      "category": "momentum"
+    },
+    "sma_20": {
+      "formula": "trailing mean adjusted close over 20 sessions",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "trend"
+    },
+    "close_to_sma_20": {
+      "formula": "adjusted_close/sma_20-1",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "trend"
+    },
+    "sma_50": {
+      "formula": "trailing mean adjusted close over 50 sessions",
+      "lookback_bars": 50,
+      "minimum_observations": 50,
+      "category": "trend"
+    },
+    "close_to_sma_50": {
+      "formula": "adjusted_close/sma_50-1",
+      "lookback_bars": 50,
+      "minimum_observations": 50,
+      "category": "trend"
+    },
+    "sma_200": {
+      "formula": "trailing mean adjusted close over 200 sessions",
+      "lookback_bars": 200,
+      "minimum_observations": 200,
+      "category": "trend"
+    },
+    "close_to_sma_200": {
+      "formula": "adjusted_close/sma_200-1",
+      "lookback_bars": 200,
+      "minimum_observations": 200,
+      "category": "trend"
+    },
+    "momentum_5": {
+      "formula": "adjusted_close[t]/adjusted_close[t-5]-1",
+      "lookback_bars": 6,
+      "minimum_observations": 6,
+      "category": "momentum"
+    },
+    "momentum_20": {
+      "formula": "adjusted_close[t]/adjusted_close[t-20]-1",
+      "lookback_bars": 21,
+      "minimum_observations": 21,
+      "category": "momentum"
+    },
+    "macd": {
+      "formula": "EMA12-EMA26; adjust=False, first observation seed, min_periods=span",
+      "lookback_bars": null,
+      "minimum_observations": 26,
+      "category": "trend"
+    },
+    "macd_signal": {
+      "formula": "EMA9 of nonmissing MACD; adjust=False",
+      "lookback_bars": null,
+      "minimum_observations": 34,
+      "category": "trend"
+    },
+    "macd_histogram": {
+      "formula": "MACD minus signal",
+      "lookback_bars": null,
+      "minimum_observations": 34,
+      "category": "trend"
+    },
+    "rsi_14": {
+      "formula": "100-100/(1+EWM positive change/EWM negative change); alpha=1/14, first valid observation seed, min_periods=14; flat=50, no losses=100",
+      "lookback_bars": null,
+      "minimum_observations": 15,
+      "category": "momentum"
+    },
+    "atr_14": {
+      "formula": "EWM true range, alpha=1/14, first true-range seed, min_periods=14; first true range=adjusted high-low",
+      "lookback_bars": null,
+      "minimum_observations": 14,
+      "category": "volatility"
+    },
+    "atr_fraction": {
+      "formula": "ATR14/adjusted close",
+      "lookback_bars": null,
+      "minimum_observations": 14,
+      "category": "volatility"
+    },
+    "bb_upper_20": {
+      "formula": "SMA20+2*population rolling standard deviation",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "volatility"
+    },
+    "bb_lower_20": {
+      "formula": "SMA20-2*population rolling standard deviation",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "volatility"
+    },
+    "bb_percent_b": {
+      "formula": "(adjusted close-lower)/(upper-lower)",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "volatility"
+    },
+    "bb_bandwidth": {
+      "formula": "(upper-lower)/SMA20",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "volatility"
+    },
+    "volatility_20": {
+      "formula": "sample stdev of trailing 20 simple daily returns * sqrt(252)",
+      "lookback_bars": 21,
+      "minimum_observations": 21,
+      "category": "volatility"
+    },
+    "volume_ratio_20": {
+      "formula": "provider volume/current trailing 20-session mean volume",
+      "lookback_bars": 20,
+      "minimum_observations": 20,
+      "category": "volume"
+    },
+    "obv": {
+      "formula": "cumulative sign(adjusted close change)*provider volume; initial contribution zero",
+      "lookback_bars": null,
+      "minimum_observations": 1,
+      "category": "volume"
+    },
+    "body_fraction": {
+      "formula": "(adjusted close-open)/(high-low)",
+      "lookback_bars": 1,
+      "minimum_observations": 1,
+      "category": "candlestick"
+    },
+    "upper_wick_fraction": {
+      "formula": "(high-max(open,close))/(high-low)",
+      "lookback_bars": 1,
+      "minimum_observations": 1,
+      "category": "candlestick"
+    },
+    "lower_wick_fraction": {
+      "formula": "(min(open,close)-low)/(high-low)",
+      "lookback_bars": 1,
+      "minimum_observations": 1,
+      "category": "candlestick"
+    },
+    "doji": {
+      "formula": "abs(body)/(high-low)<=0.1",
+      "lookback_bars": 1,
+      "minimum_observations": 1,
+      "category": "candlestick"
+    },
+    "hammer": {
+      "formula": "lower wick>=2*abs(body), upper wick<=abs(body), abs(body)<=0.3 of range; no confirmation from future bars",
+      "lookback_bars": 1,
+      "minimum_observations": 1,
+      "category": "candlestick"
+    },
+    "gap_fraction": {
+      "formula": "adjusted open[t]/adjusted close[t-1]-1",
+      "lookback_bars": 2,
+      "minimum_observations": 2,
+      "category": "candlestick"
+    },
+    "drawdown_60": {
+      "formula": "adjusted close/trailing 60-session high of adjusted closes-1",
+      "lookback_bars": 60,
+      "minimum_observations": 60,
+      "category": "trend"
+    },
+    "spy_return_1": {
+      "formula": "benchmark adjusted simple daily return",
+      "lookback_bars": 2,
+      "minimum_observations": 2,
+      "category": "market_context"
+    },
+    "spy_momentum_20": {
+      "formula": "benchmark adjusted 20-session simple return",
+      "lookback_bars": 21,
+      "minimum_observations": 21,
+      "category": "market_context"
+    },
+    "spy_relative_momentum_20": {
+      "formula": "AA momentum20 minus benchmark momentum20",
+      "lookback_bars": 21,
+      "minimum_observations": 21,
+      "category": "market_context"
+    },
+    "spy_beta_60": {
+      "formula": "sample covariance(AA,benchmark returns)/sample benchmark variance, trailing 60 returns",
+      "lookback_bars": 61,
+      "minimum_observations": 61,
+      "category": "market_context"
+    },
+    "xlb_return_1": {
+      "formula": "benchmark adjusted simple daily return",
+      "lookback_bars": 2,
+      "minimum_observations": 2,
+      "category": "market_context"
+    },
+    "xlb_momentum_20": {
+      "formula": "benchmark adjusted 20-session simple return",
+      "lookback_bars": 21,
+      "minimum_observations": 21,
+      "category": "market_context"
+    },
+    "xlb_relative_momentum_20": {
+      "formula": "AA momentum20 minus benchmark momentum20",
+      "lookback_bars": 21,
+      "minimum_observations": 21,
+      "category": "market_context"
+    },
+    "xlb_beta_60": {
+      "formula": "sample covariance(AA,benchmark returns)/sample benchmark variance, trailing 60 returns",
+      "lookback_bars": 61,
+      "minimum_observations": 61,
+      "category": "market_context"
+    },
+    "trend_regime": {
+      "formula": "+1 above SMA200 and positive momentum20; -1 below SMA200 and negative momentum20; otherwise 0; warmup NaN",
+      "lookback_bars": 200,
+      "minimum_observations": 200,
+      "category": "market_regime"
+    },
+    "volatility_regime_ratio": {
+      "formula": "volatility20/current trailing 126-session median of volatility20",
+      "lookback_bars": 146,
+      "minimum_observations": 146,
+      "category": "market_regime"
+    }
+  },
+  "learned_transformations": [],
+  "lookback_null_means": "Cumulative or recursive dependence on all observations since initial seed; not a finite rolling window",
+  "price_basis": "adjusted_close/close factor applied to provider OHLC. Requires point-in-time Data Agent approval; retrospective adjustments cannot certify historical availability",
+  "volume_basis": "provider reported volume; independently approved split consistency required",
+  "warmup": "Preserve NaNs; no backfill, future imputation or fitting. Undefined zero denominators remain NaN",
+  "signal_time": "XNYS session close plus 1 nanosecond is a mathematical lower bound, not measured provider delivery time; completed data must actually be available before a live signal",
+  "earliest_execution": "next XNYS session open, including holidays and DST",
+  "oos_policy": "No learned fit occurs anywhere. Future learned transformations must use development fold training rows only; they are not implemented here",
+  "not_included": "No labels, strategy optimization, trades, earnings-blackout signal decisions or HMM fitting"
+}

@@ -1,0 +1,79 @@
+search:
+  symbols: [AA, AAL, AAOI, AAP, AAPL]
+  first_symbol: AA
+  random_seed: 42
+  trials_per_family: 30
+  max_runtime_minutes_per_family: 30
+  optimizer: optuna_tpe
+
+development:
+  fraction_from_research_rules: true
+  walk_forward_splits: 3
+  minimum_completed_validation_trades: 5
+  exclude_open_from_completed_accuracy: true
+  purge_overlapping_label_periods: true
+
+selection:
+  objective: robust_risk_adjusted_return
+  require_positive_net_return: true
+  require_multiple_validation_folds: true
+  reject_zero_trade_strategies: true
+  complexity_penalty: true
+  preserve_all_trials: true
+  freeze_before_oos: true
+  minimum_positive_validation_folds: 2
+  maximum_validation_drawdown: 0.25
+  minimum_market_regimes: 2
+  minimum_completed_trades_per_regime: 1
+  minimum_market_regime_coverage: 0.67
+  maximum_strategy_complexity: 10000
+  score_weights:
+    net: 1.0
+    success: 0.25
+    directional: 0.25
+    drawdown: 1.0
+    instability: 1.0
+    trades: 0.10
+    complexity: 0.01
+    regime_coverage: 0.10
+
+families:
+  trend_following:
+    enabled: true
+    fast_ma: [5, 30]
+    slow_ma: [40, 200]
+    breakout_lookback: [20, 100]
+
+  volatility:
+    enabled: true
+    bollinger_period: [15, 40]
+    atr_period: [7, 28]
+    atr_multiplier: [1.0, 4.0]
+
+  market_regime:
+    enabled: true
+    states: [2, 4]
+    lookback: [60, 250]
+
+  machine_learning:
+    enabled: true
+    models: [random_forest, gradient_boosting]
+    max_depth: [2, 8]
+    probability_threshold: [0.55, 0.75]
+
+  rule_discovery:
+    enabled: true
+    max_depth: [2, 5]
+    population: [100, 500]
+
+  hybrid:
+    enabled: true
+    require_regime_confirmation: true
+    use_volatility_filter: true
+
+output:
+  save_all_trials: true
+  save_walk_forward_results: true
+  save_best_candidate_per_family: true
+  freeze_final_candidate: true
+  expose_locked_oos: false

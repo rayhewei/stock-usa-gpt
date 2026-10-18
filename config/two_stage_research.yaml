@@ -1,0 +1,124 @@
+# Companion configuration: preserve config/research_rules.yaml unchanged.
+# Configuration is a specification until implemented by the Python runner.
+research:
+  symbols: [AA, AAL, AAOI, AAP, AAPL]
+  one_stock_at_a_time: true
+  reference_rules: config/research_rules.yaml
+  random_seed: 42
+
+splits:
+  development_fraction: 0.60
+  locked_oos_fraction: 0.40
+  # Fractions below are WITHIN the 60% development portion.
+  discovery_fraction_within_development: 0.75
+  selection_fraction_within_development: 0.25
+  walk_forward_folds_in_discovery: 3
+  require_purge_for_overlapping_labels: true
+  lock_oos_before_stage_1: true
+  selection_result_visible_to_generators: false
+
+stage_1_fixed_benchmark:
+  enabled: true
+  families:
+    - trend_following
+    - volatility
+    - market_regime
+    - machine_learning
+    - rule_discovery
+    - hybrid
+  max_trials_per_family: 100
+  max_evaluations: 400
+  save_all_trials: true
+  create_failure_diagnostics: true
+
+stage_2_autonomous_invention:
+  enabled: true
+  unrestricted_strategy_family_names: true
+  pattern_methods:
+    - matrix_profile_motifs
+    - anomaly_detection
+    - change_point_detection
+    - unsupervised_regime_discovery
+    - temporal_sequence_mining
+    - symbolic_feature_synthesis
+    - multivariate_interactions
+    - probabilistic_prediction
+  input_modalities:
+    - price
+    - volume
+    - volatility
+    - market_sector_context
+  # Safety and statistical constraints: not a fixed list of strategy families.
+  allowed_strategy_components:
+    - causal_features
+    - bounded_rolling_aggregations
+    - temporal_conditions
+    - pattern_similarity
+    - trained_models
+    - risk_filters
+    - explicit_exit_rules
+    - abstention_rules
+  max_pattern_candidates: 60
+  max_hypotheses: 30
+  max_compiled_strategies: 60
+  max_refinement_rounds: 2
+  max_trials_per_invented_strategy: 60
+  max_evaluations: 1200
+  llm_required: false
+  maximum_holding_days_candidates: [20, 60, 120]
+  reject_unsafe_generated_code: true
+  require_executable_strategy_spec: true
+  save_rejected_hypotheses: true
+
+selection:
+  compare_stage_1_and_stage_2: true
+  use_shared_selection_period_once_per_batch: true
+  selection_results_not_used_for_revision: true
+  metrics:
+    - completed_trade_success_rate
+    - completed_trade_count
+    - net_return_after_costs
+    - maximum_drawdown
+    - walk_forward_stability
+    - signal_coverage
+    - strategy_complexity
+    - probability_calibration_if_applicable
+  low_evidence_below_completed_trades: 5
+  allow_no_winner: true
+  freeze_before_locked_oos: true
+  record_all_search_attempts: true
+
+validation:
+  one_final_locked_oos_evaluation_per_symbol: true
+  adhere_to_existing_15_percent_and_8_percent_thresholds: true
+  adhere_to_existing_earnings_blackout: true
+  adhere_to_next_session_execution: true
+  never_reoptimize_on_locked_oos: true
+  report_open_positions_separately: true
+  require_unseen_forward_data_after_oos_exposure: true
+
+operations:
+  promote_to_monitoring_automatically: false
+  live_brokerage_orders: false
+  write_artifacts_to: reports/two_stage
+  github_actions_entrypoint: python -m src.two_stage_pipeline
+  bayesian_optimization:
+    optimizer: tpe
+    startup_trials: 10
+    gp_max_continuous_dimensions: 5
+    gp_justification: null
+    multi_objective: false
+    multi_objective_justification: null
+    objectives: [mean_net_return, max_drawdown, fold_instability, complexity]
+    minimum_signal_coverage: 0.05
+    trials_before_agent_feedback: 10
+    constant_relative_radius: 0.5
+    constant_absolute_radius: 0.01
+    maximum_parameter_dimensions: 24
+    max_runtime_minutes:
+      stage1: 120
+      stage2: 360
+      per_stock: 480
+    max_api_calls_per_stock: 0
+    max_cost_usd_per_stock: 0.0
+    future_evaluation: prospective_only

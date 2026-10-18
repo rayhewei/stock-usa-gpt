@@ -1,0 +1,188 @@
+schema_version: 1
+project: StockGPT-Trend-Research
+master: MASTER_AGENT.md
+active_symbols:
+- AA
+- AAL
+- AAOI
+- AAP
+- AAPL
+queued_symbols: []
+configuration_approval: approved
+workflow:
+- data
+- features
+- backtest_engine_tests
+- strategy
+- validation
+- monitoring
+split:
+  development_fraction: 0.6
+  final_oos_fraction: 0.4
+  rounding_proposal: floor(number_of_complete_ordered_bars * 0.60)
+  migration_status: blocked_previously_used_observations
+  preserve_legacy_locks: true
+gates:
+  configuration: PASS
+  data: NOT_PASSED
+  features: NOT_PASSED
+  backtest_engine_tests: PASS
+  strategy: NOT_STARTED_UNDER_NEW_PROTOCOL
+  validation: NOT_PASSED
+  monitoring: DISABLED
+external_writes: configured_approval_required
+brokerage_access: forbidden
+roles:
+  data:
+    definition: roles/01_data.md
+    inputs:
+    - requested_symbol
+    - research_rules.yaml
+    - approved_provider
+    outputs:
+    - data/processed/{symbol}.parquet
+    - reports/{symbol}_data_quality.json
+    - source_metadata
+    tools:
+    - market_data_provider
+    - python
+    - file_storage
+    forbidden:
+    - strategy_optimization
+    - brokerage
+    - oos_performance_selection
+    gate: point_in_time_data_quality_PASS
+  features:
+    definition: roles/02_features.md
+    inputs:
+    - data_PASS
+    - approved_dataset
+    - research_rules.yaml
+    - approved_split_manifest
+    outputs:
+    - data/processed/{symbol}_features.parquet
+    - src/features.py
+    - tests/test_features.py
+    - feature_metadata
+    tools:
+    - python
+    - pandas
+    - numpy
+    - scikit_learn
+    forbidden:
+    - unapproved_data
+    - locked_oos_labels
+    - fitting_on_oos
+    - brokerage
+    gate: historical_availability_and_fold_local_fitting_PASS
+  strategy:
+    definition: roles/03_strategy.md
+    inputs:
+    - configuration_approval
+    - data_PASS
+    - features_PASS
+    - backtest_engine_tests_PASS
+    - development_only_features
+    outputs:
+    - strategies/candidates/
+    - reports/{symbol}_development.json
+    - complete_experiment_log
+    - frozen_candidate
+    tools:
+    - python
+    - optuna
+    - ml_libraries
+    forbidden:
+    - locked_oos_data
+    - locked_oos_results
+    - retuning_from_oos
+    - brokerage
+    gate: internal_walk_forward_and_complete_registry_and_freeze_PASS
+  backtest:
+    definition: roles/04_backtest.md
+    inputs:
+    - approved_data_or_test_fixture
+    - supplied_strategy_configuration
+    - research_rules.yaml
+    - exchange_calendar
+    outputs:
+    - reports/{symbol}_trades.csv
+    - reports/{symbol}_backtest.json
+    - tests/test_backtest.py
+    tools:
+    - python_backtesting_engine
+    - exchange_calendar
+    - automated_tests
+    forbidden:
+    - strategy_modification
+    - brokerage
+    - exposing_oos_to_strategy
+    gate: deterministic_accounting_timing_and_engine_tests_PASS
+  validation:
+    definition: roles/05_validation.md
+    inputs:
+    - read_only_frozen_strategy
+    - sealed_final_oos_dataset
+    - experiment_registry
+    - approved_evaluation_rules
+    outputs:
+    - independent_validation_report
+    - oos_trade_accounting
+    - statistical_uncertainty
+    - qualification_and_evidence_flags
+    tools:
+    - read_only_frozen_strategy
+    - locked_oos_dataset
+    - statistical_tests
+    forbidden:
+    - strategy_tuning
+    - parameter_changes
+    - evaluation_rule_changes
+    - oos_feedback_to_strategy
+    - brokerage
+    gate: independent_checks_PASS_with_separate_qualification_and_evidence_flags
+  monitoring:
+    definition: roles/06_monitoring.md
+    inputs:
+    - independent_validation_PASS
+    - explicit_strategy_approval
+    - exact_frozen_version
+    - approved_latest_feed
+    - research_rules.yaml
+    outputs:
+    - monitoring_ledger
+    - structured_signal_or_failure
+    - notification_receipt
+    tools:
+    - approved_data_feed
+    - frozen_strategies
+    - github_write_workflow
+    - slack_dm
+    forbidden:
+    - strategy_modification
+    - parameter_changes
+    - stale_data_signals
+    - brokerage
+    gate: fresh_complete_bar_and_exact_approved_version_and_blackout_checks_PASS
+configuration_approval_evidence: reports/AAL/unblock_20261016T061344625760Z/authorization.json
+symbol_gates:
+  AAL:
+    migration_status: approved_clean_holdout
+    split_review: reports/AAL/unblock_20261016T061344625760Z/split_review.json
+    gates:
+      data: PASS
+      features: PASS
+      backtest_engine_tests: PASS
+      strategy: DEVELOPMENT_COMPLETE_NO_VALID_CANDIDATE
+    data_evidence: reports\AAL\prepared_20261016T064921996638Z\data_quality.json
+    feature_evidence:
+      report: reports/AAL/alternative_validation_20261016T0646164379478Z/tests.xml
+      feature_sha256: 1d2d51c8bec8c3806356373b707a23449078d43dd58c0bbe4962e3c2a031e1b6
+      prefix_invariance_rows: 1000
+    strategy_evidence: reports/AAL/experiments/20261016T065113839610Z/trend_following_summary.json
+backtest_engine_test_evidence:
+  report: reports/AAL/alternative_validation_20261016T0646164379478Z/tests.xml
+  source_sha256:
+    src/backtest.py: 0d5fedfd54c627e5aa53c79c311cb0a65802a539612320a6fe0ad85d16dc6eca
+    src/earnings_filter.py: a2920a20f8949afd0cb8bfaf9218251d5d30d237c02c37f3f90018eec3dd5f6d
+    src/performance.py: 75b6dfba6794ea3e202315581be57cbf0051a95a9c62e42d93412d7ad8a8b8b8
