@@ -65,6 +65,8 @@ Only after the reserved competition selects an unchanged frozen winner:
 
 Registration must occur after freezing and before that session opens. The Data role then collects genuine new daily bars and preserves source responses. Its PASS manifest has scope `new_prospective_evaluation`, `point_in_time_approved: true`, hashed `bars`, `features`, `earnings` and `context_features` artifacts, and exactly one `capture_receipts` entry per evaluation session. A receipt includes `session`, `observed_at`, `provider: yahoo_chart`, a confined raw response `path`, and `sha256`. It must be captured after the session close and before the following trading-session open. The validator reconciles raw provider OHLCV against the evaluation bars; retrospectively fetched snapshots cannot satisfy this temporal contract. Future providers need explicit adapters.
 
+For prospective evaluation, `bars.available_at` must be at or after the actual capture time, and `features.signal_timestamp_utc` must be later than that availability. A signal cannot be backdated to the market close or to an assumed vendor delay when its capture arrived later. The historical close-plus-one-hour research assumption is insufficient for this prospective receipt check unless the real capture arrived by that declared time.
+
 ```powershell
 .venv\Scripts\python.exe -m src.prospective_validation --folder data/prospective_evaluation/AA/<cohort> --output reports/prospective_validation/AA/<run>
 ```

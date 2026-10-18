@@ -49,6 +49,8 @@ def verify_captures(manifest,folder,bars,plan,now,calendar):
         observed=stamp(row['observed_at'])
         if not calendar.session_close(day)<=observed<calendar.session_open(calendar.next_session(day)) or not stamp(plan['registered_at'])<observed<=now:
             raise PermissionError('Capture must be observed after its close and before the next open; retrospective backfill is forbidden')
+        if stamp(bars.loc[day,'available_at'])<observed:
+            raise PermissionError('Bar availability cannot predate its actual prospective capture')
         file=(folder/row['path']).resolve()
         if not file.is_relative_to(folder.resolve()) or sha(file)!=row['sha256']:raise PermissionError('Capture path/hash mismatch')
         if row.get('provider')!='yahoo_chart':raise PermissionError('Prospective capture provider adapter not implemented')
@@ -87,6 +89,7 @@ def evaluate(folder,output,*,now=None):
         if stamp(plan['first_session_open'])!=bars.open_timestamp.iloc[0] or bars.open_timestamp.iloc[0]<=stamp(plan['registered_at']) or bars.close_timestamp.iloc[-1]>now:
             raise PermissionError('Evaluation data must be genuinely after preregistration and already completed')
         if context.empty or context.index.max()>=bars.index.min() or context.signal_timestamp_utc.max()>=bars.open_timestamp.iloc[0]:raise PermissionError('Future information in warmup context')
+        if not (features.signal_timestamp_utc>bars.available_at).all():raise PermissionError('Feature signal timestamps must follow actual bar availability')
         verify_captures(manifest,folder,bars,plan,now,calendar)
         model=load_strategy(record['model_directory']);model.development_end=features.index[-1]
         signals=model.generate_signals(features,history=context)

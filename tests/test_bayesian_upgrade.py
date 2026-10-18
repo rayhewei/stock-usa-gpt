@@ -204,7 +204,9 @@ def prospective_fixture(tmp_path,fixture):
     record['frozen_at']=(registration-pd.Timedelta(hours=1)).isoformat() # Explicit synthetic clock fixture.
     winner=tmp_path/'winner.json';winner.write_text(json.dumps(dict(status='FROZEN_WINNER',symbol='AA',winner={'finalist':record})))
     folder=tmp_path/'new_prospective';prospective.register(winner,folder,str(first.date()),now=registration)
-    artifacts={};newbars=d.iloc[390:400];newfeatures=f.iloc[390:400]
+    artifacts={};newbars=d.iloc[390:400].copy();newfeatures=f.iloc[390:400].copy()
+    newbars['available_at']=newbars.close_timestamp+pd.Timedelta(hours=1)
+    newfeatures['signal_timestamp_utc']=newbars.available_at+pd.Timedelta(nanoseconds=1)
     for name,frame in dict(bars=newbars,features=newfeatures,earnings=events(),context_features=f.iloc[:390]).items():
         file=folder/(name+'.parquet');frame.to_parquet(file);artifacts[name]=dict(path=file.name,sha256=prospective.sha(file))
     receipts=[]
@@ -227,10 +229,12 @@ def test_prospective_uses_genuinely_new_captures_without_fitting(fixture,tmp_pat
     assert prospective.evaluate(folder,tmp_path/'repeat',now=now)['status']=='FAIL'
 
 
-@pytest.mark.parametrize('bad',['backfilled_capture','changed_raw_bar','old_registration','changed_winner'])
+@pytest.mark.parametrize('bad',['backfilled_capture','capture_after_declared_signal','changed_raw_bar','old_registration','changed_winner'])
 def test_prospective_tampering_and_historical_reuse_fail(fixture,tmp_path,bad):
     folder,now,winner=prospective_fixture(tmp_path,fixture);path=folder/'manifest.json';m=json.loads(path.read_text())
     if bad=='backfilled_capture':m['capture_receipts'][0]['observed_at']=now.isoformat();path.write_text(json.dumps(m))
+    elif bad=='capture_after_declared_signal':
+        m['capture_receipts'][0]['observed_at']=(pd.Timestamp(m['capture_receipts'][0]['observed_at'])+pd.Timedelta(hours=1)).isoformat();path.write_text(json.dumps(m))
     elif bad=='changed_raw_bar':(folder/m['capture_receipts'][0]['path']).write_text('{}')
     elif bad=='old_registration':
         p=folder/'prospective_plan.json';plan=json.loads(p.read_text());plan['registered_at']=now.isoformat();p.write_text(json.dumps(plan))
