@@ -47,10 +47,10 @@ def main():
     def read(path):
         return fetch(f"{UPSTREAM}/contents/{path}?ref={ref}", raw=True)
     status = json.loads(read("data/status.json"))
-    if day not in status["complete_sessions"]:
+    if day not in status["complete_sessions"] and day not in status.get("missing_by_session", {}):
         sys.exit(f"{day}: upstream session incomplete; scheduled retries enabled")
     bars = {row["ticker"]: row for row in csv.DictReader(io.StringIO(read(f"data/daily/{day}.csv")))}
-    if len(bars) != status["tracked_symbols"] or any(row["date"] != day for row in bars.values()):
+    if len(bars) + len(status.get("missing_by_session", {}).get(day, [])) != status["tracked_symbols"] or any(row["date"] != day for row in bars.values()):
         raise ValueError("Upstream coverage mismatch")
     registry = json.loads((HERE / "qualified.json").read_text())
     rules = registry["qualified"] + registry.get("exploratory", [])
@@ -63,6 +63,8 @@ def main():
         if not exploratory_shop and (not rule.get("independent_validation_receipt") or not rule.get("qualified")):
             raise ValueError(f"{ticker}: missing independent qualification")
         # An approved adapter owns past-only inputs, earnings checks, and entry basis.
+        if ticker not in bars:
+            sys.exit(f"{ticker}: awaiting upstream bar")
         signal = importlib.import_module("strategies." + rule["adapter"]).evaluate(day, bars[ticker], ref)
         if signal is None:
             continue
