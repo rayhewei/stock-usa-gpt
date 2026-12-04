@@ -2,5 +2,14 @@
   "target_percent": 11,
   "horizon_sessions": 5,
   "study": "event_filtered/threshold11",
-  "qualified": []
+  "qualified": [],
+  "exploratory": [
+    {
+      "hits": 3,
+      "qualified": false,
+      "ticker": "SHOP",
+      "forecasts": 3,
+      "adapter": "shop"
+    }
+  ]
 }

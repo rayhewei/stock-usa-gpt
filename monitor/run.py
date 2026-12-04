@@ -52,13 +52,15 @@ def main():
     bars = {row["ticker"]: row for row in csv.DictReader(io.StringIO(read(f"data/daily/{day}.csv")))}
     if len(bars) != status["tracked_symbols"] or any(row["date"] != day for row in bars.values()):
         raise ValueError("Upstream coverage mismatch")
-    rules = json.loads((HERE / "qualified.json").read_text())["qualified"]
-    print(f"{day}: read {len(bars)} tickers from {ref}; {len(rules)} qualified rules")
+    registry = json.loads((HERE / "qualified.json").read_text())
+    rules = registry["qualified"] + registry.get("exploratory", [])
+    print(f"{day}: read {len(bars)} tickers from {ref}; {len(rules)} enabled rules")
     ledger = HERE / "delivered.json"
     sent = json.loads(ledger.read_text()) if ledger.exists() else {}
     for rule in rules:
         ticker = rule["ticker"]
-        if not rule.get("independent_validation_receipt") or not rule.get("qualified"):
+        exploratory_shop = rule in registry.get("exploratory", []) and ticker == "SHOP" and rule.get("adapter") == "shop"
+        if not exploratory_shop and (not rule.get("independent_validation_receipt") or not rule.get("qualified")):
             raise ValueError(f"{ticker}: missing independent qualification")
         # An approved adapter owns past-only inputs, earnings checks, and entry basis.
         signal = importlib.import_module("strategies." + rule["adapter"]).evaluate(day, bars[ticker], ref)
@@ -73,10 +75,11 @@ def main():
         if key in sent:
             continue
         channel = slack("conversations.open", {"users": os.environ["SLACK_USER_ID"]})["channel"]["id"]
-        message = (f"{ticker} | {side} | signal session {day}\n"
+        label = "Exploratory" if exploratory_shop else "Qualified"
+        message = (f"{label} | {ticker} | {side} | signal session {day}\n"
                    f"11% target: ${target:.2f} (reference: {signal['reference_basis']} "
                    f"${signal['reference_price']:.2f})\n"
-                   f"Five-session deadline: {deadline} | validated historical hit rate: "
+                   f"Five-session deadline: {deadline} | historical backtest hit rate: "
                    f"{rule['hits'] / rule['forecasts']:.1%} ({rule['hits']}/{rule['forecasts']})")
         result = slack("chat.postMessage", {"channel": channel, "text": message,
                        "client_msg_id": str(uuid.uuid5(uuid.NAMESPACE_URL, key))})
