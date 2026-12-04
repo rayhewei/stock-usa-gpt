@@ -1,0 +1,8 @@
+{
+  "ticker": "SHOP",
+  "benchmark": "XLK",
+  "freeze_sha256": "fdb41ac986d411c7e4de1c2c2dedfb18b3ad4dc826fc917d8ae4a00cb2c766cf",
+  "incumbent_git_blob": "23c561330033aebba33fa53aba357a0b08c0703c",
+  "purpose": "prospective paired descriptive comparison",
+  "qualified": false
+}

@@ -1,0 +1,51 @@
+name: Prospective SHOP paired shadow
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '22 1,4,7,10,12 * * 1-6'
+permissions:
+  contents: write
+concurrency:
+  group: prospective-shop-shadow-ledger
+  cancel-in-progress: false
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install 'exchange-calendars==4.11.3' 'pandas==2.3.3' 'yfinance==0.2.66' lxml
+      - name: Open dedicated ledger branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/shop-shadow-ledger >/dev/null; then
+            git fetch --depth=1 origin refs/heads/shop-shadow-ledger
+            base=$(git rev-parse FETCH_HEAD)
+          else
+            code=$?
+            if [ "$code" != 2 ]; then exit "$code"; fi
+            base=$(git commit-tree "$(git mktree </dev/null)" -m 'Initialize SHOP shadow ledger')
+          fi
+          git worktree add --detach "$RUNNER_TEMP/shop-shadow-ledger" "$base"
+      - name: Record paired decisions and mature outcomes
+        run: python shadow/record.py --ledger "$RUNNER_TEMP/shop-shadow-ledger/observations"
+      - name: Persist observations
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/shop-shadow-ledger"
+          if [ -d observations ]; then
+            git add observations
+            if ! git diff --cached --quiet; then
+              git commit -m "Record prospective SHOP observations for Actions run $GITHUB_RUN_ID"
+              git push origin HEAD:refs/heads/shop-shadow-ledger
+            fi
+          fi
