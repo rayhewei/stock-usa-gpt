@@ -1,0 +1,33 @@
+{
+  "captured": 0,
+  "directional_opportunities": 0,
+  "metrics": {
+    "challenger": {
+      "alerts": 0,
+      "hits": 0,
+      "nonoverlap_alerts": 0,
+      "nonoverlap_hits": 0,
+      "precision": null,
+      "raw_ungated_alerts": 0,
+      "raw_ungated_hits": 0,
+      "recall": null
+    },
+    "incumbent": {
+      "alerts": 0,
+      "hits": 0,
+      "nonoverlap_alerts": 0,
+      "nonoverlap_hits": 0,
+      "precision": null,
+      "raw_ungated_alerts": 0,
+      "raw_ungated_hits": 0,
+      "recall": null
+    }
+  },
+  "missed": [],
+  "pending": [],
+  "phase": "collecting",
+  "qualified": false,
+  "scheduled": 126,
+  "scored": 0,
+  "unscorable": []
+}
