@@ -1,5 +1,5 @@
 {
-  "captured": 0,
+  "captured": 1,
   "directional_opportunities": 0,
   "metrics": {
     "challenger": {
@@ -24,7 +24,9 @@
     }
   },
   "missed": [],
-  "pending": [],
+  "pending": [
+    "2026-12-04"
+  ],
   "phase": "collecting",
   "qualified": false,
   "scheduled": 126,

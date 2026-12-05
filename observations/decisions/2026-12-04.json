@@ -1,0 +1,539 @@
+{
+  "challenger_value": 0.042074619303137585,
+  "effective": {
+    "challenger": null,
+    "incumbent": null
+  },
+  "horizon": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+  ],
+  "identity": {
+    "freeze_sha256": "fdb41ac986d411c7e4de1c2c2dedfb18b3ad4dc826fc917d8ae4a00cb2c766cf",
+    "incumbent_git_blob": "23c561330033aebba33fa53aba357a0b08c0703c",
+    "runner_sha256": "43a050fb071659181afc808efe2020266253e80e2ee34619351e03ae60d83cd4"
+  },
+  "observation": {
+    "blocks": [],
+    "earnings": [
+      {
+        "date": "2027-02-10",
+        "reported": false
+      },
+      {
+        "date": "2026-11-03",
+        "reported": true
+      },
+      {
+        "date": "2026-08-05",
+        "reported": true
+      },
+      {
+        "date": "2026-05-05",
+        "reported": true
+      },
+      {
+        "date": "2026-02-11",
+        "reported": true
+      },
+      {
+        "date": "2025-11-04",
+        "reported": true
+      },
+      {
+        "date": "2025-08-06",
+        "reported": true
+      },
+      {
+        "date": "2025-05-08",
+        "reported": true
+      },
+      {
+        "date": "2025-02-11",
+        "reported": true
+      },
+      {
+        "date": "2024-11-12",
+        "reported": true
+      },
+      {
+        "date": "2024-08-07",
+        "reported": true
+      },
+      {
+        "date": "2024-05-08",
+        "reported": true
+      },
+      {
+        "date": "2024-02-13",
+        "reported": true
+      },
+      {
+        "date": "2023-11-02",
+        "reported": true
+      },
+      {
+        "date": "2023-08-02",
+        "reported": true
+      },
+      {
+        "date": "2023-05-04",
+        "reported": true
+      },
+      {
+        "date": "2023-02-15",
+        "reported": true
+      },
+      {
+        "date": "2022-10-27",
+        "reported": true
+      },
+      {
+        "date": "2022-07-27",
+        "reported": true
+      },
+      {
+        "date": "2022-05-05",
+        "reported": true
+      },
+      {
+        "date": "2022-02-16",
+        "reported": true
+      },
+      {
+        "date": "2021-10-28",
+        "reported": true
+      },
+      {
+        "date": "2021-07-28",
+        "reported": true
+      },
+      {
+        "date": "2021-04-28",
+        "reported": true
+      },
+      {
+        "date": "2021-02-17",
+        "reported": true
+      }
+    ],
+    "history": {
+      "SHOP": [
+        {
+          "close": "143.75",
+          "date": "2026-11-05",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "152.14500427246094",
+          "low": "137.6999969482422",
+          "open": "151.85000610351562",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "148.91000366210938",
+          "date": "2026-11-06",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "151.3800048828125",
+          "low": "142.6199951171875",
+          "open": "143.4499969482422",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "152.05999755859375",
+          "date": "2026-11-09",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "152.58999633789062",
+          "low": "148.00999450683594",
+          "open": "151.14500427246094",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "146.61000061035156",
+          "date": "2026-11-10",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "151.1999969482422",
+          "low": "142.10000610351562",
+          "open": "150.3300018310547",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "149.25999450683594",
+          "date": "2026-11-11",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "150.11000061035156",
+          "low": "147.11500549316406",
+          "open": "149.52999877929688",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "146.77999877929688",
+          "date": "2026-11-12",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "150.47999572753906",
+          "low": "144.42999267578125",
+          "open": "147.9949951171875",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "147.08999633789062",
+          "date": "2026-11-13",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "150.7100067138672",
+          "low": "144.57000732421875",
+          "open": "147.22999572753906",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "147.80999755859375",
+          "date": "2026-11-16",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "150.3300018310547",
+          "low": "141.55999755859375",
+          "open": "145.16000366210938",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "141.89999389648438",
+          "date": "2026-11-17",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "149.8000030517578",
+          "low": "141.05999755859375",
+          "open": "147.05999755859375",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "139.4199981689453",
+          "date": "2026-11-18",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "143.00999450683594",
+          "low": "138.4199981689453",
+          "open": "142.3249969482422",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "131.97000122070312",
+          "date": "2026-11-19",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "141.8000030517578",
+          "low": "131.4600067138672",
+          "open": "141.0",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "123.72000122070312",
+          "date": "2026-11-20",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "134.77000427246094",
+          "low": "122.83000183105469",
+          "open": "130.2899932861328",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "134.3000030517578",
+          "date": "2026-11-23",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "136.88999938964844",
+          "low": "131.30999755859375",
+          "open": "135.49000549316406",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "132.30999755859375",
+          "date": "2026-11-24",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "137.64999389648438",
+          "low": "131.00999450683594",
+          "open": "132.33999633789062",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "133.39999389648438",
+          "date": "2026-11-25",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "134.8800048828125",
+          "low": "123.73999786376953",
+          "open": "125.79499816894531",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "141.77999877929688",
+          "date": "2026-11-27",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "142.58999633789062",
+          "low": "138.60299682617188",
+          "open": "139.0449981689453",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "136.86000061035156",
+          "date": "2026-11-30",
+          "file_sha256": "d5b98ee9b018ab282c807d4fe0f61bfd65baaded70bf9736f0de0cb05c64fc45",
+          "high": "138.19000244140625",
+          "low": "131.8459930419922",
+          "open": "136.75",
+          "source": "Yahoo chart SHOP"
+        },
+        {
+          "close": "140.8800048828125",
+          "date": "2026-12-01",
+          "file_sha256": "4737beb8440c74982668b9257c052cea3bf6c1e7ae33f348f5e371352977196d",
+          "high": "141.8000030517578",
+          "low": "134.83999633789062",
+          "open": "138.02000427246094",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        },
+        {
+          "close": "142.55999755859375",
+          "date": "2026-12-02",
+          "file_sha256": "496294ae0d76bca6535aed9a8e0bdb54255b37618aae104eddee34eef3d7f2ba",
+          "high": "143.6649932861328",
+          "low": "139.17999267578125",
+          "open": "140.13999938964844",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        },
+        {
+          "close": "140.9199981689453",
+          "date": "2026-12-03",
+          "file_sha256": "7c55d811bf7213bba6a50d8b1bcf6dc9a1935c9124564ffdfbd89b7e53c502d9",
+          "high": "142.57000732421875",
+          "low": "137.52999877929688",
+          "open": "139.2449951171875",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        },
+        {
+          "close": "141.6699981689453",
+          "date": "2026-12-04",
+          "file_sha256": "f931d303e80b9693fe80889021b55850376853ec49626f63ca4442f80ec06f0c",
+          "high": "144.22000122070312",
+          "low": "139.02999877929688",
+          "open": "139.11500549316406",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        }
+      ],
+      "XLK": [
+        {
+          "close": "162.3800048828125",
+          "date": "2026-11-05",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "172.72000122070312",
+          "low": "162.13999938964844",
+          "open": "172.3300018310547",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "164.74000549316406",
+          "date": "2026-11-06",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "168.11000061035156",
+          "low": "163.67999267578125",
+          "open": "166.9600067138672",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "170.8800048828125",
+          "date": "2026-11-09",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "171.6300048828125",
+          "low": "165.3000030517578",
+          "open": "165.5800018310547",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "168.91000366210938",
+          "date": "2026-11-10",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "171.36000061035156",
+          "low": "166.3300018310547",
+          "open": "168.67999267578125",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "174.36000061035156",
+          "date": "2026-11-11",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "176.49000549316406",
+          "low": "172.5",
+          "open": "173.77999877929688",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "173.77000427246094",
+          "date": "2026-11-12",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "175.4600067138672",
+          "low": "169.35000610351562",
+          "open": "169.85000610351562",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "170.27999877929688",
+          "date": "2026-11-13",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "173.64999389648438",
+          "low": "167.52999877929688",
+          "open": "173.5800018310547",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "164.75999450683594",
+          "date": "2026-11-16",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "167.75",
+          "low": "164.16000366210938",
+          "open": "166.74000549316406",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "163.25999450683594",
+          "date": "2026-11-17",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "165.52999877929688",
+          "low": "159.6300048828125",
+          "open": "165.35000610351562",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "163.80999755859375",
+          "date": "2026-11-18",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "165.38999938964844",
+          "low": "161.6699981689453",
+          "open": "164.66000366210938",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "160.69000244140625",
+          "date": "2026-11-19",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "169.30999755859375",
+          "low": "160.47000122070312",
+          "open": "167.4199981689453",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "149.00999450683594",
+          "date": "2026-11-20",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "159.00999450683594",
+          "low": "148.08999633789062",
+          "open": "158.7100067138672",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "162.3800048828125",
+          "date": "2026-11-23",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "165.05999755859375",
+          "low": "159.89999389648438",
+          "open": "164.7899932861328",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "157.08999633789062",
+          "date": "2026-11-24",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "158.8000030517578",
+          "low": "154.89999389648438",
+          "open": "158.44000244140625",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "155.7899932861328",
+          "date": "2026-11-25",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "155.97999572753906",
+          "low": "148.38999938964844",
+          "open": "150.86000061035156",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "160.14999389648438",
+          "date": "2026-11-27",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "160.30999755859375",
+          "low": "156.17999267578125",
+          "open": "159.00999450683594",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "161.85000610351562",
+          "date": "2026-11-30",
+          "file_sha256": "d80acb1fe1e78fbcf1e2545b752b7663dc813b15fcc56926bfb5f910fce4fca2",
+          "high": "163.3699951171875",
+          "low": "160.9499969482422",
+          "open": "161.47999572753906",
+          "source": "Yahoo chart XLK"
+        },
+        {
+          "close": "165.5399932861328",
+          "date": "2026-12-01",
+          "file_sha256": "4737beb8440c74982668b9257c052cea3bf6c1e7ae33f348f5e371352977196d",
+          "high": "166.0800018310547",
+          "low": "162.4199981689453",
+          "open": "163.47999572753906",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        },
+        {
+          "close": "164.07000732421875",
+          "date": "2026-12-02",
+          "file_sha256": "496294ae0d76bca6535aed9a8e0bdb54255b37618aae104eddee34eef3d7f2ba",
+          "high": "165.02999877929688",
+          "low": "162.33999633789062",
+          "open": "163.8300018310547",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        },
+        {
+          "close": "167.08999633789062",
+          "date": "2026-12-03",
+          "file_sha256": "7c55d811bf7213bba6a50d8b1bcf6dc9a1935c9124564ffdfbd89b7e53c502d9",
+          "high": "168.35000610351562",
+          "low": "163.86990356445312",
+          "open": "164.22000122070312",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        },
+        {
+          "close": "160.80999755859375",
+          "date": "2026-12-04",
+          "file_sha256": "f931d303e80b9693fe80889021b55850376853ec49626f63ca4442f80ec06f0c",
+          "high": "162.97999572753906",
+          "low": "160.14999389648438",
+          "open": "162.47999572753906",
+          "source": "water80email/stock-data-usa@47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+        }
+      ]
+    },
+    "index": {
+      "2026-12-03": {
+        "close": "7405.97998046875",
+        "date": "2026-12-03",
+        "file_sha256": "4723d1d694667f6cc274996866a7bbacfd4d5afb3e9c3dd0cc58ebea86cd198b",
+        "high": "7421.77978515625",
+        "low": "7345.47021484375",
+        "open": "7356.759765625",
+        "source": "Yahoo chart ^GSPC"
+      },
+      "2026-12-04": {
+        "close": "7297.06982421875",
+        "date": "2026-12-04",
+        "file_sha256": "4723d1d694667f6cc274996866a7bbacfd4d5afb3e9c3dd0cc58ebea86cd198b",
+        "high": "7372.14013671875",
+        "low": "7269.2001953125",
+        "open": "7351.68994140625",
+        "source": "Yahoo chart ^GSPC"
+      }
+    },
+    "splits": {
+      "SHOP": [],
+      "XLK": []
+    },
+    "upstream_ref": "47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740"
+  },
+  "raw": {
+    "challenger": null,
+    "incumbent": null
+  },
+  "recorded_at": "2026-12-05T09:15:22.708493+00:00",
+  "session": "2026-12-04"
+}
