@@ -27,14 +27,13 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
-  "pending": [
-    "2026-12-04"
-  ],
+  "pending": [],
   "phase": "collecting",
   "qualified": false,
   "scheduled": 126,
-  "scored": 0,
+  "scored": 1,
   "unscorable": []
 }
