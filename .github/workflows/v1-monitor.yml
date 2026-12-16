@@ -1,0 +1,74 @@
+name: V1 stock close monitor
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v1-close
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: close
+        run: |
+          node V1/test.cjs
+          day=$(node -p "require('./V1/calendar.cjs').latest()")
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$day" == "$(TZ=America/New_York date +%F)" ]]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache@v4
+        if: steps.close.outputs.run == 'yes'
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.close.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          restore-keys: bars-v1-
+      - name: Refresh and evaluate
+        if: steps.close.outputs.run == 'yes'
+        run: |
+          node V1/update.cjs
+          node V1/backfill.cjs
+          node V1/scan.cjs
+          node V1/audit.cjs
+          node V1/verify.cjs
+          node V1/report.cjs
+          cat V1/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.close.outputs.run == 'yes'
+        with:
+          name: close-${{ steps.close.outputs.day }}
+          path: |
+            V1/report.md
+            V1/alerts.csv
+            V1/universe.csv
+            V1/scores.csv
+            V1/quote-check.json
+            V1/summary.json
+          retention-days: 30
+      - uses: actions/cache/restore@v4
+        id: receipt
+        if: steps.close.outputs.run == 'yes'
+        with:
+          path: slack-delivered.txt
+          key: slack-dm-v1-${{ steps.close.outputs.day }}
+      - name: Notify Slack
+        if: steps.close.outputs.run == 'yes' && steps.receipt.outputs.cache-hit != 'true'
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        run: node V1/slack.cjs
+      - uses: actions/cache/save@v4
+        if: always() && steps.receipt.outputs.cache-hit != 'true' && hashFiles('slack-delivered.txt') != ''
+        with:
+          path: slack-delivered.txt
+          key: slack-dm-v1-${{ steps.close.outputs.day }}

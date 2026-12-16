@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),{score,outcome}=require('./scan.cjs'),{next}=require('./calendar.cjs')
+assert.equal(next('2026-12-15',5),'2026-12-22')
+assert.equal(next('2026-12-15',10),'2026-12-30')
+const rows=Array.from({length:12},(_,i)=>({date:next('2025-12-31',i+1),close:100,high:111,low:89}))
+rows[0].high=130;rows[6].high=112;rows[5].low=88
+assert.equal(outcome(rows,0,5,.11,1).firstHit,'')
+assert.equal(outcome(rows,0,5,.11,-1).firstHit,rows[5].date)
+assert.deepEqual(score(rows,rows.map(()=>1),5,.11,1,'2026','2027'),{w:1,n:2,pct:50})
+assert.equal(score(rows,rows.map(()=>1),5,.11,1,'2026',rows[5].date).n,0)
+console.log('calendar, strict boundaries, direction, maturity and overlap passed')

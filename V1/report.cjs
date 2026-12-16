@@ -1,0 +1,37 @@
+const fs=require('node:fs')
+process.chdir(__dirname)
+const {day,requested,scanned,excluded,summary,alerts}=JSON.parse(fs.readFileSync('summary.json'))
+const check=JSON.parse(fs.readFileSync('quote-check.json'))
+const quotes=new Map(check.day===day?check.checks.map(x=>[x.symbol,x.status]):[])
+const out=[
+ '# V1 closing scan for '+day,
+ '',
+ scanned+' of '+requested+' symbols passed data checks. '+excluded.length+' excluded. [Full coverage](universe.csv) · [All forecasts](snapshot.csv)',
+ '',
+ '## Fixed benchmark, completed 2026 windows',
+ '',
+ '| Category | Selected symbols | Hits | Predictions | Precision |',
+ '|---|---:|---:|---:|---:|',
+ ...summary.map(s=>'| '+s.category+' | '+s.selected+' | '+s.hits+' | '+s.n+' | '+(s.pct===null?'N/A':s.pct+'%')+' |'),
+ '',
+ '## Exploratory screen above 90%',
+ '',
+ '| Category | Qualifying methods by ticker and side | Perfect records | Largest sample | Active |',
+ '|---|---:|---:|---:|---:|',
+ ...summary.map(s=>'| '+[s.category,s.watch,s.perfect,s.maxN,s.alerts].join(' | ')+' |'),
+ '',
+ 'These results were selected after inspecting outcomes. A perfect record on a small sample provides little evidence of repeatability. Dollar levels refer to the underlying, not option premiums. A requires a move exceeding 11% within five sessions. B requires more than 15% within ten.',
+ '',
+ '| Symbol | Category | Direction | Close | Strict target | Through | Method | Since 2026 | 2022–25 | Close check |',
+ '|---|---|---|---:|---:|---|---|---:|---:|---|',
+ ...alerts.map(a=>'| '+[a.symbol,a.category,a.direction,a.close,(a.direction==='bull'?'above ':'below ')+a.threshold,a.through,a.method,a.wins+'/'+a.n,a.valN?a.valWins+'/'+a.valN:'—',quotes.get(a.symbol)||'unchecked'].join(' | ')+' |'),
+ alerts.length?'':'No active signals.',
+ '',
+ '## Excluded symbols',
+ '',
+ ...excluded.map(x=>'- '+x.symbol+' — '+x.reason),
+ '',
+ '[Methodology](README.md) · [Full backtest](scores.csv) · [Price checks](quote-check.json)'
+]
+fs.writeFileSync('report.md',out.join('\n')+'\n')
+
