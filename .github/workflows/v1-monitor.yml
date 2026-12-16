@@ -65,7 +65,7 @@ jobs:
       - name: Notify Slack
         if: steps.close.outputs.run == 'yes' && steps.receipt.outputs.cache-hit != 'true'
         env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.SLACK_APP }}
         run: node V1/slack.cjs
       - uses: actions/cache/save@v4
         if: always() && steps.receipt.outputs.cache-hit != 'true' && hashFiles('slack-delivered.txt') != ''
