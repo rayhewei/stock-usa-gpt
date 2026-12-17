@@ -1,39 +1,85 @@
+'use strict'
 const fs=require('node:fs')
-process.chdir(__dirname)
-const {day,alerts}=JSON.parse(fs.readFileSync('summary.json'))
-const start=new Date(Date.parse(day)-7*86400000).toISOString().slice(0,10)
-const [y,m,d]=day.split('-')
-const queue=[...new Set(alerts.map(r=>r.symbol))],checks=[]
-async function worker(){
- while(queue.length){
- const symbol=queue.shift(),close=alerts.find(r=>r.symbol===symbol).close
- let quote=null
- for(const kind of ['stocks','etf']){
- try {
- const url='https://api.nasdaq.com/api/quote/'+symbol+'/historical?assetclass='+kind+'&fromdate='+start+'&todate='+day+'&limit=8'
- const res=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(12000)})
- const data=(await res.json()).data
- if(data?.symbol!==symbol)continue
- const row=data.tradesTable.rows.find(r=>r.date===[m,d,y].join('/'))
- const value=Number(row.close.replace(/[$,]/g,''))
- if(value>0){quote=value;break}
- }catch{}
- }
- let second=null
- for(const kind of ['s','e']){
- try{
- const res=await fetch('https://api.stockanalysis.com/api/symbol/'+kind+'/'+symbol+'/history?range=1M',{signal:AbortSignal.timeout(12000)})
- const v=(await res.json()).data.find(x=>x.t===day)?.c
- if(v>0){second=v;break}
- }catch{}
- }
- checks.push({symbol,day,close,nasdaq:quote,stockAnalysis:second,status:[quote,second].some(x=>x&&Math.abs(x/close-1)>.001)?'review':quote===null||second===null?'unavailable':'matched'})
- }
+const {execFile}=require('node:child_process')
+const curl=require('node:util').promisify(execFile)
+const number=x=>Number(String(x).replace(/[$,]/g,''))
+function bar(open,high,low,close,volume){
+ const [o,h,l,c,v]=[open,high,low,close,volume].map(number)
+ if(![o,h,l,c,v].every(x=>Number.isFinite(x)&&x>0)||h<Math.max(o,c)||l>Math.min(o,c))throw Error('invalid OHLCV')
+ return {open:o,high:h,low:l,close:c,volume:v}
 }
-Promise.all(Array.from({length:4},worker)).then(()=>{
+function parse(provider,json,symbol,day){
+ if(provider==='nasdaq'){
+  const data=json.data,[y,m,d]=day.split('-')
+  if(data?.symbol!==symbol)throw Error('wrong symbol')
+  const r=data.tradesTable.rows.find(r=>r.date===[m,d,y].join('/'))
+  if(!r)throw Error('session missing')
+  return bar(r.open,r.high,r.low,r.close,r.volume)
+ }
+ const r=provider==='sina'?json.find(x=>x.d===day):json.data.find(x=>x.t===day)
+ if(!r)throw Error('session missing')
+ return bar(r.o,r.h,r.l,r.c,r.v)
+}
+async function request(url,attempt){
+ if(attempt===0){
+  const res=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(10000)})
+  if(!res.ok)throw Error('HTTP '+res.status)
+  return res.json()
+ }
+ const r=await curl('curl',['-fsSL','--compressed','--max-time','12','-A','Mozilla/5.0',url],{maxBuffer:5000000,windowsHide:true})
+ return JSON.parse(r.stdout)
+}
+async function lookup(provider,symbol,day,errors){
+ const start=new Date(Date.parse(day)-7*86400000).toISOString().slice(0,10)
+ const urls=provider==='nasdaq'?['stocks','etf'].map(kind=>'https://api.nasdaq.com/api/quote/'+symbol+'/historical?assetclass='+kind+'&fromdate='+start+'&todate='+day+'&limit=8'):
+ provider==='stockAnalysis'?['s','e'].map(kind=>'https://api.stockanalysis.com/api/symbol/'+kind+'/'+symbol+'/history?range=1M'):
+ ['https://stock.finance.sina.com.cn/usstock/api/json_v2.php/US_MinKService.getDailyK?symbol='+symbol]
+ for(const url of urls)for(let i=0;i<2;i++){
+  try{return parse(provider,await request(url,i),symbol,day)}
+  catch(e){errors.push({provider,attempt:i+1,reason:e.code||e.cause?.code||e.message.slice(0,80)})}
+ }
+ return null
+}
+function assess(close,sources,history,alerts){
+ const quotes=Object.values(sources).filter(Boolean)
+ if(quotes.some(q=>Math.abs(q.close/close-1)>.001+1e-10))return 'review'
+ if(quotes.length<2)return 'unavailable'
+ const gap=alerts.filter(a=>a.method==='GapFollowThrough')
+ if(gap.length){
+  if(!history?.length||history.at(-1).date!==gap[0].day)return 'unavailable'
+  const {research}=require('./research.cjs')
+  for(const q of quotes){
+   if(Math.abs(q.open/history.at(-1).open-1)>.001+1e-10)return 'review'
+   const rows=history.slice(0,-1).concat({...q,date:gap[0].day})
+   for(const a of gap){
+    const five=a.category==='A'
+    const signal=research(rows,five?5:10,five?.11:.15).find(r=>r.name===a.method).signals.at(-1)
+    if(signal!==(a.direction==='bull'?1:-1))return 'review'
+   }
+  }
+ }
+ return 'matched'
+}
+async function main(){
+ process.chdir(__dirname)
+ const {day,alerts}=JSON.parse(fs.readFileSync('summary.json'))
+ const queue=[...new Set(alerts.map(a=>a.symbol))],checks=[]
+ async function worker(){
+  while(queue.length){
+   const symbol=queue.shift(),items=alerts.filter(a=>a.symbol===symbol),close=items[0].close,errors=[]
+   if(!/^[A-Z.-]+$/.test(symbol)||!Number.isFinite(close)||close<=0||items.some(a=>a.close!==close||a.day!==day))throw Error('Invalid quote request')
+   const [nasdaq,stockAnalysis]=await Promise.all(['nasdaq','stockAnalysis'].map(p=>lookup(p,symbol,day,errors)))
+   const sources={nasdaq,stockAnalysis}
+   if(!nasdaq||!stockAnalysis)sources.sina=await lookup('sina',symbol,day,errors)
+   const history=items.some(a=>a.method==='GapFollowThrough')?require('./scan.cjs').bars(symbol,day):null
+   const status=assess(close,sources,history,items)
+   checks.push({symbol,day,close,nasdaq:nasdaq?.close??null,stockAnalysis:stockAnalysis?.close??null,sources,status,errors})
+  }
+ }
+ await Promise.all(Array.from({length:4},worker))
  checks.sort((a,b)=>a.symbol.localeCompare(b.symbol))
  fs.writeFileSync('quote-check.json',JSON.stringify({day,checks},null,2))
- console.log('Nasdaq and Stock Analysis comparisons',checks.length,'requiring review',checks.filter(x=>x.status!=='matched'))
-})
-
-
+ for(const c of checks)console.log(c.symbol,c.status,Object.keys(c.sources).filter(k=>c.sources[k]).join(', '),c.errors.length+' failed requests')
+}
+module.exports={assess,parse}
+if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1})

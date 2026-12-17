@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '30 22 * * 1-5'
   workflow_dispatch:
+    inputs:
+      recheck:
+        type: boolean
+        description: Recheck live quotes using validated same-close history when cached
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -23,6 +28,7 @@ jobs:
       - id: close
         run: |
           node V1/test.cjs
+          node --test V1/verify.test.cjs
           day=$(node -p "require('./V1/calendar.cjs').latest()")
           echo "day=$day" >> "$GITHUB_OUTPUT"
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$day" == "$(TZ=America/New_York date +%F)" ]]; then
@@ -38,8 +44,12 @@ jobs:
       - name: Refresh and evaluate
         if: steps.close.outputs.run == 'yes'
         run: |
-          node V1/update.cjs
-          node V1/backfill.cjs
+          if [[ "${{ inputs.recheck }}" == "true" && "${{ steps.prices.outputs.cache-hit }}" == "true" ]]; then
+            node V1/update.cjs --offline
+          else
+            node V1/update.cjs
+            node V1/backfill.cjs
+          fi
           node V1/scan.cjs
           node V1/audit.cjs
           node V1/verify.cjs
