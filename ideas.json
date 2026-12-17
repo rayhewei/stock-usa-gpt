@@ -1,0 +1,56 @@
+[
+  {
+    "topic": "FDA Drug Recall Severity and Delayed Market Reactions",
+    "question": "Does the first public disclosure of a Class I drug recall increase the probability of a subsequent 11% five-day stock decline compared with less severe recalls?",
+    "paper": "Product recalls and security prices: New evidence from the US market",
+    "paperUrl": "https://www.sciencedirect.com/science/article/pii/S0148619516301254",
+    "dataset": "FDA openFDA Drug Recall Enforcement Reports",
+    "datasetUrl": "https://open.fda.gov/apis/drug/enforcement/",
+    "fieldsNeeded": "Build a recall event engine capturing first observed publication timestamp, recall number, initial hazard classification, recalling firm, product, reason, distribution scope, initiation date, historical parent-ticker mapping and adjusted daily prices.",
+    "risks": "Recall initiation may precede public disclosure. Earlier press releases, revised classifications, duplicate products, subsidiary mapping errors and sparse severe events can bias estimates. Archive prospective snapshots and verify market-data redistribution rights.",
+    "falsification": "Match Class I recalls against Class II recalls by issuer size, prior volatility and market regime. Reject the hypothesis if held-out five-day downside incidence shows no uplift or randomized event dates produce comparable effects.",
+    "experiment": "Test whether unusually heavy volume accompanying stock-specific weakness during a stable market predicts a decline exceeding 11% over the next five trading days. Compare against volatility-matched controls. This is a negative-news proxy, not direct recall evidence or a test reported by the paper.",
+    "direction": -1,
+    "conditions": [
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "residual5",
+        "op": "<=",
+        "value": -4
+      },
+      {
+        "field": "spy20",
+        "op": ">=",
+        "value": -2
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "id": "e2d5a3093176fd577fe9",
+    "firstSeen": "2026-12-16",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 5011,
+        "wins": 950,
+        "peerRate": 0.16333395191342548,
+        "liftPP": 2.6248965667895616
+      },
+      {
+        "category": "B",
+        "n": 4511,
+        "wins": 825,
+        "peerRate": 0.1685123056154425,
+        "liftPP": 1.4373972371700037
+      }
+    ]
+  }
+]
