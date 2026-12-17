@@ -1,0 +1,81 @@
+'use strict'
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const {advance} = require('./forward.cjs')
+const {next} = require('../calendar.cjs')
+
+const origin = '2026-12-17'
+const date = i => next(origin,i)
+const bars = n => Array.from({length:n+1},(_,i) =>
+  ({date:date(i),open:100,high:111,low:85,close:100,volume:100}))
+const pick = {id:'test',category:'A',direction:1,symbol:'X'}
+const run = (state,i,rows,picks=[]) => advance(state,date(i),new Map([['X',rows]]),picks)
+
+test('freeze forecasts across serialization, allow renewal at expiry, reject backdating',()=>{
+  const rows = bars(10)
+  const b = {...pick,category:'B',direction:-1}
+  const state = run(null,0,rows,[pick,{...pick,direction:-1},b,{...pick,symbol:'missing'}])
+  assert.equal(state.entries.length,2)
+  assert.deepEqual(run(JSON.parse(JSON.stringify(state)),0,rows,[{...pick,id:'new'}]),state)
+  assert.equal(run(state,4,rows,[pick,b]).entries.length,2)
+  rows[0].close = 90
+  rows[0].high = 200
+  rows[6].high = 112
+  const a = run(state,5,rows,[pick,b])
+  assert.equal(a.entries.length,3)
+  assert.equal(a.entries[0].status,'loss')
+  assert.equal(a.entries[1].status,'pending')
+  assert.equal(state.entries[0].status,'pending')
+  assert.throws(()=>run(a,4,rows),/backdate/)
+  const end = run(a,10,rows)
+  assert.deepEqual(end.entries.map(e => e.status),['loss','loss','win'])
+  assert.equal(end.failures[0].reason,'opposite_move')
+  assert.equal(end.failures[1].reason,'below_target')
+})
+
+test('missing sessions never shift expiry, even with early hits or later bars',()=>{
+  const rows = bars(12)
+  rows[1].low = 84
+  const state = run(null,0,rows,[{...pick,category:'B',direction:-1}])
+  assert.equal(state.entries[0].due,'2027-01-04')
+  assert.equal(run(state,9,rows).stats[0].n,0)
+  const missing = run(state,12,rows.filter((_,i)=>i!==5))
+  assert.equal(missing.stats[0].missing,1)
+  assert.equal(missing.stats[0].n,0)
+  const fixed = run(missing,12,rows)
+  assert.equal(fixed.stats[0].wins,1)
+  assert.equal(fixed.entries[0].hit,date(1))
+  assert.equal(fixed.entries[0].missingDate,undefined)
+})
+
+test('many symbols on one date cannot qualify',()=>{
+  const rows = bars(5)
+  rows[5].high = 112
+  const picks = Array.from({length:25},(_,i)=>({...pick,symbol:'X'+i}))
+  const map = new Map(picks.map(p=>[p.symbol,rows]))
+  const s = advance(advance(null,origin,map,picks),date(5),map,[]).stats[0]
+  assert.equal(s.wins,25)
+  assert.equal(s.origins,1)
+  assert.equal(s.status,'collecting')
+})
+
+test('strict 90% gate, missing data suspension, permanent retirement',()=>{
+  const rows = bars(115)
+  for (let i=5;i<=90;i+=5) rows[i].high = 112
+  rows[105].high = 112
+  rows[110].high = 112
+  let state = null
+  for (let i=0;i<=100;i+=5) state = run(state,i,rows,[pick])
+  assert.equal(state.stats[0].rate,.9)
+  assert.equal(state.stats[0].status,'collecting')
+  state = run(state,105,rows,[pick])
+  assert.equal(state.stats[0].status,'qualified')
+  state = run(state,110,rows.filter((_,i)=>i!==108),[pick])
+  assert.equal(state.stats[0].status,'collecting')
+  state = run(state,110,rows)
+  assert.equal(state.stats[0].status,'qualified')
+  state = run(state,115,rows)
+  assert.equal(state.stats[0].status,'retired')
+  assert.equal(run(state,115,rows).stats[0].status,'retired')
+})
+
