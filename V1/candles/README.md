@@ -1,0 +1,20 @@
+# V1-C candlestick research
+
+[Scheduled job](https://github.com/rayhewei/stock-usa-gpt/actions/workflows/v1-candles.yml) · [Latest report](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-candles-state/report.md) · [Ticker screen](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-candles-state/tickers.csv)
+
+The independent job runs at 03:43, 07:43, 11:43, 15:43, 19:43 and 23:43 Shanghai time. It reads the shared price cache or refreshes its runner copy on a cache miss. No model API, notifications or trading. Only the codex/v1-candles-state branch receives results. At least 90% of the list needs a continuous current history of 64 or more sessions. Exclusions appear in state.json.
+
+## Research design
+
+* patterns.cjs contains 34 pairs of directional rules, 68 names in total. Trend, gaps, real bodies, shadows and tolerances are explicitly defined there. Interpretations vary. A fixture exercises every direction. Pattern families can overlap.
+* Daily and completed exchange weeks are scored separately. Use the last trading session of the week, including holiday-shortened weeks. Drop the first possibly incomplete week. All horizons count trading sessions, including for weekly patterns.
+* miner.cjs varies ordered sequences spanning 1 to 20 bars. Each four-hour round searches 48 candidates with the prior leaders and preserves motifs in forward testing. Search seeds depend on the close and four-hour UTC interval. Repeated runs within an interval skip duplicate work.
+* Compare unfiltered patterns with volume at least 1.5 times the prior 20-session mean, alignment or disagreement with the prior trend, proximity within 2% of the prior 20-session low for bulls or high for bears, and agreement with the last completed weekly candle. A is agreement with the signed vote of 12 fixed V1-A rules generated with a constant seed. B is agreement with the V1-B Delayed Brier Trend Mixture at the applicable horizon. A+B requires both. These are fixed comparisons, not a feed of live recommendations. No future winners are imported.
+* A high strictly above 111% or low strictly below 89% of the close counts in the predicted direction within five sessions for Category A. Category B uses 115% and 85% within ten. Omit overlapping windows for the same ticker, pattern, side, filter and horizon. Only include completed windows fully inside each historical period.
+* scores.json contains all observed combinations, pattern names, generated definitions and V1-A references. Rank by the smaller Wilson lower score across 2015–21 and 2022–25, requiring 100 and 50 predictions. The descriptive replay spans 2026 through December 16. tickers.csv ranks separately per symbol and horizon with minimums of five and three. Blank rules did not clear that ranking. Small samples, repeated search, selected tickers, corporate actions and correlated events limit interpretation.
+* Start up to three rules per pattern type and category and add one per type and category on each new close. Rotate unqualified rules after 40 sessions. Prioritize ticker-specific evidence for up to three paper predictions per rule with deterministic tie breaks. Never append same-close predictions or issue late predictions after the next open. History from additional rounds can inform future selection only.
+* The existing forward evaluator tracks hit dates, missing data, opposite moves and shortfalls. Require strictly greater than 90% across 20 or more completed predictions on at least 20 distinct origin dates with no overdue missing windows. Retire previously qualified rules at or below 90%. All results remain paper-only. Price hits do not establish option profits.
+
+## Local reproduction
+
+Use Node 24, curl and tar. From the project root, after refreshing StockData, run node V1/ai-research/compiler.cjs, node --test V1/candles/*.test.cjs V1/lab/forward.test.cjs and node V1/candles/run.cjs. Local output and the local V1-B signal cache stay separate from GitHub. Full price history and model identity determine cache reuse. GitHub is authoritative for the autonomous ledger.

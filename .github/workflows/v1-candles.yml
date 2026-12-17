@@ -1,0 +1,84 @@
+name: V1-C candlestick research
+on:
+  schedule:
+    - cron: '43 3,7,11,15,19,23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['V1/candles/**', '.github/workflows/v1-candles.yml']
+permissions:
+  contents: write
+concurrency:
+  group: v1-candles
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check researchers and restore ledger
+        id: ledger
+        run: |
+          set -euo pipefail
+          node V1/test.cjs
+          node --test V1/candles/*.test.cjs V1/lab/forward.test.cjs
+          mkdir -p V1/candles/output
+          day=$(node -p "require('./V1/calendar.cjs').latest()")
+          ref=refs/heads/codex/v1-candles-state
+          remote=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:state.json > V1/candles/output/state.json
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if [[ ! -f V1/candles/output/state.json || "$(node -p "require('./V1/candles/output/state.json').day")" != "$day" || "$(node -p "require('./V1/candles/output/state.json').round")" != "$(node -p 'Math.floor(Date.now()/14400000)')" ]]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/restore@v4
+        id: prices
+        if: steps.ledger.outputs.run == 'yes'
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.ledger.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          restore-keys: bars-v1-
+      - name: Validate prices and run paper research
+        if: steps.ledger.outputs.run == 'yes'
+        run: |
+          if [[ "${{ steps.prices.outputs.cache-hit }}" != "true" ]]; then
+            node V1/update.cjs
+            node V1/backfill.cjs
+          fi
+          node V1/ai-research/compiler.cjs
+          node V1/candles/run.cjs
+          cat V1/candles/output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save research history on separate branch
+        if: steps.ledger.outputs.run == 'yes'
+        env:
+          PARENT: ${{ steps.ledger.outputs.parent }}
+          DAY: ${{ steps.ledger.outputs.day }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/lab-index"
+          git read-tree --empty
+          for name in state.json report.md scores.json tickers.csv; do
+            blob=$(git hash-object -w "V1/candles/output/$name")
+            git update-index --add --cacheinfo "100644,$blob,$name"
+          done
+          args=()
+          if [[ -n "$PARENT" ]]; then args=(-p "$PARENT"); fi
+          sha=$(git commit-tree "$(git write-tree)" "${args[@]}" -m "Candlestick research $DAY from $GITHUB_SHA")
+          git push origin "$sha:refs/heads/codex/v1-candles-state"
+      - uses: actions/upload-artifact@v4
+        if: steps.ledger.outputs.run == 'yes'
+        with:
+          name: candles-${{ steps.ledger.outputs.day }}
+          path: V1/candles/output/
+          retention-days: 30
