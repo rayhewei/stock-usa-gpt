@@ -1,0 +1,101 @@
+name: V1-B independent algorithm research
+on:
+  schedule:
+    - cron: '17 0 * * 2-6'
+  push:
+    branches: [main]
+    paths: ['V1/ai-research/**', '.github/workflows/v1-b.yml']
+  workflow_dispatch:
+    inputs:
+      proposal:
+        description: Optional JSON algorithm proposal
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: v1-b-independent
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      parent: ${{ steps.restore.outputs.parent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify engine and load history
+        id: restore
+        run: |
+          set -euo pipefail
+          node V1/ai-research/compiler.cjs
+          node --test V1/ai-research/*.test.cjs V1/lab/forward.test.cjs
+          echo "day=$(node -p "require('./V1/calendar.cjs').latest()")" >> "$GITHUB_OUTPUT"
+          ref=refs/heads/codex/v1-b-state
+          remote=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            mkdir -p V1/ai-research/output
+            git show FETCH_HEAD:state.json > V1/ai-research/output/state.json
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/restore@v4
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.restore.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          restore-keys: bars-v1-
+      - name: Refresh isolated copy of StockData
+        run: |
+          node V1/update.cjs
+          node V1/backfill.cjs
+      - name: Score isolated algorithms
+        env:
+          PROPOSAL: ${{ inputs.proposal }}
+        run: |
+          node V1/ai-research/evaluate.cjs
+          cat V1/ai-research/output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-b
+          path: V1/ai-research/output/
+          retention-days: 30
+  archive:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-b
+          path: results
+      - name: Append results without executing generated code
+        env:
+          PARENT: ${{ needs.evaluate.outputs.parent }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/codex/v1-b-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=()
+          if [[ -n "$PARENT" ]]; then
+            git fetch --depth=1 origin "$ref"
+            test "$(git rev-parse FETCH_HEAD)" = "$PARENT"
+            args=(-p "$PARENT")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/b-index"
+          git read-tree --empty
+          for file in state.json report.md feedback.json; do
+            blob=$(git hash-object -w "results/$file")
+            git update-index --add --cacheinfo "100644,$blob,$file"
+          done
+          sha=$(git commit-tree "$(git write-tree)" "${args[@]}" -m "V1-B research from $GITHUB_SHA")
+          git push origin "$sha:$ref"

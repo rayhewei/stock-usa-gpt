@@ -1,0 +1,19 @@
+# V1-B autonomous algorithm research
+
+[Daily evaluator](https://github.com/rayhewei/stock-usa-gpt/actions/workflows/v1-b.yml) · [Paper results](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-b-state/report.md) · [V1-A results](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-research-state/report.md)
+
+## Design and isolation
+
+Every Sunday at 10:00 Shanghai time the Windows task StockUsaGPT-V1B-Designer uses the signed-in Codex CLI with gpt-6.3-astra. It proposes a new mathematical model using a constrained WebAssembly function body. It receives prior family names, rejection flags and development statistics only. No validation or paper scores are included in its prompt. Local preflight checks compilation, output and execution time before dispatching the public proposal to the main workflow with the local GitHub login. The designer uses the local Codex allowance. One scheduled design attempt per week is intended, with a 25-minute task limit and no fallback model or API key. Missed starts can run when the signed-in computer becomes available. Check private/weekly.log and private/author.log for failures. Rerun install.ps1 after runtime path changes if needed. Disable the task with Disable-ScheduledTask -TaskName StockUsaGPT-V1B-Designer.
+
+The cloud evaluator runs at 00:17 UTC Tuesday through Saturday (08:17 Shanghai). It also runs when dispatched or on changes to V1-B on main. It restores a copy of the existing StockData cache, refreshes prices and requires at least 90% symbol coverage. No changes to V1-A, the live monitor, Slack routing or shared local CSVs are required. Each design receives only 64 daily bars and a horizon. The compiler is WABT 1.0.37 pinned by SHA-512. Generated code runs inside WebAssembly in a time-limited worker with one fixed memory page and no system calls. The host computes scores and controls the ledger. The publication job receives static files only. Results, generated code and research history are public on the separate codex/v1-b-state branch.
+
+## Evaluation
+
+The two GPT-6.3 seed algorithms are in bootstrap.json and seed.json. Each new algorithm is scored independently on 2015–21 development, 2022–25 validation and a retrospective 2026 replay through December 16. No cross-period windows. Historical snapshots are saved at admission and can differ with vendor revisions. Repeated trials and ticker selection can bias them. All hits use V1's strict directional high/low thresholds. More than 20% validation precision with at least 100 development and 50 validation trials admits an experiment to paper observation only. The screen limits workload and is not an investment threshold.
+
+Each admitted algorithm can record up to three paper forecasts per horizon per close, sampled deterministically by ticker hash. The first slate per day is frozen. Later proposals start forward testing at the next eligible close. Forecasts cannot be backdated after the next open. The shared V1-A scoring function tracks nonoverlap, failed direction, insufficient moves, missing sessions and retirement. More than 90% precision, 20 completed predictions on 20 distinct origin dates and no unresolved overdue observations are required for paper qualification. Sampling and overlapping market exposure limit comparisons. The latest twelve experiments plus qualified models stay active. This system neither modifies production rules nor measures options returns.
+
+## Reproduce
+
+From the project root with Node 24, curl and tar, run node V1/ai-research/compiler.cjs, node --test V1/ai-research/*.test.cjs V1/lab/forward.test.cjs and node V1/ai-research/evaluate.cjs after updating StockData. Local results under output are separate from GitHub history. Run weekly.ps1 -CheckOnly for a local preflight of an existing private draft. Keep private, vendor and output out of source control.

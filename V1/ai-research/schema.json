@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "family",
+    "hypothesis",
+    "risk",
+    "body"
+  ],
+  "properties": {
+    "family": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    }
+  }
+}

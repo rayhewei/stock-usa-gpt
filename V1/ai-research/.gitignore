@@ -1,0 +1,4 @@
+private/
+output/
+vendor/
+*.tmp
