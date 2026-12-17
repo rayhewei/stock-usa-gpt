@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "properties": {
+    "topic": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "string"
+    },
+    "paperUrl": {
+      "type": "string"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "datasetUrl": {
+      "type": "string"
+    },
+    "fieldsNeeded": {
+      "type": "string"
+    },
+    "risks": {
+      "type": "string"
+    },
+    "falsification": {
+      "type": "string"
+    },
+    "experiment": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "integer",
+      "enum": [
+        -1,
+        1
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "ret5",
+              "ret20",
+              "ret60",
+              "ret120",
+              "vol20",
+              "relVol",
+              "spy20",
+              "qqq20",
+              "iwm20",
+              "breadth",
+              "rank20",
+              "relative20",
+              "beta60",
+              "residual5",
+              "dispersion",
+              "season"
+            ]
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              ">=",
+              "<="
+            ]
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "field",
+          "op",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "topic",
+    "question",
+    "paper",
+    "paperUrl",
+    "dataset",
+    "datasetUrl",
+    "fieldsNeeded",
+    "risks",
+    "falsification",
+    "experiment",
+    "direction",
+    "conditions"
+  ],
+  "additionalProperties": false
+}
