@@ -1,7 +1,7 @@
 name: V1 autonomous research
 on:
   schedule:
-    - cron: '43 23 * * 1-5'
+    - cron: '5 3,7,11,15,19,23 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -37,10 +37,11 @@ jobs:
             echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           fi
           echo "day=$day" >> "$GITHUB_OUTPUT"
-          if [[ ! -f V1/lab/output/state.json || "$(node -p "require('./V1/lab/output/state.json').day")" != "$day" ]]; then
+          if [[ ! -f V1/lab/output/state.json || "$(node -p "require('./V1/lab/output/state.json').day")" != "$day" || "$(node -p "require('./V1/lab/output/state.json').round")" != "$(node -p 'Math.floor(Date.now()/14400000)')" ]]; then
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/cache/restore@v4
+        id: prices
         if: steps.ledger.outputs.run == 'yes'
         with:
           path: StockData
@@ -49,10 +50,19 @@ jobs:
       - name: Validate prices and run paper research
         if: steps.ledger.outputs.run == 'yes'
         run: |
-          node V1/update.cjs
-          node V1/backfill.cjs
+          if [[ "${{ steps.prices.outputs.cache-hit }}" != "true" ]]; then
+            node V1/update.cjs
+            node V1/backfill.cjs
+          fi
           node V1/lab/run.cjs
           cat V1/lab/output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Share refreshed prices when monitor cache is absent
+        if: steps.ledger.outputs.run == 'yes' && steps.prices.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: StockData
+          key: ${{ steps.prices.outputs.cache-primary-key }}
       - name: Save research history on separate branch
         if: steps.ledger.outputs.run == 'yes'
         env:

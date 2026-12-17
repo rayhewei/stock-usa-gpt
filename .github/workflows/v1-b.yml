@@ -1,7 +1,7 @@
 name: V1-B independent algorithm research
 on:
   schedule:
-    - cron: '17 0 * * 2-6'
+    - cron: '28 23 * * 1-5'
   push:
     branches: [main]
     paths: ['V1/ai-research/**', '.github/workflows/v1-b.yml']
@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
+      skip: ${{ steps.restore.outputs.skip }}
       parent: ${{ steps.restore.outputs.parent }}
     steps:
       - uses: actions/checkout@v4
@@ -45,28 +46,37 @@ jobs:
             git show FETCH_HEAD:state.json > V1/ai-research/output/state.json
             echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           fi
+          if [[ "$GITHUB_EVENT_NAME" == "push" && -f V1/ai-research/output/state.json ]] && node -e "process.exit(require('./V1/ai-research/output/state.json').day===require('./V1/calendar.cjs').latest()?0:1)"; then
+            echo "skip=yes" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache/restore@v4
+        id: prices
+        if: steps.restore.outputs.skip != 'yes'
         with:
           path: StockData
           key: bars-v1-${{ steps.restore.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
           restore-keys: bars-v1-
       - name: Refresh isolated copy of StockData
+        if: steps.restore.outputs.skip != 'yes'
         run: |
           node V1/update.cjs
-          node V1/backfill.cjs
+          if [[ "${{ steps.prices.outputs.cache-hit }}" != "true" ]]; then node V1/backfill.cjs; fi
       - name: Score isolated algorithms
+        if: steps.restore.outputs.skip != 'yes'
         env:
           PROPOSAL: ${{ inputs.proposal }}
         run: |
           node V1/ai-research/evaluate.cjs
           cat V1/ai-research/output/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: steps.restore.outputs.skip != 'yes'
         with:
           name: research-b
           path: V1/ai-research/output/
           retention-days: 30
   archive:
     needs: evaluate
+    if: needs.evaluate.outputs.skip != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

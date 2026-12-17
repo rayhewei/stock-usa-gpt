@@ -28,7 +28,8 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$day" == "$(TZ=America/New_York date +%F)" ]]; then
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: prices
         if: steps.close.outputs.run == 'yes'
         with:
           path: StockData
@@ -44,6 +45,13 @@ jobs:
           node V1/verify.cjs
           node V1/report.cjs
           cat V1/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Share prices before independent notification checks
+        if: steps.close.outputs.run == 'yes' && steps.prices.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: StockData
+          key: ${{ steps.prices.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: steps.close.outputs.run == 'yes'
         with:

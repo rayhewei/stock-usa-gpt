@@ -10,7 +10,7 @@ const key=x=>x.id+'/'+x.category
 const metric=s=>s.n?s.wins+'/'+s.n+' ('+(100*s.wins/s.n).toFixed(1)+'%)':'—'
 function plan(tests,prev,day){
  const week=d=>Math.floor((Date.parse(d)/86400000+3)/7)
- const rotate=!prev||week(day)!==week(prev.day)
+ const rotate=prev?.day!==day
  const pool=new Map((prev?.cohort||[]).map(r=>[key(r),r]))
  const stats=new Map((prev?.ledger.stats||[]).map(r=>[key(r),r]))
  if(rotate){
@@ -36,7 +36,9 @@ function run(){
  const day=latest()
  const prev=fs.existsSync(file('state.json'))?JSON.parse(fs.readFileSync(file('state.json'))):null
  if(prev&&prev.version!==1)throw Error('Unsupported research state')
- if(prev?.day===day){console.log('Already recorded '+day);return}
+ const round=Math.floor(Date.now()/14400000)
+ if(prev?.day===day&&prev.round===round){console.log('Already tested this round');return}
+ const sameClose=prev?.day===day
  if(prev?.day>day)throw Error('Refusing to rewind')
  const symbols=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
  const data=new Map(),excluded={}
@@ -50,10 +52,10 @@ function run(){
   }catch(e){excluded[s]=e.message}
  }
  if(data.size<symbols.length*.9)throw Error('Insufficient current coverage '+data.size+'/'+symbols.length)
- const seed='v1/'+day
+ const seed='v1/'+day+'/'+round
  const retired=new Set((prev?.ledger.stats||[]).filter(s=>s.status==='retired').map(s=>s.id))
  const parents=(prev?.parents||[]).filter(p=>!retired.has(p.id))
- const rules=[...parents,...generate(seed,parents,24)]
+ const rules=[...parents,...generate(seed,parents,96)]
  const {tests,current}=evaluate(data,rules)
  const cohort=plan(tests,prev,day)
  const picks=[]
@@ -68,8 +70,8 @@ function run(){
   picks.push(...list.slice(0,3))
  }
  const local=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]))
- if([local.year,local.month,local.day].join('-')+'T'+local.hour+':'+local.minute>=next(day)+'T09:30')throw Error('Next session already open. Refusing to backdate paper picks.')
- const ledger=advance(prev?.ledger||null,day,data,picks)
+ if(!sameClose&&[local.year,local.month,local.day].join('-')+'T'+local.hour+':'+local.minute>=next(day)+'T09:30')throw Error('Next session already open. Refusing to backdate paper picks.')
+ const ledger=sameClose?prev.ledger:advance(prev?.ledger||null,day,data,picks)
  const nextParents=new Map()
  for(const c of ['A','B']){
   for(const t of tests.filter(t=>t.category===c&&t.rank>0).slice(0,4))nextParents.set(t.rule.id,t.rule)
@@ -83,13 +85,13 @@ function run(){
  const promoted=currentStats.filter(s=>s.status==='qualified')
  const today=ledger.entries.filter(e=>e.origin===day)
  const complete=ledger.entries.filter(e=>['win','loss'].includes(e.status))
- const state={version:1,day,generatedAt:new Date().toISOString(),generation:(prev?.generation||0)+1,
+ const state={version:1,day,round,generatedAt:new Date().toISOString(),generation:(prev?.generation||0)+1,
   dataHash:digest.digest('hex'),source:process.env.GITHUB_SHA||'local',parents:[...nextParents.values()],cohort,ledger,excluded}
  const report=['# V1 paper research · '+day,'',
-  'Generation '+state.generation+' tested 24 new rules plus '+parents.length+' parents across '+data.size+' of '+symbols.length+' symbols.',
+  'Generation '+state.generation+' tested 96 new rules plus '+parents.length+' parents across '+data.size+' of '+symbols.length+' symbols.',
   'The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.','',
   '## Forward results','',
-  today.length+' new paper predictions. '+complete.length+' completed, '+complete.filter(e=>e.status==='win').length+' hits, '+ledger.entries.filter(e=>e.status==='missing').length+' unresolved. '+promoted.length+' active rules qualified for the research shortlist.','',
+  today.length+' paper predictions for this close. '+complete.length+' completed, '+complete.filter(e=>e.status==='win').length+' hits, '+ledger.entries.filter(e=>e.status==='missing').length+' unresolved. '+promoted.length+' active rules qualified for the research shortlist.','',
   '| Rule | Category | Hits / completed | Dates | Pending | Status |','|---|---|---|---|---|---|',
   ...cohort.map(r=>{const s=currentStats.find(s=>key(r)===key(s));return '| '+[r.id,r.category,s?metric(s):'—',s?.origins||0,s?.pending||0,s?.status||'collecting'].join(' | ')+' |'}),
   '','## Historical leaders by horizon','',

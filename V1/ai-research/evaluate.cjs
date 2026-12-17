@@ -57,11 +57,12 @@ async function run(){
  }
  const symbols=[...data.keys()],series=[...data.values()],picks=[]
  const eligible=candidates.filter(c=>!c.error&&!c.archived)
- const all=series.map(encode)
+ const all=eligible.some(c=>!c.history)?series.map(encode):null
+ const latestWindows=series.map(rows=>encode(rows.slice(-64)))
  const previous=old?.ledger
  for(const c of eligible){
   const fresh=!c.history
-  const inputs=fresh?all:all.map(a=>a.slice(-320))
+  const inputs=fresh?all:latestWindows
   let results
   try{
    results=await simulate(c.p,inputs,120000)
@@ -97,10 +98,10 @@ async function run(){
  if(!candidates.some(c=>c.history&&!c.error))throw Error('No runnable algorithms')
  if(previous?.day!==day&&!beforeNext(day))throw Error('Late paper forecast blocked')
  const ledger=advance(previous||null,day,data,picks)
- // Cap daily scoring cost. Keep qualified models and the latest twelve other designs.
+ // Cap daily scoring cost. Keep qualified models and the latest 64 other designs.
  const protectedIds=new Set(ledger.stats.filter(s=>s.status==='qualified').map(s=>s.id))
  const pool=candidates.filter(c=>!c.archived&&!c.error&&!protectedIds.has(c.id))
- for(const c of pool.slice(0,Math.max(0,pool.length-12)))c.archived=day
+ for(const c of pool.slice(0,Math.max(0,pool.length-64)))c.archived=day
  const state={version:1,day,ledger,candidates,excluded,source:process.env.GITHUB_SHA||'local'}
  const feedback=candidates.slice(-12).map(c=>({family:c.p.family,id:c.id,error:c.error||null,development:c.history?.map(r=>r.dev)||[]}))
  const report=['# V1-B research · '+day,'',data.size+' of '+list.length+' symbols passed. '+ledger.entries.filter(e=>e.origin===day).length+' paper forecasts originated on this close. '+ledger.failures.length+' completed misses across all dates.','',

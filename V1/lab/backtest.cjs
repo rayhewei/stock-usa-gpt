@@ -20,24 +20,45 @@ function evaluate(data,rules){
    while(j<rows.length&&rows[j].date<end)j++
    ranges.push([start,j])
   }
-  for(const test of tests){
-   const h=test.category==='A'?5:10,t=h===5?.11:.15
+  // Reuse each signal and both barrier labels for all non-overlapping trials.
+  const flags=new Uint8Array(rows.length)
+  for(let i=0;i+5<rows.length;i++){
+   const base=rows[i].close
+   for(let j=1;j<=10&&i+j<rows.length;j++){
+    const r=rows[i+j],up=r.high/base-1,down=1-r.low/base
+    if(j<=5){
+     if(up>.11+1e-10)flags[i]|=1
+     if(down>.11+1e-10)flags[i]|=2
+    }
+    if(up>.15+1e-10)flags[i]|=4
+    if(down>.15+1e-10)flags[i]|=8
+   }
+  }
+  for(let z=0;z<tests.length;z+=2){
+   const a=tests[z],b=tests[z+1]
    for(let k=0;k<3;k++){
-    const [start,end]=ranges[k],s=test[periods[k]]
-    for(let i=start;i+h<end;i++){
-     const d=signal(test.rule,f[i])
+    const [start,end]=ranges[k]
+    let readyA=start,readyB=start
+    for(let i=start;i+5<end;i++){
+     const d=signal(a.rule,f[i])
      if(!d)continue
-     const base=rows[i].close
-     s.n++;if(d===1)s.bull++
-     for(let b=i+1;b<=i+h;b++){
-      if((d===1?rows[b].high/base-1:1-rows[b].low/base)>t+1e-10){
-       s.wins++;if(d===1)s.bullWins++;break
-      }
+     const bull=d===1,mask=bull?1:2
+     if(i>=readyA){
+      count(a[periods[k]],bull,flags[i]&mask)
+      readyA=i+5
      }
-     i+=h-1
+     if(i>=readyB&&i+10<end){
+      count(b[periods[k]],bull,flags[i]&(mask<<2))
+      readyB=i+10
+     }
+     i=Math.max(i,Math.min(readyA,readyB)-1)
     }
    }
   }
+ }
+ function count(s,bull,hit){
+  s.n++;if(bull)s.bull++
+  if(hit){s.wins++;if(bull)s.bullWins++}
  }
  for(const t of tests)t.rank=t.development.n>=100&&t.validation.n>=50?
   Math.min(lower(t.development),lower(t.validation)):0

@@ -1,15 +1,15 @@
 # Autonomous V1 research
 
-[Daily job](https://github.com/rayhewei/stock-signal-gpt/actions/workflows/v1-research.yml) · [Latest research](https://github.com/rayhewei/stock-signal-gpt/blob/codex/v1-research-state/report.md)
+[Daily job](https://github.com/rayhewei/stock-usa-gpt/actions/workflows/v1-research.yml) · [Latest research](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-research-state/report.md)
 
-The research job runs at 23:43 UTC Monday through Friday (07:43 the following morning in Shanghai). It also starts on changes to this folder or workflow and supports manual runs. The existing close monitor, Windows schedule and Slack routing operate independently. Research does not use model API credentials, send messages, or place trades.
+The research job runs every four hours at 03:05, 07:05, 11:05, 15:05, 19:05 and 23:05 Shanghai time, including weekends. It also starts on changes to this folder or workflow and supports manual runs. The existing close monitor, Windows schedule and Slack routing operate independently. Research does not use model API credentials, send messages, or place trades.
 
 ## Daily cycle
 
 1. Restore the monitor's StockData cache into a separate GitHub runner. Refresh using V1 data tools and validate current histories. Stop if coverage drops below 90%. The local runner reads shared StockData without writing prices.
-2. Generate 24 candidates using seeded variation, crossover, confirmation, momentum and reversal rules. Each evaluates both price thresholds. Include up to four historically strong parents per horizon plus the best active forward performer per horizon after ten distinct completed origin dates. Exclude retired parents.
+2. Generate 96 candidates using seeded variation, crossover, confirmation, momentum and reversal rules. Each evaluates both price thresholds. Include up to four historically strong parents per horizon plus the best active forward performer per horizon after ten distinct completed origin dates. Exclude retired parents.
 3. Test 2015–21 development and 2022–25 validation separately. Require 100 and 50 trials respectively. Rank by the smaller Wilson lower score in those windows. This is a ranking heuristic because observations are correlated. Windows cannot cross period boundaries. Freeze Jan 1–Dec 16 2026 as a descriptive replay. It has already been examined and is excluded from ranking. Repeated search can overfit both historical periods.
-4. Start three rules per horizon. Add up to one new rule per horizon each week and rotate unqualified cohorts after eight weeks. Keep qualified rules on the paper shortlist. Choose at most three symbols per rule and horizon per day by deterministic hash. Persist picks before the next session opens. Skip repeated closes and block overlapping predictions in the same rule, ticker and horizon.
+4. Start three rules per horizon. Add up to one new rule per horizon each trading session and rotate unqualified cohorts after eight weeks. Keep qualified rules on the paper shortlist. Choose at most three symbols per rule and horizon per day by deterministic hash. Persist picks before the next session opens. Keep the first paper slate frozen on repeated closes, vary the search seed every four hours and block overlapping predictions in the same rule, ticker and horizon.
 5. Evaluate only after all five or ten sessions have elapsed. Use strict intraday moves beyond 11% or 15% from the origin close in the predicted direction. Missing observations or a material origin price revision suspend scoring. Separate opposite moves from misses below the target. Record first hit, excursions and shortfall.
 6. Qualification requires more than 90% hits across at least 20 completed predictions on 20 distinct origin dates with no overdue missing windows. Retire a previously qualified rule at or below 90%. This is an experimental research ranking. No live alert rules are overwritten. A hit does not measure option profitability.
 
