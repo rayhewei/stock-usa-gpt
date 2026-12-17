@@ -1,0 +1,50 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const {decide,names,status,qualify}=require('./consensus.cjs')
+const {empty,issue,mature}=require('./ledger.cjs')
+const {matrix}=require('./run.cjs')
+const {next}=require('../calendar.cjs')
+const {replay}=require('./replay.cjs')
+const day='2026-03-02'
+const model={predict:()=>({adaptive:1,weighted:1,stack:0})}
+const pick={symbol:'TEST',category:'A',regime:'rising',close:100,votes:[1,1,0,0]}
+const bars=Array.from({length:12},(_,i)=>({date:next(day,i),close:100,high:111,low:89}))
+test('all subsets, majority, tied direction and unavailable data',()=>{
+ assert.equal(new Set(names).size,15)
+ const votes=decide([1,1,-1,null])
+ assert.equal(votes.AB,1);assert.equal(votes.ABC,0);assert.equal(votes['majority-ABC'],1)
+ assert.equal(votes['majority-ABCD'],0)
+ assert.equal(decide([1,-1,1,-1])['majority-ABCD'],0)
+ assert.equal(decide([1,2,1,1]).AB,0)
+})
+test('a dependent confirmation cannot vote twice',()=>{
+ const s={A:[[1,0,1,0]],B:[[1,0,1,null]],dependent:{A:true,B:false}}
+ const {rows}=matrix(new Map([['TEST',s]]),new Map([['TEST',bars]]))
+ assert.deepEqual(rows[0].votes,[1,0,0,0]);assert.equal(rows[1].label,'missing')
+})
+test('no overlap or duplicate issue, missing data blocks and later repair settles only once',()=>{
+ const t=empty()
+ issue(t,day,[pick],model)
+ assert.throws(()=>issue(t,day,[pick],model))
+ assert.equal(issue(t,next(day),[pick],model).issued.length,0)
+ mature(t,next(day,5),new Map())
+ assert.equal(t.stats['AB/A/1'].missing,1)
+ mature(t,next(day,6),new Map([['TEST',bars]]))
+ assert.equal(t.stats['AB/A/1'].n,1);assert.equal(t.stats['AB/A/1'].wins,0)
+ assert.equal(t.stats['AB/A/1'].missing,0);assert.equal(t.recentMisses[0].reason,'insufficient')
+ mature(t,next(day,7),new Map([['TEST',bars]]));assert.equal(t.training.length,1)
+})
+test('must pass adaptive and exact subset with distinct dates and stable regimes',()=>{
+ const s={n:20,wins:20,dates:20,rising:{n:10,wins:10},falling:{n:10,wins:10}}
+ const row={...pick,decisions:{adaptive:1,AB:1}}
+ assert.equal(qualify(row,{'AB/A/1':s}),null)
+ assert.equal(qualify(row,{'AB/A/1':s,'adaptive/A/1':s}).group,'AB')
+ for(const x of [{wins:18},{missing:1},{dates:19},{rising:{n:10,wins:9}},{retired:true}])assert.equal(status({...s,...x}),'research')
+})
+test('historical periods never accumulate or cross boundaries',()=>{
+ const r=bars.map(x=>({...x,date:'2021'})).concat(bars.map(x=>({...x,date:'2025',high:112})),bars)
+ const v=r.map(()=>[1,1,-1,0])
+ const results=replay(new Map([['X',r]]),new Map([['X',{A:v,B:v}]]))
+ assert.equal(results.length,60)
+ const a=results.find(x=>x.category==='A'&&x.group==='AB'&&x.direction===1)
+ assert.deepEqual([a.dev,a.validation,a.replay],[[0,2],[2,2],[0,2]])
+})

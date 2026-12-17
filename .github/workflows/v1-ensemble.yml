@@ -1,0 +1,142 @@
+name: V1-E ensemble
+on:
+  schedule:
+    - cron: '20 1,5 * * 2-6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['V1/ensemble/**', '.github/workflows/v1-ensemble.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v1-e-ensemble
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      day: ${{ steps.history.outputs.day }}
+      parent: ${{ steps.history.outputs.parent }}
+      new: ${{ steps.history.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore frozen ballots and prior results
+        id: history
+        run: |
+          set -euo pipefail
+          node V1/ai-research/compiler.cjs
+          node --test V1/ensemble/*.test.cjs
+          day=$(node -p "require('./V1/calendar.cjs').latest()")
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          mkdir -p V1/ensemble/{inputs,output}
+          ref=refs/heads/codex/v1-ensemble-state
+          remote=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+            git show FETCH_HEAD:ledger.json.gz > V1/ensemble/output/ledger.json.gz
+            git show FETCH_HEAD:summary.json > V1/ensemble/output/summary.json
+            if [[ "$(node -p "require('./V1/ensemble/output/summary.json').day")" == "$day" ]]; then
+              echo "Same close. Reuse recorded alerts."
+              exit 0
+            fi
+          fi
+          for src in A:research B:b C:candles D:discovery; do
+            git fetch --depth=1 origin "refs/heads/codex/v1-${src#*:}-state"
+            git show FETCH_HEAD:state.json > "V1/ensemble/inputs/${src%:*}.json"
+          done
+          echo "new=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        if: steps.history.outputs.new == 'yes'
+        id: prices
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.history.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          restore-keys: bars-v1-
+      - name: Evaluate all engine combinations
+        if: steps.history.outputs.new == 'yes'
+        run: |
+          if [[ "${{ steps.prices.outputs.cache-hit }}" != "true" ]]; then
+            node V1/update.cjs
+            node V1/backfill.cjs
+          fi
+          node --max-old-space-size=5400 V1/ensemble/run.cjs
+          cat V1/ensemble/output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ensemble
+          path: V1/ensemble/output/
+          retention-days: 30
+  publish:
+    needs: evaluate
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ensemble
+          path: results
+      - name: Append immutable forecast snapshot
+        if: needs.evaluate.outputs.new == 'yes'
+        env:
+          PARENT: ${{ needs.evaluate.outputs.parent }}
+          DAY: ${{ needs.evaluate.outputs.day }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/codex/v1-ensemble-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=()
+          if [[ -n "$PARENT" ]]; then
+            git fetch --depth=1 origin "$ref"
+            test "$(git rev-parse FETCH_HEAD)" = "$PARENT"
+            args=(-p "$PARENT")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/ensemble"
+          git read-tree --empty
+          for f in report.md summary.json replay.csv forward.csv matrix.csv issued.json learning.json failures.json signals.json.gz ledger.json.gz; do
+            blob=$(git hash-object -w "results/$f")
+            git update-index --add --cacheinfo "100644,$blob,$f"
+          done
+          sha=$(git commit-tree "$(git write-tree)" "${args[@]}" -m "Ensemble close $DAY from $GITHUB_SHA")
+          git push origin "$sha:$ref"
+      - name: Check eligibility for delivery
+        id: eligibility
+        run: |
+          if node -e "const x=require('./results/summary.json');process.exit(x.alerts.length && require('./V1/candles/run.cjs').canIssue(x.day)?0:1)"; then
+            echo 'send=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/restore@v4
+        if: steps.eligibility.outputs.send == 'yes'
+        id: receipt
+        with:
+          path: slack-delivered.txt
+          key: ensemble-dm-${{ needs.evaluate.outputs.day }}
+      - name: Verify qualifying closes
+        if: steps.eligibility.outputs.send == 'yes' && steps.receipt.outputs.cache-hit != 'true'
+        run: |
+          cp results/summary.json V1/summary.json
+          node V1/verify.cjs
+      - name: Send only confirmed V1-E alerts
+        if: steps.eligibility.outputs.send == 'yes' && steps.receipt.outputs.cache-hit != 'true'
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.SLACK_APP }}
+        run: node V1/slack.cjs
+      - uses: actions/cache/save@v4
+        if: always() && steps.receipt.outputs.cache-hit != 'true' && hashFiles('slack-delivered.txt') != ''
+        with:
+          path: slack-delivered.txt
+          key: ensemble-dm-${{ needs.evaluate.outputs.day }}
