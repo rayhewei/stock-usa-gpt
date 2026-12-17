@@ -1,11 +1,11 @@
 # V1 paper research · 2026-12-16
 
-Generation 1 tested 24 new rules plus 0 parents across 547 of 562 symbols.
+Generation 2 tested 96 new rules plus 4 parents across 548 of 562 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
 
-16 new paper predictions. 0 completed, 0 hits, 0 unresolved. 0 active rules qualified for the research shortlist.
+16 paper predictions for this close. 0 completed, 0 hits, 0 unresolved. 0 active rules qualified for the research shortlist.
 
 | Rule | Category | Hits / completed | Dates | Pending | Status |
 |---|---|---|---|---|---|
@@ -20,12 +20,12 @@ The live monitor and Slack alerts are independent. Repeated historical searches 
 
 | Category | Rule | 2015–21 | 2022–25 | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | 08ebf64fe0fcb2dd2060 | 2036/4630 (44.0%) | 2155/5012 (43.0%) | 643/1386 (46.4%) |
-| A | 8dfab2e6113ce22d6143 | 556/1261 (44.1%) | 619/1467 (42.2%) | 157/394 (39.8%) |
-| A | a456b75b2cb9ccdc1dff | 392/1051 (37.3%) | 476/1223 (38.9%) | 102/321 (31.8%) |
-| B | 8dfab2e6113ce22d6143 | 513/1113 (46.1%) | 590/1344 (43.9%) | 148/350 (42.3%) |
-| B | 08ebf64fe0fcb2dd2060 | 1299/3169 (41.0%) | 1449/3475 (41.7%) | 439/959 (45.8%) |
-| B | a456b75b2cb9ccdc1dff | 410/961 (42.7%) | 454/1147 (39.6%) | 110/294 (37.4%) |
+| A | 4d3dae38473251444405 | 61/103 (59.2%) | 42/68 (61.8%) | 6/16 (37.5%) |
+| A | 7cb51d2e8a22a977b279 | 1267/2722 (46.5%) | 1308/2805 (46.6%) | 350/700 (50.0%) |
+| A | f400d8f6548d8e4ce8c2 | 756/1611 (46.9%) | 708/1514 (46.8%) | 251/532 (47.2%) |
+| B | b2ef72edd28f1e08099b | 170/289 (58.8%) | 138/272 (50.7%) | 22/69 (31.9%) |
+| B | cad212050ea500b0ce1a | 64/107 (59.8%) | 64/121 (52.9%) | 12/23 (52.2%) |
+| B | cc77536d53df917f4e89 | 199/389 (51.2%) | 216/444 (48.6%) | 53/102 (52.0%) |
 
 ## Recent misses
 
