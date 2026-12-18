@@ -1,3 +1,4 @@
+const {counts,rates}=require('./direction.cjs')
 const {categories,spec,targets,isEither}=require('./categories.cjs')
 const groups=categories.map(c=>[c,spec(c).h,spec(c).t])
 const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
@@ -91,16 +92,18 @@ if(require.main===module){
  const key={symbol,category,method:name,direction:d===1?'bull':'bear'}
  const val=score(rows,signals,h,t,d,'2022','2026')
  const test=score(rows,signals,h,t,d,'2026','2027',r=>events.push({...key,...r}))
- const live=score(rows,signals,h,t,d,'2026','9999')
+ const sides=category==='C'?counts():null
+ const live=score(rows,signals,h,t,d,'2026','9999',sides?e=>sides[e.firstSide||'neither']++:undefined)
+ const split=rates(sides)
  let eligible=0
  for(let i=0;i<rows.length-1;i++){
   if(rows[i].date>='2026'&&i>=eligible&&signals[i]===d)eligible=i+h
  }
  const active=signals.at(-1)===d && rows.length-1>=eligible
- const r={...key,valWins:val.w,valN:val.n,valPct:val.pct,testWins:test.w,testN:test.n,testPct:test.pct,monitorWins:live.w,monitorN:live.n,active,selected:false}
+ const r={...key,valWins:val.w,valN:val.n,valPct:val.pct,testWins:test.w,testN:test.n,testPct:test.pct,monitorWins:live.w,monitorN:live.n,active,selected:false,...split}
  stats.push(r);pool.push(r)
  if(live.w*10>9*live.n){
- const item={...key,day,close,...targets(close,category),through:next(day,h),valWins:val.w,valN:val.n,threshold:+(close*(1+d*t)).toFixed(6),wins:live.w,n:live.n,active}
+ const item={...key,day,close,...targets(close,category),through:next(day,h),valWins:val.w,valN:val.n,threshold:+(close*(1+d*t)).toFixed(6),wins:live.w,n:live.n,active,...split}
  watch.push(item)
  if(active)alerts.push(item)
  }
@@ -109,7 +112,7 @@ if(require.main===module){
  const rank=r=>(r.valWins+1)/(r.valN+4)
  const best=pool.filter(r=>r.valN>=10).sort((a,b)=>rank(b)-rank(a))[0]
  if(best)best.selected=true
- snapshot.push({symbol,category,day,close,through:next(day,h),bullAbove:+(close*(1+t)).toFixed(6),bearBelow:+(close*(1-t)).toFixed(6),method:best?.method||'',selectedDirection:best?.direction||'',forecast:best?.active?best.direction:'abstain',wins:best?.testWins||0,n:best?.testN||0,signals:pool.filter(r=>r.active).map(r=>r.direction+' '+r.method).join(' | ')})
+ snapshot.push({symbol,category,day,...Object.fromEntries(Object.entries(rates()).map(([k,v])=>[k,best?.[k]??v])),close,through:next(day,h),bullAbove:+(close*(1+t)).toFixed(6),bearBelow:+(close*(1-t)).toFixed(6),method:best?.method||'',selectedDirection:best?.direction||'',forecast:best?.active?best.direction:'abstain',wins:best?.testWins||0,n:best?.testN||0,signals:pool.filter(r=>r.active).map(r=>r.direction+' '+r.method).join(' | ')})
  }}
  csv('universe.csv',audit)
  if(historical.length)csv('historical-only.csv',historical);else write('historical-only.csv','symbol,last,category,method,direction,valWins,valN,testWins,testN,testPct\n')
@@ -121,7 +124,7 @@ if(require.main===module){
  alerts.sort((a,b)=>b.n-a.n)
  for(const [name,items] of [['watch',watch],['alerts',alerts]]){
    if(items.length)csv(name+'.csv',items)
-   else write(name+'.csv','symbol,category,method,direction,day,close,bullAbove,bearBelow,through,valWins,valN,threshold,wins,n,active\n')
+   else write(name+'.csv','symbol,category,method,direction,day,close,bullAbove,bearBelow,through,valWins,valN,threshold,wins,n,active,directionN,bullFirstPct,bearFirstPct,bothSameDayPct,neitherPct\n')
  }
  const summary=categories.map(category=>{
    const picks=stats.filter(r=>r.selected&&r.category===category)

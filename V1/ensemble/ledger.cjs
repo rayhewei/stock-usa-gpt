@@ -1,5 +1,6 @@
 'use strict'
 const {spec,targets}=require('../categories.cjs')
+const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
 const {decide,measures,status,key,qualify}=require('./consensus.cjs')
 const pair=()=>({wins:0,n:0})
@@ -32,12 +33,13 @@ function mature(state,day,data){
    for(const [m,d] of Object.entries(r.decisions))state.stats[key(m,r.category,d)].missing++
    remaining.push(r);continue
   }
-  let up=false,down=false,bestUp=-Infinity,bestDown=-Infinity
+  let first='neither',up=false,down=false,bestUp=-Infinity,bestDown=-Infinity
   for(let i=begin+1;i<=begin+h;i++){
    const a=rows[i].high/r.close-1,b=1-rows[i].low/r.close
    bestUp=Math.max(bestUp,a);bestDown=Math.max(bestDown,b)
    if(a>t+1e-10)up=true
    if(b>t+1e-10)down=true
+   if(first==='neither'&&(up||down))first=up&&down?'both':up?'up':'down'
   }
   const {origin,symbol,category,regime,votes,due}=r
   state.training.push({origin,symbol,category,regime,votes,due,up,down,settled:day})
@@ -46,6 +48,7 @@ function mature(state,day,data){
    const ticker=state.byTicker[[symbol,m,category,d].join('/')]??=pair()
    ticker.n++;if(win)ticker.wins++
    tally(s,win,r)
+   if(either)(s.sides??=counts())[first]++
    if(!win){
     const reason=(d===1?down:up)?'opposite':'insufficient'
     const mk=key(m,category,d)+'/'+reason
@@ -92,11 +95,12 @@ function issue(state,day,rows,model,cReady=true){
   const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,votes:r.votes,decisions:accepted}
   state.open.push(record)
   const qualified=qualify(record,state.stats)
-  issued.push({...record,weights:pred.weights,qualified})
+  const split=r.category==='C'?rates(state.stats[key('adaptive','C',accepted.adaptive)]?.sides):{}
+  issued.push({...record,...split,weights:pred.weights,qualified})
   if(qualified){
    const d=accepted.adaptive,levels=targets(r.close,r.category)
    alerts.push({symbol:r.symbol,category:r.category,day,through,close:r.close,direction:d===1?'bull':'bear',
-    threshold:d===1?levels.bullAbove:levels.bearBelow,...(spec(r.category).either?levels:{}),...qualified})
+    threshold:d===1?levels.bullAbove:levels.bearBelow,...(spec(r.category).either?levels:{}),...qualified,...split})
   }
  }
  state.day=day;state.cIssued=cReady

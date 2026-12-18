@@ -1,4 +1,5 @@
 'use strict'
+const {label}=require('../direction.cjs')
 const {categories}=require('../categories.cjs')
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),crypto=require('node:crypto')
 const {bars}=require('../scan.cjs'),{latest,next}=require('../calendar.cjs')
@@ -109,8 +110,8 @@ async function run(){
  })
  const lines=['# V1-E ensemble · '+day,'',
   data.size+' of '+symbols.length+' symbols screened. '+alerts.length+' qualified alerts. '+forecast.length+' adaptive paper predictions.',
-  '', 'Category C scores either move beyond 15% in five sessions. Direction is a hint.', '', '## Qualified signals','',
-  ...(!alerts.length?['No signal passed both forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+a.direction+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
+  '', 'Category C scores either move beyond 15% in five sessions. Direction shares use completed adaptive Category C forecasts across tickers with the same hint. Both means both boundaries first crossed on the same day.', '', '## Qualified signals','',
+  ...(!alerts.length?['No signal passed both forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+(a.category==='C'?label(a):a.direction)+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
   '','## Ballots by ticker and horizon','',
   Object.entries(counts).map(([k,v])=>k+' '+v).join(' · '),
   '','## Prospective results','',
@@ -118,7 +119,7 @@ async function run(){
   ...Object.values(state.stats).filter(s=>['weighted','stack','adaptive'].includes(s.method)||status(s)!=='research').map(s=>'| '+[s.method,s.category,s.direction===1?'bull':'bear',fmt(s.wins,s.n),s.dates,s.missing,status(s)].join(' | ')+' |'),
   '','## Paper forecasts','',
   '| Symbol | Horizon | Direction | Through | Votes A/B/C/D |','|---|---|---|---|---|',
-  ...forecast.map(r=>'| '+[r.symbol,r.category,r.decisions.adaptive===1?'bull':'bear',r.due,r.votes.map(x=>x??'NA').join('/')].join(' | ')+' |'),
+  ...forecast.map(r=>'| '+[r.symbol,r.category,r.category==='C'?label(r):r.decisions.adaptive===1?'bull':'bear',r.due,r.votes.map(x=>x??'NA').join('/')].join(' | ')+' |'),
   '','[Full matrix](matrix.csv) · [Forward scores](forward.csv) · [Historical replay](replay.csv) · [Failure details](failures.json)',
   '','Replay uses current cohorts on historical data. It is selection-biased and never used for qualification. A stock price threshold does not establish an option return.']
  save('summary.json',summary);save('matrix.csv',[header,...prior('matrix.csv'),...csv].join('\n')+'\n')

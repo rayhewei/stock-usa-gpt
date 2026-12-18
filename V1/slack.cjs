@@ -17,7 +17,7 @@ async function main(){
    warnings.push('Close unconfirmed for '+a.symbol);continue
   }
   const up=a.direction==='bull'
-  const side=either?'Either direction':up?'Bullish':'Bearish'
+  const side=either?require('./direction.cjs').label(a):up?'Bullish':'Bearish'
   const target=either?'above $'+bullAbove+' or below $'+bearBelow:(up?'above $':'below $')+a.threshold
   lines.add(['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target].join(', '))
  }

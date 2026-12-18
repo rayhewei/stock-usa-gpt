@@ -21,3 +21,7 @@ assert.equal(score(c.slice(0,6),c.map(()=>1),5,.15,1,'2026','2027').w,1)
 c[1].high=116
 assert.equal(outcome(c,0,5,.15,-1).firstSide,'up')
 assert.equal(outcome(c,0,5,.15,-1).firstHit,c[1].date)
+const {counts,rates,label}=require('./direction.cjs')
+assert.deepEqual(rates({up:2,down:1,both:1,neither:1}),{directionN:5,bullFirstPct:40,bearFirstPct:20,bothSameDayPct:20,neitherPct:20})
+assert.match(label(rates(counts())),/no completed history/)
+assert.equal(label(rates({up:1,down:2,both:0,neither:0})),'Bullish first 33.3% / Bearish first 66.7% (historical n=3)')
