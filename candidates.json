@@ -5,6 +5,881 @@
     {
       "rule": {
         "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "6a8ddd555437b5dccb94",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 97,
+        "n": 121,
+        "bull": 82,
+        "bullWins": 66
+      },
+      "validation": {
+        "wins": 69,
+        "n": 90,
+        "bull": 59,
+        "bullWins": 41
+      },
+      "replay": {
+        "wins": 14,
+        "n": 19,
+        "bull": 13,
+        "bullWins": 11
+      },
+      "rank": 0.6694810141144782
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "790886c0949210376f01",
+        "description": "fade return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 97,
+        "n": 121,
+        "bull": 39,
+        "bullWins": 31
+      },
+      "validation": {
+        "wins": 69,
+        "n": 90,
+        "bull": 31,
+        "bullWins": 28
+      },
+      "replay": {
+        "wins": 14,
+        "n": 19,
+        "bull": 6,
+        "bullWins": 3
+      },
+      "rank": 0.6694810141144782
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 1,
+        "confirm": 12,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "bcf5da2384962e2614e9",
+        "description": "follow return10% |x| >= 20 and return3% opposite sign |x| >= 12 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 345,
+        "n": 446,
+        "bull": 246,
+        "bullWins": 184
+      },
+      "validation": {
+        "wins": 293,
+        "n": 426,
+        "bull": 257,
+        "bullWins": 181
+      },
+      "replay": {
+        "wins": 63,
+        "n": 105,
+        "bull": 47,
+        "bullWins": 24
+      },
+      "rank": 0.6422750885291718
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "98f4b2fc0f17549c59e2",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 166,
+        "n": 222,
+        "bull": 149,
+        "bullWins": 112
+      },
+      "validation": {
+        "wins": 111,
+        "n": 156,
+        "bull": 101,
+        "bullWins": 66
+      },
+      "replay": {
+        "wins": 28,
+        "n": 43,
+        "bull": 33,
+        "bullWins": 22
+      },
+      "rank": 0.6360355042777337
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "c9a571c7c0a9b1f6778e",
+        "description": "fade return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 166,
+        "n": 222,
+        "bull": 73,
+        "bullWins": 54
+      },
+      "validation": {
+        "wins": 111,
+        "n": 156,
+        "bull": 55,
+        "bullWins": 45
+      },
+      "replay": {
+        "wins": 28,
+        "n": 43,
+        "bull": 10,
+        "bullWins": 6
+      },
+      "rank": 0.6360355042777337
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": -1,
+        "id": "19998d355715c2357814",
+        "description": "fade return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 110,
+        "n": 139,
+        "bull": 44,
+        "bullWins": 35
+      },
+      "validation": {
+        "wins": 72,
+        "n": 102,
+        "bull": 34,
+        "bullWins": 28
+      },
+      "replay": {
+        "wins": 15,
+        "n": 22,
+        "bull": 6,
+        "bullWins": 3
+      },
+      "rank": 0.6112816903971267
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 6,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "6e7eb45806fccd38beff",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 6 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 89,
+        "n": 111,
+        "bull": 76,
+        "bullWins": 62
+      },
+      "validation": {
+        "wins": 54,
+        "n": 75,
+        "bull": 50,
+        "bullWins": 33
+      },
+      "replay": {
+        "wins": 11,
+        "n": 16,
+        "bull": 10,
+        "bullWins": 8
+      },
+      "rank": 0.6095909606557164
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "196b4ed1ee44dbc68ec0",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 110,
+        "n": 141,
+        "bull": 97,
+        "bullWins": 75
+      },
+      "validation": {
+        "wins": 72,
+        "n": 103,
+        "bull": 69,
+        "bullWins": 44
+      },
+      "replay": {
+        "wins": 15,
+        "n": 22,
+        "bull": 16,
+        "bullWins": 12
+      },
+      "rank": 0.6046036532800894
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": -1,
+        "id": "1ab3af4490734be2c6b8",
+        "description": "fade return20% |x| >= 30 and return1% same sign |x| >= 5 and rangeExpansion >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 385,
+        "n": 546,
+        "bull": 300,
+        "bullWins": 229
+      },
+      "validation": {
+        "wins": 234,
+        "n": 360,
+        "bull": 147,
+        "bullWins": 90
+      },
+      "replay": {
+        "wins": 72,
+        "n": 106,
+        "bull": 56,
+        "bullWins": 43
+      },
+      "rank": 0.5993799860524319
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "3d6f6f78b8760510a90c",
+        "description": "follow return20% |x| >= 30 and return1% same sign |x| >= 5 and rangeExpansion >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 385,
+        "n": 546,
+        "bull": 246,
+        "bullWins": 156
+      },
+      "validation": {
+        "wins": 234,
+        "n": 360,
+        "bull": 213,
+        "bullWins": 144
+      },
+      "replay": {
+        "wins": 72,
+        "n": 106,
+        "bull": 50,
+        "bullWins": 29
+      },
+      "rank": 0.5993799860524319
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 1,
+        "above": 1,
+        "side": 1,
+        "id": "3a54a9bdb45a3995164e",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 111,
+        "n": 143,
+        "bull": 98,
+        "bullWins": 75
+      },
+      "validation": {
+        "wins": 72,
+        "n": 105,
+        "bull": 71,
+        "bullWins": 44
+      },
+      "replay": {
+        "wins": 15,
+        "n": 22,
+        "bull": 16,
+        "bullWins": 12
+      },
+      "rank": 0.591698193845016
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 3,
+        "above": -1,
+        "side": 1,
+        "id": "b1360c0bf6c38a008837",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 111,
+        "n": 143,
+        "bull": 98,
+        "bullWins": 75
+      },
+      "validation": {
+        "wins": 72,
+        "n": 105,
+        "bull": 71,
+        "bullWins": 44
+      },
+      "replay": {
+        "wins": 15,
+        "n": 22,
+        "bull": 16,
+        "bullWins": 12
+      },
+      "rank": 0.591698193845016
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 2,
+        "above": 1,
+        "side": 1,
+        "id": "d66d601d56b5a07a6d95",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 111,
+        "n": 143,
+        "bull": 98,
+        "bullWins": 75
+      },
+      "validation": {
+        "wins": 72,
+        "n": 105,
+        "bull": 71,
+        "bullWins": 44
+      },
+      "replay": {
+        "wins": 15,
+        "n": 22,
+        "bull": 16,
+        "bullWins": 12
+      },
+      "rank": 0.591698193845016
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 13,
+        "cut": 2,
+        "above": 1,
+        "side": 1,
+        "id": "e51ff54eac5b61c81bac",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and avgRange20% >= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 111,
+        "n": 143,
+        "bull": 98,
+        "bullWins": 75
+      },
+      "validation": {
+        "wins": 72,
+        "n": 105,
+        "bull": 71,
+        "bullWins": 44
+      },
+      "replay": {
+        "wins": 15,
+        "n": 22,
+        "bull": 16,
+        "bullWins": 12
+      },
+      "rank": 0.591698193845016
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 2,
+        "above": -1,
+        "side": 1,
+        "id": "6292aea8d46b2539a05b",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 111,
+        "n": 143,
+        "bull": 98,
+        "bullWins": 75
+      },
+      "validation": {
+        "wins": 71,
+        "n": 104,
+        "bull": 70,
+        "bullWins": 43
+      },
+      "replay": {
+        "wins": 14,
+        "n": 21,
+        "bull": 15,
+        "bullWins": 11
+      },
+      "rank": 0.5880988571231229
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "7d579846d55d18915f3a",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 105,
+        "n": 137,
+        "bull": 95,
+        "bullWins": 72
+      },
+      "validation": {
+        "wins": 71,
+        "n": 104,
+        "bull": 70,
+        "bullWins": 43
+      },
+      "replay": {
+        "wins": 14,
+        "n": 21,
+        "bull": 15,
+        "bullWins": 11
+      },
+      "rank": 0.5880988571231229
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": -1,
+        "id": "e12a091ae08e78d7a438",
+        "description": "fade return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 105,
+        "n": 137,
+        "bull": 42,
+        "bullWins": 33
+      },
+      "validation": {
+        "wins": 71,
+        "n": 104,
+        "bull": 34,
+        "bullWins": 28
+      },
+      "replay": {
+        "wins": 14,
+        "n": 21,
+        "bull": 6,
+        "bullWins": 3
+      },
+      "rank": 0.5880988571231229
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": -1,
+        "id": "9fed9f5ef07afed30566",
+        "description": "fade return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 180,
+        "n": 254,
+        "bull": 84,
+        "bullWins": 59
+      },
+      "validation": {
+        "wins": 121,
+        "n": 186,
+        "bull": 61,
+        "bullWins": 46
+      },
+      "replay": {
+        "wins": 29,
+        "n": 47,
+        "bull": 10,
+        "bullWins": 6
+      },
+      "rank": 0.5795969165601803
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "dcb9d775f9c243f3835b",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 180,
+        "n": 254,
+        "bull": 170,
+        "bullWins": 121
+      },
+      "validation": {
+        "wins": 121,
+        "n": 186,
+        "bull": 125,
+        "bullWins": 75
+      },
+      "replay": {
+        "wins": 29,
+        "n": 47,
+        "bull": 37,
+        "bullWins": 23
+      },
+      "rank": 0.5795969165601803
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 1.25,
+        "above": -1,
+        "side": 1,
+        "id": "7c2de9be2dc410ba5a36",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 1.25"
+      },
+      "category": "C",
+      "development": {
+        "wins": 104,
+        "n": 134,
+        "bull": 94,
+        "bullWins": 71
+      },
+      "validation": {
+        "wins": 67,
+        "n": 99,
+        "bull": 66,
+        "bullWins": 40
+      },
+      "replay": {
+        "wins": 14,
+        "n": 21,
+        "bull": 15,
+        "bullWins": 11
+      },
+      "rank": 0.5795278335660973
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": -1,
+        "id": "4449a411d7dd634f73d5",
+        "description": "fade return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 183,
+        "n": 267,
+        "bull": 88,
+        "bullWins": 60
+      },
+      "validation": {
+        "wins": 122,
+        "n": 190,
+        "bull": 61,
+        "bullWins": 46
+      },
+      "replay": {
+        "wins": 29,
+        "n": 49,
+        "bull": 11,
+        "bullWins": 6
+      },
+      "rank": 0.5717443011733148
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 6,
+        "confirm": 5,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "43b6b980942b1eb675c8",
+        "description": "follow return10% |x| >= 20 and body% opposite sign |x| >= 5 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 635,
+        "n": 1001,
+        "bull": 598,
+        "bullWins": 387
+      },
+      "validation": {
+        "wins": 725,
+        "n": 1226,
+        "bull": 694,
+        "bullWins": 418
+      },
+      "replay": {
+        "wins": 166,
+        "n": 304,
+        "bull": 153,
+        "bullWins": 84
+      },
+      "rank": 0.5635927147486152
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 2,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "93f0b06eda68b9178e10",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 2 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 131,
+        "n": 185,
+        "bull": 127,
+        "bullWins": 91
+      },
+      "validation": {
+        "wins": 90,
+        "n": 140,
+        "bull": 98,
+        "bullWins": 59
+      },
+      "replay": {
+        "wins": 20,
+        "n": 30,
+        "bull": 22,
+        "bullWins": 16
+      },
+      "rank": 0.5606434835587822
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 2,
+        "above": 1,
+        "side": 1,
+        "id": "ca683af5ebbff2b1a68d",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 184,
+        "n": 270,
+        "bull": 181,
+        "bullWins": 123
+      },
+      "validation": {
+        "wins": 122,
+        "n": 195,
+        "bull": 133,
+        "bullWins": 76
+      },
+      "replay": {
+        "wins": 29,
+        "n": 49,
+        "bull": 38,
+        "bullWins": 23
+      },
+      "rank": 0.5559017687632222
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 2,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "c07784d70a2f211ab1c8",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 2 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 206,
+        "n": 291,
+        "bull": 196,
+        "bullWins": 142
+      },
+      "validation": {
+        "wins": 144,
+        "n": 233,
+        "bull": 152,
+        "bullWins": 87
+      },
+      "replay": {
+        "wins": 33,
+        "n": 51,
+        "bull": 39,
+        "bullWins": 25
+      },
+      "rank": 0.5542021657450316
+    },
+    {
+      "rule": {
+        "a": 3,
         "min": 15,
         "b": 9,
         "confirm": 4,
@@ -71,6 +946,76 @@
         "bullWins": 7
       },
       "rank": 0.5341048855063252
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 1,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "fba51be78d10a58bfb9e",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 1 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 139,
+        "n": 204,
+        "bull": 144,
+        "bullWins": 99
+      },
+      "validation": {
+        "wins": 97,
+        "n": 159,
+        "bull": 111,
+        "bullWins": 63
+      },
+      "replay": {
+        "wins": 21,
+        "n": 32,
+        "bull": 24,
+        "bullWins": 17
+      },
+      "rank": 0.5325082767821575
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 1.5,
+        "above": 1,
+        "side": -1,
+        "id": "70d75d3c3679ccd67363",
+        "description": "fade return20% |x| >= 30 and return1% same sign |x| >= 5 and rangeExpansion >= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 1194,
+        "n": 2000,
+        "bull": 906,
+        "bullWins": 637
+      },
+      "validation": {
+        "wins": 1162,
+        "n": 2112,
+        "bull": 831,
+        "bullWins": 464
+      },
+      "replay": {
+        "wins": 350,
+        "n": 630,
+        "bull": 321,
+        "bullWins": 199
+      },
+      "rank": 0.5289005330946617
     },
     {
       "rule": {
@@ -145,37 +1090,72 @@
     {
       "rule": {
         "a": 3,
-        "min": 20,
+        "min": 15,
         "b": 9,
-        "confirm": 4,
+        "confirm": 2,
         "align": -1,
         "g": 12,
-        "cut": 4,
+        "cut": 6,
         "above": 1,
         "side": 1,
-        "id": "4def84859d878e94c053",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+        "id": "c07784d70a2f211ab1c8",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 2 and range% >= 6"
       },
       "category": "B",
       "development": {
-        "wins": 95,
-        "n": 136,
-        "bull": 94,
-        "bullWins": 75
+        "wins": 159,
+        "n": 277,
+        "bull": 185,
+        "bullWins": 125
       },
       "validation": {
-        "wins": 60,
-        "n": 98,
-        "bull": 65,
-        "bullWins": 39
+        "wins": 132,
+        "n": 224,
+        "bull": 145,
+        "bullWins": 84
       },
       "replay": {
-        "wins": 8,
-        "n": 18,
-        "bull": 12,
-        "bullWins": 8
+        "wins": 20,
+        "n": 39,
+        "bull": 28,
+        "bullWins": 18
       },
-      "rank": 0.5132848977039014
+      "rank": 0.5151517691773384
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 4,
+        "confirm": 20,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "e5564062247d3d07239f",
+        "description": "follow return10% |x| >= 15 and return20% opposite sign |x| >= 20 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 293,
+        "n": 434,
+        "bull": 223,
+        "bullWins": 164
+      },
+      "validation": {
+        "wins": 241,
+        "n": 430,
+        "bull": 185,
+        "bullWins": 99
+      },
+      "replay": {
+        "wins": 45,
+        "n": 79,
+        "bull": 35,
+        "bullWins": 21
+      },
+      "rank": 0.5132218462483392
     },
     {
       "rule": {
@@ -246,6 +1226,146 @@
         "bullWins": 8
       },
       "rank": 0.5120283616749816
+    },
+    {
+      "rule": {
+        "a": 1,
+        "min": 12,
+        "b": 2,
+        "confirm": 4,
+        "align": 1,
+        "g": 13,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "a3d4bf972c458b5d5dab",
+        "description": "follow return3% |x| >= 12 and return5% same sign |x| >= 4 and avgRange20% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2731,
+        "n": 5138,
+        "bull": 2972,
+        "bullWins": 1458
+      },
+      "validation": {
+        "wins": 3745,
+        "n": 7166,
+        "bull": 3895,
+        "bullWins": 2020
+      },
+      "replay": {
+        "wins": 915,
+        "n": 1778,
+        "bull": 882,
+        "bullWins": 461
+      },
+      "rank": 0.5110327956077817
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 2,
+        "above": 1,
+        "side": 1,
+        "id": "ca683af5ebbff2b1a68d",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 2"
+      },
+      "category": "B",
+      "development": {
+        "wins": 150,
+        "n": 259,
+        "bull": 173,
+        "bullWins": 116
+      },
+      "validation": {
+        "wins": 110,
+        "n": 189,
+        "bull": 129,
+        "bullWins": 74
+      },
+      "replay": {
+        "wins": 19,
+        "n": 39,
+        "bull": 28,
+        "bullWins": 17
+      },
+      "rank": 0.5107425258297167
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 1,
+        "above": 1,
+        "side": -1,
+        "id": "650b7ffb431d244c82b3",
+        "description": "fade return20% |x| >= 30 and distanceSMA20% opposite sign |x| >= 4 and range% >= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 95,
+        "n": 131,
+        "bull": 26,
+        "bullWins": 23
+      },
+      "validation": {
+        "wins": 94,
+        "n": 160,
+        "bull": 18,
+        "bullWins": 12
+      },
+      "replay": {
+        "wins": 16,
+        "n": 28,
+        "bull": 5,
+        "bullWins": 4
+      },
+      "rank": 0.5100398177030784
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 3,
+        "above": -1,
+        "side": -1,
+        "id": "1d5d41708a1dbc075045",
+        "description": "fade return20% |x| >= 30 and return1% same sign |x| >= 5 and rangeExpansion <= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2051,
+        "n": 3828,
+        "bull": 1479,
+        "bullWins": 972
+      },
+      "validation": {
+        "wins": 2259,
+        "n": 4316,
+        "bull": 1682,
+        "bullWins": 916
+      },
+      "replay": {
+        "wins": 605,
+        "n": 1177,
+        "bull": 537,
+        "bullWins": 308
+      },
+      "rank": 0.5084863133861909
     },
     {
       "rule": {
@@ -459,6 +1579,111 @@
     },
     {
       "rule": {
+        "a": 4,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "0f38bc3ed8b94b671006",
+        "description": "fade return20% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 168,
+        "n": 268,
+        "bull": 89,
+        "bullWins": 61
+      },
+      "validation": {
+        "wins": 178,
+        "n": 325,
+        "bull": 89,
+        "bullWins": 47
+      },
+      "replay": {
+        "wins": 40,
+        "n": 68,
+        "bull": 15,
+        "bullWins": 10
+      },
+      "rank": 0.4933365161189279
+    },
+    {
+      "rule": {
+        "a": 5,
+        "min": 5,
+        "b": 4,
+        "confirm": 10,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "f8f81036f594bd2911fe",
+        "description": "follow gap% |x| >= 5 and return20% opposite sign |x| >= 10 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 1339,
+        "n": 2366,
+        "bull": 1461,
+        "bullWins": 884
+      },
+      "validation": {
+        "wins": 1100,
+        "n": 2138,
+        "bull": 1301,
+        "bullWins": 657
+      },
+      "replay": {
+        "wins": 384,
+        "n": 801,
+        "bull": 537,
+        "bullWins": 265
+      },
+      "rank": 0.4933069776124015
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 6,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "256004f019b8619d10ad",
+        "description": "follow return10% |x| >= 6 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 396,
+        "n": 696,
+        "bull": 425,
+        "bullWins": 248
+      },
+      "validation": {
+        "wins": 424,
+        "n": 812,
+        "bull": 474,
+        "bullWins": 236
+      },
+      "replay": {
+        "wins": 109,
+        "n": 193,
+        "bull": 135,
+        "bullWins": 77
+      },
+      "rank": 0.4877864915781736
+    },
+    {
+      "rule": {
         "a": 3,
         "min": 20,
         "b": 9,
@@ -495,37 +1720,72 @@
     {
       "rule": {
         "a": 3,
-        "min": 20,
+        "min": 10,
         "b": 9,
-        "confirm": 1,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "98828b88399466357eaf",
+        "description": "follow return10% |x| >= 10 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 286,
+        "n": 482,
+        "bull": 318,
+        "bullWins": 189
+      },
+      "validation": {
+        "wins": 246,
+        "n": 473,
+        "bull": 290,
+        "bullWins": 145
+      },
+      "replay": {
+        "wins": 63,
+        "n": 113,
+        "bull": 80,
+        "bullWins": 45
+      },
+      "rank": 0.4750801185072774
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 9,
+        "confirm": 4,
         "align": -1,
         "g": 14,
         "cut": 1.5,
         "above": -1,
-        "side": 1,
-        "id": "1d5cf4a81ddceea06956",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 1 and rangeExpansion <= 1.5"
+        "side": -1,
+        "id": "af3dd90171ebf5b878c3",
+        "description": "fade return20% |x| >= 30 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 1.5"
       },
-      "category": "B",
+      "category": "C",
       "development": {
-        "wins": 121,
-        "n": 192,
-        "bull": 136,
-        "bullWins": 99
+        "wins": 89,
+        "n": 125,
+        "bull": 26,
+        "bullWins": 23
       },
       "validation": {
-        "wins": 85,
-        "n": 152,
-        "bull": 106,
-        "bullWins": 58
+        "wins": 81,
+        "n": 146,
+        "bull": 16,
+        "bullWins": 11
       },
       "replay": {
-        "wins": 12,
-        "n": 25,
-        "bull": 17,
-        "bullWins": 12
+        "wins": 15,
+        "n": 27,
+        "bull": 4,
+        "bullWins": 2
       },
-      "rank": 0.47978700895683946
+      "rank": 0.4738005631604948
     },
     {
       "rule": {
@@ -561,41 +1821,6 @@
         "bullWins": 6
       },
       "rank": 0.4730223362205639
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 15,
-        "b": 9,
-        "confirm": 2,
-        "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "10412cb701aad84ca362",
-        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 2 and range% >= 4"
-      },
-      "category": "B",
-      "development": {
-        "wins": 183,
-        "n": 331,
-        "bull": 224,
-        "bullWins": 142
-      },
-      "validation": {
-        "wins": 149,
-        "n": 281,
-        "bull": 187,
-        "bullWins": 99
-      },
-      "replay": {
-        "wins": 23,
-        "n": 48,
-        "bull": 37,
-        "bullWins": 21
-      },
-      "rank": 0.4718797422556432
     },
     {
       "rule": {
@@ -637,6 +1862,41 @@
         "a": 3,
         "min": 20,
         "b": 9,
+        "confirm": 1,
+        "align": 1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "4b04add9ab49869523ef",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% same sign |x| >= 1 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3187,
+        "n": 6443,
+        "bull": 3517,
+        "bullWins": 1578
+      },
+      "validation": {
+        "wins": 3791,
+        "n": 7901,
+        "bull": 4202,
+        "bullWins": 2048
+      },
+      "replay": {
+        "wins": 939,
+        "n": 2004,
+        "bull": 1009,
+        "bullWins": 458
+      },
+      "rank": 0.4688089914948485
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
         "confirm": 4,
         "align": -1,
         "g": 12,
@@ -666,6 +1926,41 @@
         "bullWins": 7
       },
       "rank": 0.4667581695380517
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 1,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "7254acf9863e749d4dcf",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 1 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 255,
+        "n": 417,
+        "bull": 296,
+        "bullWins": 182
+      },
+      "validation": {
+        "wins": 187,
+        "n": 361,
+        "bull": 243,
+        "bullWins": 118
+      },
+      "replay": {
+        "wins": 34,
+        "n": 73,
+        "bull": 55,
+        "bullWins": 26
+      },
+      "rank": 0.46654219981998546
     },
     {
       "rule": {
@@ -709,41 +2004,6 @@
         "b": 9,
         "confirm": 4,
         "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "4def84859d878e94c053",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
-      },
-      "category": "A",
-      "development": {
-        "wins": 77,
-        "n": 139,
-        "bull": 95,
-        "bullWins": 53
-      },
-      "validation": {
-        "wins": 57,
-        "n": 102,
-        "bull": 68,
-        "bullWins": 39
-      },
-      "replay": {
-        "wins": 7,
-        "n": 22,
-        "bull": 16,
-        "bullWins": 7
-      },
-      "rank": 0.4620686963178269
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 20,
-        "b": 9,
-        "confirm": 4,
-        "align": -1,
         "g": 14,
         "cut": 2,
         "above": -1,
@@ -771,6 +2031,41 @@
         "bullWins": 7
       },
       "rank": 0.4618751630220258
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 1,
+        "confirm": 3,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "3e7a45a5909ffcd00f29",
+        "description": "follow return10% |x| >= 20 and return3% opposite sign |x| >= 3 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 816,
+        "n": 1530,
+        "bull": 979,
+        "bullWins": 507
+      },
+      "validation": {
+        "wins": 897,
+        "n": 1855,
+        "bull": 1131,
+        "bullWins": 559
+      },
+      "replay": {
+        "wins": 202,
+        "n": 478,
+        "bull": 263,
+        "bullWins": 104
+      },
+      "rank": 0.46087391427239943
     },
     {
       "rule": {
@@ -950,6 +2245,76 @@
     {
       "rule": {
         "a": 3,
+        "min": 4,
+        "b": 6,
+        "confirm": 3,
+        "align": 1,
+        "g": 13,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "10abd77329b2938ec06d",
+        "description": "follow return10% |x| >= 4 and body% same sign |x| >= 3 and avgRange20% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3572,
+        "n": 7647,
+        "bull": 3846,
+        "bullWins": 1730
+      },
+      "validation": {
+        "wins": 5036,
+        "n": 10760,
+        "bull": 5009,
+        "bullWins": 2380
+      },
+      "replay": {
+        "wins": 1235,
+        "n": 2659,
+        "bull": 1176,
+        "bullWins": 580
+      },
+      "rank": 0.4559480934159335
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 20,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "ed81cf0e3bda26c26f7c",
+        "description": "fade return20% |x| >= 20 and return1% same sign |x| >= 5 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2927,
+        "n": 6089,
+        "bull": 2872,
+        "bullWins": 1539
+      },
+      "validation": {
+        "wins": 3400,
+        "n": 7279,
+        "bull": 3679,
+        "bullWins": 1687
+      },
+      "replay": {
+        "wins": 916,
+        "n": 2054,
+        "bull": 1122,
+        "bullWins": 523
+      },
+      "rank": 0.4556558263103776
+    },
+    {
+      "rule": {
+        "a": 3,
         "min": 20,
         "b": 9,
         "confirm": 6,
@@ -1019,6 +2384,41 @@
     },
     {
       "rule": {
+        "a": 6,
+        "min": 0.5,
+        "b": 3,
+        "confirm": 15,
+        "align": -1,
+        "g": 15,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "721285f820ef973ea5c4",
+        "description": "follow body% |x| >= 0.5 and return10% opposite sign |x| >= 15 and relativeVolume5 >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 162,
+        "n": 327,
+        "bull": 122,
+        "bullWins": 56
+      },
+      "validation": {
+        "wins": 157,
+        "n": 305,
+        "bull": 141,
+        "bullWins": 75
+      },
+      "replay": {
+        "wins": 30,
+        "n": 67,
+        "bull": 41,
+        "bullWins": 13
+      },
+      "rank": 0.44158978449076036
+    },
+    {
+      "rule": {
         "a": 3,
         "min": 15,
         "b": 4,
@@ -1051,6 +2451,146 @@
         "bullWins": 15
       },
       "rank": 0.4399350836916823
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 7,
+        "confirm": 0.85,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "1e8f00e7c7673ec8098c",
+        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.85 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 660,
+        "n": 1233,
+        "bull": 587,
+        "bullWins": 287
+      },
+      "validation": {
+        "wins": 694,
+        "n": 1494,
+        "bull": 802,
+        "bullWins": 373
+      },
+      "replay": {
+        "wins": 167,
+        "n": 361,
+        "bull": 182,
+        "bullWins": 75
+      },
+      "rank": 0.43935768610961673
+    },
+    {
+      "rule": {
+        "a": 9,
+        "min": 15,
+        "b": 1,
+        "confirm": 2,
+        "align": -1,
+        "g": 15,
+        "cut": 1,
+        "above": -1,
+        "side": -1,
+        "id": "90249b60b3db558aea02",
+        "description": "fade distanceSMA20% |x| >= 15 and return3% opposite sign |x| >= 2 and relativeVolume5 <= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 884,
+        "n": 1704,
+        "bull": 782,
+        "bullWins": 410
+      },
+      "validation": {
+        "wins": 928,
+        "n": 2013,
+        "bull": 968,
+        "bullWins": 404
+      },
+      "replay": {
+        "wins": 213,
+        "n": 520,
+        "bull": 299,
+        "bullWins": 134
+      },
+      "rank": 0.43932232051362596
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 1,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "7254acf9863e749d4dcf",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 1 and rangeExpansion <= 1.5"
+      },
+      "category": "B",
+      "development": {
+        "wins": 206,
+        "n": 397,
+        "bull": 280,
+        "bullWins": 163
+      },
+      "validation": {
+        "wins": 170,
+        "n": 346,
+        "bull": 234,
+        "bullWins": 116
+      },
+      "replay": {
+        "wins": 27,
+        "n": 54,
+        "bull": 38,
+        "bullWins": 22
+      },
+      "rank": 0.43903742145399893
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "622e2803cdbea6acf88f",
+        "description": "follow return10% |x| >= 15 and return1% same sign |x| >= 5 and rangeExpansion >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 556,
+        "n": 1121,
+        "bull": 476,
+        "bullWins": 212
+      },
+      "validation": {
+        "wins": 388,
+        "n": 824,
+        "bull": 392,
+        "bullWins": 212
+      },
+      "replay": {
+        "wins": 94,
+        "n": 211,
+        "bull": 83,
+        "bullWins": 37
+      },
+      "rank": 0.43700590440484804
     },
     {
       "rule": {
@@ -1300,72 +2840,37 @@
     {
       "rule": {
         "a": 3,
-        "min": 20,
-        "b": 9,
-        "confirm": 1,
-        "align": -1,
-        "g": 14,
-        "cut": 1.5,
-        "above": -1,
-        "side": 1,
-        "id": "1d5cf4a81ddceea06956",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 1 and rangeExpansion <= 1.5"
-      },
-      "category": "A",
-      "development": {
-        "wins": 101,
-        "n": 199,
-        "bull": 141,
-        "bullWins": 74
-      },
-      "validation": {
-        "wins": 80,
-        "n": 158,
-        "bull": 111,
-        "bullWins": 57
-      },
-      "replay": {
-        "wins": 12,
-        "n": 30,
-        "bull": 22,
-        "bullWins": 12
-      },
-      "rank": 0.42915116452702273
-    },
-    {
-      "rule": {
-        "a": 3,
         "min": 15,
-        "b": 9,
-        "confirm": 10,
-        "align": -1,
-        "g": 12,
+        "b": 0,
+        "confirm": 0.5,
+        "align": 1,
+        "g": 14,
         "cut": 3,
         "above": 1,
         "side": 1,
-        "id": "5c3b4c3f7c15de71f18e",
-        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 10 and range% >= 3"
+        "id": "31d8e0aa0558107edf22",
+        "description": "follow return10% |x| >= 15 and return1% same sign |x| >= 0.5 and rangeExpansion >= 3"
       },
-      "category": "A",
+      "category": "C",
       "development": {
-        "wins": 62,
-        "n": 120,
-        "bull": 86,
-        "bullWins": 50
+        "wins": 576,
+        "n": 1188,
+        "bull": 496,
+        "bullWins": 219
       },
       "validation": {
-        "wins": 34,
-        "n": 60,
-        "bull": 39,
-        "bullWins": 23
+        "wins": 415,
+        "n": 905,
+        "bull": 410,
+        "bullWins": 220
       },
       "replay": {
-        "wins": 9,
-        "n": 22,
-        "bull": 16,
-        "bullWins": 8
+        "wins": 96,
+        "n": 217,
+        "bull": 86,
+        "bullWins": 38
       },
-      "rank": 0.42813421852868033
+      "rank": 0.4263426517683617
     },
     {
       "rule": {
@@ -1404,41 +2909,6 @@
     },
     {
       "rule": {
-        "a": 3,
-        "min": 15,
-        "b": 9,
-        "confirm": 10,
-        "align": -1,
-        "g": 12,
-        "cut": 3,
-        "above": 1,
-        "side": 1,
-        "id": "5c3b4c3f7c15de71f18e",
-        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 10 and range% >= 3"
-      },
-      "category": "B",
-      "development": {
-        "wins": 75,
-        "n": 115,
-        "bull": 82,
-        "bullWins": 65
-      },
-      "validation": {
-        "wins": 33,
-        "n": 60,
-        "bull": 39,
-        "bullWins": 21
-      },
-      "replay": {
-        "wins": 8,
-        "n": 16,
-        "bull": 10,
-        "bullWins": 7
-      },
-      "rank": 0.424917145489815
-    },
-    {
-      "rule": {
         "a": 4,
         "min": 30,
         "b": 0,
@@ -1471,6 +2941,76 @@
         "bullWins": 21
       },
       "rank": 0.42395040673002615
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 1,
+        "confirm": 3,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "6a96c7845d50347ab506",
+        "description": "follow return10% |x| >= 15 and return3% opposite sign |x| >= 3 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 1331,
+        "n": 2783,
+        "bull": 1595,
+        "bullWins": 745
+      },
+      "validation": {
+        "wins": 1461,
+        "n": 3327,
+        "bull": 1818,
+        "bullWins": 816
+      },
+      "replay": {
+        "wins": 346,
+        "n": 906,
+        "bull": 444,
+        "bullWins": 153
+      },
+      "rank": 0.42235024428407436
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "5aaf3878c93e0f586812",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% same sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3407,
+        "n": 7786,
+        "bull": 4475,
+        "bullWins": 1709
+      },
+      "validation": {
+        "wins": 4056,
+        "n": 9407,
+        "bull": 5136,
+        "bullWins": 2201
+      },
+      "replay": {
+        "wins": 1019,
+        "n": 2453,
+        "bull": 1271,
+        "bullWins": 505
+      },
+      "rank": 0.4211904145727717
     },
     {
       "rule": {
@@ -1541,6 +3081,76 @@
         "bullWins": 24
       },
       "rank": 0.42055290659379335
+    },
+    {
+      "rule": {
+        "a": 10,
+        "min": 0.7,
+        "b": 3,
+        "confirm": 20,
+        "align": 1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "328f3be761bea3eadac0",
+        "description": "follow volumeFlow5 |x| >= 0.7 and return10% same sign |x| >= 20 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 1420,
+        "n": 3284,
+        "bull": 1926,
+        "bullWins": 792
+      },
+      "validation": {
+        "wins": 1663,
+        "n": 3850,
+        "bull": 2073,
+        "bullWins": 926
+      },
+      "replay": {
+        "wins": 410,
+        "n": 926,
+        "bull": 471,
+        "bullWins": 188
+      },
+      "rank": 0.4155441178235628
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 2,
+        "above": 1,
+        "side": 1,
+        "id": "ca683af5ebbff2b1a68d",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 2"
+      },
+      "category": "A",
+      "development": {
+        "wins": 128,
+        "n": 270,
+        "bull": 181,
+        "bullWins": 87
+      },
+      "validation": {
+        "wins": 112,
+        "n": 195,
+        "bull": 133,
+        "bullWins": 77
+      },
+      "replay": {
+        "wins": 16,
+        "n": 49,
+        "bull": 38,
+        "bullWins": 14
+      },
+      "rank": 0.41529523822055053
     },
     {
       "rule": {
@@ -1615,6 +3225,76 @@
     {
       "rule": {
         "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 2,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "c07784d70a2f211ab1c8",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 2 and range% >= 6"
+      },
+      "category": "A",
+      "development": {
+        "wins": 136,
+        "n": 291,
+        "bull": 196,
+        "bullWins": 97
+      },
+      "validation": {
+        "wins": 128,
+        "n": 233,
+        "bull": 152,
+        "bullWins": 83
+      },
+      "replay": {
+        "wins": 20,
+        "n": 51,
+        "bull": 39,
+        "bullWins": 18
+      },
+      "rank": 0.41082637312983394
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "8c73816ce799839da705",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% same sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4024,
+        "n": 9386,
+        "bull": 4782,
+        "bullWins": 1874
+      },
+      "validation": {
+        "wins": 4890,
+        "n": 11656,
+        "bull": 5637,
+        "bullWins": 2435
+      },
+      "replay": {
+        "wins": 1282,
+        "n": 3066,
+        "bull": 1427,
+        "bullWins": 588
+      },
+      "rank": 0.4105955262991518
+    },
+    {
+      "rule": {
+        "a": 3,
         "min": 6,
         "b": 9,
         "confirm": 4,
@@ -1646,6 +3326,111 @@
         "bullWins": 49
       },
       "rank": 0.40699259653240694
+    },
+    {
+      "rule": {
+        "a": 2,
+        "min": 15,
+        "b": 6,
+        "confirm": 1,
+        "align": 1,
+        "g": 14,
+        "cut": 1,
+        "above": 1,
+        "side": 1,
+        "id": "f53eb993122e81222671",
+        "description": "follow return5% |x| >= 15 and body% same sign |x| >= 1 and rangeExpansion >= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2554,
+        "n": 6136,
+        "bull": 3252,
+        "bullWins": 1190
+      },
+      "validation": {
+        "wins": 2995,
+        "n": 7210,
+        "bull": 3792,
+        "bullWins": 1562
+      },
+      "replay": {
+        "wins": 854,
+        "n": 2084,
+        "bull": 1046,
+        "bullWins": 388
+      },
+      "rank": 0.4039543086301787
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "64c9930931094f8ceafa",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% same sign |x| >= 4 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3491,
+        "n": 8334,
+        "bull": 4908,
+        "bullWins": 1767
+      },
+      "validation": {
+        "wins": 4101,
+        "n": 9959,
+        "bull": 5522,
+        "bullWins": 2231
+      },
+      "replay": {
+        "wins": 1040,
+        "n": 2621,
+        "bull": 1395,
+        "bullWins": 522
+      },
+      "rank": 0.402158033006001
+    },
+    {
+      "rule": {
+        "a": 6,
+        "min": 5,
+        "b": 10,
+        "confirm": 0.1,
+        "align": 1,
+        "g": 15,
+        "cut": 1,
+        "above": -1,
+        "side": -1,
+        "id": "8b56f583bc9ab1a98450",
+        "description": "fade body% |x| >= 5 and volumeFlow5 same sign |x| >= 0.1 and relativeVolume5 <= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 1580,
+        "n": 3791,
+        "bull": 2024,
+        "bullWins": 899
+      },
+      "validation": {
+        "wins": 2168,
+        "n": 5078,
+        "bull": 2918,
+        "bullWins": 1273
+      },
+      "replay": {
+        "wins": 521,
+        "n": 1301,
+        "bull": 696,
+        "bullWins": 276
+      },
+      "rank": 0.4011740148789973
     },
     {
       "rule": {
@@ -1721,36 +3506,106 @@
       "rule": {
         "a": 3,
         "min": 15,
-        "b": 9,
-        "confirm": 2,
+        "b": 7,
+        "confirm": 0.85,
         "align": -1,
         "g": 12,
-        "cut": 4,
+        "cut": 6,
         "above": 1,
         "side": 1,
-        "id": "10412cb701aad84ca362",
-        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 2 and range% >= 4"
+        "id": "1e8f00e7c7673ec8098c",
+        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.85 and range% >= 6"
+      },
+      "category": "B",
+      "development": {
+        "wins": 520,
+        "n": 1129,
+        "bull": 541,
+        "bullWins": 254
+      },
+      "validation": {
+        "wins": 583,
+        "n": 1387,
+        "bull": 748,
+        "bullWins": 325
+      },
+      "replay": {
+        "wins": 110,
+        "n": 335,
+        "bull": 164,
+        "bullWins": 53
+      },
+      "rank": 0.3946087898765529
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 1,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "7254acf9863e749d4dcf",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 1 and rangeExpansion <= 1.5"
       },
       "category": "A",
       "development": {
-        "wins": 153,
-        "n": 345,
-        "bull": 235,
-        "bullWins": 106
+        "wins": 184,
+        "n": 417,
+        "bull": 296,
+        "bullWins": 131
       },
       "validation": {
-        "wins": 145,
-        "n": 291,
-        "bull": 194,
-        "bullWins": 97
+        "wins": 176,
+        "n": 361,
+        "bull": 243,
+        "bullWins": 120
       },
       "replay": {
         "wins": 23,
-        "n": 62,
-        "bull": 50,
-        "bullWins": 21
+        "n": 73,
+        "bull": 55,
+        "bullWins": 20
       },
-      "rank": 0.3919632131948534
+      "rank": 0.3943399760997221
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 7,
+        "confirm": 0.85,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "1e8f00e7c7673ec8098c",
+        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.85 and range% >= 6"
+      },
+      "category": "A",
+      "development": {
+        "wins": 557,
+        "n": 1233,
+        "bull": 587,
+        "bullWins": 259
+      },
+      "validation": {
+        "wins": 623,
+        "n": 1494,
+        "bull": 802,
+        "bullWins": 342
+      },
+      "replay": {
+        "wins": 118,
+        "n": 361,
+        "bull": 182,
+        "bullWins": 61
+      },
+      "rank": 0.3922428952119392
     },
     {
       "rule": {
@@ -1786,41 +3641,6 @@
         "bullWins": 7
       },
       "rank": 0.39007838752531737
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 20,
-        "b": 1,
-        "confirm": 3,
-        "align": -1,
-        "g": 12,
-        "cut": 3,
-        "above": 1,
-        "side": 1,
-        "id": "4fb0e76643e4a0a7b5f4",
-        "description": "follow return10% |x| >= 20 and return3% opposite sign |x| >= 3 and range% >= 3"
-      },
-      "category": "B",
-      "development": {
-        "wins": 608,
-        "n": 1416,
-        "bull": 848,
-        "bullWins": 406
-      },
-      "validation": {
-        "wins": 719,
-        "n": 1751,
-        "bull": 1069,
-        "bullWins": 491
-      },
-      "replay": {
-        "wins": 165,
-        "n": 445,
-        "bull": 225,
-        "bullWins": 80
-      },
-      "rank": 0.3877999833425138
     },
     {
       "rule": {
@@ -1930,37 +3750,37 @@
     {
       "rule": {
         "a": 3,
-        "min": 20,
-        "b": 1,
-        "confirm": 3,
+        "min": 15,
+        "b": 7,
+        "confirm": 0.2,
         "align": -1,
         "g": 12,
-        "cut": 3,
+        "cut": 4,
         "above": 1,
         "side": 1,
-        "id": "4fb0e76643e4a0a7b5f4",
-        "description": "follow return10% |x| >= 20 and return3% opposite sign |x| >= 3 and range% >= 3"
+        "id": "04a5b34a00365f9fc05c",
+        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.2 and range% >= 4"
       },
-      "category": "A",
+      "category": "C",
       "development": {
-        "wins": 672,
-        "n": 1621,
-        "bull": 991,
-        "bullWins": 454
+        "wins": 2644,
+        "n": 6487,
+        "bull": 3565,
+        "bullWins": 1350
       },
       "validation": {
-        "wins": 773,
-        "n": 1937,
-        "bull": 1182,
-        "bullWins": 523
+        "wins": 2986,
+        "n": 7586,
+        "bull": 4045,
+        "bullWins": 1609
       },
       "replay": {
-        "wins": 169,
-        "n": 497,
-        "bull": 267,
-        "bullWins": 88
+        "wins": 713,
+        "n": 1928,
+        "bull": 978,
+        "bullWins": 351
       },
-      "rank": 0.3774825757025923
+      "rank": 0.3826821971398938
     },
     {
       "rule": {
@@ -1996,6 +3816,76 @@
         "bullWins": 207
       },
       "rank": 0.37734062672853397
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 4,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "1e17d531f8fdd9d44bc8",
+        "description": "follow return10% |x| >= 4 and distanceSMA20% opposite sign |x| >= 4 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 648,
+        "n": 1550,
+        "bull": 920,
+        "bullWins": 394
+      },
+      "validation": {
+        "wins": 728,
+        "n": 1823,
+        "bull": 1123,
+        "bullWins": 417
+      },
+      "replay": {
+        "wins": 198,
+        "n": 495,
+        "bull": 327,
+        "bullWins": 130
+      },
+      "rank": 0.3770933508464913
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 6,
+        "b": 1,
+        "confirm": 12,
+        "align": 1,
+        "g": 15,
+        "cut": 1,
+        "above": -1,
+        "side": -1,
+        "id": "e23a2500e7d8bb774dd0",
+        "description": "fade return10% |x| >= 6 and return3% same sign |x| >= 12 and relativeVolume5 <= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 1645,
+        "n": 4203,
+        "bull": 1862,
+        "bullWins": 810
+      },
+      "validation": {
+        "wins": 1997,
+        "n": 5121,
+        "bull": 2445,
+        "bullWins": 964
+      },
+      "replay": {
+        "wins": 520,
+        "n": 1310,
+        "bull": 676,
+        "bullWins": 283
+      },
+      "rank": 0.3766913042899928
     },
     {
       "rule": {
@@ -2140,6 +4030,41 @@
     {
       "rule": {
         "a": 4,
+        "min": 6,
+        "b": 9,
+        "confirm": 6,
+        "align": -1,
+        "g": 13,
+        "cut": 1,
+        "above": 1,
+        "side": -1,
+        "id": "c84e317be7c79906a46d",
+        "description": "fade return20% |x| >= 6 and distanceSMA20% opposite sign |x| >= 6 and avgRange20% >= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 429,
+        "n": 1035,
+        "bull": 509,
+        "bullWins": 192
+      },
+      "validation": {
+        "wins": 584,
+        "n": 1482,
+        "bull": 700,
+        "bullWins": 267
+      },
+      "replay": {
+        "wins": 126,
+        "n": 332,
+        "bull": 144,
+        "bullWins": 62
+      },
+      "rank": 0.36948791182953733
+    },
+    {
+      "rule": {
+        "a": 4,
         "min": 30,
         "b": 0,
         "confirm": 5,
@@ -2241,6 +4166,41 @@
         "bullWins": 47
       },
       "rank": 0.3665005921770095
+    },
+    {
+      "rule": {
+        "a": 1,
+        "min": 1,
+        "b": 9,
+        "confirm": 10,
+        "align": 1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "0e80b2fb831f5ceccd4c",
+        "description": "fade return3% |x| >= 1 and distanceSMA20% same sign |x| >= 10 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4417,
+        "n": 11778,
+        "bull": 6222,
+        "bullWins": 2468
+      },
+      "validation": {
+        "wins": 5373,
+        "n": 13957,
+        "bull": 7739,
+        "bullWins": 2886
+      },
+      "replay": {
+        "wins": 1362,
+        "n": 3883,
+        "bull": 2279,
+        "bullWins": 793
+      },
+      "rank": 0.3663198970897543
     },
     {
       "rule": {
@@ -2346,6 +4306,41 @@
         "bullWins": 2
       },
       "rank": 0.36298967596179843
+    },
+    {
+      "rule": {
+        "a": 10,
+        "min": 0.5,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "b3d8eaf0efee7bb7e91a",
+        "description": "follow volumeFlow5 |x| >= 0.5 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 415,
+        "n": 1060,
+        "bull": 546,
+        "bullWins": 223
+      },
+      "validation": {
+        "wins": 541,
+        "n": 1163,
+        "bull": 635,
+        "bullWins": 283
+      },
+      "replay": {
+        "wins": 137,
+        "n": 305,
+        "bull": 167,
+        "bullWins": 75
+      },
+      "rank": 0.36256834329667037
     },
     {
       "rule": {
@@ -2594,38 +4589,73 @@
     },
     {
       "rule": {
-        "a": 3,
-        "min": 15,
-        "b": 7,
-        "confirm": 0.85,
+        "a": 4,
+        "min": 6,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": -1,
+        "id": "13ae43a9a2c9773257c6",
+        "description": "fade return20% |x| >= 6 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 604,
+        "n": 1599,
+        "bull": 748,
+        "bullWins": 273
+      },
+      "validation": {
+        "wins": 825,
+        "n": 2197,
+        "bull": 1048,
+        "bullWins": 388
+      },
+      "replay": {
+        "wins": 216,
+        "n": 550,
+        "bull": 244,
+        "bullWins": 102
+      },
+      "rank": 0.3542921431951131
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 6,
+        "b": 9,
+        "confirm": 4,
         "align": -1,
         "g": 12,
         "cut": 4,
         "above": 1,
         "side": 1,
-        "id": "d1e5898236a02609ca38",
-        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.85 and range% >= 4"
+        "id": "4abe63fc86010c8f86de",
+        "description": "follow return20% |x| >= 6 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
       },
-      "category": "B",
+      "category": "C",
       "development": {
-        "wins": 620,
-        "n": 1553,
-        "bull": 786,
-        "bullWins": 310
+        "wins": 604,
+        "n": 1599,
+        "bull": 851,
+        "bullWins": 331
       },
       "validation": {
-        "wins": 703,
-        "n": 1879,
-        "bull": 1016,
-        "bullWins": 400
+        "wins": 825,
+        "n": 2197,
+        "bull": 1149,
+        "bullWins": 437
       },
       "replay": {
-        "wins": 152,
-        "n": 479,
-        "bull": 234,
-        "bullWins": 71
+        "wins": 216,
+        "n": 550,
+        "bull": 306,
+        "bullWins": 114
       },
-      "rank": 0.35253281148760823
+      "rank": 0.3542921431951131
     },
     {
       "rule": {
@@ -2665,107 +4695,37 @@
     {
       "rule": {
         "a": 3,
-        "min": 20,
-        "b": 7,
-        "confirm": 0.2,
+        "min": 15,
+        "b": 1,
+        "confirm": 3,
         "align": -1,
         "g": 12,
-        "cut": 4,
+        "cut": 3,
         "above": 1,
         "side": 1,
-        "id": "0c680047f39c04a52351",
-        "description": "follow return10% |x| >= 20 and closeLocation opposite sign |x| >= 0.2 and range% >= 4"
+        "id": "6a96c7845d50347ab506",
+        "description": "follow return10% |x| >= 15 and return3% opposite sign |x| >= 3 and range% >= 3"
       },
       "category": "B",
       "development": {
-        "wins": 1296,
-        "n": 3065,
-        "bull": 1761,
-        "bullWins": 768
+        "wins": 902,
+        "n": 2417,
+        "bull": 1358,
+        "bullWins": 571
       },
       "validation": {
-        "wins": 1336,
-        "n": 3643,
-        "bull": 2085,
-        "bullWins": 826
+        "wins": 1082,
+        "n": 2948,
+        "bull": 1616,
+        "bullWins": 674
       },
       "replay": {
-        "wins": 334,
-        "n": 896,
-        "bull": 488,
-        "bullWins": 169
+        "wins": 279,
+        "n": 791,
+        "bull": 366,
+        "bullWins": 122
       },
-      "rank": 0.35122943833519377
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 15,
-        "b": 7,
-        "confirm": 0.85,
-        "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "d1e5898236a02609ca38",
-        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.85 and range% >= 4"
-      },
-      "category": "A",
-      "development": {
-        "wins": 676,
-        "n": 1714,
-        "bull": 858,
-        "bullWins": 327
-      },
-      "validation": {
-        "wins": 752,
-        "n": 2032,
-        "bull": 1096,
-        "bullWins": 411
-      },
-      "replay": {
-        "wins": 147,
-        "n": 519,
-        "bull": 260,
-        "bullWins": 74
-      },
-      "rank": 0.349348803926302
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 20,
-        "b": 7,
-        "confirm": 0.2,
-        "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "0c680047f39c04a52351",
-        "description": "follow return10% |x| >= 20 and closeLocation opposite sign |x| >= 0.2 and range% >= 4"
-      },
-      "category": "A",
-      "development": {
-        "wins": 1577,
-        "n": 3965,
-        "bull": 2318,
-        "bullWins": 897
-      },
-      "validation": {
-        "wins": 1673,
-        "n": 4619,
-        "bull": 2695,
-        "bullWins": 1053
-      },
-      "replay": {
-        "wins": 405,
-        "n": 1136,
-        "bull": 626,
-        "bullWins": 221
-      },
-      "rank": 0.3484582856277106
+      "rank": 0.3498126096753109
     },
     {
       "rule": {
@@ -2805,6 +4765,41 @@
     {
       "rule": {
         "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "da08d4d4ac14c1389edc",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% same sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4462,
+        "n": 12537,
+        "bull": 6735,
+        "bullWins": 2107
+      },
+      "validation": {
+        "wins": 5449,
+        "n": 15026,
+        "bull": 7528,
+        "bullWins": 2736
+      },
+      "replay": {
+        "wins": 1449,
+        "n": 4064,
+        "bull": 1977,
+        "bullWins": 673
+      },
+      "rank": 0.347570711275136
+    },
+    {
+      "rule": {
+        "a": 3,
         "min": 20,
         "b": 9,
         "confirm": 4,
@@ -2836,6 +4831,76 @@
         "bullWins": 3
       },
       "rank": 0.34671865400968327
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 1,
+        "confirm": 3,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "6a96c7845d50347ab506",
+        "description": "follow return10% |x| >= 15 and return3% opposite sign |x| >= 3 and range% >= 3"
+      },
+      "category": "A",
+      "development": {
+        "wins": 1030,
+        "n": 2783,
+        "bull": 1595,
+        "bullWins": 653
+      },
+      "validation": {
+        "wins": 1205,
+        "n": 3327,
+        "bull": 1818,
+        "bullWins": 726
+      },
+      "replay": {
+        "wins": 275,
+        "n": 906,
+        "bull": 444,
+        "bullWins": 133
+      },
+      "rank": 0.34602360925050396
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "c9a571c7c0a9b1f6778e",
+        "description": "fade return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "B",
+      "development": {
+        "wins": 104,
+        "n": 211,
+        "bull": 70,
+        "bullWins": 46
+      },
+      "validation": {
+        "wins": 63,
+        "n": 150,
+        "bull": 53,
+        "bullWins": 26
+      },
+      "replay": {
+        "wins": 15,
+        "n": 33,
+        "bull": 10,
+        "bullWins": 5
+      },
+      "rank": 0.34397871737684205
     },
     {
       "rule": {
@@ -2906,6 +4971,41 @@
         "bullWins": 3
       },
       "rank": 0.3357640526326509
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "8c73816ce799839da705",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% same sign |x| >= 4 and range% >= 6"
+      },
+      "category": "A",
+      "development": {
+        "wins": 3364,
+        "n": 9386,
+        "bull": 4782,
+        "bullWins": 1663
+      },
+      "validation": {
+        "wins": 3986,
+        "n": 11656,
+        "bull": 5637,
+        "bullWins": 2068
+      },
+      "replay": {
+        "wins": 999,
+        "n": 3066,
+        "bull": 1427,
+        "bullWins": 469
+      },
+      "rank": 0.33341124655781
     },
     {
       "rule": {
@@ -3049,6 +5149,41 @@
     },
     {
       "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": 1,
+        "id": "8c73816ce799839da705",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% same sign |x| >= 4 and range% >= 6"
+      },
+      "category": "B",
+      "development": {
+        "wins": 2281,
+        "n": 6483,
+        "bull": 3314,
+        "bullWins": 1193
+      },
+      "validation": {
+        "wins": 2647,
+        "n": 7920,
+        "bull": 3814,
+        "bullWins": 1389
+      },
+      "replay": {
+        "wins": 674,
+        "n": 2102,
+        "bull": 978,
+        "bullWins": 326
+      },
+      "rank": 0.3239107436971863
+    },
+    {
+      "rule": {
         "a": 6,
         "min": 5,
         "b": 10,
@@ -3189,6 +5324,41 @@
     },
     {
       "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "1e7d3ea57d5adf80d8ff",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% same sign |x| >= 4 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4600,
+        "n": 14057,
+        "bull": 7826,
+        "bullWins": 2203
+      },
+      "validation": {
+        "wins": 5556,
+        "n": 16522,
+        "bull": 8475,
+        "bullWins": 2803
+      },
+      "replay": {
+        "wins": 1463,
+        "n": 4457,
+        "bull": 2228,
+        "bullWins": 683
+      },
+      "rank": 0.3195305909209538
+    },
+    {
+      "rule": {
         "a": 4,
         "min": 6,
         "b": 9,
@@ -3260,6 +5430,111 @@
     {
       "rule": {
         "a": 3,
+        "min": 15,
+        "b": 7,
+        "confirm": 0.2,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "04a5b34a00365f9fc05c",
+        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.2 and range% >= 4"
+      },
+      "category": "B",
+      "development": {
+        "wins": 1809,
+        "n": 4904,
+        "bull": 2675,
+        "bullWins": 1008
+      },
+      "validation": {
+        "wins": 1923,
+        "n": 5822,
+        "bull": 3054,
+        "bullWins": 1079
+      },
+      "replay": {
+        "wins": 491,
+        "n": 1493,
+        "bull": 747,
+        "bullWins": 238
+      },
+      "rank": 0.31833292393495805
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": 1,
+        "side": -1,
+        "id": "c9a571c7c0a9b1f6778e",
+        "description": "fade return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% >= 6"
+      },
+      "category": "A",
+      "development": {
+        "wins": 114,
+        "n": 222,
+        "bull": 73,
+        "bullWins": 45
+      },
+      "validation": {
+        "wins": 61,
+        "n": 156,
+        "bull": 55,
+        "bullWins": 26
+      },
+      "replay": {
+        "wins": 22,
+        "n": 43,
+        "bull": 10,
+        "bullWins": 6
+      },
+      "rank": 0.31794862709470695
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 7,
+        "confirm": 0.2,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "04a5b34a00365f9fc05c",
+        "description": "follow return10% |x| >= 15 and closeLocation opposite sign |x| >= 0.2 and range% >= 4"
+      },
+      "category": "A",
+      "development": {
+        "wins": 2268,
+        "n": 6487,
+        "bull": 3565,
+        "bullWins": 1231
+      },
+      "validation": {
+        "wins": 2490,
+        "n": 7586,
+        "bull": 4045,
+        "bullWins": 1402
+      },
+      "replay": {
+        "wins": 600,
+        "n": 1928,
+        "bull": 978,
+        "bullWins": 311
+      },
+      "rank": 0.31775849217585755
+    },
+    {
+      "rule": {
+        "a": 3,
         "min": 20,
         "b": 9,
         "confirm": 4,
@@ -3326,6 +5601,41 @@
         "bullWins": 223
       },
       "rank": 0.31733833362384817
+    },
+    {
+      "rule": {
+        "a": 6,
+        "min": 0.5,
+        "b": 1,
+        "confirm": 5,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": -1,
+        "id": "febba29282a1fe76c729",
+        "description": "fade body% |x| >= 0.5 and return3% opposite sign |x| >= 5 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3336,
+        "n": 10243,
+        "bull": 5347,
+        "bullWins": 1715
+      },
+      "validation": {
+        "wins": 4043,
+        "n": 11613,
+        "bull": 5867,
+        "bullWins": 2151
+      },
+      "replay": {
+        "wins": 983,
+        "n": 3106,
+        "bull": 1518,
+        "bullWins": 512
+      },
+      "rank": 0.3166770994332885
     },
     {
       "rule": {
@@ -3574,6 +5884,41 @@
     },
     {
       "rule": {
+        "a": 6,
+        "min": 3,
+        "b": 9,
+        "confirm": 1,
+        "align": 1,
+        "g": 14,
+        "cut": 1,
+        "above": -1,
+        "side": -1,
+        "id": "1b2828e7919dd6674041",
+        "description": "fade body% |x| >= 3 and distanceSMA20% same sign |x| >= 1 and rangeExpansion <= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2294,
+        "n": 7259,
+        "bull": 3397,
+        "bullWins": 1201
+      },
+      "validation": {
+        "wins": 3247,
+        "n": 9079,
+        "bull": 4734,
+        "bullWins": 1759
+      },
+      "replay": {
+        "wins": 806,
+        "n": 2296,
+        "bull": 1263,
+        "bullWins": 442
+      },
+      "rank": 0.3054257857387339
+    },
+    {
+      "rule": {
         "a": 3,
         "min": 15,
         "b": 0,
@@ -3606,6 +5951,41 @@
         "bullWins": 27
       },
       "rank": 0.3040243987511167
+    },
+    {
+      "rule": {
+        "a": 10,
+        "min": 0.1,
+        "b": 4,
+        "confirm": 20,
+        "align": 1,
+        "g": 14,
+        "cut": 0.7,
+        "above": 1,
+        "side": -1,
+        "id": "1291522add9a056cef1d",
+        "description": "fade volumeFlow5 |x| >= 0.1 and return20% same sign |x| >= 20 and rangeExpansion >= 0.7"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3605,
+        "n": 11563,
+        "bull": 4567,
+        "bullWins": 1884
+      },
+      "validation": {
+        "wins": 4191,
+        "n": 12839,
+        "bull": 5770,
+        "bullWins": 2005
+      },
+      "replay": {
+        "wins": 1187,
+        "n": 3786,
+        "bull": 1899,
+        "bullWins": 662
+      },
+      "rank": 0.30339083034259245
     },
     {
       "rule": {
@@ -3676,6 +6056,41 @@
         "bullWins": 88
       },
       "rank": 0.2972464028463618
+    },
+    {
+      "rule": {
+        "a": 7,
+        "min": 0.6,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 1.5,
+        "above": -1,
+        "side": 1,
+        "id": "09acd383e548ac91487f",
+        "description": "follow closeLocation |x| >= 0.6 and return1% same sign |x| >= 5 and rangeExpansion <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3018,
+        "n": 9857,
+        "bull": 5818,
+        "bullWins": 1605
+      },
+      "validation": {
+        "wins": 4280,
+        "n": 12631,
+        "bull": 6805,
+        "bullWins": 2147
+      },
+      "replay": {
+        "wins": 1128,
+        "n": 3516,
+        "bull": 1896,
+        "bullWins": 600
+      },
+      "rank": 0.2971562939674326
     },
     {
       "rule": {
@@ -4064,6 +6479,41 @@
     },
     {
       "rule": {
+        "a": 3,
+        "min": 6,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "bdf46a1b045d82c96ee1",
+        "description": "follow return10% |x| >= 6 and return1% same sign |x| >= 5 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4532,
+        "n": 15411,
+        "bull": 7972,
+        "bullWins": 2168
+      },
+      "validation": {
+        "wins": 5412,
+        "n": 17400,
+        "bull": 8430,
+        "bullWins": 2635
+      },
+      "replay": {
+        "wins": 1492,
+        "n": 4904,
+        "bull": 2350,
+        "bullWins": 690
+      },
+      "rank": 0.28693404330747324
+    },
+    {
+      "rule": {
         "a": 4,
         "min": 6,
         "b": 9,
@@ -4414,6 +6864,41 @@
     },
     {
       "rule": {
+        "a": 9,
+        "min": 15,
+        "b": 5,
+        "confirm": 3,
+        "align": -1,
+        "g": 13,
+        "cut": 6,
+        "above": -1,
+        "side": -1,
+        "id": "0a82f5e5a8627bd0adb1",
+        "description": "fade distanceSMA20% |x| >= 15 and gap% opposite sign |x| >= 3 and avgRange20% <= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 280,
+        "n": 525,
+        "bull": 355,
+        "bullWins": 236
+      },
+      "validation": {
+        "wins": 139,
+        "n": 460,
+        "bull": 274,
+        "bullWins": 96
+      },
+      "replay": {
+        "wins": 44,
+        "n": 142,
+        "bull": 81,
+        "bullWins": 23
+      },
+      "rank": 0.2619901401069585
+    },
+    {
+      "rule": {
         "a": 6,
         "min": 3,
         "b": 9,
@@ -4485,6 +6970,41 @@
     {
       "rule": {
         "a": 7,
+        "min": 0.75,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "1669625095b0b5d617b4",
+        "description": "follow closeLocation |x| >= 0.75 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2089,
+        "n": 7867,
+        "bull": 4359,
+        "bullWins": 1200
+      },
+      "validation": {
+        "wins": 2529,
+        "n": 8527,
+        "bull": 4659,
+        "bullWins": 1345
+      },
+      "replay": {
+        "wins": 669,
+        "n": 2391,
+        "bull": 1340,
+        "bullWins": 390
+      },
+      "rank": 0.25589685393645517
+    },
+    {
+      "rule": {
+        "a": 7,
         "min": 0.6,
         "b": 0,
         "confirm": 5,
@@ -4516,6 +7036,41 @@
         "bullWins": 412
       },
       "rank": 0.2537016931392446
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 3,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": -1,
+        "id": "732de2f5c40cc8284ea4",
+        "description": "fade return20% |x| >= 3 and return1% same sign |x| >= 5 and rangeExpansion >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 615,
+        "n": 2265,
+        "bull": 1364,
+        "bullWins": 381
+      },
+      "validation": {
+        "wins": 471,
+        "n": 1601,
+        "bull": 963,
+        "bullWins": 232
+      },
+      "replay": {
+        "wins": 114,
+        "n": 380,
+        "bull": 246,
+        "bullWins": 71
+      },
+      "rank": 0.25360534799498574
     },
     {
       "rule": {
@@ -4586,6 +7141,146 @@
         "bullWins": 365
       },
       "rank": 0.24863243889835931
+    },
+    {
+      "rule": {
+        "a": 2,
+        "min": 4,
+        "b": 9,
+        "confirm": 10,
+        "align": 1,
+        "g": 15,
+        "cut": 1.5,
+        "above": -1,
+        "side": -1,
+        "id": "4978c3a139fa20f14a0a",
+        "description": "fade return5% |x| >= 4 and distanceSMA20% same sign |x| >= 10 and relativeVolume5 <= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4434,
+        "n": 17443,
+        "bull": 8255,
+        "bullWins": 2529
+      },
+      "validation": {
+        "wins": 5277,
+        "n": 19201,
+        "bull": 9968,
+        "bullWins": 2891
+      },
+      "replay": {
+        "wins": 1418,
+        "n": 5504,
+        "bull": 2960,
+        "bullWins": 819
+      },
+      "rank": 0.24779233962372288
+    },
+    {
+      "rule": {
+        "a": 6,
+        "min": 3,
+        "b": 4,
+        "confirm": 3,
+        "align": -1,
+        "g": 11,
+        "cut": 1,
+        "above": -1,
+        "side": -1,
+        "id": "91129a2d9cf521859924",
+        "description": "fade body% |x| >= 3 and return20% opposite sign |x| >= 3 and relativeVolume20 <= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2288,
+        "n": 8915,
+        "bull": 4448,
+        "bullWins": 1205
+      },
+      "validation": {
+        "wins": 3119,
+        "n": 10269,
+        "bull": 4823,
+        "bullWins": 1561
+      },
+      "replay": {
+        "wins": 764,
+        "n": 2874,
+        "bull": 1308,
+        "bullWins": 328
+      },
+      "rank": 0.24768533255913716
+    },
+    {
+      "rule": {
+        "a": 5,
+        "min": 5,
+        "b": 9,
+        "confirm": 10,
+        "align": -1,
+        "g": 13,
+        "cut": 6,
+        "above": -1,
+        "side": -1,
+        "id": "299943c00b6d874d1f8b",
+        "description": "fade gap% |x| >= 5 and distanceSMA20% opposite sign |x| >= 10 and avgRange20% <= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 246,
+        "n": 428,
+        "bull": 73,
+        "bullWins": 21
+      },
+      "validation": {
+        "wins": 73,
+        "n": 242,
+        "bull": 89,
+        "bullWins": 19
+      },
+      "replay": {
+        "wins": 35,
+        "n": 121,
+        "bull": 29,
+        "bullWins": 9
+      },
+      "rank": 0.24729431861307496
+    },
+    {
+      "rule": {
+        "a": 6,
+        "min": 0.5,
+        "b": 0,
+        "confirm": 5,
+        "align": 1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": -1,
+        "id": "9aa3c5db7b8a74992e7f",
+        "description": "fade body% |x| >= 0.5 and return1% same sign |x| >= 5 and rangeExpansion >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 665,
+        "n": 2573,
+        "bull": 1574,
+        "bullWins": 397
+      },
+      "validation": {
+        "wins": 551,
+        "n": 2043,
+        "bull": 1173,
+        "bullWins": 281
+      },
+      "replay": {
+        "wins": 118,
+        "n": 439,
+        "bull": 284,
+        "bullWins": 74
+      },
+      "rank": 0.2419060981202394
     },
     {
       "rule": {
@@ -4726,6 +7421,41 @@
         "bullWins": 439
       },
       "rank": 0.2243778039290983
+    },
+    {
+      "rule": {
+        "a": 0,
+        "min": 1,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "23e47c2ab91e746fdc7d",
+        "description": "follow return1% |x| >= 1 and distanceSMA20% opposite sign |x| >= 4 and range% >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4727,
+        "n": 20866,
+        "bull": 10649,
+        "bullWins": 2582
+      },
+      "validation": {
+        "wins": 5688,
+        "n": 21662,
+        "bull": 11905,
+        "bullWins": 3071
+      },
+      "replay": {
+        "wins": 1526,
+        "n": 6253,
+        "bull": 3498,
+        "bullWins": 895
+      },
+      "rank": 0.22091168154919652
     },
     {
       "rule": {
@@ -5149,6 +7879,76 @@
     },
     {
       "rule": {
+        "a": 4,
+        "min": 10,
+        "b": 7,
+        "confirm": 0.4,
+        "align": -1,
+        "g": 13,
+        "cut": 2,
+        "above": 1,
+        "side": -1,
+        "id": "92f25097537f32864f60",
+        "description": "fade return20% |x| >= 10 and closeLocation opposite sign |x| >= 0.4 and avgRange20% >= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4040,
+        "n": 22445,
+        "bull": 9758,
+        "bullWins": 2099
+      },
+      "validation": {
+        "wins": 4896,
+        "n": 23035,
+        "bull": 11352,
+        "bullWins": 2468
+      },
+      "replay": {
+        "wins": 1270,
+        "n": 6205,
+        "bull": 3160,
+        "bullWins": 696
+      },
+      "rank": 0.1750242900214508
+    },
+    {
+      "rule": {
+        "a": 2,
+        "min": 6,
+        "b": 0,
+        "confirm": 0.5,
+        "align": 1,
+        "g": 14,
+        "cut": 1.25,
+        "above": 1,
+        "side": 1,
+        "id": "d8936a8f4d23824f369e",
+        "description": "follow return5% |x| >= 6 and return1% same sign |x| >= 0.5 and rangeExpansion >= 1.25"
+      },
+      "category": "C",
+      "development": {
+        "wins": 3967,
+        "n": 22171,
+        "bull": 9885,
+        "bullWins": 1742
+      },
+      "validation": {
+        "wins": 4502,
+        "n": 20485,
+        "bull": 9406,
+        "bullWins": 2109
+      },
+      "replay": {
+        "wins": 1236,
+        "n": 5792,
+        "bull": 2675,
+        "bullWins": 547
+      },
+      "rank": 0.1739378153627643
+    },
+    {
+      "rule": {
         "a": 0,
         "min": 1,
         "b": 9,
@@ -5324,6 +8124,41 @@
     },
     {
       "rule": {
+        "a": 7,
+        "min": 0.95,
+        "b": 4,
+        "confirm": 10,
+        "align": 1,
+        "g": 14,
+        "cut": 2,
+        "above": -1,
+        "side": 1,
+        "id": "88095b4d987530fede45",
+        "description": "follow closeLocation |x| >= 0.95 and return20% same sign |x| >= 10 and rangeExpansion <= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 968,
+        "n": 6295,
+        "bull": 3702,
+        "bullWins": 461
+      },
+      "validation": {
+        "wins": 1300,
+        "n": 6241,
+        "bull": 3144,
+        "bullWins": 573
+      },
+      "replay": {
+        "wins": 338,
+        "n": 1604,
+        "bull": 785,
+        "bullWins": 152
+      },
+      "rank": 0.14507290282709753
+    },
+    {
+      "rule": {
         "a": 5,
         "min": 5,
         "b": 9,
@@ -5426,6 +8261,76 @@
         "bullWins": 131
       },
       "rank": 0.13598404652972865
+    },
+    {
+      "rule": {
+        "a": 5,
+        "min": 1,
+        "b": 9,
+        "confirm": 2,
+        "align": 1,
+        "g": 11,
+        "cut": 1,
+        "above": 1,
+        "side": -1,
+        "id": "1a0ef53596fb1a2bb0db",
+        "description": "fade gap% |x| >= 1 and distanceSMA20% same sign |x| >= 2 and relativeVolume20 >= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4334,
+        "n": 31453,
+        "bull": 15461,
+        "bullWins": 2204
+      },
+      "validation": {
+        "wins": 4966,
+        "n": 27970,
+        "bull": 14010,
+        "bullWins": 2344
+      },
+      "replay": {
+        "wins": 1406,
+        "n": 7759,
+        "bull": 3931,
+        "bullWins": 770
+      },
+      "rank": 0.13402781503645989
+    },
+    {
+      "rule": {
+        "a": 6,
+        "min": 1,
+        "b": 9,
+        "confirm": 4,
+        "align": 1,
+        "g": 14,
+        "cut": 1.25,
+        "above": 1,
+        "side": 1,
+        "id": "9ff676d75923e02d602c",
+        "description": "follow body% |x| >= 1 and distanceSMA20% same sign |x| >= 4 and rangeExpansion >= 1.25"
+      },
+      "category": "C",
+      "development": {
+        "wins": 4183,
+        "n": 31055,
+        "bull": 14114,
+        "bullWins": 1729
+      },
+      "validation": {
+        "wins": 4823,
+        "n": 27519,
+        "bull": 12242,
+        "bullWins": 2127
+      },
+      "replay": {
+        "wins": 1345,
+        "n": 7492,
+        "bull": 3441,
+        "bullWins": 568
+      },
+      "rank": 0.13094454997971217
     },
     {
       "rule": {
@@ -5581,6 +8486,41 @@
         "id": "93a82783ba13935872b4",
         "description": "fade return10% |x| >= 20 and closeLocation opposite sign |x| >= 0.4 and avgRange20% <= 6"
       },
+      "category": "C",
+      "development": {
+        "wins": 360,
+        "n": 1526,
+        "bull": 589,
+        "bullWins": 224
+      },
+      "validation": {
+        "wins": 177,
+        "n": 1282,
+        "bull": 463,
+        "bullWins": 66
+      },
+      "replay": {
+        "wins": 50,
+        "n": 373,
+        "bull": 135,
+        "bullWins": 18
+      },
+      "rank": 0.12026018872747521
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 7,
+        "confirm": 0.4,
+        "align": -1,
+        "g": 13,
+        "cut": 6,
+        "above": -1,
+        "side": -1,
+        "id": "93a82783ba13935872b4",
+        "description": "fade return10% |x| >= 20 and closeLocation opposite sign |x| >= 0.4 and avgRange20% <= 6"
+      },
       "category": "A",
       "development": {
         "wins": 251,
@@ -5636,6 +8576,41 @@
         "bullWins": 758
       },
       "rank": 0.11054594353505233
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 6,
+        "b": 6,
+        "confirm": 0.5,
+        "align": 1,
+        "g": 14,
+        "cut": 1.25,
+        "above": -1,
+        "side": 1,
+        "id": "2f33a86a61189e50c9bc",
+        "description": "follow return20% |x| >= 6 and body% same sign |x| >= 0.5 and rangeExpansion <= 1.25"
+      },
+      "category": "C",
+      "development": {
+        "wins": 5359,
+        "n": 49062,
+        "bull": 28733,
+        "bullWins": 2598
+      },
+      "validation": {
+        "wins": 6857,
+        "n": 44278,
+        "bull": 23030,
+        "bullWins": 3149
+      },
+      "replay": {
+        "wins": 1914,
+        "n": 11594,
+        "bull": 5607,
+        "bullWins": 854
+      },
+      "rank": 0.1064995032678014
     },
     {
       "rule": {
@@ -5791,6 +8766,41 @@
         "id": "3f4125d9a8387017f4fc",
         "description": "fade return1% |x| >= 2 and volumeFlow5 same sign |x| >= 0.1 and avgRange20% <= 6"
       },
+      "category": "C",
+      "development": {
+        "wins": 3412,
+        "n": 51327,
+        "bull": 25102,
+        "bullWins": 1947
+      },
+      "validation": {
+        "wins": 3073,
+        "n": 40666,
+        "bull": 20366,
+        "bullWins": 1675
+      },
+      "replay": {
+        "wins": 984,
+        "n": 11153,
+        "bull": 5686,
+        "bullWins": 523
+      },
+      "rank": 0.0643528653798136
+    },
+    {
+      "rule": {
+        "a": 0,
+        "min": 2,
+        "b": 10,
+        "confirm": 0.1,
+        "align": 1,
+        "g": 13,
+        "cut": 6,
+        "above": -1,
+        "side": -1,
+        "id": "3f4125d9a8387017f4fc",
+        "description": "fade return1% |x| >= 2 and volumeFlow5 same sign |x| >= 0.1 and avgRange20% <= 6"
+      },
       "category": "A",
       "development": {
         "wins": 3407,
@@ -5846,6 +8856,41 @@
         "bullWins": 324
       },
       "rank": 0.05288674534581695
+    },
+    {
+      "rule": {
+        "a": 0,
+        "min": 2,
+        "b": 3,
+        "confirm": 2,
+        "align": 1,
+        "g": 13,
+        "cut": 5,
+        "above": -1,
+        "side": -1,
+        "id": "849fa8e3f8df87ec33dc",
+        "description": "fade return1% |x| >= 2 and return10% same sign |x| >= 2 and avgRange20% <= 5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 2381,
+        "n": 44457,
+        "bull": 22061,
+        "bullWins": 1418
+      },
+      "validation": {
+        "wins": 1941,
+        "n": 34398,
+        "bull": 17015,
+        "bullWins": 1061
+      },
+      "replay": {
+        "wins": 585,
+        "n": 9273,
+        "bull": 4631,
+        "bullWins": 323
+      },
+      "rank": 0.05150280700980872
     },
     {
       "rule": {
@@ -5951,6 +8996,41 @@
         "bullWins": 5
       },
       "rank": 0.0452462839775477
+    },
+    {
+      "rule": {
+        "a": 10,
+        "min": 0.3,
+        "b": 4,
+        "confirm": 20,
+        "align": -1,
+        "g": 12,
+        "cut": 3,
+        "above": -1,
+        "side": 1,
+        "id": "cf9735a215e543a8086a",
+        "description": "follow volumeFlow5 |x| >= 0.3 and return20% opposite sign |x| >= 20 and range% <= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 41,
+        "n": 618,
+        "bull": 154,
+        "bullWins": 9
+      },
+      "validation": {
+        "wins": 32,
+        "n": 596,
+        "bull": 195,
+        "bullWins": 9
+      },
+      "replay": {
+        "wins": 11,
+        "n": 119,
+        "bull": 45,
+        "bullWins": 4
+      },
+      "rank": 0.03828580830459568
     },
     {
       "rule": {
@@ -6094,6 +9174,111 @@
     },
     {
       "rule": {
+        "a": 8,
+        "min": 1.2,
+        "b": 10,
+        "confirm": 0.2,
+        "align": -1,
+        "g": 15,
+        "cut": 2,
+        "above": -1,
+        "side": 1,
+        "id": "a26c512449a5b45f2078",
+        "description": "follow channel20 |x| >= 1.2 and volumeFlow5 opposite sign |x| >= 0.2 and relativeVolume5 <= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 9,
+        "n": 197,
+        "bull": 118,
+        "bullWins": 3
+      },
+      "validation": {
+        "wins": 15,
+        "n": 156,
+        "bull": 95,
+        "bullWins": 8
+      },
+      "replay": {
+        "wins": 3,
+        "n": 34,
+        "bull": 20,
+        "bullWins": 2
+      },
+      "rank": 0.02421829362003215
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 10,
+        "b": 1,
+        "confirm": 5,
+        "align": 1,
+        "g": 13,
+        "cut": 3,
+        "above": -1,
+        "side": 1,
+        "id": "352fc36761e23f564563",
+        "description": "follow return10% |x| >= 10 and return3% same sign |x| >= 5 and avgRange20% <= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 231,
+        "n": 4497,
+        "bull": 2169,
+        "bullWins": 61
+      },
+      "validation": {
+        "wins": 88,
+        "n": 3251,
+        "bull": 1732,
+        "bullWins": 40
+      },
+      "replay": {
+        "wins": 21,
+        "n": 760,
+        "bull": 447,
+        "bullWins": 11
+      },
+      "rank": 0.022023649609570872
+    },
+    {
+      "rule": {
+        "a": 0,
+        "min": 0.5,
+        "b": 2,
+        "confirm": 10,
+        "align": 1,
+        "g": 13,
+        "cut": 2,
+        "above": -1,
+        "side": -1,
+        "id": "91bc51ce16ebf69b3d22",
+        "description": "fade return1% |x| >= 0.5 and return5% same sign |x| >= 10 and avgRange20% <= 2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 28,
+        "n": 816,
+        "bull": 491,
+        "bullWins": 20
+      },
+      "validation": {
+        "wins": 13,
+        "n": 408,
+        "bull": 195,
+        "bullWins": 7
+      },
+      "replay": {
+        "wins": 2,
+        "n": 45,
+        "bull": 15,
+        "bullWins": 0
+      },
+      "rank": 0.018713486668649935
+    },
+    {
+      "rule": {
         "a": 0,
         "min": 0.5,
         "b": 2,
@@ -6234,6 +9419,41 @@
     },
     {
       "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": -1,
+        "side": 1,
+        "id": "091f6c6995de0b22bc48",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% <= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 17,
+        "n": 27,
+        "bull": 20,
+        "bullWins": 11
+      },
+      "validation": {
+        "wins": 5,
+        "n": 20,
+        "bull": 16,
+        "bullWins": 5
+      },
+      "replay": {
+        "wins": 1,
+        "n": 3,
+        "bull": 3,
+        "bullWins": 1
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
         "a": 4,
         "min": 30,
         "b": 9,
@@ -6299,6 +9519,41 @@
         "n": 6,
         "bull": 3,
         "bullWins": 1
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 4,
+        "min": 30,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 11,
+        "cut": 1.2,
+        "above": 1,
+        "side": -1,
+        "id": "1a3900b33f089e0f5a71",
+        "description": "fade return20% |x| >= 30 and distanceSMA20% opposite sign |x| >= 4 and relativeVolume20 >= 1.2"
+      },
+      "category": "C",
+      "development": {
+        "wins": 22,
+        "n": 27,
+        "bull": 12,
+        "bullWins": 10
+      },
+      "validation": {
+        "wins": 20,
+        "n": 23,
+        "bull": 4,
+        "bullWins": 3
+      },
+      "replay": {
+        "wins": 5,
+        "n": 6,
+        "bull": 3,
+        "bullWins": 3
       },
       "rank": 0
     },
@@ -6380,6 +9635,41 @@
         "confirm": 4,
         "align": -1,
         "g": 14,
+        "cut": 0.7,
+        "above": -1,
+        "side": 1,
+        "id": "27c0bab79ebff6fcfb5e",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion <= 0.7"
+      },
+      "category": "C",
+      "development": {
+        "wins": 70,
+        "n": 92,
+        "bull": 63,
+        "bullWins": 46
+      },
+      "validation": {
+        "wins": 38,
+        "n": 58,
+        "bull": 41,
+        "bullWins": 26
+      },
+      "replay": {
+        "wins": 10,
+        "n": 14,
+        "bull": 10,
+        "bullWins": 8
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
         "cut": 1.5,
         "above": 1,
         "side": 1,
@@ -6439,6 +9729,41 @@
         "n": 1,
         "bull": 1,
         "bullWins": 0
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 1.5,
+        "above": 1,
+        "side": 1,
+        "id": "2dbe0739799ae568035c",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion >= 1.5"
+      },
+      "category": "C",
+      "development": {
+        "wins": 9,
+        "n": 9,
+        "bull": 6,
+        "bullWins": 6
+      },
+      "validation": {
+        "wins": 3,
+        "n": 3,
+        "bull": 3,
+        "bullWins": 3
+      },
+      "replay": {
+        "wins": 1,
+        "n": 1,
+        "bull": 1,
+        "bullWins": 1
       },
       "rank": 0
     },
@@ -6520,6 +9845,41 @@
         "confirm": 4,
         "align": -1,
         "g": 14,
+        "cut": 1,
+        "above": 1,
+        "side": 1,
+        "id": "3639ed79700ebe116dd2",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion >= 1"
+      },
+      "category": "C",
+      "development": {
+        "wins": 18,
+        "n": 24,
+        "bull": 18,
+        "bullWins": 14
+      },
+      "validation": {
+        "wins": 14,
+        "n": 19,
+        "bull": 12,
+        "bullWins": 8
+      },
+      "replay": {
+        "wins": 5,
+        "n": 5,
+        "bull": 4,
+        "bullWins": 4
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
         "cut": 3,
         "above": 1,
         "side": -1,
@@ -6562,6 +9922,41 @@
         "description": "fade return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion >= 3"
       },
       "category": "B",
+      "development": {
+        "wins": 1,
+        "n": 1,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "validation": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "replay": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": -1,
+        "id": "3b930d162dd45270b70e",
+        "description": "fade return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and rangeExpansion >= 3"
+      },
+      "category": "C",
       "development": {
         "wins": 1,
         "n": 1,
@@ -6660,6 +10055,41 @@
         "confirm": 4,
         "align": -1,
         "g": 12,
+        "cut": 4,
+        "above": -1,
+        "side": 1,
+        "id": "475b19dc8034f7023b50",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% <= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 8,
+        "n": 24,
+        "bull": 17,
+        "bullWins": 4
+      },
+      "validation": {
+        "wins": 1,
+        "n": 9,
+        "bull": 8,
+        "bullWins": 1
+      },
+      "replay": {
+        "wins": 0,
+        "n": 4,
+        "bull": 3,
+        "bullWins": 0
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
         "cut": 6,
         "above": -1,
         "side": 1,
@@ -6719,6 +10149,41 @@
         "n": 9,
         "bull": 8,
         "bullWins": 4
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 6,
+        "above": -1,
+        "side": 1,
+        "id": "490a724d77e81257ff0c",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 4 and range% <= 6"
+      },
+      "category": "C",
+      "development": {
+        "wins": 34,
+        "n": 71,
+        "bull": 49,
+        "bullWins": 22
+      },
+      "validation": {
+        "wins": 16,
+        "n": 50,
+        "bull": 40,
+        "bullWins": 14
+      },
+      "replay": {
+        "wins": 2,
+        "n": 9,
+        "bull": 8,
+        "bullWins": 2
       },
       "rank": 0
     },
@@ -6794,141 +10259,141 @@
     },
     {
       "rule": {
-        "a": 8,
-        "min": 0.8,
+        "a": 3,
+        "min": 20,
         "b": 9,
         "confirm": 4,
         "align": -1,
         "g": 12,
-        "cut": 4,
+        "cut": 8,
         "above": 1,
         "side": 1,
-        "id": "64c0f13d19a87a9802b3",
-        "description": "follow channel20 |x| >= 0.8 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+        "id": "4d3dae38473251444405",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% >= 8"
       },
-      "category": "A",
+      "category": "C",
       "development": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
+        "wins": 77,
+        "n": 94,
+        "bull": 63,
+        "bullWins": 51
       },
       "validation": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
+        "wins": 55,
+        "n": 67,
+        "bull": 40,
+        "bullWins": 31
       },
       "replay": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
-      },
-      "rank": 0
-    },
-    {
-      "rule": {
-        "a": 8,
-        "min": 0.8,
-        "b": 9,
-        "confirm": 4,
-        "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "64c0f13d19a87a9802b3",
-        "description": "follow channel20 |x| >= 0.8 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
-      },
-      "category": "B",
-      "development": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
-      },
-      "validation": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
-      },
-      "replay": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
-      },
-      "rank": 0
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 20,
-        "b": 9,
-        "confirm": 15,
-        "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "69094616a5d518b928e2",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 15 and range% >= 4"
-      },
-      "category": "A",
-      "development": {
-        "wins": 25,
-        "n": 43,
-        "bull": 30,
-        "bullWins": 21
-      },
-      "validation": {
-        "wins": 13,
-        "n": 22,
-        "bull": 16,
-        "bullWins": 11
-      },
-      "replay": {
-        "wins": 5,
-        "n": 12,
-        "bull": 8,
-        "bullWins": 5
-      },
-      "rank": 0
-    },
-    {
-      "rule": {
-        "a": 3,
-        "min": 20,
-        "b": 9,
-        "confirm": 15,
-        "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": 1,
-        "side": 1,
-        "id": "69094616a5d518b928e2",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 15 and range% >= 4"
-      },
-      "category": "B",
-      "development": {
-        "wins": 27,
-        "n": 43,
-        "bull": 30,
-        "bullWins": 25
-      },
-      "validation": {
-        "wins": 11,
-        "n": 22,
-        "bull": 16,
+        "wins": 10,
+        "n": 13,
+        "bull": 10,
         "bullWins": 9
       },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 8,
+        "min": 0.8,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "64c0f13d19a87a9802b3",
+        "description": "follow channel20 |x| >= 0.8 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "A",
+      "development": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "validation": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
       "replay": {
-        "wins": 6,
-        "n": 10,
-        "bull": 6,
-        "bullWins": 6
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 8,
+        "min": 0.8,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "64c0f13d19a87a9802b3",
+        "description": "follow channel20 |x| >= 0.8 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "B",
+      "development": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "validation": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "replay": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 8,
+        "min": 0.8,
+        "b": 9,
+        "confirm": 4,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "64c0f13d19a87a9802b3",
+        "description": "follow channel20 |x| >= 0.8 and distanceSMA20% opposite sign |x| >= 4 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "validation": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
+      },
+      "replay": {
+        "wins": 0,
+        "n": 0,
+        "bull": 0,
+        "bullWins": 0
       },
       "rank": 0
     },
@@ -6999,6 +10464,41 @@
         "n": 7,
         "bull": 3,
         "bullWins": 2
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 20,
+        "b": 5,
+        "confirm": 5,
+        "align": -1,
+        "g": 14,
+        "cut": 3,
+        "above": 1,
+        "side": 1,
+        "id": "6d76f310f7d7443c2cb7",
+        "description": "follow return10% |x| >= 20 and gap% opposite sign |x| >= 5 and rangeExpansion >= 3"
+      },
+      "category": "C",
+      "development": {
+        "wins": 68,
+        "n": 75,
+        "bull": 25,
+        "bullWins": 22
+      },
+      "validation": {
+        "wins": 40,
+        "n": 54,
+        "bull": 24,
+        "bullWins": 19
+      },
+      "replay": {
+        "wins": 3,
+        "n": 7,
+        "bull": 3,
+        "bullWins": 0
       },
       "rank": 0
     },
@@ -7079,25 +10579,25 @@
         "b": 9,
         "confirm": 4,
         "align": -1,
-        "g": 12,
-        "cut": 4,
-        "above": -1,
+        "g": 11,
+        "cut": 3,
+        "above": 1,
         "side": 1,
-        "id": "afc955be45d4eed061dc",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% <= 4"
+        "id": "765d9b42852cb517357d",
+        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and relativeVolume20 >= 3"
       },
-      "category": "A",
+      "category": "C",
       "development": {
         "wins": 2,
-        "n": 4,
-        "bull": 3,
+        "n": 2,
+        "bull": 2,
         "bullWins": 2
       },
       "validation": {
-        "wins": 1,
+        "wins": 3,
         "n": 3,
-        "bull": 3,
-        "bullWins": 1
+        "bull": 2,
+        "bullWins": 2
       },
       "replay": {
         "wins": 0,
@@ -7110,35 +10610,105 @@
     {
       "rule": {
         "a": 3,
-        "min": 20,
+        "min": 15,
         "b": 9,
-        "confirm": 4,
+        "confirm": 15,
         "align": -1,
         "g": 12,
         "cut": 4,
-        "above": -1,
+        "above": 1,
         "side": 1,
-        "id": "afc955be45d4eed061dc",
-        "description": "follow return10% |x| >= 20 and distanceSMA20% opposite sign |x| >= 4 and range% <= 4"
+        "id": "a48544d3b56c200f70cb",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 15 and range% >= 4"
+      },
+      "category": "A",
+      "development": {
+        "wins": 35,
+        "n": 68,
+        "bull": 47,
+        "bullWins": 28
+      },
+      "validation": {
+        "wins": 16,
+        "n": 27,
+        "bull": 20,
+        "bullWins": 13
+      },
+      "replay": {
+        "wins": 5,
+        "n": 14,
+        "bull": 9,
+        "bullWins": 5
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 15,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "a48544d3b56c200f70cb",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 15 and range% >= 4"
       },
       "category": "B",
       "development": {
-        "wins": 2,
-        "n": 4,
-        "bull": 3,
-        "bullWins": 2
+        "wins": 43,
+        "n": 67,
+        "bull": 46,
+        "bullWins": 37
       },
       "validation": {
-        "wins": 1,
-        "n": 3,
-        "bull": 3,
-        "bullWins": 1
+        "wins": 14,
+        "n": 27,
+        "bull": 20,
+        "bullWins": 11
       },
       "replay": {
-        "wins": 0,
-        "n": 0,
-        "bull": 0,
-        "bullWins": 0
+        "wins": 6,
+        "n": 11,
+        "bull": 6,
+        "bullWins": 6
+      },
+      "rank": 0
+    },
+    {
+      "rule": {
+        "a": 3,
+        "min": 15,
+        "b": 9,
+        "confirm": 15,
+        "align": -1,
+        "g": 12,
+        "cut": 4,
+        "above": 1,
+        "side": 1,
+        "id": "a48544d3b56c200f70cb",
+        "description": "follow return10% |x| >= 15 and distanceSMA20% opposite sign |x| >= 15 and range% >= 4"
+      },
+      "category": "C",
+      "development": {
+        "wins": 54,
+        "n": 68,
+        "bull": 47,
+        "bullWins": 39
+      },
+      "validation": {
+        "wins": 19,
+        "n": 27,
+        "bull": 20,
+        "bullWins": 14
+      },
+      "replay": {
+        "wins": 11,
+        "n": 14,
+        "bull": 9,
+        "bullWins": 8
       },
       "rank": 0
     }
