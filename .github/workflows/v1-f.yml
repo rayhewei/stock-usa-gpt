@@ -1,0 +1,104 @@
+name: V1-F generative pretraining
+on:
+  schedule:
+    - cron: '15 2,6 * * 2-6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['V1/pretrain/**', '.github/workflows/v1-f.yml']
+permissions:
+  contents: write
+concurrency:
+  group: v1-f-research
+  cancel-in-progress: false
+jobs:
+  train:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check model and restore frozen paper results
+        id: history
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          python V1/pretrain/test_model.py
+          node --test V1/pretrain/run.test.cjs V1/lab/forward.test.cjs
+          day=$(node -p "require('./V1/calendar.cjs').latest()")
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          mkdir -p V1/pretrain/work
+          ref=refs/heads/codex/v1-f-state
+          remote=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+            git show FETCH_HEAD:state.json > V1/pretrain/work/state.json
+            if [[ "$(node -p "require('./V1/pretrain/work/state.json').day")" == "$day" ]]; then
+              echo "Already recorded $day"
+              exit 0
+            fi
+          fi
+          if [[ "$(node -p "require('./V1/lab/forward.cjs').canIssue('$day')")" != true ]]; then
+            echo "Next session has begun"
+            exit 0
+          fi
+          git fetch --depth=1 origin refs/heads/codex/v1-ensemble-state
+          for f in summary issued; do git show "FETCH_HEAD:$f.json" > "V1/pretrain/work/$f.json"; done
+          if [[ "$(node -p "require('./V1/pretrain/work/summary.json').day")" != "$day" && "$(date -u +%H)" == 02 ]]; then
+            echo "Waiting for V1-E until the second run"
+            exit 0
+          fi
+          echo "new=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: prices
+        if: steps.history.outputs.new == 'yes'
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.history.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          restore-keys: bars-v1-
+      - name: Train, replay and compare with V1-E
+        if: steps.history.outputs.new == 'yes'
+        run: |
+          node V1/update.cjs
+          if [[ "${{ steps.prices.outputs.cache-hit }}" != true ]]; then node V1/backfill.cjs; fi
+          node V1/pretrain/prepare.cjs
+          python V1/pretrain/model.py
+          node V1/pretrain/run.cjs
+          cat V1/pretrain/work/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.history.outputs.new == 'yes'
+        with:
+          name: v1-f-models
+          retention-days: 30
+          path: |
+            V1/pretrain/work/*.npz
+            V1/pretrain/work/input.json
+            V1/pretrain/work/forecast.json
+            V1/pretrain/work/predictions.csv
+            V1/pretrain/work/report.md
+      - name: Append paper results
+        if: steps.history.outputs.new == 'yes'
+        env:
+          PARENT: ${{ steps.history.outputs.parent }}
+          DAY: ${{ steps.history.outputs.day }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/f-index"
+          git read-tree --empty
+          for f in report.md state.json predictions.csv; do
+            blob=$(git hash-object -w "V1/pretrain/work/$f")
+            git update-index --add --cacheinfo "100644,$blob,$f"
+          done
+          args=()
+          if [[ -n "$PARENT" ]]; then args=(-p "$PARENT"); fi
+          sha=$(git commit-tree "$(git write-tree)" "${args[@]}" -m "V1-F $DAY from $GITHUB_SHA")
+          git push origin "$sha:refs/heads/codex/v1-f-state"
