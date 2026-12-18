@@ -59,8 +59,8 @@ jobs:
       - name: Validate prices and run paper research
         if: steps.ledger.outputs.run == 'yes'
         run: |
+          node V1/update.cjs
           if [[ "${{ steps.prices.outputs.cache-hit }}" != "true" ]]; then
-            node V1/update.cjs
             node V1/backfill.cjs
           fi
       - name: Evaluate constrained proposals
