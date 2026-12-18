@@ -7,7 +7,7 @@ async function main(){
  if(day!==latest()||day!==checked)throw Error('Stale scan or close checks')
  const warnings=[]
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
- const lines=[]
+ const lines=new Set()
  for(const a of alerts){
   const {h,either}=require('./categories.cjs').spec(a.category)
   const {bullAbove,bearBelow}=require('./categories.cjs').targets(a.close,a.category)
@@ -17,20 +17,20 @@ async function main(){
    warnings.push('Close unconfirmed for '+a.symbol);continue
   }
   const up=a.direction==='bull'
-  const side=either?'C · Either direction ('+(up?'bullish':'bearish')+' hint)':up?'Bullish':'Bearish'
+  const side=either?'Either direction':up?'Bullish':'Bearish'
   const target=either?'above $'+bullAbove+' or below $'+bearBelow:(up?'above $':'below $')+a.threshold
-  lines.push([a.symbol,side,h+' trading days through '+a.through,target,Number((100*a.wins/a.n).toFixed(2))+(either?'% move hit rate (':'% (')+a.wins+'/'+a.n+', '+a.method+')'].join(', '))
+  lines.add(['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target].join(', '))
  }
- const message=['V1 research alerts | '+day+' US close',...new Set(lines),'Accuracy is historical since 2026. Small samples may mislead. Targets are underlying prices.'].join('\n')
- if(process.argv.includes('--preview')){console.log(lines.length?message:'No alerts');return}
+ const message=[...lines].join('\n')
+ if(process.argv.includes('--preview')){console.log(lines.size?message:'No alerts');return}
  if(!token)warnings.push('SLACK_BOT_TOKEN missing. Slack delivery disabled.')
- else if(lines.length){
+ else if(lines.size){
   if(message.length>35000)throw Error('Slack digest too large')
   const response=await fetch('https://slack.com/api/chat.postMessage',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({channel:recipient,text:message,unfurl_links:false,unfurl_media:false}),signal:AbortSignal.timeout(25000)})
   const data=await response.json()
   if(!response.ok||!data.ok||!data.channel?.startsWith('D'))throw Error('Slack DM failed: '+(data.error||response.status))
   fs.writeFileSync('slack-delivered.txt',day)
-  console.log('Slack accepted DM for '+lines.length+' signals')
+  console.log('Slack accepted DM for '+lines.size+' signals')
  }
  for(const w of warnings)console.log('::warning::'+w)
  if(warnings.length&&process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n'+warnings.join('\n\n')+'\n')
