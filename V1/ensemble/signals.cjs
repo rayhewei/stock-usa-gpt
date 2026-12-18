@@ -1,4 +1,5 @@
 'use strict'
+const {categories,spec}=require('../categories.cjs')
 const lab=require('../lab/discover.cjs')
 const {encode}=require('../ai-research/evaluate.cjs')
 const {simulate}=require('../ai-research/sandbox.cjs')
@@ -9,7 +10,6 @@ const {scan}=require('../candles/miner.cjs')
 const {features}=require('../discovery/features.cjs')
 const {matches}=require('../discovery/experiments.cjs')
 
-const categories=['A','B']
 const unavailable=Object.freeze([null,null,null,null])
 // Pool repeated immutable tuples across dates and symbols.
 const pool=[]
@@ -62,8 +62,8 @@ function candle(r,hits,ctx,b){
 
 // Frozen cohorts provide descriptive replay only. No paper ledger selection,
 // outcome labels, or per-rule top-three exposure limits enter the signals.
-async function build(states,data){
- const rules=categories.map(c=>rulesFor(states,c))
+async function build(states,data,active=categories){
+ const rules=active.map(c=>rulesFor(states,c))
  const models=await modelsFor(rules,data)
  const excluded={
   A:new Set(Object.keys(states.A?.excluded||{})),
@@ -78,18 +78,20 @@ async function build(states,data){
  let index=0
  for(const [symbol,rows] of data){
   const j=index++,last=rows.length-1
-  const out={details:{A:[],B:[]},dependent:{A:false,B:false}}
+  const out={details:{},dependent:{}}
   const f=states.A?lab.features(rows):null
   const factors=cross?.get(symbol)
   const ctx=useC?contexts(rows,detect):null
   const daily=useC?detect(rows):null
   const motifs=useC?scan(rows,states.C.held||[]):null
   const ref=models.get(seed.body)?.[j]
-  for(const [k,category] of categories.entries()){
+  for(const [k,category] of active.entries()){
+   const slot=spec(category).h===5?0:1
+   out.dependent[category]=false
    const series=out[category]=Array(rows.length).fill(unavailable)
    const {A,B,C,D}=rules[k]
    const compiled=B.map(r=>models.get(r.p.body)[j])
-   const details=out.details[category]
+   const details=out.details[category]=[]
    function record(engine,{id,description},direction){
     details.push({engine,id,description,direction:excluded[engine].has(symbol)?null:direction})
    }
@@ -105,14 +107,14 @@ async function build(states,data){
      if(i===last)record('A',r,v)
     }
     for(let n=0;n<B.length;n++){
-     const v=compiled[n][2*i+k]
+     const v=compiled[n][2*i+slot]
      b=combine(b,v)
      if(i===last)record('B',B[n],v)
     }
     let independent=false
     for(const r of C){
      const hits=r.kind==='daily'?daily[i]:r.kind==='weekly'?ctx[i].weeklyHits:motifs[i]
-     const v=candle(r,hits,ctx[i],ref?.[2*i+k])
+     const v=candle(r,hits,ctx[i],ref?.[2*i+slot])
      c=combine(c,v)
      if(v&&!r.dependent)independent=true
      if(i===last)record('C',r,v)

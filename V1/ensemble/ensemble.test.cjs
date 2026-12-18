@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const {decide,names,status,qualify}=require('./consensus.cjs')
 const {empty,issue,mature}=require('./ledger.cjs')
-const {matrix}=require('./run.cjs')
+const {matrix,ready}=require('./run.cjs')
 const {next}=require('../calendar.cjs')
 const {replay}=require('./replay.cjs')
 const day='2026-03-02'
@@ -17,7 +17,7 @@ test('all subsets, majority, tied direction and unavailable data',()=>{
  assert.equal(decide([1,2,1,1]).AB,0)
 })
 test('a dependent confirmation cannot vote twice',()=>{
- const s={A:[[1,0,1,0]],B:[[1,0,1,null]],dependent:{A:true,B:false}}
+ const s={A:[[1,0,1,0]],B:[[1,0,1,null]],C:[[1,1,1,1]],dependent:{A:true,B:false}}
  const {rows}=matrix(new Map([['TEST',s]]),new Map([['TEST',bars]]))
  assert.deepEqual(rows[0].votes,[1,0,0,0]);assert.equal(rows[1].label,'missing')
 })
@@ -43,8 +43,44 @@ test('must pass adaptive and exact subset with distinct dates and stable regimes
 test('historical periods never accumulate or cross boundaries',()=>{
  const r=bars.map(x=>({...x,date:'2021'})).concat(bars.map(x=>({...x,date:'2025',high:112})),bars)
  const v=r.map(()=>[1,1,-1,0])
- const results=replay(new Map([['X',r]]),new Map([['X',{A:v,B:v}]]))
- assert.equal(results.length,60)
+ const results=replay(new Map([['X',r]]),new Map([['X',{A:v,B:v,C:v}]]))
+ assert.equal(results.length,90)
  const a=results.find(x=>x.category==='A'&&x.group==='AB'&&x.direction===1)
  assert.deepEqual([a.dev,a.validation,a.replay],[[0,2],[2,2],[0,2]])
+})
+test('C uses either strict barrier through session five in scoring, learning and replay',()=>{
+ const {train}=require('./learn.cjs')
+ for(const [high,low,wins] of [[115,85,0],[115,84.99,1],[115.01,85,1]]){
+  const t=empty(),r={...pick,category:'C'}
+  const prices=structuredClone(bars)
+  Object.assign(prices[5],{high,low})
+  prices[6].low=1
+  const data=new Map([['TEST',prices]])
+  issue(t,day,[r],model)
+  mature(t,next(day,5),data)
+  assert.equal(t.stats['AB/C/1'].wins,wins)
+  assert.equal(train(t.training,next(day,5)).summary.C.up[0].wins,wins)
+  const out=replay(data,new Map([['TEST',{C:[r.votes,...prices.slice(1).map(()=>[])]}]]),['C'])
+  assert.deepEqual(out.find(s=>s.group==='AB'&&s.direction===1).replay,[wins,1])
+ }
+})
+test('only ready sources permit a single C addition to a frozen slate',()=>{
+ const states=Object.fromEntries([...'ABCD'].map(k=>[k,{day,ledger:{day,cIssued:true}}]))
+ assert.ok(ready(states,day))
+ assert.ok(!ready(states,next(day)))
+ delete states.B.ledger.cIssued
+ assert.ok(!ready(states,day))
+ delete states.D
+ assert.ok(!ready(states,day))
+ const t=empty(),r={...pick,category:'C'}
+ issue(t,day,[pick],model,false)
+ const before=structuredClone(t.open)
+ assert.throws(()=>issue(t,day,[pick,r],model))
+ assert.throws(()=>issue(t,day,[r],model,false))
+ const s={n:20,wins:20,dates:20,rising:{n:10,wins:10},falling:{n:10,wins:10}}
+ t.stats['AB/C/1']=s;t.stats['adaptive/C/1']=s
+ const {alerts:[a]}=issue(t,day,[r],model)
+ assert.deepEqual([a.threshold,a.bullAbove,a.bearBelow],[115,115,85])
+ assert.deepEqual(t.open.slice(0,1),before)
+ assert.throws(()=>issue(t,day,[r],model))
 })

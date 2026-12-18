@@ -1,4 +1,5 @@
 'use strict'
+const {spec,targets}=require('../categories.cjs')
 const {next}=require('../calendar.cjs')
 const {decide,measures,status,key,qualify}=require('./consensus.cjs')
 const pair=()=>({wins:0,n:0})
@@ -25,7 +26,7 @@ function mature(state,day,data){
   const rows=data.get(r.symbol)
   if(rows&&!index.has(r.symbol))index.set(r.symbol,new Map(rows.map((b,i)=>[b.date,i])))
   const begin=index.get(r.symbol)?.get(r.origin)
-  const h=r.category==='A'?5:10,t=h===5?.11:.15
+  const {h,t,either}=spec(r.category)
   const missing=begin===undefined||rows[begin+h]?.date!==r.due||Math.abs(rows[begin].close/r.close-1)>.001
   if(missing){
    for(const [m,d] of Object.entries(r.decisions))state.stats[key(m,r.category,d)].missing++
@@ -41,7 +42,7 @@ function mature(state,day,data){
   const {origin,symbol,category,regime,votes,due}=r
   state.training.push({origin,symbol,category,regime,votes,due,up,down,settled:day})
   for(const [m,d] of Object.entries(r.decisions)){
-   const s=state.stats[key(m,category,d)],win=d===1?up:down
+   const s=state.stats[key(m,category,d)],win=either?up||down:d===1?up:down
    const ticker=state.byTicker[[symbol,m,category,d].join('/')]??=pair()
    ticker.n++;if(win)ticker.wins++
    tally(s,win,r)
@@ -52,7 +53,7 @@ function mature(state,day,data){
     if(m==='adaptive'){
      const correct='ABCD'.split('').filter((_,i)=>votes[i]===1?up:votes[i]===-1&&down)
      state.recentMisses.push({symbol,category,origin,due,direction:d,regime,votes,correct,reason,
-      shortfall:t-(d===1?bestUp:bestDown)})
+      shortfall:t-(either?Math.max(bestUp,bestDown):d===1?bestUp:bestDown)})
     }
    }
   }
@@ -67,8 +68,10 @@ function mature(state,day,data){
  state.recentMisses=state.recentMisses.slice(-100)
  state.training=state.training.filter(r=>Date.parse(day)-Date.parse(r.origin)<366*86400000)
 }
-function issue(state,day,rows,model){
- if(state.day&&state.day>=day)throw Error('Close already issued or backdated')
+function issue(state,day,rows,model,cReady=true){
+ const append=state.day===day&&cReady&&!state.cIssued&&rows.every(r=>r.category==='C')
+ if(!cReady&&rows.some(r=>r.category==='C'))throw Error('C sources unavailable')
+ if(state.day&&state.day>=day&&!append)throw Error('Close already issued or backdated')
  const blocked=new Set()
  for(const r of state.open)for(const m of Object.keys(r.decisions))blocked.add([r.symbol,r.category,m].join('/'))
  const alerts=[],issued=[]
@@ -85,18 +88,18 @@ function issue(state,day,rows,model){
    accepted[m]=d
   }
   if(!Object.keys(accepted).length)continue
-  const through=next(day,r.category==='A'?5:10)
+  const through=next(day,spec(r.category).h)
   const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,votes:r.votes,decisions:accepted}
   state.open.push(record)
   const qualified=qualify(record,state.stats)
   issued.push({...record,weights:pred.weights,qualified})
   if(qualified){
-   const d=accepted.adaptive
+   const d=accepted.adaptive,levels=targets(r.close,r.category)
    alerts.push({symbol:r.symbol,category:r.category,day,through,close:r.close,direction:d===1?'bull':'bear',
-    threshold:+(r.close*(1+d*(r.category==='A'?.11:.15))).toFixed(8),...qualified})
+    threshold:d===1?levels.bullAbove:levels.bearBelow,...(spec(r.category).either?levels:{}),...qualified})
   }
  }
- state.day=day
+ state.day=day;state.cIssued=cReady
  return {alerts,issued}
 }
 module.exports={empty,mature,issue,regime}

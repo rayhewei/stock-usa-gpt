@@ -14,7 +14,7 @@ const motif={name:'example',direction:1,sequence:['body>=50%','higher high'],mis
 const ref={category:'A',id:'motif/example/bull/A'}
 const plain={category:'A',id:'daily/Bullish Marubozu/bull/plain'}
 const model={id:'wasm',p:{family:'test',risk:'test',hypothesis:'test',body:'(if (result i32) (i32.eq (local.get $h) (i32.const 5)) (then (i32.const 1)) (else (i32.const -1)))'},
- history:['A','B'].map(category=>({category,admitted:true}))}
+ history:['A','B','C'].map(category=>({category,admitted:true}))}
 const states={
  A:{cohort:[trend(1),trend(-1)]},
  B:{candidates:[model,{...model,id:'old',archived:true},{...model,id:'error',error:'invalid'}],
@@ -29,13 +29,14 @@ test('uncapped signals, conflict, dependent motif and B admission by horizon',as
  for(const row of output.values()){
   assert.deepEqual(row.A[119],[null,null,null,null])
   assert.deepEqual(row.A[120],[2,1,1,0])
+  assert.deepEqual(row.C[120],[0,1,0,0])
   assert.deepEqual(row.B[120],[0,0,0,-1])
-  assert.deepEqual(row.dependent,{A:true,B:false})
+  assert.deepEqual(row.dependent,{A:true,B:false,C:false})
   assert.deepEqual(row.details.A.map(r=>r.direction),[1,-1,1,1])
   assert.deepEqual(row.details.B.map(r=>r.id),['rise'])
  }
  const future=await build(states,data(125))
- for(const [s,row] of output)for(const c of ['A','B'])assert.deepEqual(future.get(s)[c].slice(0,121),row[c])
+ for(const [s,row] of output)for(const c of ['A','B','C'])assert.deepEqual(future.get(s)[c].slice(0,121),row[c])
 })
 
 test('independent confirmation, absent engines, explicit abstention and short inputs',async()=>{

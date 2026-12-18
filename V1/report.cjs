@@ -3,10 +3,20 @@ process.chdir(__dirname)
 const {day,requested,scanned,excluded,summary,alerts}=JSON.parse(fs.readFileSync('summary.json'))
 const check=JSON.parse(fs.readFileSync('quote-check.json'))
 const quotes=new Map(check.day===day?check.checks.map(x=>[x.symbol,x.status]):[])
+const {snapshot}=JSON.parse(fs.readFileSync('latest.json'))
+const cRows=snapshot.filter(x=>x.category==='C')
+if(cRows.length!==scanned||cRows.some(x=>x.day!==day))throw Error('Stale Category C snapshot')
+const cTable=cRows.map(x=>[
+ x.symbol, x.day, x.close, x.through, x.bullAbove, x.bearBelow,
+ alerts.some(a=>a.category==='C'&&a.symbol===x.symbol), x.forecast==='abstain'?'':x.forecast,
+ x.method, x.wins, x.n, x.n?+(100*x.wins/x.n).toFixed(2):''
+])
+fs.writeFileSync('category-c.csv',['symbol,signalCloseDate,close,through,above,below,qualifiedAlert,benchmarkHint,benchmarkMethod,benchmarkHits,benchmarkWindows,benchmarkMovePct',
+ ...cTable.map(row=>row.map(x=>JSON.stringify(x)).join(','))].join('\n')+'\n')
 const out=[
  '# V1 closing scan for '+day,
  '',
- scanned+' of '+requested+' symbols passed data checks. '+excluded.length+' excluded. [Full coverage](universe.csv) · [All forecasts](snapshot.csv)',
+ scanned+' of '+requested+' symbols passed data checks. '+excluded.length+' excluded. [Full coverage](universe.csv) · [All forecasts](snapshot.csv) · [Category C results](category-c.csv)',
  '',
  '## Fixed benchmark, completed 2026 windows',
  '',
@@ -20,7 +30,7 @@ const out=[
  '|---|---:|---:|---:|---:|',
  ...summary.map(s=>'| '+[s.category,s.watch,s.perfect,s.maxN,s.alerts].join(' | ')+' |'),
  '',
- 'These results were selected after inspecting outcomes. A perfect record on a small sample provides little evidence of repeatability. Dollar levels refer to the underlying, not option premiums. A requires a move exceeding 11% within five sessions. B requires more than 15% within ten. Category C counts a move beyond 15% on either side within five sessions. Its hit rate measures the move, not the direction hint.',
+ 'These results were selected after inspecting outcomes. A perfect record on a small sample provides little evidence of repeatability. Dollar levels refer to the underlying stock. A requires a move exceeding 11% within five sessions. B requires more than 15% within ten. Category C counts a move beyond 15% on either side within five sessions. Its hit rate measures the move. Direction hints do not affect this rate.',
  '',
  '| Symbol | Category | Direction | Close | Strict target | Through | Method | Since 2026 | 2022–25 | Close check |',
  '|---|---|---|---:|---:|---|---|---:|---:|---|',

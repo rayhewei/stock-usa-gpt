@@ -44,8 +44,13 @@ jobs:
             git show FETCH_HEAD:ledger.json.gz > V1/ensemble/output/ledger.json.gz
             git show FETCH_HEAD:summary.json > V1/ensemble/output/summary.json
             if [[ "$(node -p "require('./V1/ensemble/output/summary.json').day")" == "$day" ]]; then
-              echo "Same close. Reuse recorded alerts."
-              exit 0
+              if [[ "$(node -p "require('./V1/ensemble/output/summary.json').cIssued")" == "true" ]]; then
+                echo "Same close. Reuse recorded alerts."
+                exit 0
+              fi
+              for f in report.md replay.csv forward.csv matrix.csv issued.json learning.json failures.json signals.json.gz; do
+                git show "FETCH_HEAD:$f" > "V1/ensemble/output/$f"
+              done
             fi
           fi
           for src in A:research B:b C:candles D:discovery; do
@@ -63,8 +68,8 @@ jobs:
       - name: Evaluate all engine combinations
         if: steps.history.outputs.new == 'yes'
         run: |
+          node V1/update.cjs
           if [[ "${{ steps.prices.outputs.cache-hit }}" != "true" ]]; then
-            node V1/update.cjs
             node V1/backfill.cjs
           fi
           node --max-old-space-size=5400 V1/ensemble/run.cjs

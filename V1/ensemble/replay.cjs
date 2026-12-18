@@ -1,9 +1,10 @@
 'use strict'
+const {categories,spec}=require('../categories.cjs')
 const {names,decide}=require('./consensus.cjs')
-function replay(data,signals){
+function replay(data,signals,active=categories){
  const result=[]
- for(const category of ['A','B']){
-  const h=category==='A'?5:10,t=h===5?.11:.15
+ for(const category of active){
+  const {h,t,either}=spec(category)
   const tables=names.map(group=>[1,-1].map(d=>({category,group,direction:d,dev:[0,0],validation:[0,0],replay:[0,0]})))
   const cache=new Map()
   for(const [symbol,r] of data){
@@ -31,7 +32,7 @@ function replay(data,signals){
       if(i<ready[k])continue
       ready[k]=i+h
       const s=tables[k][d>0?0:1][period]
-      s[1]++;if(d===1?up:down)s[0]++
+      s[1]++;if(either?up||down:d===1?up:down)s[0]++
      }
     }
     start=end

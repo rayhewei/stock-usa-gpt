@@ -1,8 +1,9 @@
 'use strict'
+const {categories}=require('../categories.cjs')
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),crypto=require('node:crypto')
 const {bars}=require('../scan.cjs'),{latest,next}=require('../calendar.cjs')
 const {canIssue}=require('../candles/run.cjs')
-const {names,measures,status,key}=require('./consensus.cjs')
+const {measures,status,key}=require('./consensus.cjs')
 const {empty,mature,issue,regime}=require('./ledger.cjs')
 const {replay}=require('./replay.cjs')
 const out=path.join(__dirname,process.argv.includes('--check')?'validation.tmp':'output')
@@ -14,11 +15,19 @@ const save=(name,x)=>{
  fs.renameSync(dest+'.tmp',dest)
 }
 const fmt=(w,n)=>n?w+'/'+n+' ('+(100*w/n).toFixed(1)+'%)':'—'
-function inputs(day){
+function ready(states,day){
+ return ['A','B','C','D'].every(id=>{
+  const s=states[id]
+  return s?.day===day&&s.ledger?.day===day&&s.ledger.cIssued===true
+ })
+}
+function inputs(day,append=false){
  const states={},identities={}
  for(const [id,dir] of Object.entries({A:'lab',B:'ai-research',C:'candles',D:'discovery'})){
   const p=process.env.GITHUB_ACTIONS?path.join(__dirname,'inputs',id+'.json'):path.resolve(dir,'output/state.json')
+  if(append&&!fs.existsSync(p))return null
   const s=read(p)
+  if(append&&(s?.day!==day||s.ledger?.day!==day||s.ledger.cIssued!==true))return null
   if(s.day!==day||s.ledger.day!==day)throw Error('Waiting for '+id+' on '+day+' (found '+s.day+')')
   states[id]=s;identities[id]=crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')
  }
@@ -31,12 +40,12 @@ function inputs(day){
  if(!data.has('SPY')||data.size<symbols.length*.9)throw Error('Insufficient coverage')
  return {states,identities,data,excluded,symbols}
 }
-function matrix(signals,data){
+function matrix(signals,data,active=categories){
  const regimeName=regime(data),rows=[],details={},counts={agreement:0,conflict:0,missing:0,solo:0,abstain:0}
  for(const [symbol,r] of data){
   const s=signals.get(symbol)
   details[symbol]=s.details
-  for(const category of ['A','B']){
+  for(const category of active){
    const raw=[...s[category].at(-1)]
    if(raw.length!==4||!raw.every(x=>[null,1,-1,2,0].includes(x)))throw Error('Invalid ballot')
    const dependent=!!s.dependent[category]
@@ -56,22 +65,39 @@ async function run(){
  const day=latest()
  const state=fs.existsSync(file('ledger.json.gz'))?JSON.parse(z.gunzipSync(fs.readFileSync(file('ledger.json.gz')))):empty()
  if(state.version!==1||state.day>day)throw Error('Invalid previous ledger')
- if(state.day===day){console.log('Already issued for '+day);return}
+ const append=state.day===day
+ if(append&&(state.cIssued||!canIssue(day))){console.log('Already issued for '+day);return}
  if(!canIssue(day))throw Error('Next session already open. No backdating.')
- const {states,identities,data,excluded,symbols}=inputs(day)
- const signals=await build(states,data)
- const historical=replay(data,signals)
- const {rows,details,counts}=matrix(signals,data)
- mature(state,day,data)
+ const input=inputs(day,append)
+ if(!input)return console.log('Waiting for C sources')
+ const {states,identities,data,excluded,symbols}=input
+ const cReady=ready(states,day)
+ const active=append?['C']:cReady?categories:['A','B']
+ const signals=await build(states,data,active)
+ const historical=replay(data,signals,active)
+ const {rows,details,counts}=matrix(signals,data,active)
+ if(!append)mature(state,day,data)
  const model=train(state.training,day)
  if(latest()!==day||!canIssue(day))throw Error('Close changed during run')
- const {alerts,issued}=issue(state,day,rows,model)
- const forecast=issued.filter(r=>r.decisions.adaptive)
+ const {alerts,issued}=issue(state,day,rows,model,cReady)
  for(const a of alerts){
   a.method='V1-E '+a.group.split('').join('+')+' agreement, '+a.level+', adaptive '+a.adaptiveWins+'/'+a.adaptiveN
  }
- const summary={day,scanned:data.size,requested:symbols.length,excluded,identities,counts,regime:regime(data),alerts}
- const board=measures.flatMap(m=>['A','B'].flatMap(c=>[1,-1].map(d=>{
+ const summary={day,scanned:data.size,requested:symbols.length,excluded,identities,counts,regime:regime(data),alerts,cIssued:cReady}
+ // A same-close migration extends the original ballots without reconstructing A/B.
+ if(append){
+  const old=read(file('summary.json'))
+  if(old.day!==day||old.cIssued)throw Error('Inconsistent frozen snapshot')
+  alerts.unshift(...old.alerts)
+  issued.unshift(...read(file('issued.json')))
+  for(const key of Object.keys(counts))counts[key]+=old.counts[key]
+  const previous=JSON.parse(z.gunzipSync(fs.readFileSync(file('signals.json.gz'))))
+  for(const [symbol,d] of Object.entries(previous))details[symbol]={...d,...details[symbol]}
+  Object.assign(summary,{identities:old.identities,cIdentities:identities})
+ }
+ const forecast=issued.filter(r=>r.decisions.adaptive)
+ const prior=name=>append?fs.readFileSync(file(name),'utf8').trimEnd().split(/\r?\n/).slice(1):[]
+ const board=measures.flatMap(m=>categories.flatMap(c=>[1,-1].map(d=>{
   const s=state.stats[key(m,c,d)]
   return [m,c,d>0?'bull':'bear',s?.wins||0,s?.n||0,s?.dates||0,s?.missing||0,s?.rising.n||0,s?.falling.n||0,s?status(s):'research'].join(',')
  })))
@@ -83,8 +109,8 @@ async function run(){
  })
  const lines=['# V1-E ensemble · '+day,'',
   data.size+' of '+symbols.length+' symbols screened. '+alerts.length+' qualified alerts. '+forecast.length+' adaptive paper predictions.',
-  '', '## Qualified signals','',
-  ...(!alerts.length?['No signal passed both forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.direction+' by '+a.through+' · '+a.threshold+' · '+a.group+' '+fmt(a.wins,a.n))),
+  '', 'Category C scores either move beyond 15% in five sessions. Direction is a hint.', '', '## Qualified signals','',
+  ...(!alerts.length?['No signal passed both forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+a.direction+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
   '','## Ballots by ticker and horizon','',
   Object.entries(counts).map(([k,v])=>k+' '+v).join(' · '),
   '','## Prospective results','',
@@ -95,14 +121,14 @@ async function run(){
   ...forecast.map(r=>'| '+[r.symbol,r.category,r.decisions.adaptive===1?'bull':'bear',r.due,r.votes.map(x=>x??'NA').join('/')].join(' | ')+' |'),
   '','[Full matrix](matrix.csv) · [Forward scores](forward.csv) · [Historical replay](replay.csv) · [Failure details](failures.json)',
   '','Replay uses current cohorts on historical data. It is selection-biased and never used for qualification. A stock price threshold does not establish an option return.']
- save('summary.json',summary);save('matrix.csv',[header,...csv].join('\n')+'\n')
+ save('summary.json',summary);save('matrix.csv',[header,...prior('matrix.csv'),...csv].join('\n')+'\n')
  save('forward.csv',['method,category,side,wins,completed,originDates,missing,risingN,fallingN,status',...board].join('\n')+'\n')
- save('replay.csv',['group,category,direction,developmentWins,developmentN,validationWins,validationN,replayWins,replayN',...historical.map(r=>[r.group,r.category,r.direction,...r.dev,...r.validation,...r.replay].join(','))].join('\n')+'\n')
+ save('replay.csv',['group,category,direction,developmentWins,developmentN,validationWins,validationN,replayWins,replayN',...prior('replay.csv'),...historical.map(r=>[r.group,r.category,r.direction,...r.dev,...r.validation,...r.replay].join(','))].join('\n')+'\n')
  save('failures.json',{counts:state.misses,recent:state.recentMisses})
  save('learning.json',model.summary);save('issued.json',issued)
  save('signals.json.gz',z.gzipSync(JSON.stringify(details)))
  save('report.md',lines.join('\n')+'\n');save('ledger.json.gz',z.gzipSync(JSON.stringify(state)))
  console.log(lines[2],counts)
 }
-module.exports={matrix,inputs}
+module.exports={matrix,inputs,ready}
 if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1})

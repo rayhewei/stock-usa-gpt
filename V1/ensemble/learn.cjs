@@ -1,4 +1,5 @@
 'use strict'
+const {categories,spec}=require('../categories.cjs')
 
 // Each horizon learns separately. Both barriers may be hit, so model each
 // direction's event independently instead of treating them as complements.
@@ -81,7 +82,7 @@ function predict(h,r){
 }
 function settle(h,r,pred){
   h.records++
-  const hit=d=>d===1?r.up:r.down
+  const hit=d=>spec(r.category).either?r.up||r.down:d===1?r.up:r.down
   for(const m of ['weighted','stack'])if(pred[m])add(h.trials[m],hit(pred[m]))
   for(const i of indices){
     const d=r.votes[i],s=h.sides[d]
@@ -99,7 +100,7 @@ function settle(h,r,pred){
   }
 }
 function train(records,day){
-  const models={A:horizon(),B:horizon()}
+  const models=Object.fromEntries(categories.map(c=>[c,horizon()]))
   // Delayed repairs are visible only at settlement. Replay the prediction
   // before consuming its label, even for overlapping forecast windows.
   const pending=records.filter(r=>r.origin<r.due&&r.due<=day&&

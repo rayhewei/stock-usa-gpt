@@ -69,6 +69,8 @@ jobs:
           path: |
             V1/report.md
             V1/alerts.csv
+            V1/category-c.csv
+            V1/snapshot.csv
             V1/universe.csv
             V1/scores.csv
             V1/quote-check.json
