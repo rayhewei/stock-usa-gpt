@@ -46,7 +46,7 @@ jobs:
             git show FETCH_HEAD:state.json > V1/ai-research/output/state.json
             echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           fi
-          if [[ "$GITHUB_EVENT_NAME" == "push" && -f V1/ai-research/output/state.json ]] && node -e "process.exit(require('./V1/ai-research/output/state.json').day===require('./V1/calendar.cjs').latest()?0:1)"; then
+          if [[ "$GITHUB_EVENT_NAME" == "push" && -f V1/ai-research/output/state.json ]] && node -e "const s=require('./V1/ai-research/output/state.json');process.exit(s.ledger.cIssued&&s.day===require('./V1/calendar.cjs').latest()?0:1)"; then
             echo "skip=yes" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/cache/restore@v4

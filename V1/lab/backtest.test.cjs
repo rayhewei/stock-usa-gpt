@@ -19,14 +19,16 @@ test('two independent horizons match a direct nonoverlapping reference',()=>{
  })
  const f=features(rows)
  for(const t of evaluate(new Map([['X',rows]]),generate('check',[],96)).tests){
-  const h=t.category==='A'?5:10
+  const h=t.category==='B'?10:5
   for(const [name,start,end] of [['development',0,200],['validation',200,400],['replay',400,500]]){
    const expected={wins:0,n:0,bull:0,bullWins:0}
    for(let i=start;i+h<end;i++){
     const d=signal(t.rule,f[i])
     if(!d)continue
     expected.n++;if(d===1)expected.bull++
-    if(rows.slice(i+1,i+h+1).some(r=>d*((d===1?r.high:r.low)/rows[i].close-1)>(h===5?.11:.15)+1e-10)){
+    if(rows.slice(i+1,i+h+1).some(r=>t.category==='C'?
+      Math.max(r.high/rows[i].close-1,1-r.low/rows[i].close)>.15+1e-10:
+      d*((d===1?r.high:r.low)/rows[i].close-1)>(h===5?.11:.15)+1e-10)){
      expected.wins++;if(d===1)expected.bullWins++
     }
     i+=h-1

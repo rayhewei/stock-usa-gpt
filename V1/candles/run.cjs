@@ -1,7 +1,8 @@
 'use strict'
 const {load,confirm}=require('./inputs.cjs')
 const {next}=require('../calendar.cjs')
-const {advance}=require('../lab/forward.cjs')
+const {categories}=require('../categories.cjs')
+const {advance,canIssue,needsC}=require('../lab/forward.cjs')
 const {contexts,references}=require('./context.cjs')
 const {rank,scoreSymbol}=require('./score.cjs')
 const {generate,scan}=require('./miner.cjs')
@@ -16,13 +17,15 @@ const fmt=r=>r.n?r.wins+'/'+r.n+' ('+(100*r.wins/r.n).toFixed(1)+'%)':'—'
 const key=r=>r.category+'/'+r.id
 const tie=(day,s)=>crypto.createHash('sha256').update(day+s).digest('hex')
 function shortlist(tests,previous,day){
+ const same=previous?.day===day
  const cohort=new Map()
  const stats=new Map((previous?.ledger.stats||[]).map(s=>[key(s),s]))
  for(const item of previous?.cohort||[]){
   const status=stats.get(item.key)?.status
-  if(status==='qualified'||(status!=='retired'&&day<next(item.since,40)))cohort.set(item.key,item)
+  if(same||status==='qualified'||(status!=='retired'&&day<next(item.since,40)))cohort.set(item.key,item)
  }
- for(const kind of ['daily','weekly','motif'])for(const category of ['A','B']){
+ for(const kind of ['daily','weekly','motif'])for(const category of categories){
+  if(same&&category!=='C')continue
   let added=0
   for(const r of tests){
    if(!r.rank||r.kind!==kind||r.category!==category||stats.has(r.key)||cohort.has(r.key))continue
@@ -34,10 +37,6 @@ function shortlist(tests,previous,day){
  }
  return [...cohort.values()]
 }
-function canIssue(day,now=new Date()){
- const a=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]))
- return [a.year,a.month,a.day].join('-')+'T'+a.hour+':'+a.minute<next(day)+'T09:30'
-}
 async function run(){
  const {detect,names}=require('./patterns.cjs')
  fs.mkdirSync(out,{recursive:true})
@@ -45,7 +44,8 @@ async function run(){
  const prev=fs.existsSync(p)?JSON.parse(fs.readFileSync(p)):null
  const data=load(),{day,rows,excluded}=data,round=Math.floor(Date.now()/14400000)
  if(prev&&(prev.version!==1||prev.day>day))throw Error('Unexpected previous state')
- if(prev?.day===day&&prev.round===round)return console.log('Round already processed')
+ const migrate=needsC(prev?.ledger,day)
+ if(!migrate&&prev?.day===day&&prev.round===round)return console.log('Round already processed')
  const same=prev?.day===day
  const parents=prev?.parents||[],seed='V1-C/'+day+'/'+round
  const motifs=[...new Map([...parents,...(prev?.held||[]),...generate(seed,parents,48)].map(x=>[x.name,x])).values()]
@@ -56,14 +56,16 @@ async function run(){
  const tests=[...scores.values()]
  for(const r of tests)r.rank=rank(r,100,50)
  tests.sort((a,b)=>b.rank-a.rank||a.key.localeCompare(b.key))
- const cohort=same?prev.cohort:shortlist(tests,prev,day)
+ const cohort=same&&!migrate?prev.cohort:shortlist(tests,prev,day)
  const picks=[]
- if(!same&&canIssue(day))for(const r of cohort){
+ if((!same||migrate)&&canIssue(day))for(const r of cohort){
+  if(same&&r.category!=='C')continue
   const list=[...(active.get(r.key)?.values()||[])]
   list.sort((a,b)=>b.prior-a.prior||tie(day,a.symbol).localeCompare(tie(day,b.symbol)))
   picks.push(...list.slice(0,3))
  }
- const ledger=same?prev.ledger:advance(prev?.ledger||null,day,rows,picks)
+ if(picks.length&&!canIssue(day))throw Error("Next session already open")
+ const ledger=same&&!migrate?prev.ledger:advance(prev?.ledger||null,day,rows,picks)
  const winners=[...new Set(tests.filter(x=>x.kind==='motif'&&x.rank>0).map(x=>x.name))].slice(0,6)
  const state={version:1,day,round,generatedAt:new Date().toISOString(),source:process.env.GITHUB_SHA||'local',
   generation:(prev?.generation||0)+1,dataHash:data.hash,excluded,ledger,cohort,
@@ -72,14 +74,14 @@ async function run(){
  const qualified=ledger.stats.filter(x=>x.status==='qualified')
  const report=['# V1-C candle research · '+day,'',
   'Round '+state.generation+' covered '+rows.size+' of '+(rows.size+excluded.length)+' symbols. '+names.length+' named patterns and '+motifs.length+' generated sequences were tested.','',
-  '## Forward testing','',
+  '## Forward testing','','Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
   today.length+' paper predictions for this close. '+ledger.stats.reduce((n,s)=>n+s.n,0)+' completed across all dates. '+qualified.length+' qualified strategies. No live notifications.','',
   '| Ticker | Category | Direction | Close | Through | Rule |','|---|---|---|---|---|---|',
   ...today.map(e=>'| '+[e.symbol,e.category,e.direction>0?'bullish':'bearish',e.base,e.due,e.id].join(' | ')+' |'),
   '','## Historical leaders','',
   'Ranked using the earlier windows only. These exploratory hit rates are subject to selection bias. They do not measure option returns.','',
   '| Category | Pattern and filter | 2015–21 | 2022–25 | 2026 through Dec 16 |','|---|---|---|---|---|',
-  ...['A','B'].flatMap(c=>['daily','weekly','motif'].flatMap(k=>tests.filter(t=>t.category===c&&t.kind===k&&t.rank>0).slice(0,2).map(t=>'| '+[c,t.id,fmt(t.dev),fmt(t.val),fmt(t.replay)].join(' | ')+' |'))),
+  ...categories.flatMap(c=>['daily','weekly','motif'].flatMap(k=>tests.filter(t=>t.category===c&&t.kind===k&&t.rank>0).slice(0,2).map(t=>'| '+[c,t.id,fmt(t.dev),fmt(t.val),fmt(t.replay)].join(' | ')+' |'))),
   '','## Forward qualifications','',...qualified.map(s=>'- '+key(s)+' · '+fmt(s)),
   '','## Recent failures','',...ledger.failures.slice(-10).map(e=>'- '+e.symbol+' '+e.origin+' '+e.id+' · '+e.reason),
   '','[Ticker results](tickers.csv) · [Full scores](scores.json) · [Paper ledger](state.json)','']

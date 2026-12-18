@@ -1,10 +1,11 @@
 'use strict'
 // Same-day peer comparison. Use 1 percentage point volatility bins, excluding matches.
+const {categories,spec}=require('../categories.cjs')
 const {matches}=require('./experiments.cjs')
-function controls(data,features,rule){
+function controls(data,features,rule,selected=categories){
  const result=[]
- for(const h of [5,10]){
-  const bins=new Map(),t=h===5?.11:.15
+ for(const category of selected){
+  const {h,t,either}=spec(category),bins=new Map()
   for(const [symbol,rows] of data){
    const fs=features.get(symbol)
    let ready=0
@@ -18,7 +19,8 @@ function controls(data,features,rule){
     if(match&&i<ready)continue
     let hit=0
     for(let j=i+1;j<=i+h;j++){
-     if((rule.direction===1?rows[j].high/close-1:1-rows[j].low/close)>t+1e-10){hit=1;break}
+     const up=rows[j].high/close-1,down=1-rows[j].low/close
+     if((either?Math.max(up,down):rule.direction===1?up:down)>t+1e-10){hit=1;break}
     }
     if(match){b.n++;b.w+=hit;ready=i+h}
     else{b.cn++;b.cw+=hit}
@@ -26,7 +28,7 @@ function controls(data,features,rule){
   }
   let n=0,wins=0,expected=0
   for(const b of bins.values())if(b.cn>=5){n+=b.n;wins+=b.w;expected+=b.n*b.cw/b.cn}
-  result.push({category:h===5?'A':'B',n,wins,peerRate:n?expected/n:null,liftPP:n?100*(wins-expected)/n:null})
+  result.push({category,n,wins,peerRate:n?expected/n:null,liftPP:n?100*(wins-expected)/n:null})
  }
  return result
 }

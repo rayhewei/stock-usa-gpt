@@ -79,3 +79,34 @@ test('strict 90% gate, missing data suspension, permanent retirement',()=>{
   assert.equal(run(state,115,rows).stats[0].status,'retired')
 })
 
+
+test('C counts either side strictly beyond 15% only in the next five sessions',()=>{
+  const rows=bars(6)
+  rows[0].low=70
+  rows[2].high=115
+  rows[6].high=120
+  const state=run(null,0,rows,[{...pick,category:'C'}])
+  assert.equal(state.entries[0].due,date(5))
+  assert.equal(run(state,6,rows).entries[0].status,'loss')
+  rows[5].low=84
+  const win=run(state,5,rows).entries[0]
+  assert.equal(win.direction,1)
+  assert.equal(win.hit,date(5))
+  assert.equal(win.status,'win')
+  rows[1].high=116
+  assert.equal(run(state,5,rows).entries[0].hit,date(1))
+})
+
+test('legacy ledgers accept C once before the next open, even if the first slate is empty',()=>{
+  const data=new Map([['X',bars(1)]])
+  const legacy=advance(null,origin,data,[pick,{...pick,category:'B'}])
+  delete legacy.cIssued
+  const submit=(ledger,picks,minute=29)=>advance(ledger,origin,data,picks,new Date('2026-12-18T14:'+minute+':00Z'))
+  const c={...pick,category:'C'}
+  const migrated=submit(legacy,[{...pick,id:'other'},c,c])
+  assert.deepEqual(migrated.entries.slice(0,2),legacy.entries)
+  assert.deepEqual(migrated.entries.map(e=>e.category),['A','B','C'])
+  assert.deepEqual(submit(migrated,[{...c,id:'more'}]),migrated)
+  assert.deepEqual(submit(submit(legacy,[]),[c]).entries,legacy.entries)
+  assert.deepEqual(submit(legacy,[c],30).entries,legacy.entries)
+})

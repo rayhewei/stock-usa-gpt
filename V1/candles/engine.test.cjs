@@ -36,3 +36,16 @@ test('no new paper forecasts after next opening bell',()=>{
  assert(canIssue('2026-12-16',new Date('2026-12-17T14:29:00Z')))
  assert(!canIssue('2026-12-16',new Date('2026-12-17T14:30:00Z')))
 })
+
+test('C uses the five-session confirmation and counts an opposite move',()=>{
+ const x=rows.map(r=>({...r,date:'2025-01-01',low:85,high:115}))
+ x[25].low=84
+ const g=new Map(),active=new Map()
+ const ref=Int8Array.from({length:2*x.length},(_,i)=>i%2?-1:1)
+ const results=scoreSymbol('X',x,x.map(()=>({weeklyHits:[]})),x.map(()=>[{name:'test',direction:1}]),x.map(()=>[]),ref,g,active)
+ const key='C/daily/test/bull/B'
+ assert.deepEqual(g.get(key).val,{n:7,wins:1})
+ assert.equal(active.get(key).get('X').direction,1)
+ assert.equal(results[2].category,'C')
+ assert(!g.has('B/daily/test/bull/B'))
+})

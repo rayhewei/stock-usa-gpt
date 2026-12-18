@@ -1,4 +1,5 @@
 'use strict'
+const {categories,spec}=require('../categories.cjs')
 const {filters}=require('./context.cjs')
 const {lower}=require('../lab/backtest.cjs')
 const empty=()=>({n:0,wins:0})
@@ -26,14 +27,17 @@ function labels(rows,h,t){
 const rank=(r,minDev,minVal)=>r.dev.n>=minDev&&r.val.n>=minVal?Math.min(lower(r.dev),lower(r.val)):0
 function scoreSymbol(symbol,rows,ctx,daily,motifs,refB,global,active){
  const local=new Map()
- const targets=[labels(rows,5,.11),labels(rows,10,.15)]
+ const targets=categories.map(category=>{
+  const {h,t,either}=spec(category)
+  return {category,h,either,values:labels(rows,h,t)}
+ })
  function emit(i,kind,hit){
   const {direction:d,name}=hit
-  for(let k=0;k<2;k++){
-   const label=targets[k][i],category=k?'B':'A'
+  for(const {category,h,either,values} of targets){
+   const label=values[i]
    if(!label&&i!==rows.length-1)continue
    const side=d>0?'bull':'bear'
-   for(const filter of filters(ctx[i],d,refB[2*i+k])){
+   for(const filter of filters(ctx[i],d,refB[2*i+(h===10?1:0)])){
     const id=[kind,name,side,filter].join('/')
     const key=category+'/'+id
     let recordHere=local.get(key)
@@ -52,9 +56,9 @@ function scoreSymbol(symbol,rows,ctx,daily,motifs,refB,global,active){
      continue
     }
     if(recordHere.lastPart===label.part&&i<recordHere.ready)continue
-    recordHere.ready=i+(k?10:5);recordHere.lastPart=label.part
+    recordHere.ready=i+h;recordHere.lastPart=label.part
     for(const s of [recordHere[label.part],recordHere.overall[label.part]]){
-     s.n++;if(d>0?label.up:label.down)s.wins++
+     s.n++;if(either?(label.up||label.down):d>0?label.up:label.down)s.wins++
     }
    }
   }
@@ -64,7 +68,7 @@ function scoreSymbol(symbol,rows,ctx,daily,motifs,refB,global,active){
   for(const hit of ctx[i].weeklyHits)emit(i,'weekly',hit)
   for(const hit of motifs[i])emit(i,'motif',hit)
  }
- return ['A','B'].map(category=>{
+ return categories.map(category=>{
   let best=null,top=0
   for(const r of local.values()){
    if(r.overall.category!==category)continue

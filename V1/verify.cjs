@@ -52,8 +52,8 @@ function assess(close,sources,history,alerts){
    if(Math.abs(q.open/history.at(-1).open-1)>.001+1e-10)return 'review'
    const rows=history.slice(0,-1).concat({...q,date:gap[0].day})
    for(const a of gap){
-    const five=a.category==='A'
-    const signal=research(rows,five?5:10,five?.11:.15).find(r=>r.name===a.method).signals.at(-1)
+    const {h,t}=require('./categories.cjs').spec(a.category)
+    const signal=research(rows,h,t).find(r=>r.name===a.method).signals.at(-1)
     if(signal!==(a.direction==='bull'?1:-1))return 'review'
    }
   }

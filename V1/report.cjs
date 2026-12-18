@@ -20,11 +20,11 @@ const out=[
  '|---|---:|---:|---:|---:|',
  ...summary.map(s=>'| '+[s.category,s.watch,s.perfect,s.maxN,s.alerts].join(' | ')+' |'),
  '',
- 'These results were selected after inspecting outcomes. A perfect record on a small sample provides little evidence of repeatability. Dollar levels refer to the underlying, not option premiums. A requires a move exceeding 11% within five sessions. B requires more than 15% within ten.',
+ 'These results were selected after inspecting outcomes. A perfect record on a small sample provides little evidence of repeatability. Dollar levels refer to the underlying, not option premiums. A requires a move exceeding 11% within five sessions. B requires more than 15% within ten. Category C counts a move beyond 15% on either side within five sessions. Its hit rate measures the move, not the direction hint.',
  '',
  '| Symbol | Category | Direction | Close | Strict target | Through | Method | Since 2026 | 2022–25 | Close check |',
  '|---|---|---|---:|---:|---|---|---:|---:|---|',
- ...alerts.map(a=>'| '+[a.symbol,a.category,a.direction,a.close,(a.direction==='bull'?'above ':'below ')+a.threshold,a.through,a.method,a.wins+'/'+a.n,a.valN?a.valWins+'/'+a.valN:'—',quotes.get(a.symbol)||'unchecked'].join(' | ')+' |'),
+ ...alerts.map(a=>'| '+[a.symbol,a.category,a.category==='C'?a.direction+' hint':a.direction,a.close,a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:(a.direction==='bull'?'above ':'below ')+a.threshold,a.through,a.method,a.wins+'/'+a.n,a.valN?a.valWins+'/'+a.valN:'—',quotes.get(a.symbol)||'unchecked'].join(' | ')+' |'),
  alerts.length?'':'No active signals.',
  '',
  '## Excluded symbols',
@@ -34,4 +34,3 @@ const out=[
  '[Methodology](README.md) · [Full backtest](scores.csv) · [Price checks](quote-check.json)'
 ]
 fs.writeFileSync('report.md',out.join('\n')+'\n')
-

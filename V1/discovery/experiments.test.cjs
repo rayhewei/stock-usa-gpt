@@ -35,6 +35,21 @@ test('matched controls exclude signals and require five peers',()=>{
  }
  const r=rule(1,[{field:'ret60',op:'>=',value:5}])
  assert.equal(controls(data,features,r)[0].liftPP,100)
+ data.get(0)[5].low=84
+ assert.equal(controls(data,features,r).find(x=>x.category==='C').liftPP,100)
  data.delete(5)
  assert.equal(controls(data,features,r)[0].n,0)
+})
+test('C independently scores either side and adds only C to a frozen cohort',()=>{
+ const rows=Array.from({length:7},()=>({date:'2021',high:115,low:85,close:100}))
+ rows[6].high=116
+ const r=rule(1,[{field:'ret60',op:'>=',value:1}])
+ const go=()=>evaluate(new Map([['X',rows]]),new Map([['X',rows.map(()=>({ret60:1}))]]),[r]).find(t=>t.category==='C')
+ assert.deepEqual(go().dev,{n:1,wins:0})
+ rows[5].low=84
+ assert.deepEqual(go().dev,{n:1,wins:1})
+ const prev={day:'2026-12-16',cohort:[{category:'B'}]}
+ const tests=['A','B','C'].map(category=>({rule:r,rank:1,category}))
+ assert.deepEqual(select(prev,tests,prev.day,true).map(c=>c.category),['B','C'])
+ assert.deepEqual(select(prev,tests,prev.day),[{category:'B'}])
 })

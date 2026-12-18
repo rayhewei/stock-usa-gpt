@@ -1,5 +1,6 @@
 'use strict'
 
+const {categories}=require('../categories.cjs')
 const keys = ['A','B','C']
 const validDay = d => typeof d === 'string' && /^20\d\d-\d\d-\d\d$/.test(d) &&
   Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d
@@ -24,11 +25,11 @@ function read(engine,state,day) {
   const available = validDay(asOf) && asOf <= day && Array.isArray(entries) &&
     (state.ledger.day ?? asOf) === asOf
   const rows = available ? entries.filter(r => validDay(r?.origin) && r.origin <= asOf &&
-    validDay(r.due) && r.due > r.origin && ['A','B'].includes(r.category) &&
+    validDay(r.due) && r.due > r.origin && categories.includes(r.category) &&
     [1,-1].includes(r.direction) && ['pending','missing','win','loss'].includes(r.status) &&
     (r.status === 'pending' || r.due <= asOf) &&
     (r.settled == null || (validDay(r.settled) && r.settled <= asOf))) : []
-  const groups = ['A','B'].flatMap(category => [1,-1].map(direction => ({
+  const groups = categories.flatMap(category => [1,-1].map(direction => ({
     category, side:direction === 1 ? 'bull' : 'bear',
     ...counts(rows.filter(r => r.category === category && r.direction === direction))
   })))

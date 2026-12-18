@@ -8,3 +8,16 @@ assert.equal(outcome(rows,0,5,.11,-1).firstHit,rows[5].date)
 assert.deepEqual(score(rows,rows.map(()=>1),5,.11,1,'2026','2027'),{w:1,n:2,pct:50})
 assert.equal(score(rows,rows.map(()=>1),5,.11,1,'2026',rows[5].date).n,0)
 console.log('calendar, strict boundaries, direction, maturity and overlap passed')
+const c=rows.map(r=>({...r,high:115,low:85}))
+c[0].high=c[6].high=125
+assert.equal(outcome(c,0,5,.15,1).firstHit,'')
+c[5].low=84.99
+assert.equal(outcome(c,0,5,.15,1).firstSide,'down')
+assert.equal(outcome(c,0,5,.15,1).firstHit,c[5].date)
+assert.equal(outcome(c,0,5,.15,1).hintHit,false)
+c[5].high=115.01
+assert.equal(outcome(c,0,5,.15,-1).firstSide,'both')
+assert.equal(score(c.slice(0,6),c.map(()=>1),5,.15,1,'2026','2027').w,1)
+c[1].high=116
+assert.equal(outcome(c,0,5,.15,-1).firstSide,'up')
+assert.equal(outcome(c,0,5,.15,-1).firstHit,c[1].date)

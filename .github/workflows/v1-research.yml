@@ -37,7 +37,7 @@ jobs:
             echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           fi
           echo "day=$day" >> "$GITHUB_OUTPUT"
-          if [[ ! -f V1/lab/output/state.json || "$(node -p "require('./V1/lab/output/state.json').day")" != "$day" || "$(node -p "require('./V1/lab/output/state.json').round")" != "$(node -p 'Math.floor(Date.now()/14400000)')" ]]; then
+          if [[ ! -f V1/lab/output/state.json || "$(node -p "require('./V1/lab/output/state.json').day")" != "$day" || "$(node -p "require('./V1/lab/output/state.json').round")" != "$(node -p 'Math.floor(Date.now()/14400000)')" || "$(node -p "require('./V1/lab/output/state.json').ledger.cIssued")" != "true" ]]; then
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/cache/restore@v4

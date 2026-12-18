@@ -1,10 +1,12 @@
+const {categories,spec,targets}=require('./categories.cjs')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {bars,score}=require('./scan.cjs'),{research}=require('./research.cjs')
 const {day,requested,scanned,excluded,summary,alerts,watch,snapshot}=JSON.parse(fs.readFileSync('latest.json'))
 const names=new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))
 assert.equal(names.size,requested)
 assert.equal(scanned+excluded.length,requested)
-assert.equal(snapshot.length,scanned*2)
+assert.deepEqual(summary.map(s=>s.category),categories)
+assert.equal(snapshot.length,scanned*categories.length)
 for(const r of excluded)assert(names.delete(r.symbol))
 for(const s of summary){
  const a=snapshot.filter(r=>r.category===s.category)
@@ -15,11 +17,12 @@ for(const s of summary){
 }
 assert.deepEqual(alerts,watch.filter(r=>r.active))
 for(const r of alerts){
- const h=r.category==='A'?5:10,t=h===5?.11:.15,d=r.direction==='bull'?1:-1
+ const {h,t}=spec(r.category),d=r.direction==='bull'?1:-1
  const rows=bars(r.symbol),signals=research(rows,h,t).find(m=>m.name===r.method).signals
  assert.equal(signals.at(-1),d)
+ assert.deepEqual({bullAbove:r.bullAbove,bearBelow:r.bearBelow},targets(r.close,r.category))
  const {w,n}=score(rows,signals,h,t,d,'2026','9999')
  assert(w*10>n*9&&w===r.wins&&n===r.n)
  assert(Math.abs(rows.at(-1).close*(1+d*t)-r.threshold)<.000001)
 }
-console.log('Verified universe, both horizons, totals, and active signals',requested,scanned,alerts.length)
+console.log('Verified universe, all categories, totals, and active signals',requested,scanned,alerts.length)

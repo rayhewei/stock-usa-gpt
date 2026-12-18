@@ -1,3 +1,5 @@
+const {categories,spec,targets,isEither}=require('./categories.cjs')
+const groups=categories.map(c=>[c,spec(c).h,spec(c).t])
 const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
 process.chdir(__dirname)
 const read=p=>fs.readFileSync(p,'utf8').trim()
@@ -19,13 +21,25 @@ function bars(symbol,asOf=day){
 }
 function outcome(rows,i,h,t,d){
  const base=rows[i].close
+ if(isEither(h,t)){
+  let firstHit='',firstSide='',extreme=0,upHit=false,downHit=false
+  for(const r of rows.slice(i+1,i+h+1)){
+   const up=r.high/base-1,down=1-r.low/base
+   const u=up>t+1e-10,v=down>t+1e-10
+   if(!firstHit&&(u||v)){firstHit=r.date;firstSide=u&&v?'both':u?'up':'down'}
+   upHit||=u;downHit||=v
+   if(up>Math.abs(extreme))extreme=up
+   if(down>Math.abs(extreme))extreme=-down
+  }
+  return {firstHit,extremePct:+(100*extreme).toFixed(4),firstSide,hintHit:d===1?upHit:downHit}
+ }
  let hit='',max=-Infinity
  for(let j=i+1;j<=i+h;j++){
  let r=rows[j],change=d*((d===1?r.high:r.low)/base-1)
  if(change>t+1e-10&&!hit)hit=r.date
  max=Math.max(max,change)
  }
- return {firstHit:hit,extremePct:+(100*d*max).toFixed(4)}
+ return {firstHit:hit,extremePct:+(100*d*max).toFixed(4),firstSide:hit?(d===1?'up':'down'):'',hintHit:!!hit}
 }
 function score(rows,signals,h,t,d,start,end,log){
  let n=0,w=0
@@ -54,7 +68,7 @@ if(require.main===module){
    if(last&&last<day&&fs.existsSync('../StockData/'+symbol+'.csv')){
      try{
        const old=bars(symbol,last)
-       for(const [category,h,t] of [['A',5,.11],['B',10,.15]]){
+       for(const [category,h,t] of groups){
          for(const {name,signals} of research(old,h,t))for(const d of [1,-1]){
            const val=score(old,signals,h,t,d,'2022','2026'),test=score(old,signals,h,t,d,'2026','2027')
            historical.push({symbol,last,category,method:name,direction:d===1?'bull':'bear',valWins:val.w,valN:val.n,testWins:test.w,testN:test.n,testPct:test.pct})
@@ -67,7 +81,7 @@ if(require.main===module){
  }
  audit.push({symbol,status:'scanned',first:rows[0].date,last:day,rows:rows.length,reason:''})
  const {close}=rows.at(-1)
- for(const [category,h,t] of [['A',5,.11],['B',10,.15]]){
+ for(const [category,h,t] of groups){
  const methods=research(rows,h,t)
  shadow.push(...require('./evolve.cjs')(rows,h,t,score,symbol,category))
  let pool=[]
@@ -86,7 +100,7 @@ if(require.main===module){
  const r={...key,valWins:val.w,valN:val.n,valPct:val.pct,testWins:test.w,testN:test.n,testPct:test.pct,monitorWins:live.w,monitorN:live.n,active,selected:false}
  stats.push(r);pool.push(r)
  if(live.w*10>9*live.n){
- const item={...key,day,close,through:next(day,h),valWins:val.w,valN:val.n,threshold:+(close*(1+d*t)).toFixed(6),wins:live.w,n:live.n,active}
+ const item={...key,day,close,...targets(close,category),through:next(day,h),valWins:val.w,valN:val.n,threshold:+(close*(1+d*t)).toFixed(6),wins:live.w,n:live.n,active}
  watch.push(item)
  if(active)alerts.push(item)
  }
@@ -102,28 +116,26 @@ if(require.main===module){
  const excluded=audit.filter(x=>x.status==='excluded')
  if(!snapshot.length)throw Error('No valid history. See universe.csv')
  csv('challengers.csv',shadow);csv('scores.csv',stats);csv('snapshot.csv',snapshot)
- if(events.length)csv('events.csv',events);else write('events.csv','symbol,category,method,direction,date,close,through,firstHit,extremePct\n')
+ if(events.length)csv('events.csv',events);else write('events.csv','symbol,category,method,direction,date,close,through,firstHit,extremePct,firstSide,hintHit\n')
  watch.sort((a,b)=>b.n-a.n)
  alerts.sort((a,b)=>b.n-a.n)
  for(const [name,items] of [['watch',watch],['alerts',alerts]]){
    if(items.length)csv(name+'.csv',items)
-   else write(name+'.csv','symbol,category,method,direction,day,close,through,valWins,valN,threshold,wins,n,active\n')
+   else write(name+'.csv','symbol,category,method,direction,day,close,bullAbove,bearBelow,through,valWins,valN,threshold,wins,n,active\n')
  }
- const summary=['A','B'].map(category=>{
+ const summary=categories.map(category=>{
    const picks=stats.filter(r=>r.selected&&r.category===category)
    const n=picks.reduce((a,r)=>a+r.testN,0),hits=picks.reduce((a,r)=>a+r.testWins,0)
    const subset=watch.filter(x=>x.category===category)
    return {category,selected:picks.length,hits,n,pct:n?+(100*hits/n).toFixed(2):null,watch:subset.length,perfect:subset.filter(x=>x.wins===x.n).length,maxN:Math.max(0,...subset.map(x=>x.n)),alerts:subset.filter(x=>x.active).length}
  })
- const report={day,requested:symbols.length,scanned:snapshot.length/2,excluded,summary,alerts}
+ const report={day,requested:symbols.length,scanned:snapshot.length/categories.length,excluded,summary,alerts}
  const result={...report,watch,snapshot,leaders:shadow.filter(x=>x.leader)}
  write('latest.json',JSON.stringify(result,null,2))
  write('summary.json',JSON.stringify(report,null,2))
  fs.mkdirSync('history',{recursive:true})
- const id=require('node:crypto').createHash('sha256').update(JSON.stringify(audit)).digest('hex').slice(0,12)
+ const id=require('node:crypto').createHash('sha256').update(JSON.stringify([categories,audit])).digest('hex').slice(0,12)
  const path='history/'+day+'-'+id+'.json'
  if(!fs.existsSync(path))write(path,JSON.stringify(result,null,2))
  console.log(JSON.stringify({day,scanned:report.scanned,excluded:excluded.length,summary}))
 }
-
-

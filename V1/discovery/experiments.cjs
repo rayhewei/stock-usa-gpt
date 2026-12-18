@@ -2,6 +2,8 @@
 const {createHash}=require('node:crypto')
 const schema=require('./proposal.schema.json')
 const {lower}=require('../lab/backtest.cjs')
+const {categories,spec}=require('../categories.cjs')
+const targets=categories.map(spec)
 const allowed=schema.properties.conditions.items.properties.field.enum
 const digest=s=>createHash('sha256').update(s).digest('hex')
 const cross=allowed.filter(x=>!['ret5','ret20','vol20','relVol'].includes(x))
@@ -52,28 +54,36 @@ function matches(r,f){
 }
 const empty=()=>({wins:0,n:0})
 function evaluate(data,features,rules){
- const tests=rules.flatMap(rule=>['A','B'].map(category=>({rule,category,dev:empty(),validation:empty(),replay:empty(),active:[]})))
+ const tests=rules.flatMap(rule=>categories.map(category=>({rule,category,dev:empty(),validation:empty(),replay:empty(),active:[]})))
  for(const [symbol,rows] of data){
-  const f=features.get(symbol),flags=[new Uint8Array(rows.length),new Uint8Array(rows.length)]
+  const f=features.get(symbol),flags=categories.map(()=>new Uint8Array(rows.length))
   for(let i=0;i+5<rows.length;i++){
    for(let j=1;j<=10&&i+j<rows.length;j++){
     const u=rows[i+j].high/rows[i].close-1,d=1-rows[i+j].low/rows[i].close
-    if(j<=5)flags[0][i]|=(u>.11+1e-10?1:0)|(d>.11+1e-10?2:0)
-    flags[1][i]|=(u>.15+1e-10?1:0)|(d>.15+1e-10?2:0)
+    for(let k=0;k<targets.length;k++){
+     const {h,t}=targets[k]
+     if(j<=h)flags[k][i]|=(u>t+1e-10?1:0)|(d>t+1e-10?2:0)
+    }
    }
   }
   let start=0
   for(const [period,end] of [['dev','2022'],['validation','2026'],['replay','2026-12-17']]){
    let stop=start
    while(stop<rows.length&&rows[stop].date<end)stop++
-   for(let k=0;k<tests.length;k+=2){
+   for(let k=0;k<tests.length;k+=categories.length){
     const r=tests[k].rule,mask=r.direction===1?1:2
-    let a=start,b=start
+    const ready=categories.map(()=>start)
     for(let i=start;i+5<stop;i++){
      if(!matches(r,f[i]))continue
-     if(i>=a){const s=tests[k][period];s.n++;if(flags[0][i]&mask)s.wins++;a=i+5}
-     if(i>=b&&i+10<stop){const s=tests[k+1][period];s.n++;if(flags[1][i]&mask)s.wins++;b=i+10}
-     i=Math.max(i,Math.min(a,b)-1)
+     for(let m=0;m<targets.length;m++){
+      const {h,either}=targets[m]
+      if(i<ready[m]||i+h>=stop)continue
+      const s=tests[k+m][period]
+      s.n++
+      if(flags[m][i]&(either?3:mask))s.wins++
+      ready[m]=i+h
+     }
+     i=Math.max(i,Math.min(...ready)-1)
     }
    }
    start=stop

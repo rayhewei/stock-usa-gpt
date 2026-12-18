@@ -27,3 +27,13 @@ test('purged periods, strict crossings, no overlapping windows',()=>{
  score(rows,new Int8Array(162).fill(1),0,'2015','2022',s)
  assert.equal(s.n,3);assert.equal(s.wins,1)
 })
+test('C reuses five-session signals and accepts either side only through day five',()=>{
+ const rows=Array.from({length:70},()=>({date:'2021',high:115,low:85,close:100}))
+ const signals=new Int8Array(140)
+ signals[126]=1
+ const tally=()=>{const s=empty();score(rows,signals,2,'2015','2022',s);return s}
+ rows[69].high=120
+ assert.equal(tally().wins,0)
+ rows[68].low=84
+ assert.deepEqual(tally(),{n:1,wins:1,opposite:0,bull:1,bullWins:1})
+})

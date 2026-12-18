@@ -9,13 +9,17 @@ async function main(){
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
  const lines=[]
  for(const a of alerts){
-  const h=a.category==='A'?5:10
+  const {h,either}=require('./categories.cjs').spec(a.category)
+  const {bullAbove,bearBelow}=require('./categories.cjs').targets(a.close,a.category)
+  if(either&&(a.bullAbove!==bullAbove||a.bearBelow!==bearBelow))throw Error('Invalid C barriers')
   if(!/^[A-Z.-]+$/.test(a.symbol)||!['bull','bear'].includes(a.direction)||a.day!==day||a.through!==next(day,h)||!(a.threshold>0&&a.wins*10>a.n*9&&a.wins<=a.n))throw Error('Invalid alert')
   if(!checks.some(c=>c.symbol===a.symbol&&c.status==='matched'&&c.close===a.close)){
    warnings.push('Close unconfirmed for '+a.symbol);continue
   }
   const up=a.direction==='bull'
-  lines.push([a.symbol,up?'Bullish':'Bearish',h+' trading days through '+a.through,(up?'above $':'below $')+a.threshold,Number((100*a.wins/a.n).toFixed(2))+'% ('+a.wins+'/'+a.n+', '+a.method+')'].join(', '))
+  const side=either?'C · Either direction ('+(up?'bullish':'bearish')+' hint)':up?'Bullish':'Bearish'
+  const target=either?'above $'+bullAbove+' or below $'+bearBelow:(up?'above $':'below $')+a.threshold
+  lines.push([a.symbol,side,h+' trading days through '+a.through,target,Number((100*a.wins/a.n).toFixed(2))+(either?'% move hit rate (':'% (')+a.wins+'/'+a.n+', '+a.method+')'].join(', '))
  }
  const message=['V1 research alerts | '+day+' US close',...new Set(lines),'Accuracy is historical since 2026. Small samples may mislead. Targets are underlying prices.'].join('\n')
  if(process.argv.includes('--preview')){console.log(lines.length?message:'No alerts');return}

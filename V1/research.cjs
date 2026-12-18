@@ -7,7 +7,8 @@ function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=nul
     'OnlineLogit']
   const methods = names.map(name => ({ name, signals: Array(rows.length).fill(0) }))
   const features = []
-  const weights = [1, -1].map(() => [-2.2, ...Array(10).fill(0)])
+  const either=require('./categories.cjs').isEither(h,t)
+  const weights = (either?[1,-1,0]:[1,-1]).map(() => [-2.2, ...Array(10).fill(0)])
   const clip = x => Math.min(2, Math.max(-2, x))
   const probability = (w, x) => 1 / (1 + Math.exp(-w.reduce((v, a, k) => v + a*x[k], 0)))
   let trained = 0
@@ -58,15 +59,16 @@ function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=nul
       }
       const x = features[b], rate = step / Math.sqrt(1 + trained/500)
       weights.forEach((w,d) => {
-        const error = (d ? down : up) - probability(w,x)
+        const error = (d===2 ? Math.max(up,down) : d ? down : up) - probability(w,x)
         for (let k = 0; k < w.length; k++)
           w[k] += rate * (error*x[k] - (k ? .002*w[k] : 0))
       })
       trained++
     }
     if (trained >= 252) {
-      const [p,q] = weights.map(w => probability(w,features[i]))
-      if(confidence)confidence[i]=Math.max(p,q)
+      const [p,q,any] = weights.map(w => probability(w,features[i]))
+      if(confidence)confidence[i]=either?any:Math.max(p,q)
+      if(either){if(any>=floor)signal(7,p>=q?1:-1);continue}
       if (Math.max(p,q) >= floor && Math.abs(p-q) >= .05) signal(7,p > q ? 1 : -1)
     }
   }
@@ -74,6 +76,3 @@ function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=nul
 }
 
 module.exports = {research}
-
-
-
