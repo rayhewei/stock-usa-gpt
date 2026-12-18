@@ -1,24 +1,26 @@
-# V1-D research discovery · 2026-12-16
+# V1-D research discovery · 2026-12-17
 
-Round 2 evaluated 37 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
+Round 3 evaluated 39 distinct rules across 544 of 562 symbols. 16 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
 | Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |
 |---|---|---|---|---|---|---|
-| A | 2026-12-16 | 16 | pending | 0 | 0 | 0 |
-| B | 2026-12-16 | 12 | pending | 0 | 0 | 0 |
-| C | 2026-12-16 | 7 | pending | 0 | 0 | 0 |
+| A | 2026-12-17 | 28 | pending | 0 | 0 | 0 |
+| B | 2026-12-17 | 46 | pending | 0 | 0 | 0 |
+| C | 2026-12-17 | 13 | pending | 0 | 0 | 0 |
 
-- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 16 pending.
-- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 12 pending.
-- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 7 pending.
-- A · Universe coverage — 14 excluded symbols. Check coverage bias.
+- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 28 pending.
+- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 46 pending.
+- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 13 pending.
+- A · Universe coverage — 54 excluded symbols. Check coverage bias.
+- A · Signal coverage — C bull has no recorded forecasts.
+- A · Signal coverage — C bear has no recorded forecasts.
 - B · Universe coverage — 14 excluded symbols. Check coverage bias.
-- C · Universe coverage — 14 excluded symbols. Check coverage bias.
-- C · Signal coverage — A bull has no recorded forecasts.
-- C · Signal coverage — A bear has no recorded forecasts.
+- C · Universe coverage — 54 excluded symbols. Check coverage bias.
 - C · Signal coverage — B bear has no recorded forecasts.
+- C · Signal coverage — C bull has no recorded forecasts.
+- C · Signal coverage — C bear has no recorded forecasts.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
 
@@ -38,17 +40,23 @@ Proxy tested · bear relVol>=1.5 residual5<=-4 spy20>=-2 vol20>=2
 
 - A · 950/5011 (19.0%) · 2.62 percentage points versus peers
 - B · 825/4511 (18.3%) · 1.44 percentage points versus peers
+- C · 1141/5012 (22.8%) · 3.80 percentage points versus peers
 
 ## Exploratory rankings
 
-| Horizon | Rule | Development | Validation | 2026 to Dec 16 |
+Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.
+
+| Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull qqq20<=-5 ret20<=-15 | 1548/4913 (31.5%) | 1786/6209 (28.8%) | 452/1195 (37.8%) |
-| A | bear relVol>=1.5 ret120<=-30 | 915/3139 (29.1%) | 1258/4341 (29.0%) | 334/1169 (28.6%) |
-| A | bear relVol>=1.2 ret120<=-30 | 1237/4858 (25.5%) | 1791/6790 (26.4%) | 523/1874 (27.9%) |
+| A | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 759/1802 (42.1%) | 1682/4773 (35.2%) | 362/955 (37.9%) |
+| A | bull qqq20<=5 vol20>=4 | 4528/13943 (32.5%) | 6249/19361 (32.3%) | 1477/5214 (28.3%) |
+| A | bull rank20<=0.1 ret60>=10 vol20>=4 | 412/1190 (34.6%) | 432/1302 (33.2%) | 103/281 (36.7%) |
 | B | bull residual5<=-8 ret5>=4 | 72/123 (58.5%) | 87/210 (41.4%) | 35/81 (43.2%) |
-| B | bull qqq20<=-5 ret20<=-15 | 998/3074 (32.5%) | 1122/4116 (27.3%) | 336/824 (40.8%) |
-| B | bear relVol>=1.5 ret120<=-30 | 665/2464 (27.0%) | 1003/3399 (29.5%) | 256/916 (27.9%) |
+| B | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 530/1392 (38.1%) | 1201/3366 (35.7%) | 216/637 (33.9%) |
+| B | bull qqq20<=5 vol20>=4 | 2693/7872 (34.2%) | 3650/10704 (34.1%) | 849/2783 (30.5%) |
+| C | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 921/1802 (51.1%) | 2281/4773 (47.8%) | 464/955 (48.6%) |
+| C | bull residual5<=-8 ret5>=4 | 69/131 (52.7%) | 107/217 (49.3%) | 45/89 (50.6%) |
+| C | bull rank20<=0.1 ret60>=10 vol20>=4 | 473/1190 (39.7%) | 535/1302 (41.1%) | 117/281 (41.6%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
