@@ -1,8 +1,10 @@
 # V1-C candle research · 2026-12-17
 
-Round 4 covered 508 of 562 symbols. 68 named patterns and 57 generated sequences were tested.
+Round 5 covered 508 of 562 symbols. 68 named patterns and 57 generated sequences were tested.
 
 ## Forward testing
+
+Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
 6 paper predictions for this close. 0 completed across all dates. 0 qualified strategies. No live notifications.
 
@@ -26,13 +28,19 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 | A | weekly/Bearish Opening Marubozu/bear/A+B | 44/117 (37.6%) | 36/111 (32.4%) | 8/27 (29.6%) |
 | A | weekly/Bearish Opening Marubozu/bear/B | 126/457 (27.6%) | 133/456 (29.2%) | 26/104 (25.0%) |
 | A | motif/Motif-2bd5a12b2f37acf4/bull/A+B | 57/133 (42.9%) | 67/153 (43.8%) | 9/29 (31.0%) |
-| A | motif/Motif-5723de1344a99a7e/bull/A+B | 70/156 (44.9%) | 65/158 (41.1%) | 19/40 (47.5%) |
+| A | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 141/332 (42.5%) | 136/349 (39.0%) | 40/110 (36.4%) |
 | B | daily/Bullish Opening Marubozu/bull/A+B | 85/252 (33.7%) | 93/281 (33.1%) | 15/62 (24.2%) |
 | B | daily/Bullish Opening Marubozu/bull/B | 259/930 (27.8%) | 326/1063 (30.7%) | 76/285 (26.7%) |
 | B | weekly/Bearish Opening Marubozu/bear/A+B | 41/109 (37.6%) | 41/119 (34.5%) | 9/26 (34.6%) |
 | B | weekly/Bearish Opening Marubozu/bear/B | 111/412 (26.9%) | 133/484 (27.5%) | 33/120 (27.5%) |
-| B | motif/Motif-2bd5a12b2f37acf4/bull/A+B | 66/153 (43.1%) | 69/172 (40.1%) | 19/37 (51.4%) |
-| B | motif/Motif-f70544b2462af285/bull/A+B | 161/384 (41.9%) | 169/452 (37.4%) | 52/116 (44.8%) |
+| B | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 138/340 (40.6%) | 157/388 (40.5%) | 45/107 (42.1%) |
+| B | motif/Motif-99b6ca14ea5f84c3/bull/A | 731/2044 (35.8%) | 716/2031 (35.3%) | 200/621 (32.2%) |
+| C | daily/Bearish Closing Marubozu/bear/A+B | 98/217 (45.2%) | 131/265 (49.4%) | 33/76 (43.4%) |
+| C | daily/Bearish Opening Marubozu/bear/B | 372/1024 (36.3%) | 440/1203 (36.6%) | 101/321 (31.5%) |
+| C | weekly/Bullish Opening Marubozu/bull/A+B | 52/142 (36.6%) | 49/106 (46.2%) | 6/24 (25.0%) |
+| C | weekly/Bearish Opening Marubozu/bear/A+B | 53/117 (45.3%) | 40/111 (36.0%) | 12/27 (44.4%) |
+| C | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 158/332 (47.6%) | 163/349 (46.7%) | 45/110 (40.9%) |
+| C | motif/Motif-75c310587ce52132/bear/A+B | 91/181 (50.3%) | 114/241 (47.3%) | 25/56 (44.6%) |
 
 ## Forward qualifications
 
