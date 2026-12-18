@@ -1,6 +1,6 @@
 # V1 paper research · 2026-12-17
 
-Generation 5 tested 96 new rules plus 6 parents across 508 of 562 symbols.
+Generation 6 tested 96 new rules plus 6 parents across 508 of 562 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
@@ -25,9 +25,9 @@ The live monitor and Slack alerts are independent. Repeated historical searches 
 | A | 6a8ddd555437b5dccb94 | 68/121 (56.2%) | 54/90 (60.0%) | 6/19 (31.6%) |
 | A | 7d579846d55d18915f3a | 76/137 (55.5%) | 59/104 (56.7%) | 7/21 (33.3%) |
 | A | 196b4ed1ee44dbc68ec0 | 78/141 (55.3%) | 58/103 (56.3%) | 7/22 (31.8%) |
+| B | 98f4b2fc0f17549c59e2 | 130/211 (61.6%) | 98/150 (65.3%) | 18/33 (54.5%) |
 | B | 6a8ddd555437b5dccb94 | 82/118 (69.5%) | 55/86 (64.0%) | 7/15 (46.7%) |
 | B | dcb9d775f9c243f3835b | 145/243 (59.7%) | 108/180 (60.0%) | 19/37 (51.4%) |
-| B | 196b4ed1ee44dbc68ec0 | 96/138 (69.6%) | 61/99 (61.6%) | 8/18 (44.4%) |
 
 ## Recent misses
 
