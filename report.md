@@ -1,26 +1,23 @@
-# V1-D research discovery · 2026-12-17
+# V1-D research discovery · 2026-12-18
 
-Round 5 evaluated 43 distinct rules across 544 of 562 symbols. 16 paper forecasts for this close. 0 forward qualifications.
+Round 6 evaluated 42 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
 | Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |
 |---|---|---|---|---|---|---|
-| A | 2026-12-17 | 28 | pending | 0 | 0 | 0 |
-| B | 2026-12-17 | 46 | pending | 0 | 0 | 0 |
-| C | 2026-12-17 | 13 | pending | 0 | 0 | 0 |
+| A | 2026-12-18 | 38 | pending | 0 | 0 | 0 |
+| B | 2026-12-18 | 83 | pending | 0 | 0 | 0 |
+| C | 2026-12-18 | 51 | pending | 0 | 0 | 0 |
 
-- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 28 pending.
-- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 46 pending.
-- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 13 pending.
-- A · Universe coverage — 54 excluded symbols. Check coverage bias.
+- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 38 pending.
+- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 83 pending.
+- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 51 pending.
+- A · Universe coverage — 17 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
 - A · Signal coverage — C bear has no recorded forecasts.
-- B · Universe coverage — 14 excluded symbols. Check coverage bias.
-- C · Universe coverage — 54 excluded symbols. Check coverage bias.
-- C · Signal coverage — B bear has no recorded forecasts.
-- C · Signal coverage — C bull has no recorded forecasts.
-- C · Signal coverage — C bear has no recorded forecasts.
+- B · Universe coverage — 16 excluded symbols. Check coverage bias.
+- C · Universe coverage — 17 excluded symbols. Check coverage bias.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
 
@@ -48,15 +45,15 @@ Category C scores a move strictly above 15% in either direction from the signal 
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 759/1802 (42.1%) | 1682/4773 (35.2%) | 362/955 (37.9%) |
-| A | bull qqq20<=-5 vol20>=4 | 1637/4210 (38.9%) | 2027/5828 (34.8%) | 427/1186 (36.0%) |
-| A | bear beta60>=1.5 breadth<=0.4 vol20>=5 | 1169/3142 (37.2%) | 2634/7678 (34.3%) | 757/2154 (35.1%) |
-| B | bull residual5<=-8 ret5>=4 | 72/123 (58.5%) | 87/210 (41.4%) | 35/81 (43.2%) |
-| B | bull rank20>=0.9 ret60>=10 vol20>=4 | 915/2529 (36.2%) | 1109/2993 (37.1%) | 266/732 (36.3%) |
-| B | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 530/1392 (38.1%) | 1201/3366 (35.7%) | 216/637 (33.9%) |
-| C | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 921/1802 (51.1%) | 2281/4773 (47.8%) | 464/955 (48.6%) |
-| C | bear beta60>=1.5 breadth<=0.4 vol20>=5 | 1523/3142 (48.5%) | 3606/7678 (47.0%) | 1063/2154 (49.4%) |
-| C | bull residual5<=-8 ret5>=4 | 69/131 (52.7%) | 107/217 (49.3%) | 45/89 (50.6%) |
+| A | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 750/1797 (41.7%) | 1635/4651 (35.2%) | 406/1062 (38.2%) |
+| A | bull qqq20<=-5 vol20>=4 | 1639/4218 (38.9%) | 1997/5765 (34.6%) | 430/1186 (36.3%) |
+| A | bear beta60>=1.5 breadth<=0.4 vol20>=5 | 1159/3135 (37.0%) | 2577/7506 (34.3%) | 758/2156 (35.2%) |
+| B | bull residual5<=-8 ret5>=4 | 72/124 (58.1%) | 87/209 (41.6%) | 35/81 (43.2%) |
+| B | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 523/1389 (37.7%) | 1170/3270 (35.8%) | 215/640 (33.6%) |
+| B | bull rank20>=0.9 ret60>=10 vol20>=4 | 907/2523 (35.9%) | 1098/2975 (36.9%) | 266/730 (36.4%) |
+| C | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 910/1797 (50.6%) | 2212/4651 (47.6%) | 502/1062 (47.3%) |
+| C | bear beta60>=1.5 breadth<=0.4 vol20>=5 | 1502/3135 (47.9%) | 3514/7506 (46.8%) | 1064/2156 (49.4%) |
+| C | bull residual5<=-8 ret5>=4 | 69/132 (52.3%) | 107/216 (49.5%) | 45/89 (50.6%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
