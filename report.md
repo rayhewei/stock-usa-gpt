@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-18
 
-Round 8 evaluated 43 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
+Round 9 evaluated 44 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -46,11 +46,11 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
 | A | bull qqq20<=-5 vol20>=5 | 1232/2813 (43.8%) | 1355/3374 (40.2%) | 325/732 (44.4%) |
-| A | bull qqq20>=0 vol20>=5 | 2824/7555 (37.4%) | 3462/9430 (36.7%) | 631/2045 (30.9%) |
-| A | bull qqq20<=0 vol20>=5 | 1859/4737 (39.2%) | 2258/6239 (36.2%) | 909/2555 (35.6%) |
+| A | bull rank20>=0.9 ret60<=-25 vol20>=4 | 213/519 (41.0%) | 310/722 (42.9%) | 61/162 (37.7%) |
+| A | bull qqq20<=5 vol20>=5 | 3147/8209 (38.3%) | 4399/11687 (37.6%) | 1065/3134 (34.0%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 172/393 (43.8%) | 236/541 (43.6%) | 43/113 (38.1%) |
 | B | bull qqq20<=-5 vol20>=5 | 684/1664 (41.1%) | 881/2143 (41.1%) | 230/470 (48.9%) |
-| B | bull qqq20>=0 vol20>=5 | 1834/4349 (42.2%) | 2113/5443 (38.8%) | 417/1172 (35.6%) |
-| B | bull qqq20<=0 vol20>=5 | 1097/2776 (39.5%) | 1436/3809 (37.7%) | 591/1471 (40.2%) |
+| B | bull qqq20<=5 vol20>=5 | 1923/4674 (41.1%) | 2547/6559 (38.8%) | 608/1674 (36.3%) |
 | C | bear beta60>=1.5 breadth<=0.25 vol20>=5 | 910/1797 (50.6%) | 2212/4651 (47.6%) | 502/1062 (47.3%) |
 | C | bear beta60>=1.5 breadth<=0.4 vol20>=5 | 1502/3135 (47.9%) | 3514/7506 (46.8%) | 1064/2156 (49.4%) |
 | C | bear beta60>=1.5 breadth<=0.6 vol20>=5 | 1926/4070 (47.3%) | 4263/9228 (46.2%) | 1411/2967 (47.6%) |
