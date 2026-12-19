@@ -1,23 +1,26 @@
-# V1-B research · 2026-12-17
+# V1-B research · 2026-12-18
 
-548 of 562 symbols passed. 34 paper forecasts originated on this close. 0 completed misses across all dates.
+546 of 562 symbols passed. 37 paper forecasts originated on this close. 0 completed misses across all dates.
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
 | Family | Category | 2015–21 | 2022–25 | 2026 through Dec 16 | Forward | Pending | Research status |
 |---|---|---|---|---|---|---|---|
-| Liquidity Conditioned Path Bootstrap | A | 2784/9211 (30.2%) | 3808/11542 (33.0%) | 1007/3065 (32.9%) | — | 6 | collecting |
-| Liquidity Conditioned Path Bootstrap | B | 2499/9398 (26.6%) | 3235/10947 (29.6%) | 871/2962 (29.4%) | — | 6 | collecting |
-| Liquidity Conditioned Path Bootstrap | C | 3478/9210 (37.8%) | 4582/11538 (39.7%) | 1184/3065 (38.6%) | — | 3 | collecting |
-| Delayed Brier Trend Mixture | A | 4236/18108 (23.4%) | 5620/21477 (26.2%) | 1575/6226 (25.3%) | — | 5 | collecting |
-| Delayed Brier Trend Mixture | B | 2931/12313 (23.8%) | 3776/14345 (26.3%) | 1020/4071 (25.1%) | — | 5 | collecting |
-| Delayed Brier Trend Mixture | C | 4959/18108 (27.4%) | 6513/21478 (30.3%) | 1794/6225 (28.8%) | — | 3 | collecting |
-| Joint Flow Structural Break Scan | A | 1353/4776 (28.3%) | 1090/4455 (24.5%) | 334/1456 (22.9%) | — | 3 | collecting |
-| Joint Flow Structural Break Scan | B | 1174/4784 (24.5%) | 893/4263 (20.9%) | 270/1344 (20.1%) | — | 3 | collecting |
-| Joint Flow Structural Break Scan | C | 1543/4774 (32.3%) | 1273/4457 (28.6%) | 424/1456 (29.1%) | — | 3 | collecting |
-| Censored Excursion Survival Regression | A | 3468/11672 (29.7%) | 4307/13707 (31.4%) | 1155/3674 (31.4%) | — | 3 | collecting |
-| Censored Excursion Survival Regression | B | 2484/9679 (25.7%) | 3243/11161 (29.1%) | 930/3084 (30.2%) | — | 3 | collecting |
-| Censored Excursion Survival Regression | C | 4104/11684 (35.1%) | 5274/13719 (38.4%) | 1385/3675 (37.7%) | — | 3 | collecting |
+| Liquidity Conditioned Path Bootstrap | A | 2784/9211 (30.2%) | 3808/11542 (33.0%) | 1007/3065 (32.9%) | — | 8 | collecting |
+| Liquidity Conditioned Path Bootstrap | B | 2499/9398 (26.6%) | 3235/10947 (29.6%) | 871/2962 (29.4%) | — | 8 | collecting |
+| Liquidity Conditioned Path Bootstrap | C | 3478/9210 (37.8%) | 4582/11538 (39.7%) | 1184/3065 (38.6%) | — | 6 | collecting |
+| Delayed Brier Trend Mixture | A | 4236/18108 (23.4%) | 5620/21477 (26.2%) | 1575/6226 (25.3%) | — | 8 | collecting |
+| Delayed Brier Trend Mixture | B | 2931/12313 (23.8%) | 3776/14345 (26.3%) | 1020/4071 (25.1%) | — | 8 | collecting |
+| Delayed Brier Trend Mixture | C | 4959/18108 (27.4%) | 6513/21478 (30.3%) | 1794/6225 (28.8%) | — | 6 | collecting |
+| Joint Flow Structural Break Scan | A | 1353/4776 (28.3%) | 1090/4455 (24.5%) | 334/1456 (22.9%) | — | 4 | collecting |
+| Joint Flow Structural Break Scan | B | 1174/4784 (24.5%) | 893/4263 (20.9%) | 270/1344 (20.1%) | — | 4 | collecting |
+| Joint Flow Structural Break Scan | C | 1543/4774 (32.3%) | 1273/4457 (28.6%) | 424/1456 (29.1%) | — | 4 | collecting |
+| Censored Excursion Survival Regression | A | 3468/11672 (29.7%) | 4307/13707 (31.4%) | 1155/3674 (31.4%) | — | 6 | collecting |
+| Censored Excursion Survival Regression | B | 2484/9679 (25.7%) | 3243/11161 (29.1%) | 930/3084 (30.2%) | — | 6 | collecting |
+| Censored Excursion Survival Regression | C | 4104/11684 (35.1%) | 5274/13719 (38.4%) | 1385/3675 (37.7%) | — | 6 | collecting |
+| Burg Lattice Excursion Forecast | A | 5192/20188 (25.7%) | 6434/23957 (26.9%) | 1777/6562 (27.1%) | — | 3 | collecting |
+| Burg Lattice Excursion Forecast | B | 3255/12967 (25.1%) | 4012/14648 (27.4%) | 1109/3940 (28.1%) | — | 3 | collecting |
+| Burg Lattice Excursion Forecast | C | 5977/20188 (29.6%) | 7891/23957 (32.9%) | 2149/6562 (32.7%) | — | 3 | collecting |
 
 ## Recent paper misses
 
