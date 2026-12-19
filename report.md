@@ -1,6 +1,6 @@
 # V1-C candle research · 2026-12-18
 
-Round 10 covered 545 of 562 symbols. 68 named patterns and 60 generated sequences were tested.
+Round 11 covered 545 of 562 symbols. 68 named patterns and 61 generated sequences were tested.
 
 ## Forward testing
 
@@ -60,19 +60,19 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 | A | weekly/Bearish Opening Marubozu/bear/A+B | 48/132 (36.4%) | 38/118 (32.2%) | 8/30 (26.7%) |
 | A | weekly/Bearish Opening Marubozu/bear/B | 135/501 (26.9%) | 141/491 (28.7%) | 28/115 (24.3%) |
 | A | motif/Motif-2bd5a12b2f37acf4/bull/A+B | 63/145 (43.4%) | 75/172 (43.6%) | 13/31 (41.9%) |
-| A | motif/Motif-fd6eb9c5f20fd78b/bull/A+B | 65/158 (41.1%) | 72/161 (44.7%) | 15/36 (41.7%) |
+| A | motif/Motif-7670d412f560cd39/bull/A | 304/740 (41.1%) | 302/798 (37.8%) | 106/253 (41.9%) |
 | B | daily/Bullish Opening Marubozu/bull/A+B | 91/279 (32.6%) | 102/299 (34.1%) | 16/63 (25.4%) |
 | B | daily/Bullish Opening Marubozu/bull/B | 293/1040 (28.2%) | 356/1156 (30.8%) | 80/299 (26.8%) |
 | B | weekly/Bearish Opening Marubozu/bear/A+B | 44/120 (36.7%) | 41/125 (32.8%) | 9/33 (27.3%) |
 | B | weekly/Bullish Opening Marubozu/bull/B | 135/513 (26.3%) | 125/448 (27.9%) | 34/132 (25.8%) |
+| B | motif/Motif-7670d412f560cd39/bull/A | 304/701 (43.4%) | 308/773 (39.8%) | 109/242 (45.0%) |
 | B | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 154/378 (40.7%) | 167/414 (40.3%) | 51/123 (41.5%) |
-| B | motif/Motif-99b6ca14ea5f84c3/bull/A | 820/2255 (36.4%) | 765/2197 (34.8%) | 222/691 (32.1%) |
 | C | daily/Bearish Closing Marubozu/bear/A+B | 107/247 (43.3%) | 138/291 (47.4%) | 32/80 (40.0%) |
 | C | daily/Bearish Opening Marubozu/bear/B | 411/1139 (36.1%) | 460/1295 (35.5%) | 110/342 (32.2%) |
 | C | weekly/Bullish Opening Marubozu/bull/A+B | 55/152 (36.2%) | 50/107 (46.7%) | 6/24 (25.0%) |
 | C | weekly/Bearish Opening Marubozu/bear/A+B | 57/132 (43.2%) | 43/118 (36.4%) | 12/30 (40.0%) |
-| C | motif/Motif-558b2b938ec20682/bear/A+B | 360/722 (49.9%) | 400/860 (46.5%) | 96/242 (39.7%) |
-| C | motif/Motif-56b3f1909fe4d4f2/bear/A+B | 306/604 (50.7%) | 328/703 (46.7%) | 77/191 (40.3%) |
+| C | motif/Motif-066047d1cb12a335/bear/A+B | 321/623 (51.5%) | 367/756 (48.5%) | 88/217 (40.6%) |
+| C | motif/Motif-7a3b2c8e82c7de1f/bear/A+B | 102/192 (53.1%) | 99/192 (51.6%) | 17/60 (28.3%) |
 
 ## Forward qualifications
 
