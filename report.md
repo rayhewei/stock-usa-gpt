@@ -1,8 +1,8 @@
-# V1-E ensemble · 2026-12-17
+# V1-E ensemble · 2026-12-18
 
-544 of 562 symbols screened. 0 qualified alerts. 26 adaptive paper predictions.
+544 of 562 symbols screened. 0 qualified alerts. 28 adaptive paper predictions.
 
-Category C scores either move beyond 15% in five sessions. Direction is a hint.
+Category C scores either move beyond 15% in five sessions. Direction shares use completed adaptive Category C forecasts across tickers with the same hint. Both means both boundaries first crossed on the same day.
 
 ## Qualified signals
 
@@ -10,7 +10,7 @@ No signal passed both forward gates.
 
 ## Ballots by ticker and horizon
 
-agreement 22 · conflict 116 · missing 120 · solo 383 · abstain 991
+agreement 26 · conflict 306 · missing 3 · solo 315 · abstain 982
 
 ## Prospective results
 
@@ -29,32 +29,34 @@ agreement 22 · conflict 116 · missing 120 · solo 383 · abstain 991
 
 | Symbol | Horizon | Direction | Through | Votes A/B/C/D |
 |---|---|---|---|---|
-| ACI | A | bull | 2026-12-24 | 0/1/0/1 |
-| AI | A | bear | 2026-12-24 | -1/-1/0/1 |
-| AI | B | bear | 2027-01-04 | -1/-1/0/1 |
-| ALT | A | bear | 2026-12-24 | -1/-1/0/1 |
-| ALT | B | bear | 2027-01-04 | -1/-1/0/1 |
-| ANVS | B | bull | 2027-01-04 | -1/1/0/1 |
-| APLD | B | bear | 2027-01-04 | -1/-1/0/1 |
-| ASO | B | bull | 2027-01-04 | 0/1/0/1 |
-| ASST | A | bear | 2026-12-24 | -1/-1/0/1 |
-| ASST | B | bear | 2027-01-04 | -1/-1/0/1 |
-| AVAV | B | bear | 2027-01-04 | -1/-1/0/1 |
-| CSIQ | A | bull | 2026-12-24 | 1/2/0/1 |
-| CSIQ | B | bull | 2027-01-04 | 1/2/0/1 |
-| EOSE | A | bear | 2026-12-24 | -1/-1/0/1 |
-| GME | A | bear | 2026-12-24 | -1/-1/0/1 |
-| GME | B | bear | 2027-01-04 | -1/-1/0/1 |
-| GOOS | B | bull | 2027-01-04 | 0/1/0/1 |
-| RH | A | bear | 2026-12-24 | -1/-1/0/1 |
-| RH | B | bear | 2027-01-04 | -1/-1/0/1 |
-| SMMT | B | bull | 2027-01-04 | 0/1/0/1 |
-| WOOF | A | bull | 2026-12-24 | 1/-1/0/1 |
-| WOOF | B | bull | 2027-01-04 | 1/-1/0/1 |
-| SOXS | A | bull | 2026-12-24 | NA/1/NA/1 |
-| MSTU | A | bull | 2026-12-24 | 1/-1/0/1 |
-| MSTU | B | bull | 2027-01-04 | 1/-1/0/1 |
-| WULF | B | bear | 2027-01-04 | -1/-1/0/0 |
+| AMAT | A | bear | 2026-12-28 | NA/-1/NA/-1 |
+| AMAT | B | bear | 2027-01-05 | NA/-1/NA/-1 |
+| BYND | B | bear | 2027-01-05 | -1/-1/0/1 |
+| CAT | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| CMG | B | bull | 2027-01-05 | 0/1/0/1 |
+| DDD | A | bear | 2026-12-28 | 0/-1/0/-1 |
+| DDD | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| EXPE | B | bull | 2027-01-05 | 0/1/0/1 |
+| FIS | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| KTOS | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| LRCX | A | bear | 2026-12-28 | 0/-1/0/-1 |
+| LRCX | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| MANU | B | bull | 2027-01-05 | 0/1/0/1 |
+| MLCO | A | bull | 2026-12-28 | 0/1/0/1 |
+| RANI | A | bull | 2026-12-28 | 0/1/0/1 |
+| RANI | B | bull | 2027-01-05 | 0/1/0/1 |
+| RGTI | A | bear | 2026-12-28 | -1/1/0/-1 |
+| RGTI | B | bear | 2027-01-05 | -1/1/0/-1 |
+| STX | A | bear | 2026-12-28 | 0/-1/0/-1 |
+| STX | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| WDC | A | bear | 2026-12-28 | 0/-1/0/-1 |
+| WDC | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| SQQQ | A | bull | 2026-12-28 | 0/1/0/1 |
+| SQQQ | B | bull | 2027-01-05 | 0/1/0/1 |
+| KLAC | A | bear | 2026-12-28 | 0/-1/0/-1 |
+| KLAC | B | bear | 2027-01-05 | 0/-1/0/-1 |
+| TMC | A | bear | 2026-12-28 | -1/2/0/-1 |
+| TMC | B | bear | 2027-01-05 | -1/2/0/-1 |
 
 [Full matrix](matrix.csv) · [Forward scores](forward.csv) · [Historical replay](replay.csv) · [Failure details](failures.json)
 
