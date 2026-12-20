@@ -21,6 +21,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Burg Lattice Excursion Forecast | A | 5192/20188 (25.7%) | 6434/23957 (26.9%) | 1777/6562 (27.1%) | — | 3 | collecting |
 | Burg Lattice Excursion Forecast | B | 3255/12967 (25.1%) | 4012/14648 (27.4%) | 1109/3940 (28.1%) | — | 3 | collecting |
 | Burg Lattice Excursion Forecast | C | 5977/20188 (29.6%) | 7891/23957 (32.9%) | 2149/6562 (32.7%) | — | 3 | collecting |
+| Hidden Markov Excursion Moments | A | 5061/17189 (29.4%) | 6265/21222 (29.5%) | 1815/6194 (29.3%) | — | 0 | collecting |
+| Hidden Markov Excursion Moments | B | 3108/10603 (29.3%) | 3870/12680 (30.5%) | 1107/3673 (30.1%) | — | 0 | collecting |
+| Hidden Markov Excursion Moments | C | 5774/17189 (33.6%) | 7548/21222 (35.6%) | 2199/6194 (35.5%) | — | 0 | collecting |
 
 ## Recent paper misses
 
