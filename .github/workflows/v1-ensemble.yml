@@ -138,6 +138,7 @@ jobs:
       - name: Send only confirmed V1-E alerts
         if: steps.eligibility.outputs.send == 'yes' && steps.receipt.outputs.cache-hit != 'true'
         env:
+          V1_SOURCE: ensemble
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.SLACK_APP }}
         run: node V1/slack.cjs
       - uses: actions/cache/save@v4

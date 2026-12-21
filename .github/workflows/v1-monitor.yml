@@ -9,7 +9,7 @@ on:
         description: Recheck live quotes using validated same-close history when cached
         default: false
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: v1-close
   cancel-in-progress: false
@@ -55,6 +55,24 @@ jobs:
           node V1/verify.cjs
           node V1/report.cjs
           cat V1/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Audit screened signals and freeze forward evidence
+        if: steps.close.outputs.run == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/codex/v1-h-monitor
+          mkdir -p V1/supervisor/private
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          remote=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:monitor.json.gz > V1/supervisor/private/monitor.json.gz
+            git update-ref refs/supervisor/prior FETCH_HEAD
+          fi
+          node V1/supervisor/gate.cjs
+          bash V1/supervisor/save.sh "$ref" monitor.json.gz audit.json
       - name: Share prices before independent notification checks
         if: steps.close.outputs.run == 'yes' && steps.prices.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -75,6 +93,7 @@ jobs:
             V1/scores.csv
             V1/quote-check.json
             V1/summary.json
+            V1/supervisor/private/audit.json
           retention-days: 30
       - uses: actions/cache/restore@v4
         id: receipt

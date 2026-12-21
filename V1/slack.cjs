@@ -8,7 +8,23 @@ async function main(){
  const warnings=[]
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
  const lines=new Set()
+ let allowed=()=>true
+ if(!process.argv.includes('--preview')){
+  const {canIssue}=require('./lab/forward.cjs')
+  if(!canIssue(day))throw Error('Next session already started')
+  if(process.env.V1_SOURCE==='ensemble'){
+   const {ensemblePass}=require('./supervisor/gate.cjs')
+   const state=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('results/ledger.json.gz')))
+   const replay=fs.readFileSync('results/replay.csv','utf8').trim().split(/\r?\n/).map(x=>x.split(','))
+   allowed=a=>state.day===day&&ensemblePass(a,state,replay)
+  }else{
+   const audit=require('./supervisor/private/audit.json')
+   if(audit.day!==day)throw Error('Stale supervisor audit')
+   allowed=a=>audit.approved.some(x=>JSON.stringify(x)===JSON.stringify(a))
+  }
+ }
  for(const a of alerts){
+  if(!allowed(a)){console.log('V1-H withheld',a.symbol,a.category);continue}
   const {h,either}=require('./categories.cjs').spec(a.category)
   const {bullAbove,bearBelow}=require('./categories.cjs').targets(a.close,a.category)
   if(either&&(a.bullAbove!==bullAbove||a.bearBelow!==bearBelow))throw Error('Invalid C barriers')
@@ -23,7 +39,7 @@ async function main(){
  }
  const message=[...lines].join('\n')
  if(process.argv.includes('--preview')){console.log(lines.size?message:'No alerts');return}
- if(!token)warnings.push('SLACK_BOT_TOKEN missing. Slack delivery disabled.')
+ if(lines.size&&!token)warnings.push('SLACK_BOT_TOKEN missing. Slack delivery disabled.')
  else if(lines.size){
   if(message.length>35000)throw Error('Slack digest too large')
   const response=await fetch('https://slack.com/api/chat.postMessage',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({channel:recipient,text:message,unfurl_links:false,unfurl_media:false}),signal:AbortSignal.timeout(25000)})
@@ -34,6 +50,6 @@ async function main(){
  }
  for(const w of warnings)console.log('::warning::'+w)
  if(warnings.length&&process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n'+warnings.join('\n\n')+'\n')
- if(warnings.some(w=>!w.startsWith('SLACK_BOT_TOKEN')))process.exitCode=1
+ if(warnings.length)process.exitCode=1
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})
