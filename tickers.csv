@@ -2,583 +2,583 @@ symbol,category,rule,developmentHits,developmentN,validationHits,validationN,rep
 AA,A,"motif/Motif-fd6eb9c5f20fd78b/bull/trend",4,12,5,14,0,2,false
 AA,B,"motif/Motif-310aa1367f75a08b/bull/plain",6,17,6,14,0,2,false
 AA,C,"motif/Motif-066047d1cb12a335/bear/B",7,9,2,3,0,2,false
-AAL,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/B",4,6,3,7,1,4,false
+AAL,A,"motif/Motif-0d582652a8395b52/bear/B",6,13,4,13,0,2,false
 AAL,B,"motif/Motif-99b6ca14ea5f84c3/bull/A",3,7,2,5,0,2,false
-AAL,C,"motif/Motif-431d0562e05ad87e/bear/B",5,6,3,8,0,3,false
-AAOI,A,"motif/Motif-fd6eb9c5f20fd78b/bull/trend",10,28,17,23,3,5,false
-AAOI,B,"motif/Motif-30c9676abc3e72ba/bull/A",4,5,4,5,1,1,false
-AAOI,C,"motif/Motif-38cd572b77582e10/bear/volume",6,10,9,12,4,5,false
+AAL,C,"motif/Motif-faf2327936ac950a/bull/B",4,14,3,9,0,1,false
+AAOI,A,"motif/Motif-b1f3fb4225e08e76/bull/B",4,6,7,10,0,0,false
+AAOI,B,"daily/Rising Window/bull/trend",7,12,6,10,1,2,false
+AAOI,C,"motif/Motif-b1f3fb4225e08e76/bull/B",4,6,9,10,0,0,false
 AAP,A,"motif/Motif-638dfd826a2f5ec7/bear/trend",2,8,4,24,0,8,true
-AAP,B,"motif/Motif-638dfd826a2f5ec7/bear/trend",2,7,4,18,0,6,true
-AAP,C,"motif/Motif-2c7db37000527cf6/bear/weekly",2,7,3,19,1,8,false
-AAPL,A,"motif/Motif-a1819acb5a804059/bear/trend",5,92,3,64,0,14,false
-AAPL,B,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,9,1,10,0,4,false
-AAPL,C,"motif/Motif-07a54e848d1b277d/bear/trend",1,22,1,14,0,5,false
-ABAT,A,"daily/Hammer/bull/plain",7,9,9,12,0,1,false
-ABAT,B,"motif/Motif-f03258e2ac3bebf0/bear/weekly",18,27,22,36,4,9,false
-ABAT,C,"motif/Motif-2c7db37000527cf6/bear/B",9,9,10,10,1,5,false
+AAP,B,"motif/Motif-5460779f8889f69a/bear/trend",2,6,4,16,0,4,false
+AAP,C,"motif/Motif-d2244463bd71aa33/bear/weekly",3,9,3,14,1,8,true
+AAPL,A,"motif/Motif-e9a867e1a24f4bce/bear/plain",1,6,1,6,0,5,false
+AAPL,B,"motif/Motif-6bc691622c8964bd/bear/plain",2,6,1,3,0,0,false
+AAPL,C,"motif/Motif-32e2e0c602803a7f/bear/trend",1,17,1,18,0,3,false
+ABAT,A,"motif/Motif-b346bc4eecd9fcb2/bear/A",6,7,6,7,1,4,false
+ABAT,B,"motif/Motif-b346bc4eecd9fcb2/bear/A",6,7,6,7,2,4,false
+ABAT,C,"motif/Motif-733783c0882cafb9/bear/B",11,11,8,8,4,7,false
 ABBV,A,"weekly/Bearish Closing Marubozu/bear/plain",2,7,1,4,0,3,false
-ABBV,B,"motif/Motif-a1819acb5a804059/bear/volume",2,40,1,16,0,5,true
-ABBV,C,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",2,34,1,12,0,5,false
-ABNB,A,"motif/Motif-f03258e2ac3bebf0/bear/trend",3,7,5,18,0,2,false
-ABNB,B,"motif/Motif-2c7db37000527cf6/bear/trend",2,7,4,22,0,2,false
+ABBV,B,"motif/Motif-6edb4944650b7d84/bear/volume",3,46,2,25,0,5,false
+ABBV,C,"motif/Motif-32e2e0c602803a7f/bear/weekly",3,24,1,4,0,2,false
+ABNB,A,"motif/Motif-5854abb74b8c87cc/bear/plain",3,9,6,24,0,2,false
+ABNB,B,"motif/Motif-cc3c5cbeaab5d99a/bear/plain",2,8,5,22,0,5,false
 ABNB,C,"motif/Motif-cc3c5cbeaab5d99a/bear/countertrend",2,6,4,17,0,2,false
 ABR,A,"motif/Motif-5486f30edc4ee124/bear/weekly",3,8,3,7,2,6,false
-ABR,B,"motif/Motif-80a335f81d984ef5/bull/trend",5,31,3,20,0,7,false
-ABR,C,"motif/Motif-38cd572b77582e10/bear/weekly",4,8,2,7,3,6,false
-ABT,A,"motif/Motif-a1819acb5a804059/bear/weekly",2,122,1,69,1,20,false
-ABT,B,"motif/Motif-a3dc74c98955bb64/bull/countertrend",1,14,1,13,0,2,false
+ABR,B,"motif/Motif-767effa6f77a475e/bull/countertrend",3,7,2,8,1,7,false
+ABR,C,"motif/Motif-09966bcec1c13a9c/bear/weekly",3,9,1,3,1,4,false
+ABT,A,"motif/Motif-0d582652a8395b52/bear/volume",1,33,1,19,1,4,true
+ABT,B,"motif/Motif-80a335f81d984ef5/bull/plain",2,22,0,11,1,5,false
 ABT,C,"daily/Falling Window/bear/plain",1,12,0,11,1,4,false
 ACHR,A,"motif/Motif-80a335f81d984ef5/bull/trend",5,10,43,104,5,21,false
 ACHR,B,"motif/Motif-066047d1cb12a335/bear/plain",3,5,18,58,4,17,false
 ACHR,C,"motif/Motif-80a335f81d984ef5/bull/volume",4,7,33,72,5,10,false
-ACI,A,"motif/Motif-80a335f81d984ef5/bull/level",2,12,2,15,1,11,false
-ACI,B,"motif/Motif-80a335f81d984ef5/bull/weekly",3,19,2,13,0,11,false
+ACI,A,"motif/Motif-b1f3fb4225e08e76/bull/trend",2,12,1,3,0,1,false
+ACI,B,"motif/Motif-b1f3fb4225e08e76/bull/trend",2,12,1,3,0,1,false
 ACI,C,"motif/Motif-80a335f81d984ef5/bull/trend",4,30,2,14,1,10,false
-ACN,A,"motif/Motif-80a335f81d984ef5/bull/weekly",1,8,1,11,4,22,false
+ACN,A,"motif/Motif-682742ac431a2699/bear/volume",2,17,2,9,0,4,false
 ACN,B,"motif/Motif-80a335f81d984ef5/bull/volume",1,8,2,15,2,7,true
-ACN,C,"motif/Motif-431d0562e05ad87e/bear/level",1,57,0,11,0,1,false
-ADBE,A,"motif/Motif-3e79e33227609e54/bear/weekly",3,20,3,12,0,3,false
-ADBE,B,"motif/Motif-3e79e33227609e54/bear/weekly",3,15,3,10,0,2,false
-ADBE,C,"motif/Motif-dd7e5f823949cd33/bear/plain",2,10,3,13,0,1,false
+ACN,C,"daily/Bullish Long-Legged Doji/bull/countertrend",1,6,0,11,0,2,false
+ADBE,A,"motif/Motif-5feaf69e0bbf849c/bear/trend",3,9,3,10,0,2,false
+ADBE,B,"motif/Motif-5486f30edc4ee124/bear/plain",3,7,2,13,0,7,false
+ADBE,C,"motif/Motif-7983f4a044503a7c/bull/weekly",2,7,2,7,0,3,false
 ADI,A,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",2,23,1,7,0,2,false
-ADI,B,"motif/Motif-2c7db37000527cf6/bear/weekly",1,7,1,7,0,2,false
-ADI,C,"motif/Motif-a4edfcb08e0be391/bear/plain",1,8,1,9,0,5,false
-ADM,A,"motif/Motif-a1819acb5a804059/bear/A",1,12,1,8,0,1,false
+ADI,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,28,2,20,0,9,true
+ADI,C,"daily/Bullish Belt Hold/bull/countertrend",1,7,1,11,0,3,false
+ADM,A,"motif/Motif-6edb4944650b7d84/bear/A",2,18,1,10,0,2,false
 ADM,B,"weekly/Bearish Opening Marubozu/bear/volume",1,5,1,5,0,1,false
-ADM,C,"motif/Motif-5a217999d5ba1ec0/bull/level",1,12,1,7,0,4,false
+ADM,C,"motif/Motif-e2abf0c952fc4011/bull/level",2,75,1,35,0,5,true
 ADP,A,"weekly/Bearish Closing Marubozu/bear/plain",1,13,2,9,0,1,false
-ADP,B,"motif/Motif-96917b0c4bffc297/bear/weekly",1,37,1,33,0,8,false
-ADP,C,"motif/Motif-181ea0296cf9933e/bear/countertrend",1,20,0,11,0,2,false
+ADP,B,"motif/Motif-6edb4944650b7d84/bear/countertrend",2,101,1,51,0,14,false
+ADP,C,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",2,17,0,11,0,5,false
 ADSK,A,"motif/Motif-80a335f81d984ef5/bull/volume",5,40,3,22,0,12,false
 ADSK,B,"motif/Motif-80a335f81d984ef5/bull/volume",5,36,3,20,0,9,false
-ADSK,C,"motif/Motif-431d0562e05ad87e/bear/volume",3,15,2,11,0,1,false
+ADSK,C,"motif/Motif-80a335f81d984ef5/bull/volume",6,40,3,22,0,12,false
 AEM,A,"daily/Bullish Spinning Top/bull/countertrend",6,39,3,21,1,8,false
 AEM,B,"motif/Motif-80a335f81d984ef5/bull/B",3,11,2,5,1,4,false
 AEM,C,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",5,67,4,36,3,14,false
-AEO,A,"motif/Motif-7abd4d5c264ce91c/bull/weekly",2,5,2,6,0,0,false
-AEO,B,"motif/Motif-7abd4d5c264ce91c/bull/weekly",2,5,2,5,0,0,false
-AEO,C,"motif/Motif-2c7db37000527cf6/bear/trend",7,36,6,37,0,6,false
+AEO,A,"motif/Motif-7983f4a044503a7c/bull/plain",11,47,12,48,0,10,true
+AEO,B,"motif/Motif-767effa6f77a475e/bull/trend",6,24,5,16,0,5,false
+AEO,C,"motif/Motif-aa5b222d0c3bfdd7/bear/B",2,5,2,3,0,1,false
 AFL,A,"daily/Bearish Closing Marubozu/bear/weekly",2,24,1,17,0,3,false
-AFL,B,"motif/Motif-a3dc74c98955bb64/bull/weekly",1,22,1,11,0,0,false
-AFL,C,"motif/Motif-a3dc74c98955bb64/bull/countertrend",1,16,0,11,0,2,false
-AFRM,A,"motif/Motif-07a54e848d1b277d/bear/trend",4,7,11,25,0,3,false
-AFRM,B,"motif/Motif-233216724ea47ac9/bear/plain",8,16,27,74,4,19,false
+AFL,B,"motif/Motif-e8306afc21e2d082/bear/weekly",0,11,1,8,0,1,false
+AFL,C,"motif/Motif-0c1f60609db6176e/bull/plain",2,25,0,11,0,3,false
+AFRM,A,"motif/Motif-6edb4944650b7d84/bear/trend",8,15,33,91,3,22,false
+AFRM,B,"motif/Motif-5feaf69e0bbf849c/bear/weekly",4,6,12,26,2,5,false
 AFRM,C,"motif/Motif-faf2327936ac950a/bull/volume",8,11,19,30,1,9,false
 AG,A,"motif/Motif-e2abf0c952fc4011/bull/plain",45,172,31,101,6,22,true
 AG,B,"motif/Motif-fd6eb9c5f20fd78b/bull/trend",13,33,10,20,3,4,false
 AG,C,"daily/Falling Window/bear/B",4,7,3,6,0,1,false
-AGNC,A,"daily/Bearish Opening Marubozu/bear/trend",2,22,4,13,0,6,false
-AGNC,B,"daily/Falling Window/bear/weekly",2,9,2,6,0,3,false
-AGNC,C,"daily/Inverted Hammer/bull/countertrend",1,5,1,6,0,1,false
-AI,A,"motif/Motif-faf2327936ac950a/bull/trend",6,15,24,84,3,20,false
-AI,B,"motif/Motif-cc3c5cbeaab5d99a/bear/trend",4,8,12,31,2,6,false
-AI,C,"motif/Motif-233216724ea47ac9/bear/weekly",10,24,27,84,3,18,false
+AGNC,A,"motif/Motif-32e2e0c602803a7f/bear/volume",2,12,2,12,0,2,false
+AGNC,B,"motif/Motif-6edb4944650b7d84/bear/A",3,14,2,6,0,4,false
+AGNC,C,"motif/Motif-09966bcec1c13a9c/bear/trend",1,5,1,3,0,0,false
+AI,A,"motif/Motif-0d582652a8395b52/bear/volume",5,7,15,35,1,5,false
+AI,B,"motif/Motif-5854abb74b8c87cc/bear/trend",4,7,11,22,2,6,false
+AI,C,"motif/Motif-cda4b3c980ac6cff/bear/plain",6,13,19,43,2,9,false
 AIG,A,"daily/Falling Window/bear/volume",2,8,1,3,0,1,false
-AIG,B,"daily/Bearish Opening Marubozu/bear/volume",1,6,1,5,0,0,false
-AIG,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",2,16,1,7,0,1,false
-ALB,A,"motif/Motif-0f2f152a095f9a51/bull/countertrend",3,9,6,16,1,3,false
-ALB,B,"motif/Motif-0f2f152a095f9a51/bull/weekly",3,9,7,20,1,2,false
-ALB,C,"motif/Motif-dd7e5f823949cd33/bear/B",3,5,2,5,1,2,false
-ALGN,A,"motif/Motif-2c7db37000527cf6/bear/trend",5,15,7,27,0,2,false
+AIG,B,"motif/Motif-cda4b3c980ac6cff/bear/volume",2,11,1,4,0,3,false
+AIG,C,"motif/Motif-faf2327936ac950a/bull/volume",2,12,1,10,0,1,false
+ALB,A,"motif/Motif-faf2327936ac950a/bull/plain",19,122,26,136,5,34,false
+ALB,B,"motif/Motif-cc789dc015f8e414/bull/weekly",8,44,7,23,2,6,false
+ALB,C,"motif/Motif-066047d1cb12a335/bear/B",3,5,2,6,1,2,false
+ALGN,A,"motif/Motif-767effa6f77a475e/bull/countertrend",5,16,6,26,0,3,false
 ALGN,B,"daily/Bullish Harami/bull/countertrend",3,10,3,9,0,0,false
 ALGN,C,"daily/Bullish Engulfing/bull/countertrend",3,7,4,8,0,5,false
-ALT,A,"motif/Motif-310aa1367f75a08b/bull/plain",11,20,15,27,1,5,false
-ALT,B,"motif/Motif-40c115145159dd15/bear/volume",8,9,3,3,0,1,false
-ALT,C,"motif/Motif-a1819acb5a804059/bear/countertrend",35,71,33,66,3,12,false
+ALT,A,"motif/Motif-767effa6f77a475e/bull/A",8,9,3,3,1,1,false
+ALT,B,"motif/Motif-45d98dc70c852548/bear/volume",6,7,5,6,0,1,false
+ALT,C,"motif/Motif-9413df14b33f806c/bear/volume",15,22,10,13,1,2,false
 AMBA,A,"daily/Bullish Closing Marubozu/bull/volume",3,7,3,5,0,0,false
-AMBA,B,"motif/Motif-fada48a9804e28cf/bull/weekly",4,11,2,4,0,1,false
-AMBA,C,"motif/Motif-93b549a0441513b6/bear/volume",4,8,3,6,0,0,false
-AMC,A,"daily/Bearish Opening Marubozu/bear/A",6,12,6,10,0,0,false
-AMC,B,"motif/Motif-a4edfcb08e0be391/bear/weekly",17,43,18,45,0,9,false
+AMBA,B,"motif/Motif-7983f4a044503a7c/bull/countertrend",8,30,7,25,2,7,false
+AMBA,C,"motif/Motif-cda4b3c980ac6cff/bear/B",4,8,3,6,0,1,false
+AMC,A,"motif/Motif-c3331ca12e3951b0/bear/trend",12,27,8,16,0,6,false
+AMC,B,"motif/Motif-80a335f81d984ef5/bull/A",18,39,15,37,5,8,false
 AMC,C,"motif/Motif-80a335f81d984ef5/bull/A",30,51,24,47,7,12,false
 AMD,A,"motif/Motif-99b6ca14ea5f84c3/bull/trend",30,143,15,66,4,24,false
-AMD,B,"motif/Motif-e2abf0c952fc4011/bull/trend",24,80,8,28,5,9,true
-AMD,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/B",4,10,3,8,1,2,false
+AMD,B,"motif/Motif-0c1f60609db6176e/bull/plain",6,13,5,10,0,1,false
+AMD,C,"motif/Motif-bc6a268e383d6f64/bear/volume",3,8,3,5,1,2,false
 AMGN,A,"motif/Motif-faf2327936ac950a/bull/weekly",3,29,1,11,0,7,false
-AMGN,B,"motif/Motif-181ea0296cf9933e/bear/plain",1,20,1,15,0,1,false
-AMGN,C,"motif/Motif-a1819acb5a804059/bear/trend",1,134,1,72,0,11,false
-AMZN,A,"motif/Motif-dd7e5f823949cd33/bear/plain",2,8,3,19,0,1,false
-AMZN,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",3,19,4,27,0,6,false
+AMGN,B,"daily/Tweezer Top/bear/plain",0,22,0,11,0,3,false
+AMGN,C,"motif/Motif-6edb4944650b7d84/bear/trend",2,128,1,68,0,15,false
+AMZN,A,"motif/Motif-1e6598c037a4d7c9/bear/plain",3,11,3,15,0,2,false
+AMZN,B,"motif/Motif-6d54c604a921ae52/bull/countertrend",3,16,3,12,1,2,false
 AMZN,C,"motif/Motif-80a335f81d984ef5/bull/volume",3,26,3,14,0,5,false
-ANET,A,"motif/Motif-faf2327936ac950a/bull/volume",6,35,7,25,4,8,false
+ANET,A,"motif/Motif-7983f4a044503a7c/bull/volume",2,5,2,6,0,1,false
 ANET,B,"motif/Motif-310aa1367f75a08b/bull/weekly",2,7,2,4,0,1,false
-ANET,C,"motif/Motif-a1819acb5a804059/bear/volume",7,42,4,18,0,4,false
-ANF,A,"motif/Motif-0f2f152a095f9a51/bull/countertrend",7,22,6,17,0,1,false
-ANF,B,"motif/Motif-0f2f152a095f9a51/bull/level",4,8,4,8,0,1,false
-ANF,C,"motif/Motif-f03258e2ac3bebf0/bear/volume",6,13,3,5,0,0,false
+ANET,C,"motif/Motif-b346bc4eecd9fcb2/bear/volume",2,7,2,3,0,1,false
+ANF,A,"motif/Motif-767effa6f77a475e/bull/volume",5,13,3,6,1,2,false
+ANF,B,"daily/Hammer/bull/countertrend",3,5,3,7,1,2,false
+ANF,C,"motif/Motif-99b6ca14ea5f84c3/bull/volume",15,43,9,23,1,3,false
 ANVS,A,"motif/Motif-fd6eb9c5f20fd78b/bull/weekly",10,14,15,26,2,6,false
 ANVS,B,"motif/Motif-fd6eb9c5f20fd78b/bull/weekly",10,12,13,23,2,6,false
-ANVS,C,"daily/Bullish Opening Marubozu/bull/B",6,7,4,4,0,1,false
+ANVS,C,"motif/Motif-0d582652a8395b52/bear/volume",11,14,17,24,6,9,false
 APA,A,"daily/Tweezer Top/bear/level",4,9,3,6,0,1,false
-APA,B,"motif/Motif-faf2327936ac950a/bull/countertrend",12,57,10,45,0,9,false
+APA,B,"motif/Motif-7983f4a044503a7c/bull/B",6,8,2,4,0,0,false
 APA,C,"motif/Motif-80a335f81d984ef5/bull/B",11,31,5,17,0,5,false
 APLD,A,"motif/Motif-80a335f81d984ef5/bull/plain",16,23,101,198,17,47,true
 APLD,B,"motif/Motif-99b6ca14ea5f84c3/bull/plain",7,9,47,84,11,22,false
 APLD,C,"motif/Motif-faf2327936ac950a/bull/volume",9,9,30,35,8,9,false
-APO,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",5,16,3,9,0,3,false
-APO,B,"motif/Motif-e1f3c4f6f6dc6b96/bear/weekly",2,9,2,8,0,2,false
+APO,A,"motif/Motif-767effa6f77a475e/bull/countertrend",5,17,3,16,1,3,false
+APO,B,"daily/Falling Window/bear/weekly",2,11,2,9,1,1,false
 APO,C,"motif/Motif-99b6ca14ea5f84c3/bull/B",2,5,1,3,0,1,false
 APP,A,"motif/Motif-80a335f81d984ef5/bull/trend",7,20,28,109,3,21,true
 APP,B,"motif/Motif-80a335f81d984ef5/bull/trend",5,12,22,63,2,12,true
-APP,C,"motif/Motif-3e79e33227609e54/bear/trend",3,6,12,35,5,11,false
-APT,A,"motif/Motif-80114d0f6580f7af/bull/trend",7,29,1,3,1,3,false
+APP,C,"motif/Motif-bc6a268e383d6f64/bear/weekly",4,6,11,27,1,5,false
+APT,A,"motif/Motif-7983f4a044503a7c/bull/trend",15,51,3,14,1,3,false
 APT,B,"motif/Motif-f092a7e689d04d15/bear/plain",8,35,3,8,0,3,false
-APT,C,"motif/Motif-f03258e2ac3bebf0/bear/volume",4,19,2,7,0,0,false
+APT,C,"motif/Motif-066047d1cb12a335/bear/weekly",13,44,3,16,0,6,false
 AR,A,"motif/Motif-2bd5a12b2f37acf4/bull/plain",18,57,11,31,0,4,false
-AR,B,"motif/Motif-faf2327936ac950a/bull/B",10,28,5,12,0,1,false
-AR,C,"motif/Motif-638dfd826a2f5ec7/bear/volume",3,9,2,5,0,0,false
+AR,B,"motif/Motif-767effa6f77a475e/bull/B",7,14,5,11,0,1,false
+AR,C,"motif/Motif-1e6598c037a4d7c9/bear/A",12,23,2,3,0,0,false
 ASAN,A,"daily/Bullish Spinning Top/bull/plain",5,5,15,39,3,11,false
 ASAN,B,"daily/Bullish Spinning Top/bull/plain",3,5,13,35,1,9,false
-ASAN,C,"motif/Motif-a1819acb5a804059/bear/volume",6,12,11,25,3,8,false
-ASML,A,"motif/Motif-26391ab9cdb40fb3/bear/volume",2,7,1,3,0,0,false
+ASAN,C,"motif/Motif-3a0fbb10bea08879/bear/plain",8,14,16,45,5,10,false
+ASML,A,"motif/Motif-c3f0774629835cef/bull/countertrend",1,5,3,11,1,1,false
 ASML,B,"motif/Motif-99b6ca14ea5f84c3/bull/level",2,14,3,19,0,4,false
-ASML,C,"motif/Motif-a4edfcb08e0be391/bear/plain",1,5,6,14,0,3,false
-ASO,A,"motif/Motif-faf2327936ac950a/bull/volume",4,13,6,25,0,4,false
-ASO,B,"motif/Motif-80a335f81d984ef5/bull/trend",8,23,12,54,2,14,false
+ASML,C,"motif/Motif-32e2e0c602803a7f/bear/trend",3,14,3,23,1,5,false
+ASO,A,"motif/Motif-cc789dc015f8e414/bull/weekly",4,10,8,30,0,7,false
+ASO,B,"motif/Motif-cc789dc015f8e414/bull/plain",8,16,12,52,2,12,false
 ASO,C,"motif/Motif-faf2327936ac950a/bull/volume",3,13,5,25,0,4,false
 ASST,A,"",0,0,0,0,0,0,false
 ASST,B,"",0,0,0,0,0,0,false
 ASST,C,"",0,0,0,0,0,0,false
-ASTS,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",5,9,19,33,5,12,false
-ASTS,B,"motif/Motif-a1819acb5a804059/bear/trend",7,14,19,48,7,15,false
+ASTS,A,"motif/Motif-0d582652a8395b52/bear/plain",14,33,46,124,10,23,true
+ASTS,B,"motif/Motif-6edb4944650b7d84/bear/volume",6,7,17,39,5,8,false
 ASTS,C,"motif/Motif-80a335f81d984ef5/bull/volume",15,19,36,70,9,15,false
-ATYR,A,"motif/Motif-80114d0f6580f7af/bull/plain",15,40,15,36,4,8,false
-ATYR,B,"motif/Motif-2bd5a12b2f37acf4/bull/volume",6,12,7,14,2,5,false
-ATYR,C,"motif/Motif-99b6ca14ea5f84c3/bull/B",14,28,13,28,5,8,false
+ATYR,A,"motif/Motif-7983f4a044503a7c/bull/plain",34,100,30,80,11,27,false
+ATYR,B,"motif/Motif-7983f4a044503a7c/bull/B",7,14,8,15,5,7,false
+ATYR,C,"motif/Motif-e8306afc21e2d082/bear/weekly",5,8,4,5,0,1,false
 AUR,A,"motif/Motif-80a335f81d984ef5/bull/plain",4,7,77,197,11,46,true
 AUR,B,"motif/Motif-e2abf0c952fc4011/bull/trend",2,6,12,40,1,7,false
 AUR,C,"motif/Motif-80a335f81d984ef5/bull/trend",3,6,43,109,4,23,false
-AVAV,A,"daily/Rising Window/bull/volume",3,8,3,10,2,2,false
-AVAV,B,"motif/Motif-40c115145159dd15/bear/trend",4,15,3,9,1,7,false
-AVAV,C,"motif/Motif-93b549a0441513b6/bear/volume",2,7,2,3,0,1,false
-AVGO,A,"motif/Motif-80114d0f6580f7af/bull/plain",2,14,4,14,0,5,false
-AVGO,B,"motif/Motif-a3dc74c98955bb64/bull/volume",1,5,1,4,0,2,false
+AVAV,A,"motif/Motif-c3f0774629835cef/bull/volume",3,8,2,5,2,2,false
+AVAV,B,"motif/Motif-7983f4a044503a7c/bull/plain",7,32,6,27,3,14,false
+AVAV,C,"motif/Motif-d2244463bd71aa33/bear/volume",2,5,2,6,1,3,false
+AVGO,A,"motif/Motif-767effa6f77a475e/bull/plain",3,16,4,25,1,9,false
+AVGO,B,"motif/Motif-5feaf69e0bbf849c/bear/weekly",1,5,2,12,0,3,false
 AVGO,C,"daily/Tweezer Bottom/bull/level",2,8,2,6,0,1,false
 AXP,A,"daily/Bearish Opening Marubozu/bear/volume",2,14,1,5,0,3,false
-AXP,B,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",3,20,3,22,0,4,false
+AXP,B,"motif/Motif-7983f4a044503a7c/bull/plain",2,7,2,7,0,0,false
 AXP,C,"daily/Bullish Closing Marubozu/bull/volume",1,6,1,4,0,1,false
 B,A,"motif/Motif-80a335f81d984ef5/bull/plain",8,82,6,61,3,26,false
-B,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",4,34,3,20,3,11,false
-B,C,"motif/Motif-a4edfcb08e0be391/bear/plain",3,13,2,9,1,3,false
+B,B,"motif/Motif-b1f3fb4225e08e76/bull/weekly",2,12,2,12,0,2,false
+B,C,"motif/Motif-80a335f81d984ef5/bull/B",2,8,1,4,1,5,false
 BA,A,"motif/Motif-80a335f81d984ef5/bull/A",5,12,3,10,0,0,false
 BA,B,"motif/Motif-80a335f81d984ef5/bull/A",3,10,3,9,0,0,false
-BA,C,"motif/Motif-f092a7e689d04d15/bear/plain",3,13,3,11,0,3,false
-BABA,A,"motif/Motif-80a335f81d984ef5/bull/level",5,37,4,18,0,2,false
-BABA,B,"motif/Motif-0f2f152a095f9a51/bull/weekly",2,7,2,5,0,0,false
-BABA,C,"motif/Motif-14d19d69a909c38c/bear/trend",2,6,2,5,0,1,false
-BAC,A,"motif/Motif-2c7db37000527cf6/bear/trend",2,8,1,6,0,2,false
-BAC,B,"motif/Motif-26391ab9cdb40fb3/bear/trend",2,16,2,8,0,1,false
-BAC,C,"daily/Bearish Opening Marubozu/bear/volume",1,9,1,7,0,1,false
-BAX,A,"motif/Motif-e698ddea37ede8b0/bear/weekly",1,9,1,9,0,1,false
-BAX,B,"motif/Motif-e698ddea37ede8b0/bear/weekly",1,9,1,8,0,1,false
-BAX,C,"motif/Motif-e698ddea37ede8b0/bear/weekly",1,9,1,9,0,1,false
-BB,A,"motif/Motif-99f79a66e9a25a4a/bear/volume",3,6,2,3,0,1,false
-BB,B,"motif/Motif-14d19d69a909c38c/bear/trend",4,9,3,6,0,3,false
+BA,C,"motif/Motif-509d9fcb5d1c8989/bear/weekly",3,9,2,4,0,1,false
+BABA,A,"motif/Motif-c3f0774629835cef/bull/weekly",2,8,3,12,0,0,false
+BABA,B,"motif/Motif-509d9fcb5d1c8989/bear/trend",3,13,2,6,0,2,false
+BABA,C,"motif/Motif-f092a7e689d04d15/bear/trend",3,16,3,11,0,2,false
+BAC,A,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",2,7,1,4,0,0,false
+BAC,B,"motif/Motif-aa5b222d0c3bfdd7/bear/plain",2,10,1,5,0,0,false
+BAC,C,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",2,7,1,4,0,0,false
+BAX,A,"motif/Motif-bc6a268e383d6f64/bear/volume",1,10,1,5,0,0,false
+BAX,B,"motif/Motif-c3f0774629835cef/bull/plain",1,5,1,9,0,5,false
+BAX,C,"motif/Motif-310aa1367f75a08b/bull/plain",1,6,1,9,0,5,false
+BB,A,"motif/Motif-9413df14b33f806c/bear/volume",3,7,2,3,0,1,false
+BB,B,"motif/Motif-9413df14b33f806c/bear/weekly",10,30,8,24,1,9,false
 BB,C,"motif/Motif-e2abf0c952fc4011/bull/trend",14,65,10,46,6,14,false
 BBWI,A,"motif/Motif-066047d1cb12a335/bear/trend",5,19,8,28,1,12,false
-BBWI,B,"motif/Motif-f092a7e689d04d15/bear/volume",3,7,2,3,0,1,false
+BBWI,B,"motif/Motif-3a0fbb10bea08879/bear/volume",4,7,4,6,0,2,false
 BBWI,C,"daily/Bearish Closing Marubozu/bear/volume",4,11,2,3,0,2,false
-BBY,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",3,9,2,8,0,3,false
-BBY,B,"motif/Motif-f092a7e689d04d15/bear/trend",2,7,2,8,0,3,false
-BBY,C,"motif/Motif-431d0562e05ad87e/bear/B",3,5,1,3,0,1,false
+BBY,A,"motif/Motif-80a335f81d984ef5/bull/A",2,8,2,9,0,3,false
+BBY,B,"motif/Motif-3a0fbb10bea08879/bear/trend",2,8,3,13,0,3,false
+BBY,C,"motif/Motif-80a335f81d984ef5/bull/volume",4,33,4,23,0,5,false
 BE,A,"motif/Motif-80a335f81d984ef5/bull/volume",31,56,28,62,7,17,false
 BE,B,"motif/Motif-2bd5a12b2f37acf4/bull/B",6,8,4,5,1,3,false
 BE,C,"motif/Motif-066047d1cb12a335/bear/A",11,16,16,23,5,5,false
 BEKE,A,"motif/Motif-99b6ca14ea5f84c3/bull/B",6,13,10,23,0,0,false
-BEKE,B,"motif/Motif-0f2f152a095f9a51/bull/plain",6,13,12,30,0,0,false
-BEKE,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",16,44,24,84,0,2,false
+BEKE,B,"motif/Motif-faf2327936ac950a/bull/level",6,9,13,35,0,3,false
+BEKE,C,"motif/Motif-b346bc4eecd9fcb2/bear/plain",5,10,12,30,0,1,false
 BHC,A,"motif/Motif-cc3c5cbeaab5d99a/bear/volume",3,5,4,9,0,1,false
 BHC,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",5,15,6,20,1,4,false
-BHC,C,"motif/Motif-2c7db37000527cf6/bear/trend",8,27,11,35,0,5,true
-BIDU,A,"motif/Motif-f03258e2ac3bebf0/bear/weekly",5,16,6,18,0,5,false
-BIDU,B,"motif/Motif-dd7e5f823949cd33/bear/trend",3,8,2,4,0,5,false
-BIDU,C,"motif/Motif-dd7e5f823949cd33/bear/trend",5,9,2,4,0,7,false
-BIIB,A,"motif/Motif-2ecbc140d7aa21b0/bull/trend",1,6,1,7,0,2,false
-BIIB,B,"motif/Motif-2ecbc140d7aa21b0/bull/plain",1,8,1,19,1,4,false
-BIIB,C,"motif/Motif-712bb4751be0126f/bull/trend",1,5,1,12,0,9,false
-BILI,A,"motif/Motif-310aa1367f75a08b/bull/countertrend",5,9,7,15,0,2,false
+BHC,C,"motif/Motif-9413df14b33f806c/bear/trend",5,17,8,30,1,8,false
+BIDU,A,"motif/Motif-638dfd826a2f5ec7/bear/volume",3,5,2,5,1,2,false
+BIDU,B,"daily/Bullish Marubozu/bull/trend",3,9,2,4,0,0,false
+BIDU,C,"motif/Motif-066047d1cb12a335/bear/trend",5,15,3,9,0,8,false
+BIIB,A,"motif/Motif-4ed4750972523149/bull/level",2,5,1,8,0,0,false
+BIIB,B,"motif/Motif-6d54c604a921ae52/bull/plain",1,10,2,26,1,6,false
+BIIB,C,"motif/Motif-6edb4944650b7d84/bear/countertrend",1,19,2,64,1,25,false
+BILI,A,"motif/Motif-1e6598c037a4d7c9/bear/A",5,9,7,12,0,1,false
 BILI,B,"motif/Motif-2bd5a12b2f37acf4/bull/B",4,6,5,7,0,0,false
-BILI,C,"motif/Motif-12c82404695ebb4f/bear/weekly",7,12,7,12,0,2,false
+BILI,C,"motif/Motif-6e9aab3497b23917/bear/volume",5,8,6,8,0,1,false
 BILL,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",11,25,24,79,2,19,false
-BILL,B,"motif/Motif-f03258e2ac3bebf0/bear/A",4,8,4,8,0,2,false
+BILL,B,"motif/Motif-509d9fcb5d1c8989/bear/countertrend",4,7,4,9,1,3,false
 BILL,C,"motif/Motif-cc3c5cbeaab5d99a/bear/B",5,9,6,11,0,1,false
-BKNG,A,"motif/Motif-dd7e5f823949cd33/bear/trend",1,5,2,13,0,2,false
-BKNG,B,"motif/Motif-e1f3c4f6f6dc6b96/bear/countertrend",1,5,2,9,0,1,false
-BKNG,C,"motif/Motif-80114d0f6580f7af/bull/weekly",2,6,1,5,0,2,false
-BLK,A,"motif/Motif-07a54e848d1b277d/bear/volume",1,9,1,6,0,1,false
+BKNG,A,"motif/Motif-767effa6f77a475e/bull/countertrend",2,6,2,12,0,2,false
+BKNG,B,"motif/Motif-adaf379840f34199/bull/weekly",1,7,1,4,0,1,false
+BKNG,C,"motif/Motif-9413df14b33f806c/bear/plain",3,17,2,15,0,5,false
+BLK,A,"motif/Motif-32e2e0c602803a7f/bear/volume",1,5,1,8,0,3,false
 BLK,B,"motif/Motif-faf2327936ac950a/bull/weekly",2,13,1,8,0,4,false
-BLK,C,"motif/Motif-2c7db37000527cf6/bear/plain",1,10,1,10,0,3,false
-BMY,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/A",1,12,1,13,0,2,false
+BLK,C,"motif/Motif-faf2327936ac950a/bull/weekly",1,16,1,10,0,5,false
+BMY,A,"motif/Motif-3a0fbb10bea08879/bear/weekly",1,5,1,4,0,0,false
 BMY,B,"weekly/Tweezer Top/bear/plain",1,5,1,4,0,1,false
 BMY,C,"motif/Motif-faf2327936ac950a/bull/weekly",1,18,1,17,1,5,false
-BP,A,"daily/Falling Window/bear/volume",2,22,1,9,0,2,false
+BP,A,"motif/Motif-cda4b3c980ac6cff/bear/volume",2,8,1,3,0,1,false
 BP,B,"motif/Motif-80a335f81d984ef5/bull/volume",2,8,1,3,0,2,false
-BP,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/plain",3,99,2,52,0,13,false
-BSX,A,"motif/Motif-26391ab9cdb40fb3/bear/weekly",2,19,1,4,0,3,false
-BSX,B,"motif/Motif-a1819acb5a804059/bear/plain",4,141,1,78,2,19,true
-BSX,C,"motif/Motif-e1e6b36076da2468/bull/countertrend",1,122,1,69,1,19,false
+BP,C,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,8,1,3,0,1,false
+BSX,A,"motif/Motif-682742ac431a2699/bear/weekly",4,95,2,41,0,13,false
+BSX,B,"motif/Motif-0d582652a8395b52/bear/trend",3,66,1,33,3,16,false
+BSX,C,"motif/Motif-4ed4750972523149/bull/plain",1,25,1,22,0,4,false
 BTBT,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",10,15,22,32,0,4,false
 BTBT,B,"motif/Motif-80a335f81d984ef5/bull/volume",15,22,29,48,5,10,false
-BTBT,C,"motif/Motif-80a335f81d984ef5/bull/plain",57,85,120,200,23,47,true
-BTG,A,"motif/Motif-2ca055b9c04a00a5/bull/plain",15,88,7,50,2,8,false
-BTG,B,"motif/Motif-0f2f152a095f9a51/bull/trend",7,17,3,7,1,2,false
+BTBT,C,"motif/Motif-d2244463bd71aa33/bear/volume",9,10,8,9,1,3,false
+BTG,A,"motif/Motif-cc789dc015f8e414/bull/B",5,7,2,3,1,5,false
+BTG,B,"motif/Motif-c3f0774629835cef/bull/trend",8,29,3,8,1,3,false
 BTG,C,"motif/Motif-cc3c5cbeaab5d99a/bear/A",5,12,2,3,0,1,false
 BTU,A,"motif/Motif-2bd5a12b2f37acf4/bull/trend",13,22,9,19,0,2,false
 BTU,B,"daily/Bullish Closing Marubozu/bull/trend",5,7,6,12,1,2,false
-BTU,C,"motif/Motif-066047d1cb12a335/bear/countertrend",18,33,13,29,0,6,false
-BUD,A,"daily/Bearish Opening Marubozu/bear/volume",1,6,1,9,0,1,false
-BUD,B,"daily/Bullish Closing Marubozu/bull/trend",1,10,1,17,0,3,false
+BTU,C,"motif/Motif-09966bcec1c13a9c/bear/countertrend",9,14,8,15,0,3,false
+BUD,A,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,8,1,7,0,0,false
+BUD,B,"motif/Motif-c3331ca12e3951b0/bear/trend",1,10,1,7,0,0,false
 BUD,C,"daily/Bullish Belt Hold/bull/countertrend",1,13,1,13,0,1,false
 BURL,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",11,66,10,67,0,15,true
 BURL,B,"motif/Motif-80a335f81d984ef5/bull/volume",8,38,5,26,1,7,false
-BURL,C,"motif/Motif-99f79a66e9a25a4a/bear/weekly",2,6,4,14,0,4,false
-BX,A,"motif/Motif-2c7db37000527cf6/bear/trend",3,13,5,21,1,6,false
-BX,B,"motif/Motif-a1819acb5a804059/bear/trend",6,74,4,42,1,12,true
+BURL,C,"motif/Motif-b346bc4eecd9fcb2/bear/weekly",3,6,3,16,0,3,false
+BX,A,"motif/Motif-adaf379840f34199/bull/countertrend",3,7,2,3,0,2,false
+BX,B,"motif/Motif-2c05f9b85be48b2d/bear/plain",2,8,1,4,0,3,false
 BX,C,"daily/Falling Window/bear/A",2,7,1,5,0,0,false
-BYND,A,"motif/Motif-a4edfcb08e0be391/bear/volume",4,5,8,12,2,4,false
+BYND,A,"motif/Motif-cc3c5cbeaab5d99a/bear/volume",6,9,8,14,4,4,false
 BYND,B,"motif/Motif-2bd5a12b2f37acf4/bull/trend",6,10,9,17,0,3,false
 BYND,C,"weekly/Bullish Opening Marubozu/bull/plain",4,6,4,5,1,1,false
-C,A,"daily/Falling Window/bear/volume",2,13,1,5,0,1,false
-C,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",3,44,2,24,0,5,false
-C,C,"motif/Motif-f092a7e689d04d15/bear/plain",1,9,1,3,0,1,false
-CAG,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/plain",2,74,1,49,0,15,false
-CAG,B,"motif/Motif-712bb4751be0126f/bull/weekly",1,20,0,11,0,2,false
-CAG,C,"motif/Motif-e698ddea37ede8b0/bear/trend",0,11,0,11,0,1,false
-CAH,A,"motif/Motif-e55ad3b26863f090/bear/plain",2,31,1,9,0,1,false
-CAH,B,"motif/Motif-faf2327936ac950a/bull/level",3,37,1,10,0,3,false
+C,A,"motif/Motif-cda4b3c980ac6cff/bear/volume",2,6,2,4,0,1,false
+C,B,"motif/Motif-7983f4a044503a7c/bull/weekly",3,8,1,4,0,0,false
+C,C,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",2,7,1,3,0,0,false
+CAG,A,"motif/Motif-0d582652a8395b52/bear/countertrend",3,143,2,69,0,18,false
+CAG,B,"daily/Bullish Belt Hold/bull/countertrend",2,19,0,11,0,4,false
+CAG,C,"daily/Bearish Spinning Top/bear/trend",1,22,0,11,0,3,false
+CAH,A,"motif/Motif-0d582652a8395b52/bear/volume",3,33,2,32,0,4,true
+CAH,B,"motif/Motif-b1f3fb4225e08e76/bull/weekly",2,16,1,5,0,2,false
 CAH,C,"weekly/Bullish Closing Marubozu/bull/trend",1,13,1,13,0,1,false
 CAR,A,"motif/Motif-2bd5a12b2f37acf4/bull/trend",9,30,5,14,0,0,false
 CAR,B,"motif/Motif-faf2327936ac950a/bull/A",6,11,3,5,2,4,false
-CAR,C,"motif/Motif-a4edfcb08e0be391/bear/countertrend",12,34,7,20,2,6,false
+CAR,C,"motif/Motif-c3f0774629835cef/bull/B",4,8,4,5,0,1,false
 CAT,A,"daily/Bearish Closing Marubozu/bear/volume",1,7,1,5,0,0,false
-CAT,B,"daily/Bullish Harami/bull/countertrend",1,7,1,4,0,3,false
-CAT,C,"motif/Motif-3e79e33227609e54/bear/weekly",1,12,1,8,0,4,false
-CBOE,A,"motif/Motif-a1819acb5a804059/bear/volume",2,32,2,27,0,4,false
+CAT,B,"motif/Motif-6edb4944650b7d84/bear/A",2,18,1,7,0,2,false
+CAT,C,"motif/Motif-cda4b3c980ac6cff/bear/weekly",2,42,2,27,0,6,false
+CBOE,A,"motif/Motif-6edb4944650b7d84/bear/volume",2,40,1,39,0,11,false
 CBOE,B,"daily/Hanging Man/bear/plain",1,14,0,11,0,3,false
-CBOE,C,"motif/Motif-07a54e848d1b277d/bear/weekly",2,24,0,11,0,3,false
+CBOE,C,"motif/Motif-0d582652a8395b52/bear/volume",1,30,0,22,0,2,false
 CC,A,"motif/Motif-faf2327936ac950a/bull/countertrend",24,107,19,75,3,24,false
-CC,B,"motif/Motif-93b549a0441513b6/bear/trend",8,30,6,20,1,7,false
+CC,B,"motif/Motif-32e2e0c602803a7f/bear/trend",11,49,7,24,0,9,false
 CC,C,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",9,28,5,10,0,8,false
 CCJ,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",16,86,13,55,2,18,false
 CCJ,B,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",4,14,4,11,2,7,false
 CCJ,C,"motif/Motif-cc3c5cbeaab5d99a/bear/volume",2,6,2,6,0,4,false
-CCL,A,"motif/Motif-80a335f81d984ef5/bull/A",7,20,8,25,0,5,false
-CCL,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",13,44,15,49,0,9,false
-CCL,C,"motif/Motif-5486f30edc4ee124/bear/volume",4,6,5,10,0,2,false
+CCL,A,"motif/Motif-6edb4944650b7d84/bear/B",7,20,8,18,1,3,false
+CCL,B,"motif/Motif-c3f0774629835cef/bull/plain",12,28,13,35,0,6,false
+CCL,C,"motif/Motif-509d9fcb5d1c8989/bear/volume",4,5,3,3,0,1,false
 CDE,A,"motif/Motif-e2abf0c952fc4011/bull/volume",14,39,12,28,0,4,false
 CDE,B,"motif/Motif-80a335f81d984ef5/bull/trend",33,104,24,69,5,15,false
-CDE,C,"motif/Motif-e2abf0c952fc4011/bull/volume",13,39,11,28,0,4,false
-CDNS,A,"motif/Motif-3e79e33227609e54/bear/level",2,8,1,3,0,1,false
+CDE,C,"motif/Motif-b1f3fb4225e08e76/bull/volume",4,7,3,5,1,1,false
+CDNS,A,"motif/Motif-80a335f81d984ef5/bull/plain",4,57,5,57,3,31,false
 CDNS,B,"daily/Inverted Hammer/bull/plain",2,10,2,14,0,0,false
-CDNS,C,"daily/Bearish Belt Hold/bear/volume",1,6,1,5,0,0,false
-CELH,A,"motif/Motif-30c9676abc3e72ba/bull/volume",5,6,4,7,0,0,false
-CELH,B,"motif/Motif-30c9676abc3e72ba/bull/volume",4,6,4,7,0,0,false
-CELH,C,"motif/Motif-30c9676abc3e72ba/bull/volume",4,6,5,7,0,0,false
+CDNS,C,"motif/Motif-509d9fcb5d1c8989/bear/weekly",1,5,1,5,0,3,false
+CELH,A,"daily/Inverted Hammer/bull/plain",10,21,6,13,1,1,false
+CELH,B,"daily/Inverted Hammer/bull/plain",9,20,6,13,1,1,false
+CELH,C,"daily/Bearish Closing Marubozu/bear/plain",8,21,9,25,0,4,false
 CF,A,"daily/Bullish Long-Legged Doji/bull/level",2,10,2,9,0,0,false
-CF,B,"motif/Motif-80a335f81d984ef5/bull/weekly",9,80,5,35,2,13,false
-CF,C,"motif/Motif-80114d0f6580f7af/bull/weekly",2,13,1,4,0,0,false
-CHPT,A,"motif/Motif-e1f3c4f6f6dc6b96/bear/B",4,5,8,10,1,3,false
-CHPT,B,"motif/Motif-99f79a66e9a25a4a/bear/A",4,6,4,6,0,1,false
+CF,B,"motif/Motif-767effa6f77a475e/bull/plain",6,41,3,16,0,9,false
+CF,C,"motif/Motif-2456b29ea8090ea1/bear/trend",3,20,1,3,0,0,false
+CHPT,A,"motif/Motif-5460779f8889f69a/bear/B",4,5,9,15,0,3,false
+CHPT,B,"motif/Motif-066047d1cb12a335/bear/trend",7,11,20,50,1,9,false
 CHPT,C,"motif/Motif-638dfd826a2f5ec7/bear/B",7,9,12,20,1,5,false
-CHTR,A,"motif/Motif-07a54e848d1b277d/bear/trend",3,31,3,24,0,4,false
-CHTR,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",2,17,2,13,1,3,false
-CHTR,C,"motif/Motif-fada48a9804e28cf/bull/countertrend",1,6,1,3,0,3,false
-CHWY,A,"motif/Motif-f03258e2ac3bebf0/bear/B",3,7,7,12,0,2,false
+CHTR,A,"motif/Motif-45d98dc70c852548/bear/plain",2,15,2,14,1,9,false
+CHTR,B,"daily/Inverted Hammer/bull/countertrend",1,6,1,4,0,2,false
+CHTR,C,"motif/Motif-aa5b222d0c3bfdd7/bear/trend",1,7,2,16,2,9,false
+CHWY,A,"motif/Motif-b1f3fb4225e08e76/bull/plain",8,22,12,38,1,11,false
 CHWY,B,"motif/Motif-80a335f81d984ef5/bull/trend",12,41,15,56,0,12,true
-CHWY,C,"motif/Motif-e2abf0c952fc4011/bull/countertrend",8,29,17,64,2,12,false
-CI,A,"motif/Motif-f03258e2ac3bebf0/bear/plain",2,22,1,7,0,2,false
+CHWY,C,"motif/Motif-5460779f8889f69a/bear/B",3,6,3,6,0,0,false
+CI,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",6,53,2,24,0,9,false
 CI,B,"daily/Bearish Long-Legged Doji/bear/countertrend",2,19,1,8,0,3,false
-CI,C,"motif/Motif-3e79e33227609e54/bear/weekly",3,18,1,7,0,3,false
-CIEN,A,"motif/Motif-80114d0f6580f7af/bull/trend",3,10,2,6,3,5,false
+CI,C,"motif/Motif-b346bc4eecd9fcb2/bear/plain",1,13,1,7,0,2,false
+CIEN,A,"motif/Motif-e2abf0c952fc4011/bull/volume",6,43,4,20,2,4,false
 CIEN,B,"motif/Motif-e2abf0c952fc4011/bull/volume",7,40,4,20,2,4,false
-CIEN,C,"motif/Motif-a1819acb5a804059/bear/volume",7,42,5,20,0,3,false
-CL,A,"daily/Bullish Long-Legged Doji/bull/countertrend",1,13,0,11,0,4,false
-CL,B,"motif/Motif-181ea0296cf9933e/bear/countertrend",1,18,0,11,0,2,false
-CL,C,"motif/Motif-e55ad3b26863f090/bear/weekly",1,23,0,11,0,2,false
-CLF,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",5,11,5,11,0,1,false
-CLF,B,"motif/Motif-a3dc74c98955bb64/bull/B",4,8,3,4,0,1,false
-CLF,C,"motif/Motif-5486f30edc4ee124/bear/volume",7,14,3,4,1,2,false
-CLOV,A,"motif/Motif-a1819acb5a804059/bear/B",5,10,14,36,1,4,false
-CLOV,B,"motif/Motif-2ca055b9c04a00a5/bull/trend",4,6,8,16,2,5,false
+CIEN,C,"motif/Motif-e2abf0c952fc4011/bull/volume",7,43,7,20,2,4,false
+CL,A,"motif/Motif-682742ac431a2699/bear/volume",1,19,0,11,0,1,false
+CL,B,"motif/Motif-7a3b2c8e82c7de1f/bear/level",1,29,0,11,0,3,false
+CL,C,"",0,0,0,0,0,0,false
+CLF,A,"motif/Motif-09966bcec1c13a9c/bear/volume",3,5,3,3,0,2,false
+CLF,B,"motif/Motif-c3f0774629835cef/bull/B",7,14,4,5,2,4,false
+CLF,C,"motif/Motif-09966bcec1c13a9c/bear/volume",4,5,3,3,0,2,false
+CLOV,A,"motif/Motif-b1f3fb4225e08e76/bull/weekly",4,6,7,13,3,5,false
+CLOV,B,"motif/Motif-80a335f81d984ef5/bull/trend",10,19,20,55,6,17,true
 CLOV,C,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",7,12,20,44,3,12,false
 CLS,A,"motif/Motif-80a335f81d984ef5/bull/A",5,12,9,34,3,8,false
-CLS,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",7,25,6,23,3,5,false
-CLS,C,"motif/Motif-a1819acb5a804059/bear/B",3,8,3,8,5,12,false
+CLS,B,"motif/Motif-7983f4a044503a7c/bull/weekly",3,7,8,26,1,7,false
+CLS,C,"motif/Motif-6edb4944650b7d84/bear/B",4,11,5,10,4,12,true
 CLSK,A,"",0,0,0,0,0,0,false
 CLSK,B,"",0,0,0,0,0,0,false
 CLSK,C,"",0,0,0,0,0,0,false
-CMCSA,A,"motif/Motif-fe714639b9fd217d/bull/countertrend",1,5,1,4,0,1,false
-CMCSA,B,"motif/Motif-a1819acb5a804059/bear/plain",3,145,2,86,0,20,false
+CMCSA,A,"motif/Motif-c3f0774629835cef/bull/countertrend",1,5,1,5,0,2,false
+CMCSA,B,"motif/Motif-32e2e0c602803a7f/bear/countertrend",1,9,1,6,0,0,false
 CMCSA,C,"motif/Motif-e2abf0c952fc4011/bull/plain",1,164,1,102,2,28,false
-CME,A,"motif/Motif-26391ab9cdb40fb3/bear/weekly",1,14,0,11,0,2,false
-CME,B,"motif/Motif-5a217999d5ba1ec0/bull/countertrend",2,13,1,6,0,1,false
-CME,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",3,21,0,11,0,4,false
-CMG,A,"motif/Motif-a4edfcb08e0be391/bear/weekly",2,7,2,8,0,4,false
-CMG,B,"motif/Motif-3e79e33227609e54/bear/weekly",2,13,2,7,0,5,false
-CMG,C,"motif/Motif-712bb4751be0126f/bull/volume",2,9,1,4,0,2,false
-CNC,A,"daily/Bullish Closing Marubozu/bull/volume",1,5,1,3,0,0,false
-CNC,B,"motif/Motif-a1819acb5a804059/bear/B",2,7,1,3,0,2,false
+CME,A,"motif/Motif-682742ac431a2699/bear/volume",1,22,0,11,0,3,true
+CME,B,"daily/Tweezer Top/bear/plain",1,24,0,11,0,2,false
+CME,C,"motif/Motif-682742ac431a2699/bear/volume",1,22,0,11,0,3,true
+CMG,A,"motif/Motif-1e6598c037a4d7c9/bear/volume",2,6,1,3,0,1,false
+CMG,B,"daily/Falling Window/bear/volume",3,11,1,5,0,1,false
+CMG,C,"motif/Motif-09966bcec1c13a9c/bear/weekly",1,7,1,6,1,2,false
+CNC,A,"motif/Motif-e9a867e1a24f4bce/bear/trend",2,15,2,11,0,2,false
+CNC,B,"motif/Motif-2c05f9b85be48b2d/bear/plain",2,14,1,5,0,2,false
 CNC,C,"daily/Bullish Closing Marubozu/bull/level",1,6,1,5,0,0,false
 CNQ,A,"daily/Homing Pigeon/bull/plain",2,6,2,4,0,0,false
 CNQ,B,"motif/Motif-80a335f81d984ef5/bull/B",4,13,2,6,0,0,false
-CNQ,C,"motif/Motif-80a335f81d984ef5/bull/B",3,18,1,4,0,0,false
+CNQ,C,"motif/Motif-6bc691622c8964bd/bear/plain",2,12,2,9,0,0,false
 COF,A,"motif/Motif-80a335f81d984ef5/bull/A",3,14,1,4,0,0,false
 COF,B,"motif/Motif-80a335f81d984ef5/bull/weekly",5,27,3,22,0,5,false
 COF,C,"motif/Motif-80a335f81d984ef5/bull/A",5,14,2,4,0,0,false
 COHR,A,"",0,0,0,0,0,0,false
 COHR,B,"",0,0,0,0,0,0,false
 COHR,C,"",0,0,0,0,0,0,false
-COP,A,"motif/Motif-e1f3c4f6f6dc6b96/bear/plain",4,29,2,11,0,4,false
+COP,A,"motif/Motif-066047d1cb12a335/bear/plain",4,32,2,12,0,3,false
 COP,B,"motif/Motif-fd6eb9c5f20fd78b/bull/trend",2,12,1,4,0,2,false
 COP,C,"motif/Motif-80a335f81d984ef5/bull/B",3,14,1,3,0,0,false
-COST,A,"motif/Motif-7a3b2c8e82c7de1f/bear/plain",2,93,1,54,0,11,false
+COST,A,"motif/Motif-32e2e0c602803a7f/bear/volume",1,9,1,8,0,1,false
 COST,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",1,7,1,7,0,0,false
-COST,C,"motif/Motif-e1e6b36076da2468/bull/countertrend",1,134,1,73,0,21,false
+COST,C,"motif/Motif-682742ac431a2699/bear/weekly",1,80,0,47,0,15,false
 CPB,A,"motif/Motif-faf2327936ac950a/bull/volume",1,19,1,12,0,7,false
-CPB,B,"motif/Motif-a3dc74c98955bb64/bull/level",1,16,0,11,0,3,false
-CPB,C,"daily/Bullish Belt Hold/bull/countertrend",1,26,0,11,0,3,false
+CPB,B,"motif/Motif-b7b2a62835c9dd33/bear/level",1,20,0,11,0,0,false
+CPB,C,"motif/Motif-0c1f60609db6176e/bull/plain",1,22,0,11,0,2,false
 CRH,A,"daily/Bullish Long-Legged Doji/bull/countertrend",2,11,2,10,0,4,false
-CRH,B,"motif/Motif-30c9676abc3e72ba/bull/level",1,5,1,8,0,2,false
+CRH,B,"motif/Motif-bc6a268e383d6f64/bear/volume",1,7,1,5,0,2,false
 CRH,C,"daily/Bearish Long-Legged Doji/bear/plain",1,9,1,16,0,3,false
-CRM,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",4,43,4,39,1,20,false
+CRM,A,"motif/Motif-aa5b222d0c3bfdd7/bear/trend",2,8,2,8,0,7,false
 CRM,B,"daily/Bullish Belt Hold/bull/trend",1,5,1,4,0,1,false
-CRM,C,"motif/Motif-431d0562e05ad87e/bear/volume",2,14,1,8,0,2,false
+CRM,C,"motif/Motif-d2244463bd71aa33/bear/weekly",2,12,1,7,0,2,false
 CROX,A,"motif/Motif-99b6ca14ea5f84c3/bull/B",6,18,5,14,0,2,false
-CROX,B,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",14,54,11,46,4,7,false
+CROX,B,"motif/Motif-0c1f60609db6176e/bull/plain",7,23,4,9,1,5,false
 CROX,C,"motif/Motif-99b6ca14ea5f84c3/bull/volume",11,35,6,16,0,1,false
 CRSP,A,"",0,0,0,0,0,0,false
 CRSP,B,"",0,0,0,0,0,0,false
 CRSP,C,"",0,0,0,0,0,0,false
-CRWD,A,"daily/Bullish Long-Legged Doji/bull/plain",4,12,4,11,0,2,false
-CRWD,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",3,5,3,7,1,6,false
-CRWD,C,"motif/Motif-c578e97974483c90/bear/trend",6,15,6,19,2,5,false
-CSCO,A,"motif/Motif-2c7db37000527cf6/bear/trend",1,6,1,4,0,1,false
-CSCO,B,"motif/Motif-3e79e33227609e54/bear/trend",1,6,1,3,0,1,false
+CRWD,A,"motif/Motif-cc789dc015f8e414/bull/plain",8,26,13,52,4,10,false
+CRWD,B,"motif/Motif-5feaf69e0bbf849c/bear/trend",5,12,4,13,1,4,false
+CRWD,C,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",11,35,13,55,5,13,false
+CSCO,A,"motif/Motif-233216724ea47ac9/bear/trend",4,104,3,59,0,18,false
+CSCO,B,"motif/Motif-6edb4944650b7d84/bear/trend",3,78,2,45,0,12,false
 CSCO,C,"daily/Bearish Opening Marubozu/bear/trend",1,20,1,14,0,4,false
-CSIQ,A,"motif/Motif-fada48a9804e28cf/bull/plain",10,32,8,23,1,5,false
-CSIQ,B,"motif/Motif-0f2f152a095f9a51/bull/weekly",7,22,8,24,0,1,false
-CSIQ,C,"motif/Motif-a4edfcb08e0be391/bear/volume",8,20,8,15,4,7,false
-CSX,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,23,1,16,0,2,false
-CSX,B,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",3,27,0,11,0,4,false
-CSX,C,"motif/Motif-5a217999d5ba1ec0/bull/countertrend",1,9,1,10,0,0,false
+CSIQ,A,"motif/Motif-faf2327936ac950a/bull/volume",15,59,15,40,2,11,false
+CSIQ,B,"motif/Motif-767effa6f77a475e/bull/trend",15,49,11,32,1,3,false
+CSIQ,C,"motif/Motif-6e9aab3497b23917/bear/B",6,9,7,13,3,3,false
+CSX,A,"motif/Motif-aa5b222d0c3bfdd7/bear/plain",1,5,1,3,0,2,false
+CSX,B,"motif/Motif-cc789dc015f8e414/bull/level",2,24,1,25,0,4,false
+CSX,C,"motif/Motif-cda4b3c980ac6cff/bear/trend",1,31,1,26,0,2,false
 CTAS,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",3,22,1,9,0,5,false
-CTAS,B,"motif/Motif-a1819acb5a804059/bear/weekly",1,88,1,47,0,14,false
-CTAS,C,"motif/Motif-a3dc74c98955bb64/bull/level",0,11,0,11,0,2,false
-CVNA,A,"motif/Motif-a3dc74c98955bb64/bull/countertrend",5,8,7,11,2,2,false
-CVNA,B,"motif/Motif-99f79a66e9a25a4a/bear/A",4,5,7,10,0,3,false
-CVNA,C,"motif/Motif-99b6ca14ea5f84c3/bull/A",6,9,17,25,0,0,false
-CVS,A,"motif/Motif-3e79e33227609e54/bear/countertrend",1,6,1,8,0,1,false
-CVS,B,"motif/Motif-3e79e33227609e54/bear/plain",2,13,2,14,0,3,false
-CVS,C,"motif/Motif-3e79e33227609e54/bear/plain",1,13,1,15,0,3,false
+CTAS,B,"motif/Motif-0d582652a8395b52/bear/plain",3,144,1,82,0,16,true
+CTAS,C,"motif/Motif-9c4b6d9f053d2a8c/bull/weekly",1,39,0,11,0,4,false
+CVNA,A,"motif/Motif-2bd5a12b2f37acf4/bull/plain",18,41,28,57,2,9,false
+CVNA,B,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",27,64,28,61,2,13,false
+CVNA,C,"motif/Motif-d2244463bd71aa33/bear/volume",5,7,12,16,0,2,false
+CVS,A,"motif/Motif-6edb4944650b7d84/bear/trend",5,130,3,82,0,19,false
+CVS,B,"daily/Bearish Engulfing/bear/trend",1,9,1,3,0,0,false
+CVS,C,"motif/Motif-6d54c604a921ae52/bull/level",1,17,1,9,0,2,false
 CVX,A,"daily/Bullish Harami/bull/plain",2,8,1,6,0,0,false
-CVX,B,"motif/Motif-80114d0f6580f7af/bull/plain",2,6,1,4,0,1,false
-CVX,C,"motif/Motif-a3dc74c98955bb64/bull/plain",1,40,1,33,0,6,false
-CZR,A,"motif/Motif-a4edfcb08e0be391/bear/weekly",8,26,9,31,0,4,false
-CZR,B,"motif/Motif-a4edfcb08e0be391/bear/weekly",6,22,6,24,0,3,false
-CZR,C,"motif/Motif-e1f3c4f6f6dc6b96/bear/B",5,5,2,3,0,0,false
-DAL,A,"motif/Motif-fd6eb9c5f20fd78b/bull/volume",2,9,1,3,0,0,false
-DAL,B,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,5,2,8,0,0,false
-DAL,C,"motif/Motif-431d0562e05ad87e/bear/A",3,10,3,5,0,1,false
-DASH,A,"motif/Motif-3e79e33227609e54/bear/plain",4,12,13,45,0,11,false
-DASH,B,"motif/Motif-99b6ca14ea5f84c3/bull/plain",5,19,14,66,3,19,false
-DASH,C,"motif/Motif-f03258e2ac3bebf0/bear/weekly",3,7,8,22,0,7,false
-DBX,A,"motif/Motif-3e79e33227609e54/bear/countertrend",2,16,2,13,0,5,false
+CVX,B,"daily/Rising Window/bull/volume",1,5,1,5,0,2,false
+CVX,C,"motif/Motif-0d582652a8395b52/bear/volume",1,28,1,16,0,5,true
+CZR,A,"motif/Motif-5854abb74b8c87cc/bear/volume",3,6,4,10,0,0,false
+CZR,B,"motif/Motif-c3f0774629835cef/bull/countertrend",6,16,7,26,1,2,false
+CZR,C,"motif/Motif-066047d1cb12a335/bear/weekly",11,30,9,28,1,4,false
+DAL,A,"motif/Motif-5460779f8889f69a/bear/trend",2,7,3,12,0,2,false
+DAL,B,"motif/Motif-32e2e0c602803a7f/bear/A",4,9,2,5,0,0,false
+DAL,C,"motif/Motif-5460779f8889f69a/bear/trend",2,7,3,12,0,2,false
+DASH,A,"motif/Motif-c3f0774629835cef/bull/plain",5,15,11,42,1,9,false
+DASH,B,"motif/Motif-767effa6f77a475e/bull/plain",4,12,9,35,4,12,false
+DASH,C,"motif/Motif-5feaf69e0bbf849c/bear/weekly",3,7,6,19,0,2,false
+DBX,A,"motif/Motif-233216724ea47ac9/bear/level",3,27,3,44,0,3,false
 DBX,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",3,10,1,3,0,0,false
-DBX,C,"daily/Bearish Opening Marubozu/bear/volume",2,8,1,8,0,2,false
-DDD,A,"motif/Motif-f03258e2ac3bebf0/bear/A+B",3,5,5,7,1,2,false
-DDD,B,"motif/Motif-2ca055b9c04a00a5/bull/B",5,10,6,8,0,1,false
+DBX,C,"motif/Motif-6edb4944650b7d84/bear/volume",4,34,3,31,0,7,false
+DDD,A,"motif/Motif-5854abb74b8c87cc/bear/A+B",3,5,4,6,1,2,false
+DDD,B,"motif/Motif-e9a867e1a24f4bce/bear/countertrend",6,12,6,9,1,1,false
 DDD,C,"motif/Motif-fd6eb9c5f20fd78b/bull/A",4,5,3,3,1,2,false
-DDOG,A,"motif/Motif-80a335f81d984ef5/bull/level",6,13,13,40,3,12,false
-DDOG,B,"motif/Motif-5486f30edc4ee124/bear/weekly",3,7,7,20,0,4,false
-DDOG,C,"daily/Bearish Opening Marubozu/bear/weekly",3,8,4,13,1,5,false
+DDOG,A,"motif/Motif-5460779f8889f69a/bear/weekly",6,14,9,20,0,4,false
+DDOG,B,"motif/Motif-6d54c604a921ae52/bull/countertrend",4,8,5,12,0,2,false
+DDOG,C,"motif/Motif-1e6598c037a4d7c9/bear/weekly",5,17,10,33,2,10,false
 DE,A,"motif/Motif-faf2327936ac950a/bull/volume",3,16,2,13,0,2,false
 DE,B,"motif/Motif-80a335f81d984ef5/bull/volume",2,18,2,14,0,5,false
-DE,C,"motif/Motif-f092a7e689d04d15/bear/trend",1,8,1,3,0,1,false
-DECK,A,"motif/Motif-fd6eb9c5f20fd78b/bull/level",3,7,2,6,0,4,false
+DE,C,"motif/Motif-2456b29ea8090ea1/bear/trend",1,5,1,4,0,2,false
+DECK,A,"motif/Motif-cc789dc015f8e414/bull/volume",3,11,4,11,1,4,false
 DECK,B,"motif/Motif-faf2327936ac950a/bull/B",3,7,3,8,1,4,false
-DECK,C,"motif/Motif-fd6eb9c5f20fd78b/bull/level",2,7,2,6,0,4,false
-DELL,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/A",2,5,3,15,0,1,false
+DECK,C,"motif/Motif-cc789dc015f8e414/bull/volume",3,11,3,11,1,4,false
+DELL,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",2,5,3,11,2,5,false
 DELL,B,"motif/Motif-faf2327936ac950a/bull/plain",5,31,9,57,10,21,false
-DELL,C,"motif/Motif-233216724ea47ac9/bear/B",2,5,3,12,0,5,false
+DELL,C,"motif/Motif-682742ac431a2699/bear/B",3,5,3,7,0,3,false
 DG,A,"motif/Motif-80a335f81d984ef5/bull/level",2,13,4,21,1,10,false
 DG,B,"motif/Motif-faf2327936ac950a/bull/countertrend",2,21,3,29,0,8,false
-DG,C,"motif/Motif-99b6ca14ea5f84c3/bull/plain",2,39,3,60,0,27,false
+DG,C,"motif/Motif-e9a867e1a24f4bce/bear/plain",1,6,1,10,0,3,false
 DHI,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",4,35,3,24,1,7,true
 DHI,B,"daily/Bullish Spinning Top/bull/volume",1,5,2,5,0,1,false
-DHI,C,"motif/Motif-2c7db37000527cf6/bear/volume",2,5,1,5,0,2,false
+DHI,C,"daily/Bearish Marubozu/bear/plain",1,6,1,7,0,2,false
 DHR,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",1,12,2,19,0,5,false
 DHR,B,"motif/Motif-e2abf0c952fc4011/bull/weekly",2,55,2,44,0,8,false
-DHR,C,"motif/Motif-e698ddea37ede8b0/bear/plain",0,22,0,11,0,1,false
-DIS,A,"motif/Motif-638dfd826a2f5ec7/bear/plain",1,6,1,6,0,1,false
+DHR,C,"motif/Motif-6edb4944650b7d84/bear/volume",1,42,1,35,0,6,false
+DIS,A,"motif/Motif-5854abb74b8c87cc/bear/plain",1,6,1,5,0,1,false
 DIS,B,"weekly/Bullish Closing Marubozu/bull/plain",1,5,1,4,0,5,false
 DIS,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",1,13,1,19,0,2,false
-DKNG,A,"motif/Motif-a3dc74c98955bb64/bull/plain",5,14,12,37,0,6,false
-DKNG,B,"motif/Motif-e55ad3b26863f090/bear/trend",5,7,6,12,1,3,false
+DKNG,A,"motif/Motif-7983f4a044503a7c/bull/volume",4,7,6,9,0,2,false
+DKNG,B,"motif/Motif-7983f4a044503a7c/bull/volume",5,7,5,9,0,2,false
 DKNG,C,"motif/Motif-e2abf0c952fc4011/bull/A",4,6,6,10,1,3,false
-DKS,A,"motif/Motif-faf2327936ac950a/bull/volume",6,42,4,23,1,4,false
-DKS,B,"motif/Motif-93b549a0441513b6/bear/trend",3,12,2,7,0,5,false
-DKS,C,"motif/Motif-14d19d69a909c38c/bear/weekly",3,11,3,7,1,5,false
-DLR,A,"daily/Bullish Harami/bull/countertrend",1,9,1,5,0,2,false
-DLR,B,"daily/Bullish Harami/bull/countertrend",1,9,1,5,0,2,false
-DLR,C,"motif/Motif-faf2327936ac950a/bull/trend",1,25,1,26,0,8,false
+DKS,A,"motif/Motif-767effa6f77a475e/bull/volume",2,5,2,4,0,0,false
+DKS,B,"motif/Motif-767effa6f77a475e/bull/volume",2,5,2,4,0,0,false
+DKS,C,"motif/Motif-6e9aab3497b23917/bear/weekly",4,15,3,9,1,8,false
+DLR,A,"motif/Motif-5feaf69e0bbf849c/bear/weekly",1,9,2,14,0,3,false
+DLR,B,"motif/Motif-6bc691622c8964bd/bear/plain",1,7,1,7,0,1,false
+DLR,C,"motif/Motif-3a0fbb10bea08879/bear/trend",1,5,1,6,0,0,false
 DLTR,A,"daily/Bearish Closing Marubozu/bear/trend",2,10,3,18,0,2,false
 DLTR,B,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",5,41,4,33,1,10,false
 DLTR,C,"daily/Inverted Hammer/bull/countertrend",2,6,1,3,0,1,false
 DNN,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",30,104,24,69,2,18,false
 DNN,B,"motif/Motif-99b6ca14ea5f84c3/bull/A",7,12,3,4,1,1,false
-DNN,C,"motif/Motif-80a335f81d984ef5/bull/A",17,37,11,35,1,5,true
-DOCU,A,"motif/Motif-99f79a66e9a25a4a/bear/countertrend",4,9,4,12,0,3,false
-DOCU,B,"motif/Motif-0f2f152a095f9a51/bull/B",3,6,3,6,0,0,false
+DNN,C,"motif/Motif-733783c0882cafb9/bear/B",3,6,2,3,0,0,false
+DOCU,A,"motif/Motif-638dfd826a2f5ec7/bear/countertrend",6,22,6,23,0,9,false
+DOCU,B,"motif/Motif-c3f0774629835cef/bull/volume",3,6,3,8,0,2,false
 DOCU,C,"motif/Motif-fd6eb9c5f20fd78b/bull/level",3,5,3,6,0,0,false
-DOW,A,"motif/Motif-38cd572b77582e10/bear/weekly",1,5,1,3,0,2,false
-DOW,B,"motif/Motif-38cd572b77582e10/bear/weekly",1,5,1,3,0,2,false
-DOW,C,"motif/Motif-f092a7e689d04d15/bear/trend",1,5,1,7,0,2,false
-DVN,A,"motif/Motif-99b6ca14ea5f84c3/bull/trend",19,106,7,41,0,15,false
-DVN,B,"motif/Motif-faf2327936ac950a/bull/B",7,24,3,9,0,0,false
+DOW,A,"motif/Motif-6edb4944650b7d84/bear/B",2,7,1,3,0,1,false
+DOW,B,"daily/Bearish Marubozu/bear/trend",1,5,1,5,0,0,false
+DOW,C,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",1,5,1,7,0,1,false
+DVN,A,"motif/Motif-3a0fbb10bea08879/bear/countertrend",6,28,3,9,0,3,false
+DVN,B,"motif/Motif-7983f4a044503a7c/bull/countertrend",7,28,3,8,0,4,false
 DVN,C,"motif/Motif-99b6ca14ea5f84c3/bull/volume",9,35,5,16,0,2,false
-DXCM,A,"motif/Motif-80a335f81d984ef5/bull/plain",20,157,15,110,1,27,false
-DXCM,B,"motif/Motif-e2abf0c952fc4011/bull/countertrend",8,46,6,41,2,11,false
-DXCM,C,"motif/Motif-38cd572b77582e10/bear/trend",4,23,4,19,1,2,false
-EBAY,A,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",2,15,1,4,0,3,false
+DXCM,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",4,19,5,23,1,4,false
+DXCM,B,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",3,13,4,18,0,1,false
+DXCM,C,"motif/Motif-6edb4944650b7d84/bear/B",3,11,4,16,0,1,false
+EBAY,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",2,8,2,9,0,2,false
 EBAY,B,"motif/Motif-99b6ca14ea5f84c3/bull/level",2,18,3,17,0,5,false
 EBAY,C,"daily/Bearish Spinning Top/bear/volume",2,7,1,5,0,1,false
 EH,A,"",0,0,0,0,0,0,false
 EH,B,"",0,0,0,0,0,0,false
 EH,C,"",0,0,0,0,0,0,false
-EL,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",5,26,8,53,0,11,false
-EL,B,"motif/Motif-99b6ca14ea5f84c3/bull/plain",5,32,7,55,0,17,false
+EL,A,"motif/Motif-7983f4a044503a7c/bull/plain",3,8,5,19,1,12,false
+EL,B,"motif/Motif-c3f0774629835cef/bull/plain",2,5,4,19,1,6,false
 EL,C,"motif/Motif-5486f30edc4ee124/bear/plain",2,6,3,21,2,10,false
-ELF,A,"motif/Motif-5486f30edc4ee124/bear/trend",5,14,6,19,2,6,false
+ELF,A,"motif/Motif-1e6598c037a4d7c9/bear/trend",8,26,9,32,1,8,false
 ELF,B,"motif/Motif-faf2327936ac950a/bull/A",4,9,2,4,0,1,false
-ELF,C,"motif/Motif-faf2327936ac950a/bull/volume",9,34,7,29,1,7,false
-EMR,A,"motif/Motif-99f79a66e9a25a4a/bear/trend",1,5,1,5,0,1,false
-EMR,B,"motif/Motif-99f79a66e9a25a4a/bear/trend",1,5,1,4,0,1,false
-EMR,C,"motif/Motif-99f79a66e9a25a4a/bear/trend",1,5,1,5,0,1,false
-ENPH,A,"motif/Motif-3e79e33227609e54/bear/volume",8,16,4,8,0,4,false
+ELF,C,"motif/Motif-45d98dc70c852548/bear/trend",5,16,5,16,2,5,false
+EMR,A,"motif/Motif-f092a7e689d04d15/bear/plain",1,5,1,3,0,3,false
+EMR,B,"daily/Hammer/bull/plain",1,13,1,9,0,0,false
+EMR,C,"motif/Motif-80a335f81d984ef5/bull/level",3,18,1,7,0,6,false
+ENPH,A,"daily/Hanging Man/bear/trend",3,5,2,3,0,2,false
 ENPH,B,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",11,21,13,27,2,7,false
-ENPH,C,"motif/Motif-93b549a0441513b6/bear/B",7,10,4,5,1,1,false
-EOG,A,"motif/Motif-f03258e2ac3bebf0/bear/countertrend",4,28,2,10,0,4,false
+ENPH,C,"motif/Motif-6e9aab3497b23917/bear/B",5,7,4,5,1,2,false
+EOG,A,"motif/Motif-80a335f81d984ef5/bull/plain",19,139,6,56,0,14,false
 EOG,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",4,23,2,14,0,1,false
-EOG,C,"daily/Bearish Long-Legged Doji/bear/trend",3,9,1,3,0,0,false
-EOSE,A,"motif/Motif-3e79e33227609e54/bear/plain",10,20,29,70,7,19,false
-EOSE,B,"motif/Motif-3e79e33227609e54/bear/weekly",7,12,19,36,5,10,false
+EOG,C,"motif/Motif-682742ac431a2699/bear/B",2,6,1,3,0,0,false
+EOSE,A,"motif/Motif-cda4b3c980ac6cff/bear/plain",7,14,21,54,10,18,false
+EOSE,B,"motif/Motif-5854abb74b8c87cc/bear/trend",6,9,12,23,6,12,false
 EOSE,C,"motif/Motif-80a335f81d984ef5/bull/A+B",5,5,11,14,2,4,false
-EPD,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",2,26,1,9,0,4,false
-EPD,B,"motif/Motif-431d0562e05ad87e/bear/volume",2,22,1,9,0,1,false
-EPD,C,"motif/Motif-431d0562e05ad87e/bear/volume",3,25,1,10,0,1,false
+EPD,A,"motif/Motif-32e2e0c602803a7f/bear/volume",2,16,1,5,0,2,false
+EPD,B,"motif/Motif-cda4b3c980ac6cff/bear/plain",2,68,2,32,0,8,false
+EPD,C,"motif/Motif-4ed4750972523149/bull/weekly",1,15,1,16,0,0,false
 EQT,A,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",5,16,3,8,0,0,false
 EQT,B,"motif/Motif-80a335f81d984ef5/bull/B",9,32,4,10,0,0,false
 EQT,C,"motif/Motif-638dfd826a2f5ec7/bear/B",6,14,2,3,0,0,false
-ET,A,"motif/Motif-2c7db37000527cf6/bear/countertrend",1,5,1,5,0,0,false
-ET,B,"motif/Motif-f03258e2ac3bebf0/bear/plain",2,13,1,4,0,1,false
-ET,C,"motif/Motif-30c9676abc3e72ba/bull/trend",3,13,2,24,0,6,false
-ETN,A,"motif/Motif-a1819acb5a804059/bear/volume",3,40,2,22,0,4,false
-ETN,B,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,11,1,7,0,1,false
-ETN,C,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,11,1,7,1,2,false
-ETSY,A,"motif/Motif-07a54e848d1b277d/bear/volume",4,9,2,3,0,1,false
-ETSY,B,"motif/Motif-0f2f152a095f9a51/bull/B",3,6,3,5,0,1,false
-ETSY,C,"motif/Motif-2c7db37000527cf6/bear/A",4,8,2,4,0,1,false
+ET,A,"motif/Motif-3a0fbb10bea08879/bear/countertrend",3,7,2,3,0,2,false
+ET,B,"motif/Motif-faf2327936ac950a/bull/countertrend",5,20,2,15,0,1,false
+ET,C,"weekly/Bullish Spinning Top/bull/plain",1,8,1,3,0,1,false
+ETN,A,"motif/Motif-733783c0882cafb9/bear/trend",3,43,2,21,2,5,false
+ETN,B,"motif/Motif-0d582652a8395b52/bear/trend",3,63,3,45,0,9,false
+ETN,C,"weekly/Bullish Opening Marubozu/bull/trend",1,14,1,5,0,2,false
+ETSY,A,"motif/Motif-c3f0774629835cef/bull/countertrend",8,24,12,33,2,8,false
+ETSY,B,"motif/Motif-80a335f81d984ef5/bull/B",14,45,7,24,1,6,false
+ETSY,C,"motif/Motif-733783c0882cafb9/bear/volume",6,16,4,10,0,3,false
 EXPE,A,"motif/Motif-80a335f81d984ef5/bull/volume",9,45,8,32,1,13,false
-EXPE,B,"motif/Motif-a3dc74c98955bb64/bull/countertrend",5,13,3,9,1,3,false
+EXPE,B,"daily/Bullish Long-Legged Doji/bull/plain",5,22,3,11,0,2,false
 EXPE,C,"daily/Bullish Long-Legged Doji/bull/volume",2,5,3,3,0,1,false
-F,A,"motif/Motif-a1819acb5a804059/bear/B",3,9,2,8,0,0,false
+F,A,"motif/Motif-32e2e0c602803a7f/bear/B",2,6,2,4,0,1,false
 F,B,"weekly/Bearish Closing Marubozu/bear/plain",2,10,2,6,0,2,false
-F,C,"motif/Motif-96917b0c4bffc297/bear/volume",2,12,1,4,0,2,false
-FCEL,A,"motif/Motif-2ca055b9c04a00a5/bull/trend",15,25,9,12,1,2,false
+F,C,"daily/Bearish Belt Hold/bear/volume",1,5,1,3,0,2,false
+FCEL,A,"daily/Bearish Opening Marubozu/bear/A",12,18,8,13,2,4,false
 FCEL,B,"motif/Motif-e2abf0c952fc4011/bull/weekly",26,46,16,29,7,13,false
-FCEL,C,"motif/Motif-26391ab9cdb40fb3/bear/countertrend",18,23,8,9,5,6,false
-FCX,A,"motif/Motif-fe714639b9fd217d/bull/weekly",3,5,2,4,0,1,false
-FCX,B,"motif/Motif-fe714639b9fd217d/bull/plain",3,6,3,7,1,3,false
-FCX,C,"motif/Motif-80a335f81d984ef5/bull/B",14,46,5,15,2,5,false
+FCEL,C,"motif/Motif-2bd5a12b2f37acf4/bull/A",6,7,6,7,1,2,false
+FCX,A,"motif/Motif-d2244463bd71aa33/bear/B",5,13,2,3,0,3,false
+FCX,B,"motif/Motif-d2244463bd71aa33/bear/B",4,12,2,4,0,1,false
+FCX,C,"motif/Motif-9413df14b33f806c/bear/volume",3,6,2,3,0,0,false
 FDX,A,"daily/Hanging Man/bear/countertrend",2,14,1,5,0,1,false
 FDX,B,"daily/Hammer/bull/countertrend",1,6,1,4,0,0,false
 FDX,C,"daily/Hammer/bull/countertrend",1,6,1,4,0,0,false
-FHN,A,"motif/Motif-0f2f152a095f9a51/bull/plain",2,9,1,4,0,3,false
-FHN,B,"motif/Motif-07a54e848d1b277d/bear/trend",4,27,2,11,0,3,false
-FHN,C,"motif/Motif-38cd572b77582e10/bear/weekly",2,8,1,3,0,2,false
-FIS,A,"motif/Motif-e648f09280dedc95/bear/countertrend",1,5,1,5,1,3,false
-FIS,B,"motif/Motif-a1819acb5a804059/bear/A",1,8,1,8,0,4,false
+FHN,A,"motif/Motif-509d9fcb5d1c8989/bear/trend",2,6,1,3,0,2,false
+FHN,B,"motif/Motif-cda4b3c980ac6cff/bear/A",2,7,2,4,0,0,false
+FHN,C,"motif/Motif-509d9fcb5d1c8989/bear/trend",2,6,2,3,0,2,false
+FIS,A,"motif/Motif-7983f4a044503a7c/bull/weekly",2,7,1,3,0,2,false
+FIS,B,"motif/Motif-3a0fbb10bea08879/bear/trend",1,5,1,4,0,2,false
 FIS,C,"motif/Motif-310aa1367f75a08b/bull/countertrend",1,5,1,5,0,2,false
-FISV,A,"motif/Motif-e55ad3b26863f090/bear/trend",2,13,2,11,0,3,false
-FISV,B,"motif/Motif-2c7db37000527cf6/bear/trend",1,8,1,7,0,4,false
-FISV,C,"motif/Motif-e1f3c4f6f6dc6b96/bear/trend",2,5,1,5,0,5,false
-FOXA,A,"daily/Bullish Long-Legged Doji/bull/plain",1,7,1,12,0,2,false
-FOXA,B,"motif/Motif-2ca055b9c04a00a5/bull/level",1,5,1,8,0,0,false
-FOXA,C,"daily/Bullish Opening Marubozu/bull/weekly",2,9,1,14,0,4,false
-FSLR,A,"motif/Motif-e648f09280dedc95/bear/weekly",3,9,2,4,0,2,false
+FISV,A,"motif/Motif-b346bc4eecd9fcb2/bear/trend",1,5,1,4,0,5,false
+FISV,B,"motif/Motif-e9a867e1a24f4bce/bear/trend",1,5,1,3,0,3,false
+FISV,C,"motif/Motif-3a0fbb10bea08879/bear/weekly",1,5,1,6,0,2,false
+FOXA,A,"motif/Motif-0c1f60609db6176e/bull/countertrend",1,8,1,7,0,0,false
+FOXA,B,"motif/Motif-733783c0882cafb9/bear/volume",1,5,1,8,0,2,false
+FOXA,C,"motif/Motif-32e2e0c602803a7f/bear/trend",2,14,1,14,0,5,false
+FSLR,A,"motif/Motif-80a335f81d984ef5/bull/volume",14,72,14,61,3,15,false
 FSLR,B,"daily/Bullish Harami Cross/bull/plain",3,7,2,4,1,2,false
 FSLR,C,"daily/Bullish Harami Cross/bull/level",2,5,2,3,0,1,false
-FSLY,A,"motif/Motif-2ca055b9c04a00a5/bull/countertrend",7,16,11,26,2,6,false
+FSLY,A,"motif/Motif-80a335f81d984ef5/bull/volume",13,37,17,52,7,14,false
 FSLY,B,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",12,19,15,37,7,10,false
-FSLY,C,"motif/Motif-faf2327936ac950a/bull/volume",12,22,15,35,5,7,false
+FSLY,C,"motif/Motif-cc789dc015f8e414/bull/volume",7,9,6,8,0,0,false
 FTAI,A,"motif/Motif-99b6ca14ea5f84c3/bull/B",5,9,5,14,4,12,false
 FTAI,B,"motif/Motif-80a335f81d984ef5/bull/B",4,8,7,17,4,13,false
-FTAI,C,"motif/Motif-a4edfcb08e0be391/bear/trend",4,9,7,22,1,15,false
-FTNT,A,"motif/Motif-0f2f152a095f9a51/bull/countertrend",2,6,2,9,1,3,false
-FTNT,B,"motif/Motif-a1819acb5a804059/bear/volume",6,32,3,14,1,3,true
-FTNT,C,"motif/Motif-a1819acb5a804059/bear/volume",7,35,4,16,0,6,true
-FUBO,A,"motif/Motif-30c9676abc3e72ba/bull/countertrend",6,8,9,15,0,3,false
+FTAI,C,"motif/Motif-5486f30edc4ee124/bear/weekly",3,6,5,15,2,7,false
+FTNT,A,"motif/Motif-767effa6f77a475e/bull/countertrend",4,13,2,9,1,3,false
+FTNT,B,"motif/Motif-d2244463bd71aa33/bear/plain",4,18,3,15,0,7,false
+FTNT,C,"motif/Motif-638dfd826a2f5ec7/bear/weekly",2,9,3,16,1,5,false
+FUBO,A,"motif/Motif-e2abf0c952fc4011/bull/weekly",16,24,22,49,5,16,true
 FUBO,B,"motif/Motif-e2abf0c952fc4011/bull/weekly",13,18,20,40,1,10,true
-FUBO,C,"motif/Motif-99b6ca14ea5f84c3/bull/plain",36,65,75,157,10,39,false
+FUBO,C,"motif/Motif-0d582652a8395b52/bear/A",6,7,8,9,1,5,false
 FUTU,A,"daily/Bullish Opening Marubozu/bull/volume",7,11,9,16,1,6,false
-FUTU,B,"daily/Bullish Opening Marubozu/bull/volume",6,10,11,15,1,6,false
-FUTU,C,"motif/Motif-80a335f81d984ef5/bull/B",21,40,16,43,0,4,false
-GAP,A,"motif/Motif-a3dc74c98955bb64/bull/volume",3,7,3,6,0,1,false
-GAP,B,"motif/Motif-faf2327936ac950a/bull/trend",13,51,13,46,2,12,false
-GAP,C,"motif/Motif-a4edfcb08e0be391/bear/volume",4,6,3,5,0,0,false
+FUTU,B,"motif/Motif-6d54c604a921ae52/bull/weekly",6,10,10,14,0,2,false
+FUTU,C,"motif/Motif-5854abb74b8c87cc/bear/trend",10,20,13,29,0,7,false
+GAP,A,"motif/Motif-7983f4a044503a7c/bull/plain",13,39,11,49,0,7,false
+GAP,B,"motif/Motif-c3f0774629835cef/bull/plain",8,24,9,29,0,4,false
+GAP,C,"motif/Motif-9413df14b33f806c/bear/volume",4,8,4,7,0,0,false
 GD,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",3,21,1,9,0,3,false
 GD,B,"motif/Motif-e2abf0c952fc4011/bull/plain",1,119,1,67,0,14,true
-GD,C,"motif/Motif-431d0562e05ad87e/bear/volume",1,19,0,11,0,2,false
-GDDY,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",5,61,2,21,2,21,false
-GDDY,B,"motif/Motif-e55ad3b26863f090/bear/weekly",1,7,1,8,0,3,false
+GD,C,"motif/Motif-682742ac431a2699/bear/volume",1,19,0,11,0,3,false
+GDDY,A,"motif/Motif-c3f0774629835cef/bull/countertrend",2,14,2,6,1,8,false
+GDDY,B,"motif/Motif-cc789dc015f8e414/bull/volume",4,16,2,11,0,3,false
 GDDY,C,"daily/Bearish Opening Marubozu/bear/volume",2,8,1,4,0,2,false
-GE,A,"motif/Motif-99f79a66e9a25a4a/bear/weekly",4,10,1,3,0,2,false
-GE,B,"motif/Motif-99f79a66e9a25a4a/bear/weekly",3,9,1,3,0,2,false
-GE,C,"motif/Motif-99f79a66e9a25a4a/bear/weekly",4,10,1,3,0,2,false
-GEO,A,"motif/Motif-7a3b2c8e82c7de1f/bear/volume",3,13,2,7,1,1,false
-GEO,B,"motif/Motif-96917b0c4bffc297/bear/countertrend",6,26,5,22,1,7,false
-GEO,C,"motif/Motif-431d0562e05ad87e/bear/volume",5,19,5,14,0,2,false
-GILD,A,"motif/Motif-2ecbc140d7aa21b0/bull/trend",1,19,1,15,0,3,false
-GILD,B,"motif/Motif-2ecbc140d7aa21b0/bull/trend",1,18,1,15,0,3,false
+GE,A,"motif/Motif-6e9aab3497b23917/bear/countertrend",2,10,1,3,0,1,false
+GE,B,"daily/Falling Window/bear/volume",2,12,1,5,0,2,false
+GE,C,"motif/Motif-3a0fbb10bea08879/bear/weekly",2,9,1,3,0,2,false
+GEO,A,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",2,6,2,6,0,2,false
+GEO,B,"motif/Motif-aa5b222d0c3bfdd7/bear/countertrend",3,11,5,20,0,5,false
+GEO,C,"motif/Motif-638dfd826a2f5ec7/bear/volume",3,9,3,11,0,0,false
+GILD,A,"motif/Motif-0d582652a8395b52/bear/trend",3,110,2,60,0,11,false
+GILD,B,"motif/Motif-99b6ca14ea5f84c3/bull/trend",1,25,1,13,0,9,false
 GILD,C,"daily/Bullish Opening Marubozu/bull/plain",1,47,1,31,0,9,false
 GLW,A,"daily/Rising Window/bull/volume",1,5,1,5,2,3,false
-GLW,B,"motif/Motif-2c7db37000527cf6/bear/trend",2,5,1,6,4,7,false
-GLW,C,"motif/Motif-638dfd826a2f5ec7/bear/plain",2,9,1,4,6,17,false
-GM,A,"motif/Motif-14d19d69a909c38c/bear/plain",2,10,2,8,0,3,false
-GM,B,"motif/Motif-e2abf0c952fc4011/bull/trend",6,63,4,42,0,8,false
-GM,C,"motif/Motif-2c7db37000527cf6/bear/countertrend",2,10,1,4,0,5,false
+GLW,B,"motif/Motif-767effa6f77a475e/bull/plain",2,9,1,6,5,14,false
+GLW,C,"motif/Motif-1e6598c037a4d7c9/bear/trend",3,9,1,4,3,10,false
+GM,A,"motif/Motif-6d54c604a921ae52/bull/plain",7,55,3,24,0,4,false
+GM,B,"motif/Motif-09966bcec1c13a9c/bear/weekly",2,10,1,4,0,1,false
+GM,C,"motif/Motif-5854abb74b8c87cc/bear/countertrend",2,12,1,4,0,4,false
 GME,A,"motif/Motif-2bd5a12b2f37acf4/bull/volume",10,21,9,13,0,1,false
-GME,B,"motif/Motif-2bd5a12b2f37acf4/bull/volume",8,17,7,12,0,1,false
+GME,B,"motif/Motif-ca64fc8f7cc5f377/bull/volume",8,10,5,7,0,2,false
 GME,C,"motif/Motif-fd6eb9c5f20fd78b/bull/volume",13,21,7,9,0,2,false
-GNRC,A,"motif/Motif-faf2327936ac950a/bull/weekly",11,73,9,60,4,20,false
-GNRC,B,"motif/Motif-f092a7e689d04d15/bear/trend",2,7,5,12,0,1,false
-GNRC,C,"motif/Motif-dd7e5f823949cd33/bear/countertrend",4,12,4,13,1,5,false
+GNRC,A,"motif/Motif-767effa6f77a475e/bull/trend",4,18,5,24,3,8,false
+GNRC,B,"motif/Motif-7983f4a044503a7c/bull/trend",4,14,5,17,3,5,false
+GNRC,C,"motif/Motif-5854abb74b8c87cc/bear/countertrend",4,13,7,18,1,4,false
 GOOG,A,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",1,6,3,6,0,3,false
 GOOG,B,"daily/Bullish Opening Marubozu/bull/A",1,7,1,4,0,0,false
 GOOG,C,"motif/Motif-faf2327936ac950a/bull/trend",1,25,1,20,0,6,false
-GOOGL,A,"daily/Bullish Long-Legged Doji/bull/countertrend",1,5,1,6,0,2,false
+GOOGL,A,"motif/Motif-0d582652a8395b52/bear/volume",3,31,2,16,0,2,true
 GOOGL,B,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",1,6,1,5,0,3,false
 GOOGL,C,"motif/Motif-faf2327936ac950a/bull/trend",1,26,1,25,0,7,false
-GOOS,A,"motif/Motif-0f2f152a095f9a51/bull/trend",3,9,3,9,0,0,false
-GOOS,B,"motif/Motif-80114d0f6580f7af/bull/weekly",5,11,5,14,0,3,false
-GOOS,C,"motif/Motif-3e79e33227609e54/bear/A",2,6,2,4,0,0,false
-GPRO,A,"motif/Motif-80a335f81d984ef5/bull/A",14,45,10,28,3,9,false
-GPRO,B,"motif/Motif-93b549a0441513b6/bear/A",4,10,3,5,1,7,false
+GOOS,A,"motif/Motif-767effa6f77a475e/bull/plain",14,50,12,51,0,7,false
+GOOS,B,"motif/Motif-767effa6f77a475e/bull/weekly",7,27,8,25,0,4,false
+GOOS,C,"motif/Motif-0d582652a8395b52/bear/volume",10,42,8,25,0,3,false
+GPRO,A,"motif/Motif-9413df14b33f806c/bear/A",9,24,4,8,6,17,false
+GPRO,B,"motif/Motif-80a335f81d984ef5/bull/A",11,39,7,21,3,8,false
 GPRO,C,"motif/Motif-80a335f81d984ef5/bull/volume",29,96,18,54,9,14,false
 GS,A,"daily/Falling Window/bear/volume",2,8,2,6,0,2,false
-GS,B,"motif/Motif-f092a7e689d04d15/bear/trend",1,6,1,3,0,3,false
-GS,C,"motif/Motif-40c115145159dd15/bear/plain",1,5,1,3,0,6,false
+GS,B,"motif/Motif-45d98dc70c852548/bear/weekly",2,9,1,3,0,6,false
+GS,C,"motif/Motif-3a0fbb10bea08879/bear/plain",2,10,2,12,0,6,false
 GSK,A,"daily/Bullish Spinning Top/bull/plain",1,60,1,36,0,6,false
-GSK,B,"motif/Motif-a1819acb5a804059/bear/trend",1,85,2,44,0,13,false
+GSK,B,"motif/Motif-adaf379840f34199/bull/plain",1,7,1,6,0,1,false
 GSK,C,"daily/Bullish Spinning Top/bull/volume",1,8,1,9,0,2,false
-HAL,A,"motif/Motif-f03258e2ac3bebf0/bear/A",2,5,2,4,0,0,false
-HAL,B,"daily/Bullish Engulfing/bull/trend",2,6,2,5,0,0,false
-HAL,C,"motif/Motif-e1f3c4f6f6dc6b96/bear/weekly",3,16,3,10,0,3,false
+HAL,A,"motif/Motif-1e6598c037a4d7c9/bear/A",2,5,2,5,0,0,false
+HAL,B,"motif/Motif-7983f4a044503a7c/bull/weekly",7,25,3,9,0,3,false
+HAL,C,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",4,18,3,11,0,2,false
 HD,A,"motif/Motif-faf2327936ac950a/bull/countertrend",1,26,1,22,0,4,false
-HD,B,"motif/Motif-a1819acb5a804059/bear/weekly",2,92,1,51,0,14,false
-HD,C,"daily/Bearish Closing Marubozu/bear/countertrend",1,30,0,22,0,4,false
-HIMS,A,"motif/Motif-80a335f81d984ef5/bull/A",6,10,20,46,2,7,false
+HD,B,"motif/Motif-682742ac431a2699/bear/weekly",2,73,1,43,0,9,false
+HD,C,"motif/Motif-6edb4944650b7d84/bear/A",2,14,0,11,0,2,false
+HIMS,A,"motif/Motif-7983f4a044503a7c/bull/volume",5,5,10,15,0,1,false
 HIMS,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",10,13,15,29,2,6,false
 HIMS,C,"motif/Motif-99b6ca14ea5f84c3/bull/A",5,6,7,10,0,1,false
 HIVE,A,"",0,0,0,0,0,0,false
@@ -586,446 +586,446 @@ HIVE,B,"",0,0,0,0,0,0,false
 HIVE,C,"",0,0,0,0,0,0,false
 HL,A,"motif/Motif-faf2327936ac950a/bull/B",17,47,7,14,1,12,false
 HL,B,"motif/Motif-faf2327936ac950a/bull/B",19,47,11,18,2,10,false
-HL,C,"motif/Motif-dd7e5f823949cd33/bear/countertrend",11,38,7,23,1,2,false
+HL,C,"motif/Motif-3a0fbb10bea08879/bear/countertrend",9,31,8,27,2,7,false
 HLF,A,"motif/Motif-faf2327936ac950a/bull/weekly",10,52,14,76,1,16,false
 HLF,B,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",7,40,9,51,2,11,false
-HLF,C,"motif/Motif-38cd572b77582e10/bear/trend",4,12,7,30,0,4,false
-HLT,A,"motif/Motif-2c7db37000527cf6/bear/plain",2,14,3,12,0,2,false
-HLT,B,"daily/Inverted Hammer/bull/plain",1,6,1,6,0,2,false
-HLT,C,"motif/Motif-12c82404695ebb4f/bear/plain",2,9,1,5,0,0,false
+HLF,C,"motif/Motif-cc3c5cbeaab5d99a/bear/volume",2,5,3,8,0,3,false
+HLT,A,"motif/Motif-233216724ea47ac9/bear/volume",3,23,2,16,0,4,false
+HLT,B,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,5,1,4,0,1,false
+HLT,C,"motif/Motif-5486f30edc4ee124/bear/plain",3,10,1,6,0,1,false
 HOG,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",10,62,8,61,2,14,false
-HOG,B,"motif/Motif-fd6eb9c5f20fd78b/bull/weekly",2,8,2,5,1,2,false
-HOG,C,"motif/Motif-2c7db37000527cf6/bear/trend",6,22,4,19,0,5,false
-HON,A,"motif/Motif-30c9676abc3e72ba/bull/volume",1,7,1,6,0,2,false
-HON,B,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",2,8,1,11,0,7,false
-HON,C,"motif/Motif-a1819acb5a804059/bear/volume",2,27,1,18,0,6,false
-HOOD,A,"motif/Motif-2c7db37000527cf6/bear/trend",5,6,14,37,2,15,false
-HOOD,B,"motif/Motif-2c7db37000527cf6/bear/plain",2,5,12,59,6,16,false
-HOOD,C,"motif/Motif-a4edfcb08e0be391/bear/trend",2,5,9,39,1,13,false
-HPE,A,"motif/Motif-80a335f81d984ef5/bull/volume",4,32,4,22,3,12,false
-HPE,B,"motif/Motif-faf2327936ac950a/bull/volume",3,23,2,14,3,7,false
-HPE,C,"motif/Motif-96ba0744ec06a9f9/bull/weekly",1,6,1,7,0,0,false
-HPQ,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,7,2,4,1,2,false
-HPQ,B,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,7,2,4,1,2,false
-HPQ,C,"motif/Motif-2c7db37000527cf6/bear/trend",3,11,2,14,0,7,false
-HRL,A,"motif/Motif-e2abf0c952fc4011/bull/weekly",2,83,2,57,0,10,false
+HOG,B,"motif/Motif-767effa6f77a475e/bull/countertrend",5,17,2,8,1,5,false
+HOG,C,"motif/Motif-e9a867e1a24f4bce/bear/plain",3,19,3,14,0,9,false
+HON,A,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,8,1,7,0,2,false
+HON,B,"motif/Motif-e8306afc21e2d082/bear/weekly",1,11,1,8,0,0,false
+HON,C,"motif/Motif-e8306afc21e2d082/bear/countertrend",1,21,1,7,0,1,false
+HOOD,A,"motif/Motif-32e2e0c602803a7f/bear/trend",5,9,11,34,2,12,false
+HOOD,B,"motif/Motif-6edb4944650b7d84/bear/weekly",4,5,15,55,7,19,false
+HOOD,C,"motif/Motif-cda4b3c980ac6cff/bear/weekly",3,6,8,24,3,6,false
+HPE,A,"motif/Motif-6edb4944650b7d84/bear/B",4,8,1,3,2,6,false
+HPE,B,"motif/Motif-509d9fcb5d1c8989/bear/trend",3,8,2,5,1,4,false
+HPE,C,"motif/Motif-45d98dc70c852548/bear/trend",2,10,1,9,2,5,false
+HPQ,A,"motif/Motif-5854abb74b8c87cc/bear/plain",3,17,2,14,0,6,false
+HPQ,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",3,28,3,24,0,12,false
+HPQ,C,"motif/Motif-80a335f81d984ef5/bull/B",1,5,1,5,1,5,false
+HRL,A,"motif/Motif-09966bcec1c13a9c/bear/plain",1,5,1,4,0,2,false
 HRL,B,"weekly/Bullish Long-Legged Doji/bull/plain",1,6,1,3,0,1,false
-HRL,C,"motif/Motif-2ca055b9c04a00a5/bull/countertrend",1,39,1,22,0,3,false
-HSBC,A,"motif/Motif-e55ad3b26863f090/bear/weekly",1,19,1,6,0,2,false
-HSBC,B,"motif/Motif-e55ad3b26863f090/bear/weekly",1,16,1,5,0,2,false
-HSBC,C,"motif/Motif-2bd5a12b2f37acf4/bull/plain",1,11,0,11,0,1,false
-HSY,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,11,1,10,0,6,false
-HSY,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",1,11,1,8,0,0,false
+HRL,C,"motif/Motif-0d582652a8395b52/bear/trend",1,93,1,77,0,12,true
+HSBC,A,"daily/Falling Window/bear/volume",1,24,1,13,0,4,false
+HSBC,B,"motif/Motif-e8306afc21e2d082/bear/countertrend",1,14,1,9,0,1,false
+HSBC,C,"motif/Motif-0d582652a8395b52/bear/weekly",1,112,1,63,0,18,true
+HSY,A,"motif/Motif-cc789dc015f8e414/bull/volume",2,21,1,7,0,0,false
+HSY,B,"motif/Motif-cc789dc015f8e414/bull/volume",2,20,1,7,0,0,false
 HSY,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,11,1,10,0,6,false
-HTZ,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/plain",3,5,17,58,7,18,false
-HTZ,B,"motif/Motif-066047d1cb12a335/bear/plain",4,7,15,57,7,14,false
-HTZ,C,"motif/Motif-a1819acb5a804059/bear/volume",4,6,11,28,4,9,false
+HTZ,A,"motif/Motif-faf2327936ac950a/bull/volume",4,7,13,42,2,7,true
+HTZ,B,"motif/Motif-1e6598c037a4d7c9/bear/plain",4,7,15,56,6,15,false
+HTZ,C,"motif/Motif-6edb4944650b7d84/bear/volume",3,5,19,44,5,8,false
 HUM,A,"motif/Motif-99b6ca14ea5f84c3/bull/B",2,5,2,5,0,2,false
 HUM,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",4,35,3,24,1,10,false
 HUM,C,"motif/Motif-faf2327936ac950a/bull/volume",5,31,3,26,2,10,false
 HUT,A,"",0,0,0,0,0,0,false
 HUT,B,"",0,0,0,0,0,0,false
 HUT,C,"",0,0,0,0,0,0,false
-HWM,A,"motif/Motif-0f2f152a095f9a51/bull/countertrend",2,7,2,5,0,1,false
+HWM,A,"motif/Motif-767effa6f77a475e/bull/countertrend",4,16,3,7,1,1,false
 HWM,B,"motif/Motif-e2abf0c952fc4011/bull/countertrend",7,47,4,27,2,6,false
-HWM,C,"motif/Motif-c578e97974483c90/bear/weekly",3,9,3,7,1,3,false
-IBKR,A,"motif/Motif-a4edfcb08e0be391/bear/plain",3,11,2,9,0,4,false
-IBKR,B,"motif/Motif-c578e97974483c90/bear/plain",2,8,2,8,0,5,false
-IBKR,C,"motif/Motif-2c7db37000527cf6/bear/weekly",2,6,2,12,0,5,false
-IBM,A,"motif/Motif-faf2327936ac950a/bull/countertrend",3,18,1,10,1,13,false
-IBM,B,"motif/Motif-e1e6b36076da2468/bull/plain",1,164,1,94,2,16,false
-IBM,C,"motif/Motif-a1819acb5a804059/bear/weekly",2,140,1,71,2,19,false
-INO,A,"motif/Motif-233216724ea47ac9/bear/volume",14,32,11,25,2,6,false
-INO,B,"motif/Motif-2c7db37000527cf6/bear/volume",9,19,7,14,0,2,false
-INO,C,"motif/Motif-2c7db37000527cf6/bear/volume",11,20,11,18,0,3,false
-INOD,A,"motif/Motif-30c9676abc3e72ba/bull/volume",4,5,5,6,1,2,false
-INOD,B,"motif/Motif-30c9676abc3e72ba/bull/volume",4,5,5,6,1,1,false
-INOD,C,"motif/Motif-30c9676abc3e72ba/bull/volume",3,5,5,6,2,2,false
+HWM,C,"motif/Motif-cc3c5cbeaab5d99a/bear/weekly",3,10,3,8,1,2,false
+IBKR,A,"motif/Motif-d2244463bd71aa33/bear/plain",2,10,2,8,0,6,false
+IBKR,B,"motif/Motif-d2244463bd71aa33/bear/plain",2,9,2,8,0,6,false
+IBKR,C,"motif/Motif-80a335f81d984ef5/bull/level",3,13,2,16,0,10,false
+IBM,A,"motif/Motif-32e2e0c602803a7f/bear/weekly",1,10,1,7,0,7,false
+IBM,B,"motif/Motif-e8306afc21e2d082/bear/weekly",1,15,0,11,0,1,false
+IBM,C,"motif/Motif-233216724ea47ac9/bear/volume",1,22,0,11,0,7,false
+INO,A,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",9,18,6,10,1,2,false
+INO,B,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",9,16,7,9,2,2,false
+INO,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",10,18,6,10,1,2,false
+INOD,A,"daily/Bearish Opening Marubozu/bear/B",3,5,3,4,0,4,false
+INOD,B,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",6,15,9,22,1,5,false
+INOD,C,"motif/Motif-066047d1cb12a335/bear/B",4,8,7,16,2,9,false
 INTC,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",3,12,3,22,2,5,false
-INTC,B,"motif/Motif-faf2327936ac950a/bull/countertrend",3,33,4,37,3,12,false
+INTC,B,"motif/Motif-cda4b3c980ac6cff/bear/level",2,14,1,4,0,3,false
 INTC,C,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",3,28,5,52,5,18,false
-INTU,A,"motif/Motif-2c7db37000527cf6/bear/trend",2,7,4,17,2,13,false
-INTU,B,"motif/Motif-2c7db37000527cf6/bear/trend",1,5,2,13,3,9,false
-INTU,C,"motif/Motif-5486f30edc4ee124/bear/weekly",1,7,1,7,1,4,false
+INTU,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",2,22,2,14,1,7,false
+INTU,B,"daily/Bearish Harami Cross/bear/plain",1,6,1,5,0,2,false
+INTU,C,"motif/Motif-5460779f8889f69a/bear/trend",1,6,2,10,2,10,false
 IOVA,A,"daily/Tweezer Bottom/bull/plain",5,8,9,16,1,3,false
 IOVA,B,"daily/Tweezer Bottom/bull/plain",6,8,8,16,2,3,false
 IOVA,C,"daily/Tweezer Bottom/bull/plain",5,8,8,16,1,3,false
-IP,A,"motif/Motif-3e79e33227609e54/bear/plain",2,23,1,9,0,5,false
+IP,A,"motif/Motif-cda4b3c980ac6cff/bear/trend",3,46,2,21,0,7,true
 IP,B,"daily/Bearish Opening Marubozu/bear/volume",1,8,1,7,0,0,false
-IP,C,"daily/Bearish Marubozu/bear/plain",1,13,1,7,2,4,false
-IRM,A,"motif/Motif-f592a84caf08eaa4/bear/plain",1,5,1,3,0,1,false
+IP,C,"motif/Motif-5feaf69e0bbf849c/bear/countertrend",1,11,1,10,0,1,false
+IRM,A,"daily/Bullish Harami Cross/bull/plain",1,5,1,4,0,0,false
 IRM,B,"daily/Bullish Long-Legged Doji/bull/countertrend",2,18,2,10,0,2,false
 IRM,C,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",2,11,1,6,0,2,false
 ISRG,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",5,38,3,27,0,10,false
-ISRG,B,"motif/Motif-26391ab9cdb40fb3/bear/weekly",1,6,2,12,0,2,false
-ISRG,C,"motif/Motif-f592a84caf08eaa4/bear/weekly",1,5,1,3,0,0,false
-JBLU,A,"motif/Motif-2c7db37000527cf6/bear/volume",3,6,4,11,0,2,false
-JBLU,B,"motif/Motif-c578e97974483c90/bear/trend",4,15,8,29,2,8,false
-JBLU,C,"motif/Motif-a1819acb5a804059/bear/B",5,9,7,21,2,12,false
+ISRG,B,"weekly/Tweezer Bottom/bull/plain",1,7,1,6,0,1,false
+ISRG,C,"motif/Motif-2456b29ea8090ea1/bear/plain",3,17,2,10,0,1,false
+JBLU,A,"motif/Motif-faf2327936ac950a/bull/countertrend",15,77,21,92,8,19,false
+JBLU,B,"motif/Motif-d2244463bd71aa33/bear/trend",4,12,9,24,3,8,false
+JBLU,C,"motif/Motif-6edb4944650b7d84/bear/B",4,10,10,25,2,14,false
 JD,A,"motif/Motif-faf2327936ac950a/bull/volume",9,47,6,26,0,1,false
-JD,B,"motif/Motif-faf2327936ac950a/bull/level",8,44,5,25,0,4,false
-JD,C,"motif/Motif-80a335f81d984ef5/bull/level",7,56,5,25,0,0,false
-JMIA,A,"motif/Motif-ce88b57a71c338eb/bear/trend",8,11,8,14,0,3,false
+JD,B,"motif/Motif-cc789dc015f8e414/bull/B",3,8,2,3,0,1,false
+JD,C,"motif/Motif-bc6a268e383d6f64/bear/trend",6,37,4,24,0,2,false
+JMIA,A,"motif/Motif-faf2327936ac950a/bull/trend",19,41,37,84,1,13,false
 JMIA,B,"motif/Motif-fd6eb9c5f20fd78b/bull/volume",5,6,9,13,0,5,false
-JMIA,C,"motif/Motif-a1819acb5a804059/bear/countertrend",22,39,36,71,2,14,false
-JNJ,A,"motif/Motif-181ea0296cf9933e/bear/trend",1,20,0,11,0,1,false
-JNJ,B,"motif/Motif-181ea0296cf9933e/bear/weekly",1,21,0,11,0,1,false
-JNJ,C,"motif/Motif-181ea0296cf9933e/bear/trend",1,20,0,11,0,1,false
-JPM,A,"motif/Motif-5a217999d5ba1ec0/bull/weekly",1,8,1,4,0,2,false
-JPM,B,"motif/Motif-5a217999d5ba1ec0/bull/weekly",2,8,1,4,0,2,false
-JPM,C,"motif/Motif-5a217999d5ba1ec0/bull/weekly",1,8,1,4,0,2,false
+JMIA,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",9,13,10,15,2,4,false
+JNJ,A,"motif/Motif-0d582652a8395b52/bear/trend",2,88,1,66,0,13,true
+JNJ,B,"daily/Falling Window/bear/plain",1,14,0,11,0,0,false
+JNJ,C,"motif/Motif-dd733649f241d29b/bull/plain",1,27,0,11,0,2,false
+JPM,A,"daily/Bearish Long-Legged Doji/bear/countertrend",1,14,1,11,0,3,false
+JPM,B,"motif/Motif-09966bcec1c13a9c/bear/trend",1,5,1,5,0,0,false
+JPM,C,"daily/Bearish Closing Marubozu/bear/trend",1,13,1,5,0,3,false
 KEY,A,"motif/Motif-80a335f81d984ef5/bull/B",3,10,2,5,0,0,false
-KEY,B,"motif/Motif-80a335f81d984ef5/bull/trend",4,30,4,26,0,3,false
+KEY,B,"motif/Motif-509d9fcb5d1c8989/bear/trend",2,5,2,5,0,0,false
 KEY,C,"motif/Motif-faf2327936ac950a/bull/B",3,9,2,3,0,0,false
 KGC,A,"motif/Motif-faf2327936ac950a/bull/B",8,30,4,7,0,7,false
-KGC,B,"motif/Motif-80a335f81d984ef5/bull/weekly",15,96,8,53,4,12,false
+KGC,B,"motif/Motif-cc789dc015f8e414/bull/plain",14,73,10,47,2,9,false
 KGC,C,"motif/Motif-faf2327936ac950a/bull/B",8,30,2,7,0,7,false
-KHC,A,"motif/Motif-96917b0c4bffc297/bear/trend",2,77,1,36,0,10,false
-KHC,B,"motif/Motif-7a3b2c8e82c7de1f/bear/level",1,21,1,9,0,2,false
-KHC,C,"motif/Motif-e1e6b36076da2468/bull/level",2,116,1,79,0,10,false
-KKR,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",6,51,7,51,0,20,false
-KKR,B,"motif/Motif-5a217999d5ba1ec0/bull/weekly",2,5,1,3,0,0,false
-KKR,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",7,51,5,51,0,20,false
-KMB,A,"motif/Motif-fada48a9804e28cf/bull/plain",1,9,1,7,0,2,false
+KHC,A,"motif/Motif-32e2e0c602803a7f/bear/plain",1,27,1,7,0,9,false
+KHC,B,"motif/Motif-733783c0882cafb9/bear/level",1,13,1,6,0,2,false
+KHC,C,"motif/Motif-c1fcfa0b9872c8cd/bear/trend",1,35,1,29,0,2,false
+KKR,A,"motif/Motif-aa5b222d0c3bfdd7/bear/trend",3,12,3,12,0,1,false
+KKR,B,"motif/Motif-5feaf69e0bbf849c/bear/trend",2,7,2,9,0,4,false
+KKR,C,"motif/Motif-509d9fcb5d1c8989/bear/weekly",2,5,2,9,0,2,false
+KMB,A,"motif/Motif-0d582652a8395b52/bear/volume",2,37,1,17,0,4,true
 KMB,B,"motif/Motif-233216724ea47ac9/bear/volume",1,27,1,12,0,6,false
 KMB,C,"motif/Motif-faf2327936ac950a/bull/volume",2,14,1,3,0,2,false
 KMI,A,"daily/Bearish Opening Marubozu/bear/volume",1,6,1,5,0,1,false
 KMI,B,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",2,18,1,3,0,2,false
 KMI,C,"daily/Bullish Marubozu/bull/weekly",2,6,1,6,0,1,false
-KO,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/plain",1,75,0,47,0,14,false
-KO,B,"motif/Motif-181ea0296cf9933e/bear/countertrend",0,11,0,11,0,2,false
-KO,C,"motif/Motif-712bb4751be0126f/bull/level",1,39,0,22,0,6,false
-KOPN,A,"daily/Bullish Opening Marubozu/bull/volume",10,20,8,9,2,3,true
+KO,A,"motif/Motif-5c9032eb384a4868/bull/plain",0,11,0,11,1,4,false
+KO,B,"motif/Motif-733783c0882cafb9/bear/countertrend",1,29,0,11,0,2,false
+KO,C,"motif/Motif-5c9032eb384a4868/bull/plain",0,11,0,11,0,4,false
+KOPN,A,"motif/Motif-b1f3fb4225e08e76/bull/B",4,5,6,9,0,1,false
 KOPN,B,"daily/Bullish Opening Marubozu/bull/weekly",12,22,14,22,2,6,true
 KOPN,C,"motif/Motif-99b6ca14ea5f84c3/bull/A",13,20,7,11,1,1,false
-KR,A,"motif/Motif-80a335f81d984ef5/bull/weekly",3,31,1,11,0,8,false
-KR,B,"motif/Motif-26391ab9cdb40fb3/bear/volume",1,7,1,5,0,0,false
-KR,C,"motif/Motif-7abd4d5c264ce91c/bull/weekly",1,5,1,4,0,1,false
-KSS,A,"motif/Motif-a1819acb5a804059/bear/B",6,18,8,29,1,8,false
+KR,A,"motif/Motif-adaf379840f34199/bull/trend",1,6,1,4,0,1,false
+KR,B,"motif/Motif-80a335f81d984ef5/bull/weekly",5,26,1,10,0,6,false
+KR,C,"motif/Motif-80a335f81d984ef5/bull/weekly",2,31,1,11,0,8,false
+KSS,A,"motif/Motif-7983f4a044503a7c/bull/level",3,7,6,18,1,3,false
 KSS,B,"motif/Motif-faf2327936ac950a/bull/B",6,13,10,28,1,8,false
-KSS,C,"motif/Motif-3e79e33227609e54/bear/volume",5,9,3,7,2,3,false
+KSS,C,"motif/Motif-2bd5a12b2f37acf4/bull/volume",5,9,3,8,0,1,false
 KTOS,A,"motif/Motif-99b6ca14ea5f84c3/bull/plain",29,192,20,118,5,37,false
 KTOS,B,"motif/Motif-80a335f81d984ef5/bull/A+B",3,8,2,4,2,3,false
-KTOS,C,"daily/Bullish Harami/bull/countertrend",2,7,2,7,0,2,false
+KTOS,C,"motif/Motif-509d9fcb5d1c8989/bear/trend",4,19,3,6,1,6,false
 LAC,A,"",0,0,0,0,0,0,false
 LAC,B,"",0,0,0,0,0,0,false
 LAC,C,"",0,0,0,0,0,0,false
 LAZR,A,"",0,0,0,0,0,0,false
 LAZR,B,"",0,0,0,0,0,0,false
 LAZR,C,"",0,0,0,0,0,0,false
-LCID,A,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",9,20,25,71,4,16,false
-LCID,B,"motif/Motif-2c7db37000527cf6/bear/plain",6,9,24,57,6,15,false
-LCID,C,"motif/Motif-ce88b57a71c338eb/bear/plain",4,5,10,19,1,5,false
-LDI,A,"motif/Motif-c578e97974483c90/bear/weekly",5,9,14,40,4,16,false
-LDI,B,"motif/Motif-cc3c5cbeaab5d99a/bear/trend",4,9,14,39,4,12,false
-LDI,C,"motif/Motif-c578e97974483c90/bear/plain",6,16,22,77,6,22,false
+LCID,A,"motif/Motif-ca64fc8f7cc5f377/bull/weekly",6,9,12,23,0,6,false
+LCID,B,"motif/Motif-5486f30edc4ee124/bear/plain",5,10,18,50,2,13,false
+LCID,C,"motif/Motif-767effa6f77a475e/bull/weekly",11,17,21,44,5,9,false
+LDI,A,"motif/Motif-9413df14b33f806c/bear/plain",7,17,29,92,9,25,false
+LDI,B,"motif/Motif-9413df14b33f806c/bear/trend",5,10,14,39,4,12,false
+LDI,C,"motif/Motif-6d54c604a921ae52/bull/countertrend",3,5,4,8,0,2,false
 LEN,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",8,60,6,40,1,17,true
-LEN,B,"motif/Motif-faf2327936ac950a/bull/countertrend",4,51,5,44,2,13,true
+LEN,B,"motif/Motif-5c9032eb384a4868/bull/countertrend",1,5,1,5,0,0,false
 LEN,C,"motif/Motif-5486f30edc4ee124/bear/plain",2,14,2,15,0,11,false
 LEVI,A,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",3,11,2,7,0,1,false
 LEVI,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",3,17,5,11,0,4,false
-LEVI,C,"motif/Motif-a4edfcb08e0be391/bear/weekly",3,16,2,8,0,3,false
+LEVI,C,"daily/Bearish Belt Hold/bear/countertrend",3,16,2,10,0,2,false
 LHX,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",2,14,1,13,0,4,false
 LHX,B,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",1,6,1,6,0,3,false
-LHX,C,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,10,1,8,0,1,false
+LHX,C,"motif/Motif-80a335f81d984ef5/bull/weekly",1,16,1,10,0,5,false
 LI,A,"motif/Motif-80a335f81d984ef5/bull/B",7,14,16,38,0,2,false
 LI,B,"motif/Motif-80a335f81d984ef5/bull/trend",9,21,12,41,0,3,false
 LI,C,"motif/Motif-80a335f81d984ef5/bull/A",9,17,9,22,0,2,false
 LITE,A,"motif/Motif-faf2327936ac950a/bull/countertrend",19,103,17,71,10,20,false
 LITE,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",20,75,12,46,10,16,false
-LITE,C,"daily/Bearish Opening Marubozu/bear/volume",3,13,3,6,1,2,false
+LITE,C,"motif/Motif-e9a867e1a24f4bce/bear/trend",4,15,3,9,2,3,false
 LLY,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",3,22,3,23,0,6,false
 LLY,B,"weekly/Bullish Spinning Top/bull/level",1,5,1,3,0,0,false
-LLY,C,"motif/Motif-4e41c52a4a26ec9d/bull/plain",1,9,1,3,0,0,false
-LMND,A,"motif/Motif-2ca055b9c04a00a5/bull/trend",6,9,14,26,1,2,false
-LMND,B,"motif/Motif-80a335f81d984ef5/bull/volume",8,18,21,46,4,12,false
+LLY,C,"daily/Bullish Opening Marubozu/bull/level",1,9,2,6,0,1,false
+LMND,A,"motif/Motif-7983f4a044503a7c/bull/volume",4,6,7,10,2,2,false
+LMND,B,"motif/Motif-7983f4a044503a7c/bull/volume",4,6,5,8,2,2,false
 LMND,C,"motif/Motif-066047d1cb12a335/bear/volume",5,6,6,10,2,2,false
-LMT,A,"motif/Motif-faf2327936ac950a/bull/countertrend",2,20,2,20,0,7,false
+LMT,A,"motif/Motif-45d98dc70c852548/bear/weekly",1,6,1,5,0,2,false
 LMT,B,"motif/Motif-99b6ca14ea5f84c3/bull/level",1,14,1,9,0,4,false
 LMT,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,13,1,7,0,4,false
-LNG,A,"motif/Motif-80a335f81d984ef5/bull/A",4,29,1,6,0,2,false
-LNG,B,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,16,1,6,0,1,false
-LNG,C,"motif/Motif-f03258e2ac3bebf0/bear/plain",5,53,2,17,0,3,false
-LOW,A,"motif/Motif-712bb4751be0126f/bull/weekly",2,32,1,21,0,2,false
-LOW,B,"motif/Motif-30c9676abc3e72ba/bull/countertrend",1,17,1,19,0,4,false
-LOW,C,"motif/Motif-a1819acb5a804059/bear/weekly",3,119,1,84,0,21,true
+LNG,A,"motif/Motif-6e9aab3497b23917/bear/weekly",3,14,1,4,0,2,false
+LNG,B,"motif/Motif-e8306afc21e2d082/bear/plain",4,25,2,15,0,4,false
+LNG,C,"motif/Motif-e8306afc21e2d082/bear/weekly",5,14,1,7,0,1,false
+LOW,A,"motif/Motif-5feaf69e0bbf849c/bear/trend",1,6,1,7,0,1,false
+LOW,B,"motif/Motif-cc789dc015f8e414/bull/weekly",2,47,1,20,0,2,false
+LOW,C,"motif/Motif-cc144e1d535dbe5f/bear/trend",2,44,1,26,0,10,false
 LQDA,A,"motif/Motif-2bd5a12b2f37acf4/bull/volume",7,11,9,14,1,3,false
 LQDA,B,"daily/Bullish Opening Marubozu/bull/plain",13,25,10,21,2,7,false
-LQDA,C,"motif/Motif-a4edfcb08e0be391/bear/A",10,18,6,8,1,4,false
-LRCX,A,"motif/Motif-40c115145159dd15/bear/weekly",3,12,3,10,1,6,false
-LRCX,B,"motif/Motif-26391ab9cdb40fb3/bear/weekly",3,18,2,9,1,4,false
+LQDA,C,"motif/Motif-1e6598c037a4d7c9/bear/volume",10,16,9,15,2,4,false
+LRCX,A,"motif/Motif-509d9fcb5d1c8989/bear/trend",3,10,2,6,1,2,false
+LRCX,B,"motif/Motif-b1f3fb4225e08e76/bull/plain",3,22,3,22,1,6,false
 LRCX,C,"motif/Motif-99b6ca14ea5f84c3/bull/B",2,10,2,8,4,10,false
 LULU,A,"motif/Motif-80a335f81d984ef5/bull/B",4,17,2,6,0,2,false
 LULU,B,"motif/Motif-faf2327936ac950a/bull/volume",5,31,3,18,0,5,false
-LULU,C,"motif/Motif-a1819acb5a804059/bear/volume",8,48,5,20,1,5,false
+LULU,C,"motif/Motif-0d582652a8395b52/bear/volume",7,45,5,18,1,3,false
 LUMN,A,"motif/Motif-e2abf0c952fc4011/bull/countertrend",2,12,13,63,1,19,false
 LUMN,B,"motif/Motif-e2abf0c952fc4011/bull/countertrend",2,9,13,45,1,11,false
 LUMN,C,"motif/Motif-e2abf0c952fc4011/bull/countertrend",2,12,13,63,3,19,false
-LUV,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/level",2,8,1,4,0,0,false
+LUV,A,"motif/Motif-32e2e0c602803a7f/bear/volume",3,22,2,12,0,3,false
 LUV,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",5,40,4,31,2,9,false
-LUV,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",3,43,2,25,3,8,false
-LVS,A,"motif/Motif-80a335f81d984ef5/bull/B",3,10,2,9,0,0,false
+LUV,C,"motif/Motif-aa5b222d0c3bfdd7/bear/countertrend",2,13,1,7,0,6,false
+LVS,A,"motif/Motif-767effa6f77a475e/bull/countertrend",5,18,3,8,0,0,false
 LVS,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",3,11,3,6,0,0,false
-LVS,C,"motif/Motif-dd7e5f823949cd33/bear/trend",4,13,3,9,0,0,false
-LYFT,A,"motif/Motif-2bd5a12b2f37acf4/bull/B",3,5,2,4,0,0,false
-LYFT,B,"motif/Motif-5a217999d5ba1ec0/bull/plain",4,9,5,14,0,3,false
-LYFT,C,"motif/Motif-2c7db37000527cf6/bear/B",6,12,4,10,0,0,false
+LVS,C,"motif/Motif-cc3c5cbeaab5d99a/bear/weekly",4,15,3,10,0,0,false
+LYFT,A,"motif/Motif-c3f0774629835cef/bull/countertrend",7,20,15,38,1,6,false
+LYFT,B,"motif/Motif-6edb4944650b7d84/bear/weekly",11,41,16,64,1,12,true
+LYFT,C,"motif/Motif-1e6598c037a4d7c9/bear/B",4,7,5,16,0,1,false
 M,A,"motif/Motif-638dfd826a2f5ec7/bear/plain",12,62,9,47,1,8,false
 M,B,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",10,25,7,25,1,4,false
 M,C,"motif/Motif-233216724ea47ac9/bear/volume",9,33,5,17,0,3,false
-MA,A,"motif/Motif-80a335f81d984ef5/bull/level",2,21,1,6,0,1,false
-MA,B,"motif/Motif-2c7db37000527cf6/bear/trend",1,9,1,6,0,0,false
+MA,A,"motif/Motif-e9a867e1a24f4bce/bear/trend",2,5,1,4,0,0,false
+MA,B,"motif/Motif-e9a867e1a24f4bce/bear/trend",1,5,1,3,0,0,false
 MA,C,"motif/Motif-80a335f81d984ef5/bull/level",3,21,1,6,0,1,false
 MANU,A,"motif/Motif-faf2327936ac950a/bull/plain",8,99,9,85,4,21,true
 MANU,B,"motif/Motif-e2abf0c952fc4011/bull/trend",6,59,5,35,1,11,false
-MANU,C,"motif/Motif-99b6ca14ea5f84c3/bull/volume",3,27,3,18,1,4,false
-MAR,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,9,1,3,0,1,false
-MAR,B,"motif/Motif-fada48a9804e28cf/bull/plain",2,17,1,7,0,1,false
-MAR,C,"motif/Motif-fada48a9804e28cf/bull/countertrend",2,8,1,4,0,0,false
-MARA,A,"motif/Motif-2ca055b9c04a00a5/bull/plain",28,51,26,46,4,10,false
+MANU,C,"motif/Motif-3a0fbb10bea08879/bear/weekly",2,7,2,7,0,2,false
+MAR,A,"motif/Motif-9413df14b33f806c/bear/volume",2,5,1,3,0,0,false
+MAR,B,"motif/Motif-9c4b6d9f053d2a8c/bull/level",1,5,1,4,0,0,false
+MAR,C,"motif/Motif-b346bc4eecd9fcb2/bear/trend",2,10,1,4,0,0,false
+MARA,A,"motif/Motif-ca64fc8f7cc5f377/bull/trend",16,24,18,26,2,8,false
 MARA,B,"daily/Rising Window/bull/A",7,9,3,3,1,1,false
-MARA,C,"motif/Motif-2c7db37000527cf6/bear/B",16,19,26,34,4,6,false
-MCD,A,"daily/Bearish Closing Marubozu/bear/weekly",1,25,1,16,0,8,false
+MARA,C,"motif/Motif-233216724ea47ac9/bear/A",27,36,15,16,0,1,false
+MCD,A,"motif/Motif-682742ac431a2699/bear/volume",1,16,1,13,0,1,false
 MCD,B,"daily/Bullish Belt Hold/bull/countertrend",1,12,0,11,0,3,false
 MCD,C,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",2,12,0,11,0,5,false
 MCHP,A,"motif/Motif-80a335f81d984ef5/bull/B",2,7,2,6,0,7,false
-MCHP,B,"motif/Motif-0f2f152a095f9a51/bull/weekly",2,9,3,13,0,1,false
+MCHP,B,"motif/Motif-7983f4a044503a7c/bull/weekly",3,10,3,15,0,2,false
 MCHP,C,"motif/Motif-80a335f81d984ef5/bull/B",2,7,2,6,1,7,false
 MCK,A,"daily/Rising Window/bull/volume",1,8,1,6,0,2,false
 MCK,B,"daily/Bullish Belt Hold/bull/volume",1,8,1,3,0,0,false
 MCK,C,"daily/Bullish Marubozu/bull/plain",1,12,1,12,0,1,false
 MDB,A,"daily/Inverted Hammer/bull/plain",5,9,5,10,0,1,false
 MDB,B,"daily/Inverted Hammer/bull/countertrend",5,7,6,8,1,1,false
-MDB,C,"motif/Motif-30c9676abc3e72ba/bull/volume",5,9,3,6,1,1,false
-MDLZ,A,"motif/Motif-96917b0c4bffc297/bear/plain",1,98,1,57,0,13,false
+MDB,C,"motif/Motif-cc789dc015f8e414/bull/plain",16,66,16,58,2,11,false
+MDLZ,A,"motif/Motif-233216724ea47ac9/bear/plain",2,210,1,117,0,28,false
 MDLZ,B,"daily/Bearish Long-Legged Doji/bear/plain",1,31,0,11,0,2,false
 MDLZ,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",1,18,0,11,0,2,false
-MDT,A,"motif/Motif-a3dc74c98955bb64/bull/countertrend",1,14,0,11,0,3,false
-MDT,B,"motif/Motif-26391ab9cdb40fb3/bear/plain",1,31,0,11,0,1,false
-MDT,C,"motif/Motif-26391ab9cdb40fb3/bear/plain",1,35,0,11,0,1,false
-MELI,A,"motif/Motif-a3dc74c98955bb64/bull/plain",9,50,6,29,0,2,false
-MELI,B,"motif/Motif-0f2f152a095f9a51/bull/volume",3,8,4,6,0,0,false
-MELI,C,"motif/Motif-93b549a0441513b6/bear/trend",3,13,4,18,0,1,false
+MDT,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",1,9,0,11,0,4,false
+MDT,B,"daily/Tweezer Bottom/bull/plain",1,12,0,11,0,5,false
+MDT,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",2,9,0,11,0,4,false
+MELI,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",6,24,7,18,0,3,false
+MELI,B,"motif/Motif-5c9032eb384a4868/bull/countertrend",3,5,2,3,0,0,false
+MELI,C,"motif/Motif-c3f0774629835cef/bull/B",2,7,3,7,0,0,false
 META,A,"motif/Motif-80a335f81d984ef5/bull/plain",7,60,7,73,3,22,false
 META,B,"daily/Bullish Long-Legged Doji/bull/countertrend",2,9,2,6,0,1,false
-META,C,"motif/Motif-40c115145159dd15/bear/plain",2,6,2,8,0,2,false
-MGM,A,"motif/Motif-712bb4751be0126f/bull/volume",4,11,2,6,0,1,false
+META,C,"motif/Motif-509d9fcb5d1c8989/bear/trend",1,5,2,4,0,1,false
+MGM,A,"motif/Motif-f092a7e689d04d15/bear/countertrend",3,15,3,7,0,4,false
 MGM,B,"motif/Motif-f092a7e689d04d15/bear/countertrend",4,14,3,7,0,4,false
-MGM,C,"motif/Motif-f092a7e689d04d15/bear/countertrend",3,15,3,7,0,4,false
+MGM,C,"motif/Motif-509d9fcb5d1c8989/bear/countertrend",3,11,3,6,0,3,false
 MLCO,A,"motif/Motif-066047d1cb12a335/bear/B",4,8,5,12,0,0,false
-MLCO,B,"motif/Motif-3e79e33227609e54/bear/volume",5,12,3,6,0,2,false
-MLCO,C,"motif/Motif-638dfd826a2f5ec7/bear/B",4,7,4,13,0,0,false
+MLCO,B,"motif/Motif-cc789dc015f8e414/bull/B",3,8,3,7,0,1,false
+MLCO,C,"motif/Motif-9413df14b33f806c/bear/trend",7,20,10,39,0,4,false
 MMM,A,"weekly/Tweezer Top/bear/countertrend",1,6,1,5,0,0,false
 MMM,B,"daily/Bearish Harami Cross/bear/plain",1,6,1,6,0,1,false
-MMM,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",1,16,1,14,0,2,false
-MNKD,A,"motif/Motif-80a335f81d984ef5/bull/volume",27,83,13,50,3,16,true
+MMM,C,"motif/Motif-5feaf69e0bbf849c/bear/plain",1,5,1,11,0,1,false
+MNKD,A,"motif/Motif-ca64fc8f7cc5f377/bull/volume",8,12,3,4,0,0,false
 MNKD,B,"motif/Motif-2bd5a12b2f37acf4/bull/weekly",8,17,6,13,1,3,true
-MNKD,C,"motif/Motif-30c9676abc3e72ba/bull/volume",5,6,3,7,0,2,false
-MO,A,"motif/Motif-712bb4751be0126f/bull/countertrend",2,48,1,23,0,6,false
-MO,B,"daily/Falling Window/bear/plain",1,16,1,13,0,3,false
+MNKD,C,"motif/Motif-cc144e1d535dbe5f/bear/volume",4,7,3,7,0,3,false
+MO,A,"motif/Motif-733783c0882cafb9/bear/trend",2,49,2,22,0,4,false
+MO,B,"motif/Motif-32e2e0c602803a7f/bear/trend",2,19,1,4,0,1,false
 MO,C,"daily/Bullish Engulfing/bull/countertrend",1,10,1,6,0,0,false
-MOS,A,"motif/Motif-e648f09280dedc95/bear/trend",3,12,2,6,0,1,false
-MOS,B,"motif/Motif-0f2f152a095f9a51/bull/countertrend",3,14,2,6,1,3,false
-MOS,C,"motif/Motif-7abd4d5c264ce91c/bull/plain",3,9,2,9,0,2,false
+MOS,A,"motif/Motif-310aa1367f75a08b/bull/plain",5,25,3,11,1,7,false
+MOS,B,"motif/Motif-767effa6f77a475e/bull/weekly",7,34,5,14,1,7,false
+MOS,C,"motif/Motif-2bd5a12b2f37acf4/bull/weekly",3,17,2,8,0,6,false
 MP,A,"motif/Motif-e2abf0c952fc4011/bull/volume",7,15,9,19,3,7,false
 MP,B,"motif/Motif-e2abf0c952fc4011/bull/weekly",7,14,15,42,3,9,false
 MP,C,"motif/Motif-e2abf0c952fc4011/bull/volume",7,15,9,19,1,7,false
-MRK,A,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",1,18,1,13,0,8,false
+MRK,A,"motif/Motif-0c1f60609db6176e/bull/level",1,6,1,9,0,0,false
 MRK,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",1,15,1,12,0,3,false
 MRK,C,"daily/Bearish Marubozu/bear/trend",1,8,1,6,0,0,false
-MRNA,A,"motif/Motif-3e9617e6d99fbc44/bull/plain",5,5,5,10,0,0,false
-MRNA,B,"motif/Motif-80a335f81d984ef5/bull/weekly",21,50,17,63,10,16,true
+MRNA,A,"motif/Motif-b1f3fb4225e08e76/bull/plain",13,36,11,28,2,8,false
+MRNA,B,"motif/Motif-767effa6f77a475e/bull/weekly",11,26,11,32,6,11,false
 MRNA,C,"motif/Motif-233216724ea47ac9/bear/volume",9,16,10,21,0,2,false
-MRVL,A,"motif/Motif-cc3c5cbeaab5d99a/bear/trend",4,20,7,32,4,8,false
+MRVL,A,"motif/Motif-c3f0774629835cef/bull/countertrend",3,13,5,25,2,8,false
 MRVL,B,"motif/Motif-faf2327936ac950a/bull/B",3,6,5,17,3,8,false
 MRVL,C,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",3,10,4,13,2,5,false
 MS,A,"daily/Bullish Marubozu/bull/plain",2,16,1,4,0,0,false
 MS,B,"daily/Bullish Marubozu/bull/plain",2,16,1,4,0,0,false
-MS,C,"motif/Motif-f092a7e689d04d15/bear/plain",1,7,1,8,0,1,false
-MSFT,A,"motif/Motif-80114d0f6580f7af/bull/plain",1,9,1,5,0,4,false
+MS,C,"motif/Motif-5feaf69e0bbf849c/bear/weekly",1,6,1,7,0,2,false
+MSFT,A,"motif/Motif-faf2327936ac950a/bull/countertrend",2,25,2,33,1,9,false
 MSFT,B,"motif/Motif-faf2327936ac950a/bull/countertrend",2,21,1,23,1,6,false
 MSFT,C,"motif/Motif-99b6ca14ea5f84c3/bull/trend",1,20,0,11,1,5,false
-MSTR,A,"motif/Motif-99b6ca14ea5f84c3/bull/B",7,16,16,37,1,3,false
+MSTR,A,"motif/Motif-7983f4a044503a7c/bull/plain",13,33,28,83,6,25,false
 MSTR,B,"motif/Motif-99b6ca14ea5f84c3/bull/A",4,6,8,13,0,3,false
 MSTR,C,"motif/Motif-80a335f81d984ef5/bull/A",14,27,27,57,4,10,false
 MT,A,"motif/Motif-310aa1367f75a08b/bull/plain",3,13,3,13,0,1,false
-MT,B,"motif/Motif-80a335f81d984ef5/bull/level",5,23,2,8,0,3,false
-MT,C,"motif/Motif-80a335f81d984ef5/bull/volume",7,45,2,11,0,6,false
-MTCH,A,"motif/Motif-faf2327936ac950a/bull/volume",8,48,6,28,1,6,false
-MTCH,B,"motif/Motif-3e79e33227609e54/bear/weekly",6,32,4,14,0,4,false
+MT,B,"motif/Motif-6edb4944650b7d84/bear/B",7,23,2,7,0,2,false
+MT,C,"motif/Motif-32e2e0c602803a7f/bear/countertrend",3,16,2,4,0,4,false
+MTCH,A,"motif/Motif-9c4b6d9f053d2a8c/bull/volume",2,6,2,3,0,0,false
+MTCH,B,"motif/Motif-9c4b6d9f053d2a8c/bull/volume",2,6,2,3,0,0,false
 MTCH,C,"motif/Motif-80a335f81d984ef5/bull/volume",16,76,7,35,1,5,false
-MU,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",18,103,12,67,10,21,false
-MU,B,"motif/Motif-ce88b57a71c338eb/bear/weekly",4,12,4,11,1,4,false
+MU,A,"motif/Motif-0c1f60609db6176e/bull/countertrend",3,8,2,5,1,1,false
+MU,B,"motif/Motif-310aa1367f75a08b/bull/plain",6,24,6,21,2,5,false
 MU,C,"motif/Motif-cc3c5cbeaab5d99a/bear/trend",6,23,6,23,4,7,false
 MVIS,A,"motif/Motif-80a335f81d984ef5/bull/trend",75,192,41,95,4,14,true
-MVIS,B,"motif/Motif-faf2327936ac950a/bull/trend",39,93,28,49,1,9,false
-MVIS,C,"motif/Motif-80a335f81d984ef5/bull/A",37,72,23,41,7,11,false
+MVIS,B,"motif/Motif-767effa6f77a475e/bull/A",4,5,3,3,0,0,false
+MVIS,C,"motif/Motif-c3331ca12e3951b0/bear/A",5,6,3,3,0,0,false
 NAK,A,"motif/Motif-80a335f81d984ef5/bull/weekly",50,148,34,98,5,16,true
 NAK,B,"daily/Bullish Marubozu/bull/volume",5,7,4,5,0,0,false
-NAK,C,"motif/Motif-e2abf0c952fc4011/bull/B",20,36,10,15,3,4,false
-NCLH,A,"motif/Motif-c578e97974483c90/bear/weekly",7,17,8,22,0,7,false
+NAK,C,"motif/Motif-0d582652a8395b52/bear/B",18,30,11,16,7,13,false
+NCLH,A,"motif/Motif-80a335f81d984ef5/bull/A",7,19,7,17,0,4,false
 NCLH,B,"motif/Motif-e2abf0c952fc4011/bull/B",5,9,7,13,1,4,false
-NCLH,C,"motif/Motif-638dfd826a2f5ec7/bear/weekly",9,28,10,26,1,9,false
-NEE,A,"motif/Motif-07a54e848d1b277d/bear/volume",1,6,2,3,0,0,false
-NEE,B,"motif/Motif-07a54e848d1b277d/bear/volume",1,5,1,3,0,0,false
-NEE,C,"motif/Motif-07a54e848d1b277d/bear/volume",1,6,1,3,0,0,false
-NEM,A,"motif/Motif-7abd4d5c264ce91c/bull/plain",2,9,1,3,0,2,false
-NEM,B,"motif/Motif-7abd4d5c264ce91c/bull/plain",2,9,1,3,1,2,false
-NEM,C,"motif/Motif-7abd4d5c264ce91c/bull/plain",2,9,1,3,0,2,false
+NCLH,C,"motif/Motif-6e9aab3497b23917/bear/weekly",9,21,8,24,0,8,false
+NEE,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",1,5,1,4,0,0,false
+NEE,B,"motif/Motif-7a3b2c8e82c7de1f/bear/volume",1,6,1,7,0,3,false
+NEE,C,"motif/Motif-7a3b2c8e82c7de1f/bear/volume",1,6,1,7,0,3,false
+NEM,A,"motif/Motif-b346bc4eecd9fcb2/bear/weekly",2,6,1,3,0,2,false
+NEM,B,"motif/Motif-c3f0774629835cef/bull/level",2,6,2,5,0,1,false
+NEM,C,"motif/Motif-80a335f81d984ef5/bull/B",2,12,1,4,1,8,false
 NET,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",6,12,9,25,4,5,false
 NET,B,"daily/Bullish Spinning Top/bull/plain",6,15,9,25,2,2,false
-NET,C,"motif/Motif-3e79e33227609e54/bear/volume",3,8,4,11,1,5,false
+NET,C,"motif/Motif-0d582652a8395b52/bear/trend",7,21,15,58,4,15,false
 NFE,A,"",0,0,0,0,0,0,false
 NFE,B,"",0,0,0,0,0,0,false
 NFE,C,"",0,0,0,0,0,0,false
-NFLX,A,"motif/Motif-712bb4751be0126f/bull/volume",2,7,2,5,0,2,false
-NFLX,B,"motif/Motif-0f2f152a095f9a51/bull/countertrend",2,7,4,7,1,1,false
-NFLX,C,"motif/Motif-5a217999d5ba1ec0/bull/countertrend",3,10,2,8,0,2,false
+NFLX,A,"daily/Hammer/bull/plain",4,20,2,8,0,1,false
+NFLX,B,"motif/Motif-faf2327936ac950a/bull/B",3,12,2,7,0,0,false
+NFLX,C,"motif/Motif-b1f3fb4225e08e76/bull/volume",2,8,1,3,0,0,false
 NIO,A,"daily/Bullish Opening Marubozu/bull/A",4,5,4,6,0,0,false
 NIO,B,"motif/Motif-80a335f81d984ef5/bull/A",16,33,13,26,0,4,false
-NIO,C,"daily/Bullish Spinning Top/bull/trend",4,6,5,7,2,2,false
+NIO,C,"motif/Motif-32e2e0c602803a7f/bear/volume",6,8,10,19,1,5,false
 NKE,A,"daily/Bearish Opening Marubozu/bear/trend",2,21,2,21,0,5,false
 NKE,B,"motif/Motif-faf2327936ac950a/bull/weekly",2,13,3,24,0,7,false
-NKE,C,"motif/Motif-38cd572b77582e10/bear/plain",1,7,1,8,0,3,false
-NLY,A,"motif/Motif-233216724ea47ac9/bear/B",3,5,1,3,0,0,false
-NLY,B,"daily/Falling Window/bear/trend",2,9,2,6,0,4,false
-NLY,C,"motif/Motif-80a335f81d984ef5/bull/A",3,6,1,4,0,0,false
+NKE,C,"motif/Motif-5486f30edc4ee124/bear/plain",1,5,1,9,1,4,false
+NLY,A,"motif/Motif-1e6598c037a4d7c9/bear/weekly",2,5,2,3,0,1,false
+NLY,B,"motif/Motif-1e6598c037a4d7c9/bear/plain",2,6,2,5,0,1,false
+NLY,C,"motif/Motif-32e2e0c602803a7f/bear/weekly",4,15,4,16,0,2,false
 NOK,A,"motif/Motif-80a335f81d984ef5/bull/weekly",4,20,1,6,9,18,true
-NOK,B,"motif/Motif-80a335f81d984ef5/bull/weekly",2,14,1,5,6,12,true
-NOK,C,"motif/Motif-80a335f81d984ef5/bull/weekly",2,20,1,6,4,18,true
-NOW,A,"motif/Motif-14d19d69a909c38c/bear/plain",3,15,2,6,1,2,false
-NOW,B,"motif/Motif-26391ab9cdb40fb3/bear/weekly",3,15,3,16,3,6,false
-NOW,C,"motif/Motif-f03258e2ac3bebf0/bear/trend",2,12,3,14,2,6,false
-NRG,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",10,83,6,43,2,28,false
+NOK,B,"motif/Motif-b346bc4eecd9fcb2/bear/trend",2,6,1,3,1,3,false
+NOK,C,"motif/Motif-bc6a268e383d6f64/bear/weekly",4,43,2,16,1,6,false
+NOW,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",10,64,7,54,4,23,true
+NOW,B,"motif/Motif-aa5b222d0c3bfdd7/bear/countertrend",2,9,2,8,2,5,false
+NOW,C,"motif/Motif-b1f3fb4225e08e76/bull/volume",2,10,1,3,0,1,false
+NRG,A,"motif/Motif-45d98dc70c852548/bear/weekly",2,7,2,6,0,5,false
 NRG,B,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",3,11,2,6,1,3,false
 NRG,C,"daily/Bearish Opening Marubozu/bear/volume",2,10,2,5,0,3,false
-NSC,A,"motif/Motif-712bb4751be0126f/bull/weekly",2,42,1,13,0,2,false
-NSC,B,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",2,22,0,11,0,3,false
-NSC,C,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",2,25,0,11,0,3,false
-NTAP,A,"motif/Motif-e648f09280dedc95/bear/plain",2,13,1,3,0,4,false
-NTAP,B,"motif/Motif-12c82404695ebb4f/bear/trend",2,7,1,3,1,3,false
-NTAP,C,"motif/Motif-f592a84caf08eaa4/bear/plain",1,6,1,5,0,3,false
-NTR,A,"motif/Motif-f03258e2ac3bebf0/bear/plain",1,8,2,19,0,4,false
-NTR,B,"weekly/Bullish Spinning Top/bull/countertrend",1,6,2,9,0,1,false
-NTR,C,"motif/Motif-5486f30edc4ee124/bear/weekly",1,6,2,13,0,1,false
+NSC,A,"motif/Motif-32e2e0c602803a7f/bear/trend",1,13,2,13,0,0,false
+NSC,B,"motif/Motif-0d582652a8395b52/bear/trend",2,65,1,41,0,9,true
+NSC,C,"motif/Motif-0d582652a8395b52/bear/trend",3,90,1,62,0,13,true
+NTAP,A,"motif/Motif-6edb4944650b7d84/bear/volume",7,54,3,28,0,10,true
+NTAP,B,"motif/Motif-509d9fcb5d1c8989/bear/plain",2,11,1,3,1,4,false
+NTAP,C,"motif/Motif-509d9fcb5d1c8989/bear/plain",2,12,1,3,1,5,false
+NTR,A,"motif/Motif-767effa6f77a475e/bull/plain",2,10,2,15,0,4,false
+NTR,B,"motif/Motif-767effa6f77a475e/bull/plain",2,8,2,13,0,4,false
+NTR,C,"motif/Motif-09966bcec1c13a9c/bear/weekly",1,5,1,5,0,1,false
 NU,A,"",0,0,0,0,0,0,false
 NU,B,"",0,0,0,0,0,0,false
 NU,C,"",0,0,0,0,0,0,false
 NUE,A,"motif/Motif-80a335f81d984ef5/bull/weekly",7,48,7,50,0,10,true
 NUE,B,"motif/Motif-2bd5a12b2f37acf4/bull/volume",2,6,1,3,0,1,false
-NUE,C,"motif/Motif-93b549a0441513b6/bear/level",1,5,1,3,0,0,false
+NUE,C,"motif/Motif-fd6eb9c5f20fd78b/bull/volume",1,5,1,3,0,1,false
 NVAX,A,"",0,0,0,0,0,0,false
 NVAX,B,"",0,0,0,0,0,0,false
 NVAX,C,"",0,0,0,0,0,0,false
 NVDA,A,"weekly/Bullish Spinning Top/bull/plain",3,11,2,4,0,0,false
 NVDA,B,"weekly/Bullish Spinning Top/bull/countertrend",3,6,2,3,0,0,false
 NVDA,C,"motif/Motif-f092a7e689d04d15/bear/trend",3,7,3,11,0,1,false
-NVO,A,"motif/Motif-fe714639b9fd217d/bull/plain",1,7,1,6,0,2,false
-NVO,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/plain",4,61,3,44,0,11,false
+NVO,A,"motif/Motif-32e2e0c602803a7f/bear/trend",1,7,1,9,1,5,false
+NVO,B,"daily/Bearish Opening Marubozu/bear/trend",2,26,2,13,0,2,false
 NVO,C,"motif/Motif-e2abf0c952fc4011/bull/level",2,48,1,21,0,5,false
 NVTS,A,"motif/Motif-80a335f81d984ef5/bull/weekly",5,7,39,99,10,24,true
 NVTS,B,"motif/Motif-faf2327936ac950a/bull/trend",3,5,17,49,4,14,true
 NVTS,C,"motif/Motif-99b6ca14ea5f84c3/bull/trend",5,8,35,81,12,19,false
 NXPI,A,"motif/Motif-80a335f81d984ef5/bull/A",2,10,2,9,0,2,false
 NXPI,B,"daily/Bearish Opening Marubozu/bear/volume",2,9,1,4,0,0,false
-NXPI,C,"daily/Bullish Belt Hold/bull/volume",1,8,1,3,0,0,false
-OKTA,A,"motif/Motif-faf2327936ac950a/bull/volume",12,43,6,26,2,6,false
-OKTA,B,"motif/Motif-712bb4751be0126f/bull/weekly",4,15,4,16,1,5,false
-OKTA,C,"motif/Motif-cc3c5cbeaab5d99a/bear/volume",4,13,2,5,2,6,false
+NXPI,C,"motif/Motif-0c1f60609db6176e/bull/countertrend",2,11,1,3,0,1,false
+OKTA,A,"motif/Motif-767effa6f77a475e/bull/countertrend",6,22,7,29,3,7,false
+OKTA,B,"motif/Motif-c3f0774629835cef/bull/volume",3,9,2,6,1,3,false
+OKTA,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",5,12,3,9,1,5,false
 ON,A,"daily/Bullish Harami/bull/plain",3,10,2,5,0,0,false
 ON,B,"motif/Motif-faf2327936ac950a/bull/B",4,11,5,17,1,9,false
 ON,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",12,88,10,90,3,22,false
 OPEN,A,"motif/Motif-80a335f81d984ef5/bull/trend",21,42,41,94,2,15,false
-OPEN,B,"motif/Motif-a1819acb5a804059/bear/plain",14,28,40,83,8,19,false
+OPEN,B,"motif/Motif-5460779f8889f69a/bear/countertrend",6,8,13,20,3,4,false
 OPEN,C,"motif/Motif-80a335f81d984ef5/bull/trend",25,42,62,94,3,15,false
-ORCL,A,"motif/Motif-2c7db37000527cf6/bear/plain",2,9,2,16,4,17,false
+ORCL,A,"motif/Motif-faf2327936ac950a/bull/weekly",2,19,3,24,3,17,false
 ORCL,B,"daily/Hammer/bull/level",1,6,1,3,0,0,false
-ORCL,C,"motif/Motif-3e79e33227609e54/bear/plain",2,6,1,19,1,13,false
-OXY,A,"motif/Motif-80a335f81d984ef5/bull/volume",9,46,5,20,0,5,false
-OXY,B,"motif/Motif-fd6eb9c5f20fd78b/bull/weekly",3,8,3,8,0,0,false
-OXY,C,"motif/Motif-a1819acb5a804059/bear/B",3,12,2,5,0,0,false
-PAA,A,"motif/Motif-2c7db37000527cf6/bear/volume",2,9,1,4,0,0,false
-PAA,B,"motif/Motif-0f2f152a095f9a51/bull/trend",2,11,1,3,0,0,false
+ORCL,C,"motif/Motif-4ed4750972523149/bull/countertrend",1,17,1,7,1,2,false
+OXY,A,"motif/Motif-c3f0774629835cef/bull/weekly",5,16,4,10,0,3,false
+OXY,B,"motif/Motif-c3f0774629835cef/bull/weekly",5,14,4,10,1,3,false
+OXY,C,"motif/Motif-c3f0774629835cef/bull/weekly",5,16,3,10,0,3,false
+PAA,A,"motif/Motif-6e9aab3497b23917/bear/volume",2,5,1,4,0,0,false
+PAA,B,"motif/Motif-767effa6f77a475e/bull/trend",5,18,1,4,0,0,false
 PAA,C,"weekly/Bearish Engulfing/bear/plain",2,8,1,6,0,1,false
 PAAS,A,"motif/Motif-e2abf0c952fc4011/bull/B",5,11,2,4,0,3,false
 PAAS,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",4,13,4,13,2,8,false
-PAAS,C,"daily/Bearish Belt Hold/bear/weekly",2,6,1,4,0,1,false
-PANW,A,"motif/Motif-2c7db37000527cf6/bear/trend",2,7,3,15,1,6,false
+PAAS,C,"motif/Motif-9413df14b33f806c/bear/trend",3,22,3,20,0,7,false
+PANW,A,"daily/Bullish Spinning Top/bull/countertrend",4,23,4,22,2,5,false
 PANW,B,"motif/Motif-80a335f81d984ef5/bull/volume",3,21,6,28,5,9,true
 PANW,C,"motif/Motif-faf2327936ac950a/bull/volume",3,24,3,23,1,8,false
-PBR,A,"motif/Motif-0f2f152a095f9a51/bull/weekly",5,13,2,5,0,1,false
+PBR,A,"motif/Motif-509d9fcb5d1c8989/bear/countertrend",5,20,2,5,0,2,false
 PBR,B,"motif/Motif-80a335f81d984ef5/bull/A",7,23,2,4,1,3,false
 PBR,C,"motif/Motif-80a335f81d984ef5/bull/A+B",7,10,2,3,0,0,false
 PCG,A,"daily/Falling Window/bear/plain",5,16,2,4,0,1,false
-PCG,B,"motif/Motif-e648f09280dedc95/bear/trend",2,6,1,3,0,1,false
+PCG,B,"daily/Falling Window/bear/trend",3,11,1,3,0,1,false
 PCG,C,"daily/Falling Window/bear/trend",5,11,1,3,0,1,false
-PCT,A,"motif/Motif-a4edfcb08e0be391/bear/trend",7,12,22,49,10,19,false
-PCT,B,"motif/Motif-f03258e2ac3bebf0/bear/trend",5,8,19,36,6,10,false
+PCT,A,"daily/Bullish Spinning Top/bull/plain",6,10,18,35,1,7,false
+PCT,B,"motif/Motif-80a335f81d984ef5/bull/volume",8,14,21,53,3,10,false
 PCT,C,"motif/Motif-233216724ea47ac9/bear/volume",5,6,17,27,1,3,false
-PDD,A,"motif/Motif-712bb4751be0126f/bull/countertrend",9,26,10,29,2,10,false
-PDD,B,"motif/Motif-5a217999d5ba1ec0/bull/plain",4,8,7,19,1,2,false
-PDD,C,"motif/Motif-a4edfcb08e0be391/bear/B",6,10,5,8,0,0,false
-PENN,A,"motif/Motif-38cd572b77582e10/bear/weekly",7,32,6,22,0,8,false
-PENN,B,"motif/Motif-faf2327936ac950a/bull/B",5,18,5,17,0,1,false
-PENN,C,"motif/Motif-faf2327936ac950a/bull/plain",28,178,21,138,1,35,false
+PDD,A,"motif/Motif-c3f0774629835cef/bull/countertrend",8,23,7,19,2,3,false
+PDD,B,"motif/Motif-cc789dc015f8e414/bull/B",4,9,5,9,0,0,false
+PDD,C,"motif/Motif-9413df14b33f806c/bear/B",6,9,7,12,0,0,false
+PENN,A,"motif/Motif-cc789dc015f8e414/bull/B",3,7,4,11,0,2,false
+PENN,B,"motif/Motif-cc789dc015f8e414/bull/B",3,7,3,6,0,1,false
+PENN,C,"motif/Motif-d2244463bd71aa33/bear/weekly",7,23,5,18,0,6,false
 PEP,A,"daily/Bearish Spinning Top/bear/trend",1,16,0,11,0,2,false
-PEP,B,"motif/Motif-e55ad3b26863f090/bear/countertrend",0,11,0,11,0,1,false
+PEP,B,"motif/Motif-733783c0882cafb9/bear/level",1,21,0,11,0,0,false
 PEP,C,"daily/Bearish Spinning Top/bear/trend",1,16,0,11,0,2,false
 PFE,A,"daily/Bearish Closing Marubozu/bear/weekly",1,16,1,22,0,1,false
-PFE,B,"motif/Motif-e1e6b36076da2468/bull/volume",1,41,1,16,0,2,true
+PFE,B,"motif/Motif-cc789dc015f8e414/bull/countertrend",2,42,1,31,0,7,false
 PFE,C,"daily/Bearish Closing Marubozu/bear/plain",2,35,1,38,0,5,false
 PG,A,"motif/Motif-99b6ca14ea5f84c3/bull/plain",1,14,0,11,0,6,false
-PG,B,"motif/Motif-26391ab9cdb40fb3/bear/plain",1,26,0,11,0,5,true
+PG,B,"motif/Motif-9c4b6d9f053d2a8c/bull/countertrend",0,11,0,11,0,2,false
 PG,C,"motif/Motif-faf2327936ac950a/bull/countertrend",1,14,0,11,0,1,false
-PGR,A,"daily/Bearish Spinning Top/bear/plain",1,57,1,42,0,10,true
-PGR,B,"motif/Motif-a1819acb5a804059/bear/plain",1,140,1,84,0,21,true
+PGR,A,"motif/Motif-6edb4944650b7d84/bear/trend",2,116,2,63,0,18,false
+PGR,B,"motif/Motif-0d582652a8395b52/bear/plain",1,142,1,80,0,18,true
 PGR,C,"motif/Motif-e2abf0c952fc4011/bull/plain",2,178,1,99,0,25,true
-PHM,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",3,11,2,10,0,1,false
+PHM,A,"motif/Motif-c3f0774629835cef/bull/plain",3,19,3,12,0,7,false
 PHM,B,"motif/Motif-233216724ea47ac9/bear/level",4,66,2,24,0,5,false
-PHM,C,"motif/Motif-40c115145159dd15/bear/trend",2,6,1,5,0,0,false
-PINS,A,"motif/Motif-26391ab9cdb40fb3/bear/weekly",4,12,6,21,1,4,false
-PINS,B,"motif/Motif-80114d0f6580f7af/bull/countertrend",4,10,5,12,2,3,false
-PINS,C,"motif/Motif-80a335f81d984ef5/bull/volume",13,34,10,42,2,13,false
+PHM,C,"motif/Motif-f092a7e689d04d15/bear/plain",3,19,2,17,0,2,false
+PINS,A,"motif/Motif-767effa6f77a475e/bull/plain",10,45,11,39,2,13,true
+PINS,B,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",6,18,5,16,0,4,false
+PINS,C,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",7,23,7,20,0,5,false
 PLTR,A,"motif/Motif-2bd5a12b2f37acf4/bull/plain",5,11,15,42,2,9,false
-PLTR,B,"motif/Motif-80a335f81d984ef5/bull/A",5,9,11,32,2,7,false
+PLTR,B,"motif/Motif-7983f4a044503a7c/bull/plain",7,17,17,53,3,13,false
 PLTR,C,"motif/Motif-233216724ea47ac9/bear/volume",5,7,7,13,0,2,false
 PLUG,A,"daily/Bullish Opening Marubozu/bull/trend",12,23,7,11,2,6,false
-PLUG,B,"motif/Motif-40c115145159dd15/bear/A",4,5,3,4,0,0,false
-PLUG,C,"motif/Motif-a1819acb5a804059/bear/B",18,34,25,45,2,10,false
+PLUG,B,"motif/Motif-f092a7e689d04d15/bear/A",4,6,4,5,0,0,false
+PLUG,C,"motif/Motif-b346bc4eecd9fcb2/bear/B",5,6,10,14,2,3,false
 PM,A,"daily/Bearish Opening Marubozu/bear/trend",2,22,1,15,0,6,false
-PM,B,"motif/Motif-a3dc74c98955bb64/bull/plain",1,37,1,23,0,2,false
-PM,C,"motif/Motif-181ea0296cf9933e/bear/countertrend",0,11,0,11,0,1,false
-PNC,A,"motif/Motif-3e79e33227609e54/bear/level",1,9,1,4,0,1,false
+PM,B,"motif/Motif-233216724ea47ac9/bear/weekly",3,78,1,44,0,12,false
+PM,C,"motif/Motif-6d54c604a921ae52/bull/countertrend",1,28,0,11,0,3,false
+PNC,A,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,7,1,9,0,1,false
 PNC,B,"daily/Falling Window/bear/volume",1,7,1,3,0,0,false
-PNC,C,"motif/Motif-7a3b2c8e82c7de1f/bear/trend",3,54,1,28,0,13,false
-PPG,A,"daily/Falling Window/bear/trend",2,17,1,10,0,2,false
+PNC,C,"motif/Motif-32e2e0c602803a7f/bear/trend",3,24,1,19,0,5,false
+PPG,A,"motif/Motif-e8306afc21e2d082/bear/volume",1,7,1,3,0,0,false
 PPG,B,"motif/Motif-80a335f81d984ef5/bull/weekly",2,10,2,10,1,6,false
-PPG,C,"motif/Motif-e1e6b36076da2468/bull/plain",2,283,1,162,0,31,false
+PPG,C,"motif/Motif-cc144e1d535dbe5f/bear/trend",1,38,1,40,0,6,false
 PSX,A,"motif/Motif-2bd5a12b2f37acf4/bull/weekly",3,11,2,10,0,1,false
 PSX,B,"motif/Motif-2bd5a12b2f37acf4/bull/weekly",2,11,2,10,0,1,false
-PSX,C,"motif/Motif-26391ab9cdb40fb3/bear/weekly",2,12,2,12,0,3,false
+PSX,C,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,7,1,7,0,1,false
 PTON,A,"motif/Motif-2bd5a12b2f37acf4/bull/volume",4,6,6,8,1,3,true
-PTON,B,"motif/Motif-ce88b57a71c338eb/bear/weekly",4,6,9,16,0,2,false
-PTON,C,"motif/Motif-c578e97974483c90/bear/countertrend",10,25,19,48,1,9,false
-PYPL,A,"motif/Motif-310aa1367f75a08b/bull/plain",2,10,3,14,1,4,false
-PYPL,B,"motif/Motif-93b549a0441513b6/bear/trend",2,10,3,14,0,1,false
-PYPL,C,"motif/Motif-3e79e33227609e54/bear/weekly",3,26,2,18,0,4,false
-QCOM,A,"daily/Falling Window/bear/weekly",2,18,2,12,0,5,false
-QCOM,B,"motif/Motif-0f2f152a095f9a51/bull/countertrend",2,5,1,3,0,4,false
+PTON,B,"motif/Motif-2bd5a12b2f37acf4/bull/B",4,6,9,16,0,0,false
+PTON,C,"motif/Motif-e9a867e1a24f4bce/bear/volume",4,6,3,4,0,0,true
+PYPL,A,"motif/Motif-c3f0774629835cef/bull/countertrend",4,8,4,22,0,0,false
+PYPL,B,"motif/Motif-767effa6f77a475e/bull/countertrend",2,10,3,18,0,1,false
+PYPL,C,"motif/Motif-d2244463bd71aa33/bear/trend",2,9,2,16,0,3,false
+QCOM,A,"motif/Motif-767effa6f77a475e/bull/countertrend",2,7,3,12,2,7,false
+QCOM,B,"motif/Motif-09966bcec1c13a9c/bear/trend",2,8,1,4,0,2,false
 QCOM,C,"motif/Motif-80a335f81d984ef5/bull/level",5,27,3,27,1,11,false
-QS,A,"motif/Motif-a1819acb5a804059/bear/volume",5,8,13,25,2,4,false
-QS,B,"motif/Motif-a1819acb5a804059/bear/B",6,8,16,36,1,4,false
-QS,C,"motif/Motif-a1819acb5a804059/bear/volume",7,8,16,25,0,4,false
+QS,A,"motif/Motif-6edb4944650b7d84/bear/volume",7,12,19,43,5,7,false
+QS,B,"motif/Motif-0d582652a8395b52/bear/B",4,7,11,24,0,2,false
+QS,C,"motif/Motif-0d582652a8395b52/bear/volume",8,9,14,21,3,5,false
 RANI,A,"motif/Motif-faf2327936ac950a/bull/volume",5,6,21,51,5,11,false
 RANI,B,"motif/Motif-99b6ca14ea5f84c3/bull/plain",4,7,32,84,5,20,true
-RANI,C,"motif/Motif-80a335f81d984ef5/bull/volume",7,8,38,72,6,16,false
-RBLX,A,"motif/Motif-2ca055b9c04a00a5/bull/volume",3,5,4,8,0,0,false
+RANI,C,"motif/Motif-6edb4944650b7d84/bear/volume",5,5,27,45,4,9,false
+RBLX,A,"motif/Motif-faf2327936ac950a/bull/volume",4,10,8,26,3,9,false
 RBLX,B,"motif/Motif-80a335f81d984ef5/bull/plain",5,16,19,85,5,23,true
-RBLX,C,"motif/Motif-93b549a0441513b6/bear/plain",4,9,12,42,1,11,false
-RCL,A,"motif/Motif-431d0562e05ad87e/bear/B",3,7,2,4,0,1,false
-RCL,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",4,7,3,5,2,4,false
-RCL,C,"motif/Motif-38cd572b77582e10/bear/A",5,7,2,3,0,0,false
-REGN,A,"motif/Motif-2c7db37000527cf6/bear/trend",3,23,1,7,0,0,false
+RBLX,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",3,5,7,9,0,1,false
+RCL,A,"motif/Motif-c3f0774629835cef/bull/countertrend",6,17,5,16,0,4,false
+RCL,B,"motif/Motif-7983f4a044503a7c/bull/weekly",9,22,7,13,1,6,false
+RCL,C,"motif/Motif-cda4b3c980ac6cff/bear/B",6,8,3,4,0,1,false
+REGN,A,"motif/Motif-aa5b222d0c3bfdd7/bear/trend",2,15,1,5,0,0,false
 REGN,B,"daily/Bearish Belt Hold/bear/volume",1,5,1,3,0,2,false
 REGN,C,"motif/Motif-faf2327936ac950a/bull/plain",6,129,3,50,0,15,false
 REPL,A,"",0,0,0,0,0,0,false
@@ -1037,215 +1037,215 @@ RGTI,C,"motif/Motif-233216724ea47ac9/bear/plain",1,5,83,125,14,29,false
 RH,A,"daily/Bullish Opening Marubozu/bull/volume",4,11,3,8,1,1,false
 RH,B,"motif/Motif-e2abf0c952fc4011/bull/weekly",22,78,13,42,1,9,false
 RH,C,"motif/Motif-80a335f81d984ef5/bull/volume",21,78,17,54,4,14,false
-RIG,A,"motif/Motif-dd7e5f823949cd33/bear/A",7,9,5,8,0,1,false
+RIG,A,"motif/Motif-5854abb74b8c87cc/bear/A",9,15,5,8,0,2,false
 RIG,B,"motif/Motif-99b6ca14ea5f84c3/bull/volume",17,44,11,23,2,5,false
 RIG,C,"daily/Falling Window/bear/B",5,7,3,3,0,0,false
-RILY,A,"motif/Motif-3e79e33227609e54/bear/volume",4,10,5,16,0,2,false
-RILY,B,"motif/Motif-a3dc74c98955bb64/bull/trend",6,18,5,14,1,2,false
-RILY,C,"motif/Motif-26391ab9cdb40fb3/bear/volume",3,6,5,10,0,1,false
+RILY,A,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",4,9,4,12,1,4,false
+RILY,B,"motif/Motif-4ed4750972523149/bull/weekly",6,17,4,7,1,3,false
+RILY,C,"motif/Motif-5854abb74b8c87cc/bear/volume",3,8,4,9,1,3,false
 RIOT,A,"motif/Motif-e2abf0c952fc4011/bull/volume",24,44,16,26,4,5,false
 RIOT,B,"daily/Bullish Closing Marubozu/bull/A",6,6,8,10,0,0,false
-RIOT,C,"motif/Motif-431d0562e05ad87e/bear/A",21,30,9,11,1,1,false
+RIOT,C,"motif/Motif-aa5b222d0c3bfdd7/bear/B",14,17,17,21,4,6,false
 RKT,A,"motif/Motif-80a335f81d984ef5/bull/weekly",7,22,24,98,4,24,false
-RKT,B,"motif/Motif-310aa1367f75a08b/bull/plain",2,5,4,14,0,5,false
+RKT,B,"motif/Motif-9c4b6d9f053d2a8c/bull/plain",2,5,5,19,0,3,false
 RKT,C,"daily/Inverted Hammer/bull/plain",3,8,3,9,0,2,false
-RNG,A,"motif/Motif-80a335f81d984ef5/bull/level",10,47,16,53,2,11,false
-RNG,B,"motif/Motif-99b6ca14ea5f84c3/bull/level",7,31,7,30,0,5,false
+RNG,A,"motif/Motif-6edb4944650b7d84/bear/B",5,16,7,27,1,6,false
+RNG,B,"motif/Motif-cc789dc015f8e414/bull/B",5,8,3,8,1,1,false
 RNG,C,"motif/Motif-638dfd826a2f5ec7/bear/weekly",6,24,9,37,3,6,false
-ROST,A,"motif/Motif-431d0562e05ad87e/bear/volume",3,15,2,10,0,4,false
+ROST,A,"daily/Bullish Belt Hold/bull/volume",1,5,1,4,0,0,false
 ROST,B,"motif/Motif-80a335f81d984ef5/bull/plain",5,39,3,24,0,7,false
-ROST,C,"motif/Motif-2c7db37000527cf6/bear/weekly",2,9,2,9,0,2,false
+ROST,C,"motif/Motif-6edb4944650b7d84/bear/A",2,15,1,5,0,2,false
 RTX,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",5,28,2,12,0,4,false
-RTX,B,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",3,19,3,12,0,3,false
+RTX,B,"motif/Motif-7983f4a044503a7c/bull/plain",2,5,1,3,0,1,false
 RTX,C,"daily/Hammer/bull/countertrend",1,5,1,7,0,1,false
 RUN,A,"motif/Motif-e2abf0c952fc4011/bull/A",10,16,12,20,1,4,false
 RUN,B,"motif/Motif-7a3b2c8e82c7de1f/bear/B",6,8,7,10,0,0,false
-RUN,C,"motif/Motif-e2abf0c952fc4011/bull/A",8,16,9,20,1,4,false
+RUN,C,"motif/Motif-09966bcec1c13a9c/bear/B",4,6,10,11,0,1,false
 SAP,A,"daily/Hammer/bull/plain",1,11,1,10,0,1,false
 SAP,B,"motif/Motif-80a335f81d984ef5/bull/plain",1,8,1,6,1,9,false
-SAP,C,"motif/Motif-99b6ca14ea5f84c3/bull/plain",2,16,1,14,1,15,false
+SAP,C,"motif/Motif-2c05f9b85be48b2d/bear/weekly",1,7,1,3,0,1,false
 SBUX,A,"daily/Bearish Spinning Top/bear/weekly",1,9,1,8,0,0,false
-SBUX,B,"daily/Bearish Closing Marubozu/bear/plain",2,21,2,26,0,7,false
+SBUX,B,"motif/Motif-cc144e1d535dbe5f/bear/trend",3,36,2,18,0,2,false
 SBUX,C,"daily/Bearish Spinning Top/bear/weekly",1,9,1,8,0,0,false
 SCHW,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",4,45,4,32,0,8,false
 SCHW,B,"daily/Falling Window/bear/volume",2,14,1,4,0,1,false
 SCHW,C,"daily/Falling Window/bear/volume",2,16,1,4,0,1,false
 SE,A,"daily/Bullish Belt Hold/bull/plain",7,19,6,15,0,1,false
 SE,B,"motif/Motif-e2abf0c952fc4011/bull/A",4,10,3,7,0,1,false
-SE,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/A",4,10,5,15,1,7,false
-SEDG,A,"daily/Inverted Hammer/bull/countertrend",3,6,4,8,0,0,false
+SE,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",3,8,4,9,0,1,false
+SEDG,A,"motif/Motif-4ed4750972523149/bull/countertrend",8,21,4,9,1,2,false
 SEDG,B,"motif/Motif-99b6ca14ea5f84c3/bull/level",12,33,9,26,2,8,false
-SEDG,C,"motif/Motif-14d19d69a909c38c/bear/countertrend",5,10,7,13,2,3,false
-SFIX,A,"motif/Motif-96917b0c4bffc297/bear/trend",13,35,15,41,4,10,false
+SEDG,C,"daily/Falling Window/bear/volume",4,7,4,8,0,0,false
+SFIX,A,"motif/Motif-80a335f81d984ef5/bull/volume",19,58,18,51,3,14,true
 SFIX,B,"weekly/Bullish Spinning Top/bull/countertrend",4,5,7,11,0,0,false
-SFIX,C,"motif/Motif-a1819acb5a804059/bear/volume",13,26,13,22,0,2,false
-SHAK,A,"motif/Motif-38cd572b77582e10/bear/weekly",7,26,5,18,0,5,false
+SFIX,C,"motif/Motif-bc6a268e383d6f64/bear/volume",6,8,4,5,0,1,false
+SHAK,A,"daily/Hammer/bull/plain",4,15,5,8,0,1,false
 SHAK,B,"motif/Motif-80a335f81d984ef5/bull/volume",13,61,8,33,0,7,false
 SHAK,C,"motif/Motif-80a335f81d984ef5/bull/A",8,35,4,12,1,7,false
-SHEL,A,"motif/Motif-26391ab9cdb40fb3/bear/weekly",2,13,1,6,0,3,false
+SHEL,A,"motif/Motif-32e2e0c602803a7f/bear/trend",2,13,1,5,0,0,false
 SHEL,B,"motif/Motif-310aa1367f75a08b/bull/plain",1,7,1,3,0,1,false
-SHEL,C,"motif/Motif-2ecbc140d7aa21b0/bull/weekly",1,19,1,25,0,5,false
+SHEL,C,"daily/Bullish Opening Marubozu/bull/plain",1,34,1,30,0,8,false
 SHOP,A,"motif/Motif-e2abf0c952fc4011/bull/volume",9,32,9,21,3,8,false
 SHOP,B,"weekly/Bullish Spinning Top/bull/plain",3,5,3,5,0,0,false
-SHOP,C,"motif/Motif-a4edfcb08e0be391/bear/weekly",6,21,10,34,1,13,false
-SIG,A,"motif/Motif-5a217999d5ba1ec0/bull/volume",3,6,4,6,0,1,false
-SIG,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",16,79,11,52,2,12,true
-SIG,C,"motif/Motif-a4edfcb08e0be391/bear/volume",5,14,3,5,1,2,false
+SHOP,C,"motif/Motif-d2244463bd71aa33/bear/weekly",6,23,8,24,1,8,false
+SIG,A,"motif/Motif-7983f4a044503a7c/bull/level",6,16,4,8,0,2,false
+SIG,B,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",5,13,3,7,0,0,false
+SIG,C,"motif/Motif-066047d1cb12a335/bear/volume",4,10,3,7,0,3,false
 SIRI,A,"",0,0,0,0,0,0,false
 SIRI,B,"",0,0,0,0,0,0,false
 SIRI,C,"",0,0,0,0,0,0,false
 SLB,A,"motif/Motif-80a335f81d984ef5/bull/B",4,15,2,4,0,0,false
 SLB,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",3,10,2,6,0,1,false
-SLB,C,"motif/Motif-2c7db37000527cf6/bear/plain",5,35,3,22,0,7,false
+SLB,C,"motif/Motif-6edb4944650b7d84/bear/A",4,22,2,10,0,5,false
 SMCI,A,"motif/Motif-99b6ca14ea5f84c3/bull/A",4,7,6,13,1,4,false
-SMCI,B,"motif/Motif-712bb4751be0126f/bull/volume",4,8,2,3,0,0,false
-SMCI,C,"motif/Motif-3e79e33227609e54/bear/volume",3,6,6,11,1,2,false
-SMMT,A,"motif/Motif-26391ab9cdb40fb3/bear/B",6,9,9,15,0,2,false
+SMCI,B,"motif/Motif-310aa1367f75a08b/bull/volume",3,7,3,5,0,0,false
+SMCI,C,"motif/Motif-6edb4944650b7d84/bear/A+B",4,5,4,5,1,1,false
+SMMT,A,"motif/Motif-99b6ca14ea5f84c3/bull/A",6,9,5,8,2,3,false
 SMMT,B,"motif/Motif-233216724ea47ac9/bear/A",6,8,8,12,0,2,false
-SMMT,C,"motif/Motif-99b6ca14ea5f84c3/bull/A",6,9,6,8,2,3,false
-SNAP,A,"motif/Motif-fada48a9804e28cf/bull/plain",7,18,6,17,1,2,false
-SNAP,B,"motif/Motif-a3dc74c98955bb64/bull/weekly",5,10,4,8,0,1,false
+SMMT,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",6,9,9,12,1,3,false
+SNAP,A,"motif/Motif-bc6a268e383d6f64/bear/volume",4,7,4,10,0,0,false
+SNAP,B,"motif/Motif-e2abf0c952fc4011/bull/volume",10,34,9,29,0,6,false
 SNAP,C,"motif/Motif-e2abf0c952fc4011/bull/volume",12,38,11,33,2,6,false
 SNOW,A,"motif/Motif-80a335f81d984ef5/bull/volume",7,18,11,45,6,17,false
 SNOW,B,"motif/Motif-e2abf0c952fc4011/bull/volume",4,9,7,20,3,8,false
 SNOW,C,"motif/Motif-faf2327936ac950a/bull/volume",4,10,9,28,4,11,false
 SNPS,A,"daily/Tweezer Bottom/bull/countertrend",1,7,1,5,0,2,false
-SNPS,B,"motif/Motif-80114d0f6580f7af/bull/level",1,6,1,4,0,1,false
-SNPS,C,"motif/Motif-80a335f81d984ef5/bull/A",1,5,1,8,0,3,false
-SO,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",2,47,1,27,0,8,false
-SO,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",1,38,1,25,0,7,false
-SO,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",2,47,1,27,0,8,false
-SOFI,A,"motif/Motif-80a335f81d984ef5/bull/trend",9,26,32,109,1,20,false
-SOFI,B,"motif/Motif-80a335f81d984ef5/bull/level",4,8,12,30,1,11,false
-SOFI,C,"motif/Motif-93b549a0441513b6/bear/weekly",5,9,11,26,1,10,false
+SNPS,B,"motif/Motif-b1f3fb4225e08e76/bull/level",1,5,1,4,0,3,false
+SNPS,C,"motif/Motif-e9a867e1a24f4bce/bear/countertrend",1,6,1,3,0,2,false
+SO,A,"motif/Motif-32e2e0c602803a7f/bear/trend",1,9,1,8,0,0,false
+SO,B,"motif/Motif-0d582652a8395b52/bear/trend",1,71,1,39,0,8,true
+SO,C,"motif/Motif-6edb4944650b7d84/bear/trend",3,126,1,71,0,17,false
+SOFI,A,"motif/Motif-6d54c604a921ae52/bull/trend",3,5,11,22,0,4,false
+SOFI,B,"motif/Motif-767effa6f77a475e/bull/trend",5,10,12,30,1,7,false
+SOFI,C,"motif/Motif-d2244463bd71aa33/bear/weekly",5,7,15,36,1,8,false
 SONY,A,"motif/Motif-faf2327936ac950a/bull/level",1,7,1,5,0,0,false
 SONY,B,"motif/Motif-80a335f81d984ef5/bull/plain",1,8,1,7,0,1,false
-SONY,C,"motif/Motif-30c9676abc3e72ba/bull/plain",1,47,1,39,0,9,false
+SONY,C,"motif/Motif-9c4b6d9f053d2a8c/bull/trend",1,24,1,17,0,1,false
 SPCE,A,"motif/Motif-99b6ca14ea5f84c3/bull/A",9,14,7,11,3,5,false
 SPCE,B,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",16,35,23,52,2,10,false
 SPCE,C,"motif/Motif-99b6ca14ea5f84c3/bull/A",10,14,8,11,3,5,false
-SPGI,A,"motif/Motif-a3dc74c98955bb64/bull/countertrend",1,11,1,12,0,1,false
+SPGI,A,"motif/Motif-2bd5a12b2f37acf4/bull/plain",1,15,2,9,0,6,false
 SPGI,B,"motif/Motif-2bd5a12b2f37acf4/bull/plain",1,13,1,9,0,6,false
-SPGI,C,"motif/Motif-233216724ea47ac9/bear/weekly",2,81,1,57,0,22,false
-SPOT,A,"motif/Motif-26391ab9cdb40fb3/bear/trend",3,11,5,21,0,5,false
-SPOT,B,"motif/Motif-3e79e33227609e54/bear/volume",2,6,3,7,0,2,false
-SPOT,C,"motif/Motif-c578e97974483c90/bear/volume",3,7,3,7,0,0,false
+SPGI,C,"motif/Motif-bc6a268e383d6f64/bear/trend",1,20,1,20,0,3,false
+SPOT,A,"motif/Motif-e9a867e1a24f4bce/bear/weekly",2,6,4,13,1,5,false
+SPOT,B,"motif/Motif-2c05f9b85be48b2d/bear/weekly",2,5,2,6,0,0,false
+SPOT,C,"motif/Motif-cc3c5cbeaab5d99a/bear/volume",3,8,3,7,0,0,false
 SRPT,A,"",0,0,0,0,0,0,false
 SRPT,B,"",0,0,0,0,0,0,false
 SRPT,C,"",0,0,0,0,0,0,false
-STLA,A,"motif/Motif-2c7db37000527cf6/bear/weekly",2,7,2,5,0,2,false
-STLA,B,"motif/Motif-2c7db37000527cf6/bear/plain",2,12,2,7,0,3,false
-STLA,C,"motif/Motif-38cd572b77582e10/bear/weekly",2,6,1,3,1,4,false
-STX,A,"motif/Motif-c9e2faf1cb5c1e0b/bear/countertrend",5,34,5,28,0,2,false
-STX,B,"daily/Bullish Opening Marubozu/bull/countertrend",4,24,3,16,1,1,false
-STX,C,"motif/Motif-a4edfcb08e0be391/bear/countertrend",2,10,2,6,3,8,false
+STLA,A,"motif/Motif-2c05f9b85be48b2d/bear/weekly",2,9,1,3,0,2,false
+STLA,B,"motif/Motif-b346bc4eecd9fcb2/bear/trend",1,5,1,4,1,5,false
+STLA,C,"motif/Motif-6e9aab3497b23917/bear/weekly",2,5,2,6,1,2,false
+STX,A,"motif/Motif-faf2327936ac950a/bull/weekly",8,73,7,52,8,23,true
+STX,B,"motif/Motif-b1f3fb4225e08e76/bull/countertrend",4,15,3,12,1,3,false
+STX,C,"motif/Motif-509d9fcb5d1c8989/bear/plain",3,17,2,11,6,8,false
 STZ,A,"motif/Motif-80a335f81d984ef5/bull/volume",3,18,1,9,0,3,false
 STZ,B,"daily/Bearish Marubozu/bear/weekly",1,8,1,10,0,0,false
 STZ,C,"motif/Motif-faf2327936ac950a/bull/level",1,22,1,15,0,7,false
 SU,A,"motif/Motif-80a335f81d984ef5/bull/B",4,13,1,3,0,0,false
-SU,B,"motif/Motif-faf2327936ac950a/bull/B",2,11,1,4,0,0,false
-SU,C,"motif/Motif-431d0562e05ad87e/bear/A",3,13,1,3,0,2,false
+SU,B,"motif/Motif-adaf379840f34199/bull/countertrend",2,8,1,3,0,1,false
+SU,C,"motif/Motif-adaf379840f34199/bull/countertrend",2,8,1,3,0,1,false
 T,A,"daily/Inverted Hammer/bull/level",1,5,1,3,0,1,false
-T,B,"motif/Motif-a1819acb5a804059/bear/weekly",2,101,2,53,0,15,false
-T,C,"motif/Motif-a1819acb5a804059/bear/weekly",2,133,3,75,0,23,false
-TDOC,A,"motif/Motif-99f79a66e9a25a4a/bear/A",3,5,4,7,0,0,false
-TDOC,B,"motif/Motif-712bb4751be0126f/bull/volume",4,8,5,6,0,0,false
-TDOC,C,"motif/Motif-a1819acb5a804059/bear/volume",12,44,8,24,0,3,true
-TEAM,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",11,58,12,68,3,20,false
+T,B,"daily/Bearish Spinning Top/bear/plain",1,55,1,33,0,9,false
+T,C,"motif/Motif-6d54c604a921ae52/bull/plain",1,61,1,28,0,9,false
+TDOC,A,"motif/Motif-bc6a268e383d6f64/bear/volume",7,14,5,8,0,0,false
+TDOC,B,"motif/Motif-5854abb74b8c87cc/bear/weekly",9,29,9,29,1,7,false
+TDOC,C,"motif/Motif-aa5b222d0c3bfdd7/bear/A",4,10,5,8,0,2,false
+TEAM,A,"motif/Motif-c3f0774629835cef/bull/level",2,5,4,9,1,2,false
 TEAM,B,"motif/Motif-310aa1367f75a08b/bull/plain",5,10,5,16,1,3,false
-TEAM,C,"motif/Motif-99f79a66e9a25a4a/bear/weekly",4,16,5,20,0,3,false
-TECK,A,"motif/Motif-5a217999d5ba1ec0/bull/volume",4,5,3,6,0,1,false
+TEAM,C,"motif/Motif-6bc691622c8964bd/bear/trend",3,9,2,7,0,0,false
+TECK,A,"motif/Motif-cc3c5cbeaab5d99a/bear/level",2,5,2,5,0,0,false
 TECK,B,"motif/Motif-e2abf0c952fc4011/bull/B",3,5,4,9,0,2,false
-TECK,C,"motif/Motif-3e79e33227609e54/bear/trend",6,23,4,22,1,3,false
-TEVA,A,"motif/Motif-2c7db37000527cf6/bear/trend",6,24,4,13,0,2,false
+TECK,C,"motif/Motif-4ed4750972523149/bull/plain",4,22,3,17,0,2,false
+TEVA,A,"motif/Motif-80a335f81d984ef5/bull/volume",11,75,5,31,2,5,false
 TEVA,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",11,69,8,36,1,7,false
-TEVA,C,"motif/Motif-fe714639b9fd217d/bull/plain",3,16,1,3,0,1,false
+TEVA,C,"motif/Motif-2456b29ea8090ea1/bear/plain",8,36,3,11,0,4,false
 TGT,A,"motif/Motif-7a3b2c8e82c7de1f/bear/volume",1,5,2,7,0,1,false
 TGT,B,"motif/Motif-fd6eb9c5f20fd78b/bull/countertrend",2,7,1,5,0,0,false
 TGT,C,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",2,29,4,40,0,2,false
 TGTX,A,"motif/Motif-80a335f81d984ef5/bull/plain",86,336,56,187,7,41,true
-TGTX,B,"motif/Motif-0f2f152a095f9a51/bull/plain",16,44,15,28,0,2,false
-TGTX,C,"motif/Motif-faf2327936ac950a/bull/volume",23,64,18,35,1,8,false
+TGTX,B,"motif/Motif-cc789dc015f8e414/bull/countertrend",17,47,11,24,0,1,false
+TGTX,C,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",11,22,8,12,0,2,false
 TIGR,A,"motif/Motif-80a335f81d984ef5/bull/weekly",24,63,34,97,0,13,false
 TIGR,B,"motif/Motif-2bd5a12b2f37acf4/bull/weekly",7,13,11,19,0,0,false
-TIGR,C,"daily/Rising Window/bull/plain",4,5,8,14,0,2,false
-TJX,A,"motif/Motif-faf2327936ac950a/bull/weekly",2,26,1,9,0,2,false
-TJX,B,"motif/Motif-a1819acb5a804059/bear/plain",1,143,1,81,0,19,true
-TJX,C,"daily/Bearish Opening Marubozu/bear/trend",3,19,0,11,0,2,false
-TLRY,A,"motif/Motif-80a335f81d984ef5/bull/weekly",29,70,37,86,1,17,false
-TLRY,B,"motif/Motif-30c9676abc3e72ba/bull/weekly",8,13,7,10,0,1,false
-TLRY,C,"motif/Motif-a4edfcb08e0be391/bear/volume",9,13,7,10,1,1,false
-TMO,A,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",1,22,1,13,1,1,false
-TMO,B,"motif/Motif-233216724ea47ac9/bear/trend",1,70,1,47,1,8,false
+TIGR,C,"motif/Motif-5854abb74b8c87cc/bear/A",11,17,9,15,0,2,false
+TJX,A,"motif/Motif-d2244463bd71aa33/bear/weekly",1,5,1,4,0,0,false
+TJX,B,"motif/Motif-0d582652a8395b52/bear/weekly",2,98,1,53,0,11,false
+TJX,C,"motif/Motif-32e2e0c602803a7f/bear/plain",1,26,0,11,0,3,false
+TLRY,A,"motif/Motif-6edb4944650b7d84/bear/volume",21,47,24,49,2,7,false
+TLRY,B,"motif/Motif-7983f4a044503a7c/bull/trend",12,24,14,28,1,4,false
+TLRY,C,"motif/Motif-bc6a268e383d6f64/bear/volume",6,7,7,7,0,1,false
+TMO,A,"motif/Motif-767effa6f77a475e/bull/plain",1,5,1,6,0,6,false
+TMO,B,"motif/Motif-7983f4a044503a7c/bull/plain",1,6,1,5,0,3,false
 TMO,C,"motif/Motif-80a335f81d984ef5/bull/plain",1,31,1,29,0,18,false
-TMUS,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",1,8,1,3,0,1,false
+TMUS,A,"motif/Motif-233216724ea47ac9/bear/countertrend",2,96,2,57,1,12,false
 TMUS,B,"daily/Bullish Belt Hold/bull/plain",1,15,1,14,0,6,false
-TMUS,C,"motif/Motif-a1819acb5a804059/bear/trend",1,89,1,64,0,25,false
+TMUS,C,"motif/Motif-6edb4944650b7d84/bear/weekly",2,105,1,77,0,21,false
 TPR,A,"motif/Motif-80a335f81d984ef5/bull/B",5,15,2,4,0,3,false
 TPR,B,"motif/Motif-e2abf0c952fc4011/bull/plain",13,83,10,61,1,15,false
-TPR,C,"motif/Motif-c578e97974483c90/bear/trend",5,16,3,14,0,1,false
-TRIP,A,"daily/Rising Window/bull/countertrend",2,5,2,4,0,0,false
-TRIP,B,"motif/Motif-96917b0c4bffc297/bear/volume",4,15,2,5,1,5,false
+TPR,C,"motif/Motif-d2244463bd71aa33/bear/trend",7,20,3,11,0,2,false
+TRIP,A,"motif/Motif-aa5b222d0c3bfdd7/bear/volume",3,9,3,8,0,3,false
+TRIP,B,"motif/Motif-e9a867e1a24f4bce/bear/weekly",5,19,3,8,0,2,false
 TRIP,C,"motif/Motif-638dfd826a2f5ec7/bear/volume",4,6,2,4,0,3,false
-TSCO,A,"motif/Motif-3e79e33227609e54/bear/trend",1,12,1,8,0,4,false
+TSCO,A,"motif/Motif-bc6a268e383d6f64/bear/volume",1,9,1,4,0,1,false
 TSCO,B,"motif/Motif-e2abf0c952fc4011/bull/volume",3,48,2,25,0,9,false
-TSCO,C,"motif/Motif-2ecbc140d7aa21b0/bull/weekly",1,12,1,10,0,0,false
-TSLA,A,"motif/Motif-3e79e33227609e54/bear/volume",6,13,5,8,0,2,true
+TSCO,C,"motif/Motif-80a335f81d984ef5/bull/volume",2,25,1,14,0,10,false
+TSLA,A,"daily/Rising Window/bull/A+B",3,5,2,3,0,0,false
 TSLA,B,"daily/Rising Window/bull/A",6,15,4,7,0,0,false
 TSLA,C,"daily/Rising Window/bull/A+B",3,5,2,3,0,0,false
 TSM,A,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",4,24,5,31,0,10,false
-TSM,B,"motif/Motif-a3dc74c98955bb64/bull/plain",3,48,3,22,0,4,false
+TSM,B,"motif/Motif-b1f3fb4225e08e76/bull/countertrend",1,5,1,4,0,1,false
 TSM,C,"motif/Motif-faf2327936ac950a/bull/weekly",2,21,2,30,1,8,false
-TTD,A,"motif/Motif-3e9617e6d99fbc44/bull/countertrend",4,7,3,5,0,0,false
+TTD,A,"motif/Motif-b1f3fb4225e08e76/bull/weekly",10,28,5,11,0,3,false
 TTD,B,"motif/Motif-80a335f81d984ef5/bull/volume",17,59,10,35,1,10,true
 TTD,C,"motif/Motif-2bd5a12b2f37acf4/bull/level",3,5,3,5,0,3,false
-TTWO,A,"motif/Motif-fada48a9804e28cf/bull/countertrend",2,7,1,3,0,2,false
-TTWO,B,"motif/Motif-faf2327936ac950a/bull/volume",3,34,2,13,0,7,false
-TTWO,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",3,17,2,10,1,6,false
+TTWO,A,"motif/Motif-9413df14b33f806c/bear/trend",2,14,2,11,0,2,false
+TTWO,B,"motif/Motif-767effa6f77a475e/bull/countertrend",2,15,2,8,0,1,false
+TTWO,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",4,33,3,17,0,8,false
 TWLO,A,"daily/Falling Window/bear/volume",4,7,2,3,0,1,false
-TWLO,B,"motif/Motif-c578e97974483c90/bear/B",4,9,4,8,0,4,false
-TWLO,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/B",4,9,4,9,0,1,false
+TWLO,B,"motif/Motif-682742ac431a2699/bear/B",4,10,4,10,0,3,false
+TWLO,C,"motif/Motif-638dfd826a2f5ec7/bear/weekly",9,33,9,26,2,10,false
 TXN,A,"motif/Motif-faf2327936ac950a/bull/countertrend",2,34,2,36,2,12,false
-TXN,B,"motif/Motif-3e79e33227609e54/bear/weekly",1,9,1,10,0,3,false
+TXN,B,"motif/Motif-bc6a268e383d6f64/bear/volume",1,8,1,6,0,0,false
 TXN,C,"daily/Tweezer Bottom/bull/level",1,8,1,10,0,0,false
-TXRH,A,"motif/Motif-f03258e2ac3bebf0/bear/level",2,9,1,3,0,1,false
-TXRH,B,"daily/Bearish Engulfing/bear/weekly",1,6,1,4,0,0,false
+TXRH,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",4,29,3,11,0,3,false
+TXRH,B,"motif/Motif-7983f4a044503a7c/bull/plain",3,22,1,5,0,2,false
 TXRH,C,"motif/Motif-066047d1cb12a335/bear/weekly",4,14,1,3,0,2,false
 U,A,"motif/Motif-99b6ca14ea5f84c3/bull/plain",16,42,43,145,8,32,false
 U,B,"daily/Bullish Belt Hold/bull/trend",3,5,3,5,0,0,false
-U,C,"motif/Motif-233216724ea47ac9/bear/weekly",8,16,23,77,3,14,false
+U,C,"motif/Motif-cc144e1d535dbe5f/bear/countertrend",5,10,11,24,0,4,false
 UAL,A,"motif/Motif-fd6eb9c5f20fd78b/bull/volume",4,6,4,9,0,1,false
 UAL,B,"motif/Motif-80a335f81d984ef5/bull/A",4,12,4,12,0,5,false
 UAL,C,"motif/Motif-5486f30edc4ee124/bear/B",4,5,3,5,0,1,false
-UAMY,A,"motif/Motif-dd7e5f823949cd33/bear/plain",6,12,19,54,11,25,false
+UAMY,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",6,13,13,34,4,19,false
 UAMY,B,"daily/Bullish Belt Hold/bull/plain",4,5,11,25,2,4,false
-UAMY,C,"motif/Motif-93b549a0441513b6/bear/weekly",5,5,12,17,8,12,false
+UAMY,C,"motif/Motif-5486f30edc4ee124/bear/weekly",7,11,14,24,8,16,false
 UBER,A,"motif/Motif-faf2327936ac950a/bull/volume",8,23,6,22,0,4,false
 UBER,B,"motif/Motif-e2abf0c952fc4011/bull/A",2,5,2,3,0,2,false
 UBER,C,"daily/Falling Window/bear/trend",4,11,2,6,0,1,false
 UEC,A,"motif/Motif-80a335f81d984ef5/bull/trend",55,180,37,123,5,19,false
 UEC,B,"motif/Motif-2bd5a12b2f37acf4/bull/trend",13,31,11,21,1,3,false
-UEC,C,"motif/Motif-431d0562e05ad87e/bear/B",7,16,5,6,0,2,false
+UEC,C,"motif/Motif-6bc691622c8964bd/bear/plain",8,19,8,19,0,2,false
 ULTA,A,"motif/Motif-99b6ca14ea5f84c3/bull/trend",6,59,4,36,0,12,false
 ULTA,B,"motif/Motif-80a335f81d984ef5/bull/B",2,7,1,3,0,0,false
-ULTA,C,"motif/Motif-e648f09280dedc95/bear/trend",2,7,1,3,0,0,false
-UNH,A,"motif/Motif-712bb4751be0126f/bull/volume",1,6,1,5,0,3,false
-UNH,B,"motif/Motif-2c7db37000527cf6/bear/trend",1,6,1,5,0,1,false
-UNH,C,"motif/Motif-f03258e2ac3bebf0/bear/plain",2,13,2,4,0,2,false
+ULTA,C,"motif/Motif-3a0fbb10bea08879/bear/weekly",3,10,1,5,0,0,false
+UNH,A,"motif/Motif-6edb4944650b7d84/bear/volume",4,56,4,36,0,7,false
+UNH,B,"daily/Falling Window/bear/volume",1,7,1,7,0,1,false
+UNH,C,"motif/Motif-1e6598c037a4d7c9/bear/plain",3,13,2,4,0,2,false
 UNP,A,"motif/Motif-faf2327936ac950a/bull/plain",3,41,2,25,0,9,false
 UNP,B,"daily/Bearish Opening Marubozu/bear/trend",1,23,0,11,0,3,false
-UNP,C,"motif/Motif-e55ad3b26863f090/bear/trend",1,14,0,11,0,1,false
+UNP,C,"motif/Motif-bc6a268e383d6f64/bear/trend",2,41,0,22,0,5,false
 UPS,A,"weekly/Bearish Closing Marubozu/bear/plain",1,5,2,4,0,1,false
 UPS,B,"motif/Motif-80a335f81d984ef5/bull/volume",1,11,1,10,1,2,false
 UPS,C,"daily/Shooting Star/bear/plain",1,14,1,8,0,2,false
 UPST,A,"motif/Motif-99b6ca14ea5f84c3/bull/weekly",13,22,36,81,4,14,false
-UPST,B,"motif/Motif-faf2327936ac950a/bull/weekly",8,14,27,63,2,11,false
-UPST,C,"motif/Motif-96917b0c4bffc297/bear/countertrend",8,8,12,17,0,2,false
+UPST,B,"motif/Motif-7983f4a044503a7c/bull/weekly",7,11,22,45,1,9,false
+UPST,C,"motif/Motif-09966bcec1c13a9c/bear/countertrend",5,5,15,21,0,5,false
 URBN,A,"motif/Motif-faf2327936ac950a/bull/volume",10,51,6,22,1,9,true
 URBN,B,"motif/Motif-faf2327936ac950a/bull/volume",9,45,6,21,2,8,true
-URBN,C,"motif/Motif-431d0562e05ad87e/bear/volume",6,20,3,8,1,2,false
-URI,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,10,2,6,0,2,false
-URI,B,"motif/Motif-12c82404695ebb4f/bear/plain",4,22,2,7,0,3,false
+URBN,C,"daily/Bearish Opening Marubozu/bear/volume",5,15,2,5,1,2,false
+URI,A,"motif/Motif-d2244463bd71aa33/bear/plain",5,38,3,18,1,5,false
+URI,B,"daily/Bearish Harami/bear/plain",2,9,2,6,0,3,false
 URI,C,"daily/Bearish Marubozu/bear/plain",2,13,1,3,1,3,false
 USB,A,"motif/Motif-99b6ca14ea5f84c3/bull/trend",4,23,2,14,0,4,false
 USB,B,"daily/Falling Window/bear/A",1,5,1,3,0,0,false
@@ -1254,293 +1254,293 @@ UUUU,A,"daily/Hammer/bull/plain",8,14,6,9,0,1,false
 UUUU,B,"daily/Bullish Closing Marubozu/bull/A",6,8,4,5,0,1,false
 UUUU,C,"motif/Motif-5486f30edc4ee124/bear/B",6,11,4,5,2,3,false
 UWMC,A,"motif/Motif-e2abf0c952fc4011/bull/countertrend",5,17,12,60,1,18,false
-UWMC,B,"motif/Motif-a4edfcb08e0be391/bear/weekly",4,12,6,23,6,13,false
-UWMC,C,"motif/Motif-712bb4751be0126f/bull/trend",2,6,4,17,1,3,false
-V,A,"motif/Motif-80a335f81d984ef5/bull/level",1,15,1,8,0,1,false
+UWMC,B,"daily/Bullish Spinning Top/bull/countertrend",2,5,4,13,1,7,false
+UWMC,C,"motif/Motif-3a0fbb10bea08879/bear/weekly",2,5,4,17,4,12,false
+V,A,"motif/Motif-6d54c604a921ae52/bull/countertrend",2,24,1,12,0,4,false
 V,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",1,16,1,6,0,1,false
 V,C,"motif/Motif-80a335f81d984ef5/bull/level",1,15,1,8,0,1,false
 VALE,A,"motif/Motif-80a335f81d984ef5/bull/B",11,28,2,4,0,0,false
-VALE,B,"motif/Motif-faf2327936ac950a/bull/B",6,21,2,5,0,0,false
+VALE,B,"motif/Motif-767effa6f77a475e/bull/countertrend",9,27,2,4,0,1,false
 VALE,C,"motif/Motif-faf2327936ac950a/bull/B",7,24,2,4,0,1,false
 VERU,A,"",0,0,0,0,0,0,false
 VERU,B,"",0,0,0,0,0,0,false
 VERU,C,"",0,0,0,0,0,0,false
-VFC,A,"motif/Motif-80114d0f6580f7af/bull/plain",2,8,5,28,0,5,false
-VFC,B,"motif/Motif-f03258e2ac3bebf0/bear/plain",2,9,5,43,1,8,false
-VFC,C,"motif/Motif-233216724ea47ac9/bear/B",3,5,4,14,0,1,false
+VFC,A,"motif/Motif-1e6598c037a4d7c9/bear/plain",3,12,8,50,1,11,false
+VFC,B,"motif/Motif-767effa6f77a475e/bull/plain",3,15,8,43,0,7,false
+VFC,C,"motif/Motif-6e9aab3497b23917/bear/weekly",2,5,5,18,0,5,false
 VKTX,A,"motif/Motif-faf2327936ac950a/bull/plain",59,210,46,160,10,38,true
-VKTX,B,"motif/Motif-99b6ca14ea5f84c3/bull/plain",43,122,33,86,5,19,true
-VKTX,C,"motif/Motif-faf2327936ac950a/bull/volume",16,44,18,34,5,9,false
-VLO,A,"motif/Motif-80a335f81d984ef5/bull/B",4,14,1,3,0,1,false
+VKTX,B,"motif/Motif-767effa6f77a475e/bull/weekly",21,50,19,43,5,12,false
+VKTX,C,"motif/Motif-5feaf69e0bbf849c/bear/level",4,7,4,7,0,1,false
+VLO,A,"motif/Motif-0d582652a8395b52/bear/A",2,5,1,3,0,0,false
 VLO,B,"motif/Motif-310aa1367f75a08b/bull/plain",3,11,3,12,1,4,false
 VLO,C,"motif/Motif-faf2327936ac950a/bull/B",3,9,1,3,0,1,false
 VOD,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",1,7,1,4,0,0,false
 VOD,B,"motif/Motif-80a335f81d984ef5/bull/plain",1,6,1,3,0,0,false
-VOD,C,"motif/Motif-431d0562e05ad87e/bear/trend",1,77,1,43,0,6,false
-VRT,A,"motif/Motif-2c7db37000527cf6/bear/plain",4,11,16,64,3,15,false
-VRT,B,"motif/Motif-2c7db37000527cf6/bear/plain",3,8,9,49,1,9,false
-VRT,C,"motif/Motif-2c7db37000527cf6/bear/trend",3,7,9,35,4,9,false
-VRTX,A,"motif/Motif-3e79e33227609e54/bear/weekly",2,25,1,8,0,4,false
-VRTX,B,"motif/Motif-2c7db37000527cf6/bear/trend",3,20,1,5,0,1,false
-VRTX,C,"motif/Motif-2c7db37000527cf6/bear/weekly",2,15,1,4,0,1,false
-VST,A,"motif/Motif-e55ad3b26863f090/bear/trend",3,11,2,10,0,4,false
+VOD,C,"daily/Bearish Engulfing/bear/plain",1,10,0,11,0,4,false
+VRT,A,"motif/Motif-bc6a268e383d6f64/bear/volume",3,8,2,5,0,2,false
+VRT,B,"motif/Motif-c3f0774629835cef/bull/plain",2,5,8,35,2,12,false
+VRT,C,"motif/Motif-066047d1cb12a335/bear/weekly",3,8,8,33,3,9,false
+VRTX,A,"daily/Bearish Spinning Top/bear/weekly",1,9,1,7,0,2,true
+VRTX,B,"motif/Motif-2c05f9b85be48b2d/bear/trend",1,5,1,4,0,1,false
+VRTX,C,"motif/Motif-faf2327936ac950a/bull/level",4,47,2,16,0,4,false
+VST,A,"motif/Motif-7983f4a044503a7c/bull/countertrend",2,8,7,17,0,6,false
 VST,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",3,6,5,13,2,8,false
-VST,C,"motif/Motif-431d0562e05ad87e/bear/A",2,5,2,3,0,0,false
-VZ,A,"motif/Motif-a1819acb5a804059/bear/volume",2,33,1,21,0,4,false
-VZ,B,"motif/Motif-712bb4751be0126f/bull/weekly",1,19,1,15,0,4,false
-VZ,C,"motif/Motif-e2abf0c952fc4011/bull/trend",1,74,1,51,1,13,true
-W,A,"motif/Motif-e2abf0c952fc4011/bull/volume",19,63,14,42,3,5,false
+VST,C,"motif/Motif-9413df14b33f806c/bear/weekly",3,6,7,19,1,7,false
+VZ,A,"motif/Motif-6edb4944650b7d84/bear/volume",2,41,1,34,0,6,true
+VZ,B,"motif/Motif-e8306afc21e2d082/bear/level",1,18,1,6,0,2,false
+VZ,C,"motif/Motif-6d54c604a921ae52/bull/trend",1,23,1,23,0,4,false
+W,A,"motif/Motif-e9a867e1a24f4bce/bear/volume",4,7,4,4,0,0,true
 W,B,"motif/Motif-e2abf0c952fc4011/bull/volume",20,50,14,35,2,4,false
-W,C,"motif/Motif-2c7db37000527cf6/bear/B",6,11,8,16,0,2,false
+W,C,"motif/Motif-3a0fbb10bea08879/bear/B",4,6,6,8,0,1,false
 WB,A,"daily/Bullish Spinning Top/bull/countertrend",10,38,6,22,0,9,false
 WB,B,"motif/Motif-80a335f81d984ef5/bull/weekly",21,102,12,53,0,3,false
-WB,C,"motif/Motif-dd7e5f823949cd33/bear/volume",4,10,3,6,0,0,false
-WDAY,A,"motif/Motif-80114d0f6580f7af/bull/trend",3,10,1,4,1,3,false
+WB,C,"motif/Motif-066047d1cb12a335/bear/volume",5,18,3,10,0,1,false
+WDAY,A,"motif/Motif-767effa6f77a475e/bull/volume",2,5,2,4,0,1,false
 WDAY,B,"motif/Motif-faf2327936ac950a/bull/B",2,6,2,3,1,3,false
 WDAY,C,"daily/Bearish Engulfing/bear/level",2,15,1,5,0,0,false
 WDC,A,"motif/Motif-80a335f81d984ef5/bull/plain",26,173,18,104,17,46,true
 WDC,B,"motif/Motif-2bd5a12b2f37acf4/bull/volume",3,8,3,4,1,3,false
-WDC,C,"motif/Motif-f03258e2ac3bebf0/bear/B",2,6,2,5,4,7,false
-WEN,A,"motif/Motif-40c115145159dd15/bear/trend",1,6,1,4,0,4,false
-WEN,B,"motif/Motif-5486f30edc4ee124/bear/trend",1,6,1,7,0,7,false
-WEN,C,"motif/Motif-2c7db37000527cf6/bear/weekly",2,8,2,9,1,6,false
-WFC,A,"motif/Motif-2c7db37000527cf6/bear/weekly",2,8,1,4,0,0,false
+WDC,C,"motif/Motif-aa5b222d0c3bfdd7/bear/trend",6,20,4,16,5,9,false
+WEN,A,"motif/Motif-5854abb74b8c87cc/bear/weekly",1,5,1,4,0,5,false
+WEN,B,"motif/Motif-d2244463bd71aa33/bear/trend",1,6,1,6,0,6,false
+WEN,C,"motif/Motif-d2244463bd71aa33/bear/trend",2,7,2,6,1,7,false
+WFC,A,"daily/Falling Window/bear/volume",2,13,1,5,0,1,false
 WFC,B,"daily/Bearish Opening Marubozu/bear/volume",2,12,1,4,0,1,false
-WFC,C,"motif/Motif-f092a7e689d04d15/bear/weekly",1,5,1,8,0,0,false
-WMB,A,"motif/Motif-40c115145159dd15/bear/plain",2,16,1,3,0,1,false
+WFC,C,"motif/Motif-3a0fbb10bea08879/bear/weekly",2,7,1,7,0,0,false
+WMB,A,"motif/Motif-32e2e0c602803a7f/bear/weekly",4,37,2,11,0,4,false
 WMB,B,"daily/Bearish Marubozu/bear/weekly",1,8,1,4,0,0,false
 WMB,C,"daily/Bearish Marubozu/bear/weekly",1,8,1,4,0,0,false
 WMT,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",1,9,1,5,0,2,false
 WMT,B,"motif/Motif-faf2327936ac950a/bull/level",1,11,1,8,0,3,false
-WMT,C,"motif/Motif-431d0562e05ad87e/bear/trend",1,76,1,26,0,10,false
+WMT,C,"motif/Motif-0c1f60609db6176e/bull/trend",0,11,0,11,0,1,false
 WOOF,A,"motif/Motif-80a335f81d984ef5/bull/level",4,12,13,59,2,14,true
 WOOF,B,"daily/Hammer/bull/plain",2,5,5,9,0,1,false
 WOOF,C,"motif/Motif-80a335f81d984ef5/bull/A",2,5,8,34,0,4,false
-WPM,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",2,14,2,15,1,6,false
+WPM,A,"motif/Motif-767effa6f77a475e/bull/countertrend",2,13,2,11,2,8,false
 WPM,B,"motif/Motif-faf2327936ac950a/bull/B",2,6,2,4,3,10,false
-WPM,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/A",2,14,2,14,0,4,false
-WWR,A,"motif/Motif-f592a84caf08eaa4/bear/plain",6,9,3,4,0,0,false
-WWR,B,"motif/Motif-233216724ea47ac9/bear/B",6,11,8,13,0,2,false
+WPM,C,"motif/Motif-9413df14b33f806c/bear/weekly",2,13,1,6,1,6,false
+WWR,A,"motif/Motif-509d9fcb5d1c8989/bear/weekly",7,11,6,9,0,4,false
+WWR,B,"motif/Motif-7983f4a044503a7c/bull/plain",18,42,24,50,2,14,false
 WWR,C,"motif/Motif-233216724ea47ac9/bear/volume",11,16,16,26,3,5,false
-WYNN,A,"weekly/Bullish Closing Marubozu/bull/plain",3,10,3,8,0,2,false
+WYNN,A,"motif/Motif-5feaf69e0bbf849c/bear/weekly",8,35,3,9,0,2,false
 WYNN,B,"daily/Bullish Closing Marubozu/bull/A",3,9,2,3,0,0,false
-WYNN,C,"motif/Motif-12c82404695ebb4f/bear/trend",5,17,2,4,0,1,false
-XOM,A,"daily/Rising Window/bull/countertrend",1,8,1,10,0,0,false
-XOM,B,"daily/Bullish Spinning Top/bull/countertrend",2,34,1,16,0,6,false
+WYNN,C,"motif/Motif-d2244463bd71aa33/bear/trend",9,31,4,10,0,2,false
+XOM,A,"motif/Motif-e9a867e1a24f4bce/bear/plain",1,10,1,5,0,0,false
+XOM,B,"motif/Motif-4ed4750972523149/bull/countertrend",1,14,1,8,0,2,false
 XOM,C,"daily/Bullish Spinning Top/bull/countertrend",1,37,1,18,0,8,false
 XP,A,"motif/Motif-233216724ea47ac9/bear/plain",1,5,8,104,2,30,false
 XP,B,"",0,0,0,0,0,0,false
-XP,C,"",0,0,0,0,0,0,false
-XPEV,A,"motif/Motif-99f79a66e9a25a4a/bear/trend",5,7,11,24,1,7,false
+XP,C,"motif/Motif-0d582652a8395b52/bear/plain",1,6,14,115,2,29,true
+XPEV,A,"motif/Motif-9413df14b33f806c/bear/trend",7,15,17,43,0,4,false
 XPEV,B,"motif/Motif-80a335f81d984ef5/bull/plain",12,30,31,90,2,14,false
 XPEV,C,"motif/Motif-e2abf0c952fc4011/bull/A",5,5,6,9,2,2,false
-XYZ,A,"motif/Motif-cc3c5cbeaab5d99a/bear/weekly",6,19,10,30,0,1,false
+XYZ,A,"motif/Motif-9413df14b33f806c/bear/weekly",8,25,10,35,0,1,false
 XYZ,B,"motif/Motif-310aa1367f75a08b/bull/countertrend",3,5,8,17,0,0,false
-XYZ,C,"motif/Motif-c578e97974483c90/bear/weekly",7,18,10,28,0,1,false
+XYZ,C,"motif/Motif-9413df14b33f806c/bear/weekly",10,25,13,35,0,1,false
 Z,A,"motif/Motif-80a335f81d984ef5/bull/B",8,31,8,23,2,5,false
 Z,B,"daily/Hammer/bull/plain",4,12,6,12,0,1,false
-Z,C,"motif/Motif-a1819acb5a804059/bear/volume",13,43,6,22,1,6,true
-ZM,A,"motif/Motif-cc3c5cbeaab5d99a/bear/plain",6,38,5,29,1,10,false
+Z,C,"motif/Motif-cc789dc015f8e414/bull/B",3,6,2,4,0,2,false
+ZM,A,"motif/Motif-1e6598c037a4d7c9/bear/volume",2,5,3,7,0,2,false
 ZM,B,"motif/Motif-233216724ea47ac9/bear/B",3,8,4,7,0,3,false
 ZM,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",4,20,5,30,1,4,false
-ZS,A,"motif/Motif-dd7e5f823949cd33/bear/trend",4,10,5,15,0,5,false
-ZS,B,"motif/Motif-5a217999d5ba1ec0/bull/plain",4,10,5,14,0,4,false
-ZS,C,"motif/Motif-12c82404695ebb4f/bear/weekly",4,10,3,7,0,2,false
-SPY,A,"motif/Motif-233216724ea47ac9/bear/trend",2,84,1,48,0,18,false
-SPY,B,"motif/Motif-431d0562e05ad87e/bear/plain",1,89,1,54,0,14,false
-SPY,C,"motif/Motif-96917b0c4bffc297/bear/plain",1,70,0,44,0,15,false
-QQQ,A,"motif/Motif-99b6ca14ea5f84c3/bull/level",1,10,1,10,0,2,false
-QQQ,B,"motif/Motif-431d0562e05ad87e/bear/trend",1,36,1,26,0,10,false
-QQQ,C,"motif/Motif-e1e6b36076da2468/bull/volume",1,60,0,11,0,7,false
-IWM,A,"daily/Bearish Closing Marubozu/bear/plain",1,45,1,33,0,9,false
-IWM,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",1,32,1,25,0,6,false
-IWM,C,"motif/Motif-5a217999d5ba1ec0/bull/level",0,11,0,11,0,1,false
-DIA,A,"motif/Motif-233216724ea47ac9/bear/weekly",2,108,1,52,0,18,false
-DIA,B,"motif/Motif-96917b0c4bffc297/bear/trend",1,39,0,22,0,4,false
-DIA,C,"motif/Motif-5a217999d5ba1ec0/bull/plain",1,13,0,11,0,1,false
-VOO,A,"motif/Motif-233216724ea47ac9/bear/trend",2,80,1,48,0,18,false
-VOO,B,"motif/Motif-431d0562e05ad87e/bear/plain",1,87,1,52,0,14,false
+ZS,A,"motif/Motif-066047d1cb12a335/bear/trend",5,15,6,23,0,6,false
+ZS,B,"motif/Motif-80a335f81d984ef5/bull/countertrend",11,42,13,48,5,14,false
+ZS,C,"motif/Motif-09966bcec1c13a9c/bear/weekly",4,10,5,14,0,3,false
+SPY,A,"motif/Motif-b6a79f8eef6da357/bear/trend",1,38,1,23,0,4,false
+SPY,B,"daily/Tweezer Top/bear/plain",0,22,1,10,0,2,false
+SPY,C,"motif/Motif-6edb4944650b7d84/bear/volume",0,47,0,22,0,7,false
+QQQ,A,"motif/Motif-e9a867e1a24f4bce/bear/weekly",1,6,1,7,0,0,false
+QQQ,B,"motif/Motif-cda4b3c980ac6cff/bear/trend",2,17,1,18,0,6,false
+QQQ,C,"",0,0,0,0,0,0,false
+IWM,A,"motif/Motif-cc144e1d535dbe5f/bear/countertrend",1,27,1,31,0,4,false
+IWM,B,"motif/Motif-6edb4944650b7d84/bear/weekly",2,95,1,52,0,15,false
+IWM,C,"motif/Motif-cc789dc015f8e414/bull/countertrend",1,46,1,34,0,7,false
+DIA,A,"motif/Motif-b6a79f8eef6da357/bear/trend",1,41,1,28,0,5,true
+DIA,B,"motif/Motif-6d54c604a921ae52/bull/countertrend",1,16,0,11,0,3,false
+DIA,C,"motif/Motif-cc789dc015f8e414/bull/weekly",1,39,0,22,0,6,false
+VOO,A,"motif/Motif-b6a79f8eef6da357/bear/trend",1,38,1,26,0,4,false
+VOO,B,"motif/Motif-b6a79f8eef6da357/bear/volume",1,16,1,8,0,0,false
 VOO,C,"motif/Motif-233216724ea47ac9/bear/volume",1,32,0,11,0,7,false
-IVV,A,"motif/Motif-96917b0c4bffc297/bear/weekly",1,39,1,29,0,11,false
-IVV,B,"motif/Motif-e698ddea37ede8b0/bear/plain",1,26,1,15,0,4,false
-IVV,C,"daily/Bearish Closing Marubozu/bear/weekly",1,30,0,22,0,5,false
-VTI,A,"motif/Motif-7a3b2c8e82c7de1f/bear/volume",1,12,1,6,0,0,false
+IVV,A,"motif/Motif-682742ac431a2699/bear/trend",2,65,1,39,0,12,false
+IVV,B,"motif/Motif-b6a79f8eef6da357/bear/volume",1,16,1,9,0,3,false
+IVV,C,"motif/Motif-682742ac431a2699/bear/volume",1,22,0,11,0,5,false
+VTI,A,"motif/Motif-682742ac431a2699/bear/volume",2,12,1,7,0,1,false
 VTI,B,"daily/Bearish Spinning Top/bear/trend",1,12,1,7,0,3,false
-VTI,C,"motif/Motif-a3dc74c98955bb64/bull/countertrend",0,11,0,11,0,3,false
-RSP,A,"motif/Motif-7a3b2c8e82c7de1f/bear/weekly",1,47,1,35,0,11,false
-RSP,B,"motif/Motif-e55ad3b26863f090/bear/weekly",1,7,0,11,0,1,false
+VTI,C,"motif/Motif-faf2327936ac950a/bull/level",1,9,0,11,0,0,false
+RSP,A,"motif/Motif-682742ac431a2699/bear/trend",2,65,1,46,0,11,false
+RSP,B,"daily/Falling Window/bear/plain",2,22,0,11,0,1,false
 RSP,C,"daily/Hammer/bull/plain",1,8,0,11,0,0,false
-SPYM,A,"motif/Motif-233216724ea47ac9/bear/trend",1,55,1,47,0,18,false
-SPYM,B,"motif/Motif-431d0562e05ad87e/bear/volume",1,11,1,9,0,2,false
-SPYM,C,"",0,0,0,0,0,0,false
-OEF,A,"motif/Motif-7a3b2c8e82c7de1f/bear/volume",1,18,1,11,0,3,false
-OEF,B,"daily/Bearish Closing Marubozu/bear/volume",2,17,0,11,0,2,false
-OEF,C,"daily/Bearish Closing Marubozu/bear/volume",1,17,0,11,0,2,false
+SPYM,A,"motif/Motif-682742ac431a2699/bear/trend",2,42,1,39,0,13,false
+SPYM,B,"motif/Motif-0d582652a8395b52/bear/volume",2,37,0,22,0,6,false
+SPYM,C,"motif/Motif-cda4b3c980ac6cff/bear/volume",1,16,0,11,0,0,false
+OEF,A,"motif/Motif-682742ac431a2699/bear/volume",2,21,1,12,0,4,false
+OEF,B,"motif/Motif-dd733649f241d29b/bull/countertrend",0,11,0,11,0,4,false
+OEF,C,"motif/Motif-dd733649f241d29b/bull/countertrend",0,11,0,11,0,4,false
 MDY,A,"daily/Bearish Closing Marubozu/bear/countertrend",1,30,1,21,0,4,false
-MDY,B,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,11,1,9,0,1,false
-MDY,C,"daily/Bearish Closing Marubozu/bear/volume",1,14,0,11,0,1,false
+MDY,B,"motif/Motif-b6a79f8eef6da357/bear/trend",1,34,1,22,0,6,false
+MDY,C,"motif/Motif-6edb4944650b7d84/bear/trend",3,108,1,77,0,18,false
 IJH,A,"daily/Bearish Closing Marubozu/bear/weekly",1,31,1,21,0,3,false
-IJH,B,"motif/Motif-96917b0c4bffc297/bear/weekly",1,50,1,28,0,13,false
-IJH,C,"motif/Motif-431d0562e05ad87e/bear/volume",1,23,0,11,0,3,false
+IJH,B,"motif/Motif-6edb4944650b7d84/bear/weekly",2,101,2,57,0,15,false
+IJH,C,"motif/Motif-6edb4944650b7d84/bear/trend",2,99,1,74,0,17,false
 IJR,A,"motif/Motif-233216724ea47ac9/bear/volume",2,35,1,13,0,5,false
-IJR,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",1,35,1,27,0,5,false
-IJR,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/A",0,11,0,11,0,0,false
-IWN,A,"motif/Motif-fada48a9804e28cf/bull/plain",1,21,1,9,0,2,false
-IWN,B,"motif/Motif-07a54e848d1b277d/bear/trend",1,17,1,15,0,4,false
-IWN,C,"motif/Motif-233216724ea47ac9/bear/volume",3,47,0,11,0,9,false
+IJR,B,"motif/Motif-6edb4944650b7d84/bear/trend",3,76,1,47,0,9,true
+IJR,C,"motif/Motif-6edb4944650b7d84/bear/trend",3,111,1,74,0,12,true
+IWN,A,"daily/Bullish Closing Marubozu/bull/countertrend",1,23,1,16,0,2,false
+IWN,B,"motif/Motif-c3331ca12e3951b0/bear/trend",1,8,1,6,0,1,false
+IWN,C,"motif/Motif-6edb4944650b7d84/bear/weekly",2,132,1,74,0,20,false
 IWO,A,"daily/Bearish Belt Hold/bear/trend",1,12,1,11,0,3,false
-IWO,B,"daily/Hammer/bull/plain",0,11,0,11,0,5,false
-IWO,C,"daily/Hammer/bull/plain",1,12,0,11,0,5,false
-IWF,A,"motif/Motif-233216724ea47ac9/bear/trend",1,83,2,52,0,21,false
-IWF,B,"motif/Motif-431d0562e05ad87e/bear/trend",1,37,1,23,0,7,false
-IWF,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/trend",1,29,0,22,0,11,false
+IWO,B,"motif/Motif-b6a79f8eef6da357/bear/trend",1,27,1,15,0,3,false
+IWO,C,"motif/Motif-cc789dc015f8e414/bull/level",2,34,1,28,0,8,false
+IWF,A,"motif/Motif-0d582652a8395b52/bear/weekly",2,111,2,61,0,13,false
+IWF,B,"motif/Motif-cda4b3c980ac6cff/bear/trend",1,19,1,20,0,4,false
+IWF,C,"motif/Motif-0d582652a8395b52/bear/trend",1,80,1,49,0,14,false
 IWD,A,"motif/Motif-233216724ea47ac9/bear/trend",2,102,1,57,0,9,false
-IWD,B,"motif/Motif-c9e2faf1cb5c1e0b/bear/A",1,5,0,11,0,0,false
+IWD,B,"motif/Motif-6d54c604a921ae52/bull/countertrend",1,16,0,11,0,2,false
 IWD,C,"daily/Falling Window/bear/plain",1,29,0,11,0,4,false
-XLB,A,"",0,0,0,0,0,0,false
-XLB,B,"motif/Motif-a1819acb5a804059/bear/plain",2,136,1,80,0,18,true
-XLB,C,"motif/Motif-5a217999d5ba1ec0/bull/level",1,13,0,11,0,1,false
-XLC,A,"motif/Motif-96917b0c4bffc297/bear/weekly",1,29,1,38,0,9,false
-XLC,B,"motif/Motif-7a3b2c8e82c7de1f/bear/plain",1,34,0,47,0,12,false
-XLC,C,"motif/Motif-a1819acb5a804059/bear/plain",1,110,0,135,0,34,false
-XLE,A,"motif/Motif-80a335f81d984ef5/bull/plain",6,50,2,25,0,5,false
-XLE,B,"daily/Bullish Marubozu/bull/trend",1,7,1,3,0,2,false
+XLB,A,"motif/Motif-bc6a268e383d6f64/bear/trend",1,43,1,26,0,9,false
+XLB,B,"motif/Motif-0d582652a8395b52/bear/trend",2,62,1,42,0,10,true
+XLB,C,"motif/Motif-682742ac431a2699/bear/plain",1,148,1,95,0,22,false
+XLC,A,"motif/Motif-b7b2a62835c9dd33/bear/level",1,28,1,32,0,6,false
+XLC,B,"motif/Motif-733783c0882cafb9/bear/volume",1,9,0,11,0,3,false
+XLC,C,"",0,0,0,0,0,0,false
+XLE,A,"motif/Motif-cda4b3c980ac6cff/bear/volume",2,13,1,5,0,1,false
+XLE,B,"motif/Motif-7983f4a044503a7c/bull/plain",2,9,1,3,0,4,false
 XLE,C,"daily/Bearish Long-Legged Doji/bear/trend",1,10,1,3,0,1,false
 XLF,A,"daily/Falling Window/bear/volume",1,11,1,7,0,0,false
-XLF,B,"motif/Motif-431d0562e05ad87e/bear/trend",2,47,1,28,0,9,false
+XLF,B,"motif/Motif-b6a79f8eef6da357/bear/weekly",2,37,1,24,0,6,false
 XLF,C,"daily/Bullish Spinning Top/bull/countertrend",1,26,1,20,0,10,false
-XLI,A,"motif/Motif-233216724ea47ac9/bear/trend",1,104,1,63,0,15,false
-XLI,B,"motif/Motif-faf2327936ac950a/bull/plain",1,15,0,11,0,2,false
+XLI,A,"motif/Motif-682742ac431a2699/bear/trend",2,81,1,44,0,14,false
+XLI,B,"motif/Motif-b6a79f8eef6da357/bear/trend",1,41,1,24,0,4,false
 XLI,C,"daily/Falling Window/bear/plain",1,26,0,11,0,4,false
-XLK,A,"motif/Motif-310aa1367f75a08b/bull/plain",1,5,1,5,0,0,false
-XLK,B,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,11,1,6,0,0,false
-XLK,C,"motif/Motif-233216724ea47ac9/bear/trend",1,81,1,56,0,18,false
-XLP,A,"motif/Motif-26391ab9cdb40fb3/bear/plain",1,27,0,11,0,2,false
+XLK,A,"motif/Motif-e9a867e1a24f4bce/bear/plain",1,5,1,4,0,1,false
+XLK,B,"motif/Motif-b6a79f8eef6da357/bear/trend",1,26,1,15,0,1,false
+XLK,C,"motif/Motif-ca64fc8f7cc5f377/bull/countertrend",1,22,1,22,0,6,false
+XLP,A,"daily/Rising Window/bull/weekly",0,22,0,11,0,4,false
 XLP,B,"weekly/Bullish Closing Marubozu/bull/plain",0,11,0,11,0,3,false
 XLP,C,"daily/Bullish Belt Hold/bull/countertrend",1,19,0,11,0,3,false
-XLRE,A,"motif/Motif-233216724ea47ac9/bear/plain",2,182,2,116,0,29,false
-XLRE,B,"motif/Motif-233216724ea47ac9/bear/trend",1,61,1,49,0,11,false
-XLRE,C,"motif/Motif-a3dc74c98955bb64/bull/weekly",0,11,0,11,0,3,false
+XLRE,A,"motif/Motif-3a0fbb10bea08879/bear/plain",1,7,1,5,0,0,false
+XLRE,B,"motif/Motif-682742ac431a2699/bear/trend",1,53,1,43,0,11,false
+XLRE,C,"motif/Motif-0d582652a8395b52/bear/trend",1,75,1,63,0,12,false
 XLU,A,"motif/Motif-7a3b2c8e82c7de1f/bear/weekly",1,44,1,34,0,9,false
-XLU,B,"motif/Motif-a1819acb5a804059/bear/weekly",1,82,0,47,0,11,false
-XLU,C,"motif/Motif-7abd4d5c264ce91c/bull/plain",1,19,0,11,0,1,false
+XLU,B,"",0,0,0,0,0,0,false
+XLU,C,"motif/Motif-99b6ca14ea5f84c3/bull/plain",2,12,0,11,0,1,false
 XLV,A,"motif/Motif-233216724ea47ac9/bear/weekly",1,108,1,64,0,12,false
-XLV,B,"motif/Motif-96ba0744ec06a9f9/bull/level",0,11,0,11,0,3,false
+XLV,B,"weekly/Bearish Closing Marubozu/bear/plain",1,9,0,11,0,2,false
 XLV,C,"daily/Hammer/bull/plain",1,12,0,11,0,1,false
-XLY,A,"motif/Motif-faf2327936ac950a/bull/countertrend",2,17,1,23,0,0,false
-XLY,B,"motif/Motif-26391ab9cdb40fb3/bear/trend",1,9,1,11,0,2,false
+XLY,A,"motif/Motif-e9a867e1a24f4bce/bear/plain",1,5,1,7,0,0,false
+XLY,B,"motif/Motif-e9a867e1a24f4bce/bear/plain",1,5,2,6,0,0,false
 XLY,C,"daily/Falling Window/bear/plain",1,18,0,11,0,8,false
-SMH,A,"motif/Motif-f592a84caf08eaa4/bear/plain",1,6,1,5,0,0,false
+SMH,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,18,3,38,1,13,false
 SMH,B,"daily/Bullish Long-Legged Doji/bull/countertrend",2,8,1,4,0,2,false
-SMH,C,"motif/Motif-40c115145159dd15/bear/weekly",1,6,2,8,0,5,false
-SOXX,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",2,24,5,40,2,15,false
-SOXX,B,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",1,6,1,7,1,1,false
+SMH,C,"motif/Motif-2456b29ea8090ea1/bear/trend",2,7,2,7,0,4,false
+SOXX,A,"motif/Motif-5feaf69e0bbf849c/bear/trend",1,5,2,13,1,2,false
+SOXX,B,"motif/Motif-32e2e0c602803a7f/bear/weekly",2,14,2,17,1,7,false
 SOXX,C,"motif/Motif-80a335f81d984ef5/bull/countertrend",4,24,3,40,2,15,false
-IGV,A,"motif/Motif-3e79e33227609e54/bear/weekly",1,11,1,10,0,4,false
-IGV,B,"motif/Motif-3e79e33227609e54/bear/weekly",1,10,1,10,0,4,false
-IGV,C,"motif/Motif-2ca055b9c04a00a5/bull/level",0,11,1,11,0,1,false
-XBI,A,"motif/Motif-80a335f81d984ef5/bull/level",5,37,3,25,0,4,false
-XBI,B,"motif/Motif-26391ab9cdb40fb3/bear/weekly",3,28,2,13,0,3,false
-XBI,C,"motif/Motif-faf2327936ac950a/bull/volume",3,32,2,13,0,4,false
-KRE,A,"motif/Motif-310aa1367f75a08b/bull/trend",3,9,1,5,0,1,false
+IGV,A,"motif/Motif-733783c0882cafb9/bear/countertrend",3,38,2,19,0,3,false
+IGV,B,"daily/Bearish Spinning Top/bear/weekly",1,14,1,6,0,2,false
+IGV,C,"daily/Bullish Belt Hold/bull/plain",0,44,1,27,0,3,false
+XBI,A,"motif/Motif-c3f0774629835cef/bull/weekly",2,8,2,9,0,0,false
+XBI,B,"motif/Motif-b1f3fb4225e08e76/bull/level",1,5,1,4,0,0,false
+XBI,C,"motif/Motif-6bc691622c8964bd/bear/trend",2,6,1,3,0,1,false
+KRE,A,"motif/Motif-d2244463bd71aa33/bear/countertrend",2,8,1,4,0,0,false
 KRE,B,"motif/Motif-fd6eb9c5f20fd78b/bull/trend",2,9,1,4,0,0,false
 KRE,C,"daily/Falling Window/bear/trend",3,15,1,8,0,2,false
 KBE,A,"daily/Bearish Marubozu/bear/trend",1,5,1,3,0,0,false
-KBE,B,"motif/Motif-a1819acb5a804059/bear/A",2,13,1,6,0,2,false
-KBE,C,"motif/Motif-a3dc74c98955bb64/bull/countertrend",2,19,1,8,0,2,false
+KBE,B,"motif/Motif-2c05f9b85be48b2d/bear/trend",2,10,1,5,0,0,false
+KBE,C,"daily/Falling Window/bear/trend",2,15,1,9,0,3,false
 GDX,A,"motif/Motif-fd6eb9c5f20fd78b/bull/plain",3,19,2,12,0,3,false
-GDX,B,"motif/Motif-2bd5a12b2f37acf4/bull/trend",2,12,3,8,0,2,false
+GDX,B,"motif/Motif-767effa6f77a475e/bull/weekly",3,20,2,6,1,3,false
 GDX,C,"motif/Motif-80a335f81d984ef5/bull/A",3,15,1,3,0,4,false
-XOP,A,"motif/Motif-80a335f81d984ef5/bull/A",3,18,2,6,0,0,false
-XOP,B,"motif/Motif-99b6ca14ea5f84c3/bull/B",4,12,1,4,0,0,false
-XOP,C,"motif/Motif-431d0562e05ad87e/bear/B",2,10,1,3,0,0,false
-XME,A,"motif/Motif-80a335f81d984ef5/bull/weekly",7,53,3,24,1,11,false
-XME,B,"daily/Bullish Marubozu/bull/weekly",2,11,1,4,0,0,true
-XME,C,"motif/Motif-e698ddea37ede8b0/bear/weekly",1,10,1,8,0,2,false
+XOP,A,"motif/Motif-7983f4a044503a7c/bull/trend",3,17,2,9,0,2,false
+XOP,B,"motif/Motif-c3f0774629835cef/bull/countertrend",4,16,2,6,0,1,false
+XOP,C,"motif/Motif-aa5b222d0c3bfdd7/bear/weekly",5,24,2,7,0,2,false
+XME,A,"motif/Motif-767effa6f77a475e/bull/plain",4,23,2,9,0,4,false
+XME,B,"motif/Motif-767effa6f77a475e/bull/plain",3,20,2,8,1,4,false
+XME,C,"motif/Motif-4ed4750972523149/bull/countertrend",1,7,1,6,0,0,false
 XRT,A,"motif/Motif-99b6ca14ea5f84c3/bull/plain",3,32,2,42,0,6,false
 XRT,B,"motif/Motif-99b6ca14ea5f84c3/bull/trend",3,12,2,13,0,3,false
-XRT,C,"daily/Hammer/bull/plain",1,6,0,11,0,1,false
+XRT,C,"motif/Motif-0d582652a8395b52/bear/volume",1,31,1,21,0,8,false
 XHB,A,"daily/Bullish Long-Legged Doji/bull/weekly",1,6,1,4,0,0,false
 XHB,B,"daily/Bullish Long-Legged Doji/bull/weekly",1,6,1,4,0,0,false
-XHB,C,"motif/Motif-431d0562e05ad87e/bear/countertrend",1,60,1,33,0,8,false
-JETS,A,"motif/Motif-38cd572b77582e10/bear/trend",2,11,1,3,0,0,false
-JETS,B,"motif/Motif-e55ad3b26863f090/bear/weekly",2,10,1,5,0,2,false
+XHB,C,"motif/Motif-6edb4944650b7d84/bear/plain",4,231,2,147,0,35,true
+JETS,A,"motif/Motif-32e2e0c602803a7f/bear/trend",5,26,3,15,0,5,false
+JETS,B,"motif/Motif-32e2e0c602803a7f/bear/A",2,5,2,6,0,1,false
 JETS,C,"daily/Bearish Opening Marubozu/bear/trend",5,46,3,19,0,4,false
 MSOS,A,"motif/Motif-faf2327936ac950a/bull/volume",5,13,13,43,6,14,true
 MSOS,B,"motif/Motif-e2abf0c952fc4011/bull/weekly",5,13,11,37,3,10,false
 MSOS,C,"motif/Motif-99b6ca14ea5f84c3/bull/volume",5,14,11,37,5,13,true
-MOO,A,"motif/Motif-233216724ea47ac9/bear/weekly",2,96,1,68,0,13,false
+MOO,A,"motif/Motif-682742ac431a2699/bear/weekly",2,73,1,54,0,13,false
 MOO,B,"daily/Falling Window/bear/volume",1,8,0,11,0,2,false
-MOO,C,"motif/Motif-07a54e848d1b277d/bear/trend",1,20,0,22,0,3,false
+MOO,C,"motif/Motif-c3331ca12e3951b0/bear/trend",1,11,0,11,0,3,false
 DRAM,A,"",0,0,0,0,0,0,false
 DRAM,B,"",0,0,0,0,0,0,false
 DRAM,C,"",0,0,0,0,0,0,false
 MAGS,A,"",0,0,0,0,0,0,false
 MAGS,B,"",0,0,0,0,0,0,false
 MAGS,C,"",0,0,0,0,0,0,false
-ARKK,A,"motif/Motif-ce88b57a71c338eb/bear/weekly",2,5,4,15,0,2,false
-ARKK,B,"motif/Motif-431d0562e05ad87e/bear/volume",4,13,2,3,0,0,false
-ARKK,C,"motif/Motif-f03258e2ac3bebf0/bear/trend",3,7,6,28,0,2,false
+ARKK,A,"motif/Motif-7983f4a044503a7c/bull/plain",4,14,9,46,0,3,false
+ARKK,B,"motif/Motif-9413df14b33f806c/bear/weekly",2,6,6,21,1,2,false
+ARKK,C,"motif/Motif-9413df14b33f806c/bear/weekly",2,6,5,30,0,2,false
 EEM,A,"daily/Falling Window/bear/trend",1,48,1,27,0,8,false
-EEM,B,"motif/Motif-07a54e848d1b277d/bear/weekly",0,22,0,11,0,2,false
+EEM,B,"weekly/Bullish Opening Marubozu/bull/plain",0,22,0,11,0,1,false
 EEM,C,"weekly/Bullish Opening Marubozu/bull/plain",0,22,0,11,0,1,false
-EFA,A,"motif/Motif-233216724ea47ac9/bear/weekly",2,92,1,50,0,16,false
+EFA,A,"motif/Motif-bc6a268e383d6f64/bear/weekly",1,24,1,18,0,3,false
 EFA,B,"daily/Bearish Spinning Top/bear/weekly",1,19,0,11,0,4,false
 EFA,C,"daily/Bearish Spinning Top/bear/weekly",1,20,0,11,0,5,false
-IEFA,A,"motif/Motif-96917b0c4bffc297/bear/weekly",1,45,1,27,0,10,false
-IEFA,B,"motif/Motif-a1819acb5a804059/bear/weekly",1,73,0,44,0,11,true
-IEFA,C,"motif/Motif-e2abf0c952fc4011/bull/level",1,54,0,47,0,12,false
+IEFA,A,"motif/Motif-cda4b3c980ac6cff/bear/weekly",1,40,1,24,0,10,false
+IEFA,B,"motif/Motif-dd733649f241d29b/bull/countertrend",0,11,0,11,0,2,false
+IEFA,C,"motif/Motif-bc6a268e383d6f64/bear/trend",1,27,0,22,0,4,false
 IEMG,A,"daily/Falling Window/bear/trend",1,50,1,26,0,8,false
-IEMG,B,"motif/Motif-a1819acb5a804059/bear/weekly",1,88,0,47,0,12,false
+IEMG,B,"motif/Motif-0d582652a8395b52/bear/trend",2,68,0,44,0,9,false
 IEMG,C,"daily/Falling Window/bear/plain",1,68,0,47,0,10,false
-VEA,A,"daily/Bullish Long-Legged Doji/bull/plain",1,15,0,11,0,3,false
-VEA,B,"motif/Motif-a1819acb5a804059/bear/volume",1,29,0,11,0,2,false
-VEA,C,"",0,0,0,0,0,0,false
-KWEB,A,"motif/Motif-80114d0f6580f7af/bull/countertrend",2,6,3,11,0,1,false
-KWEB,B,"daily/Bullish Spinning Top/bull/trend",3,15,2,11,0,1,false
-KWEB,C,"motif/Motif-38cd572b77582e10/bear/weekly",1,5,3,9,0,0,false
+VEA,A,"motif/Motif-b6a79f8eef6da357/bear/trend",1,31,1,29,0,1,false
+VEA,B,"motif/Motif-dd733649f241d29b/bull/countertrend",0,11,0,11,0,1,false
+VEA,C,"motif/Motif-4ed4750972523149/bull/trend",0,22,0,11,0,4,false
+KWEB,A,"motif/Motif-6bc691622c8964bd/bear/weekly",1,5,1,3,0,0,false
+KWEB,B,"motif/Motif-c3331ca12e3951b0/bear/trend",2,6,2,8,0,1,false
+KWEB,C,"motif/Motif-6e9aab3497b23917/bear/trend",1,5,3,11,0,0,false
 FXI,A,"motif/Motif-80a335f81d984ef5/bull/plain",1,5,3,8,0,0,false
-FXI,B,"motif/Motif-3e79e33227609e54/bear/trend",1,7,1,6,0,1,false
-FXI,C,"motif/Motif-96ba0744ec06a9f9/bull/level",1,10,1,8,0,3,false
-EWZ,A,"motif/Motif-2c7db37000527cf6/bear/weekly",3,5,1,3,0,0,false
+FXI,B,"daily/Bearish Belt Hold/bear/trend",1,13,1,9,0,4,false
+FXI,C,"motif/Motif-adaf379840f34199/bull/plain",1,5,1,6,0,2,false
+EWZ,A,"motif/Motif-b346bc4eecd9fcb2/bear/weekly",1,5,1,5,0,0,false
 EWZ,B,"motif/Motif-99b6ca14ea5f84c3/bull/plain",6,67,2,21,1,6,false
-EWZ,C,"daily/Falling Window/bear/weekly",2,25,1,20,0,5,false
+EWZ,C,"motif/Motif-45d98dc70c852548/bear/plain",2,13,1,3,2,4,false
 EWY,A,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",1,5,1,3,1,14,false
-EWY,B,"motif/Motif-58b809a762cdbbe3/bull/level",1,43,1,29,0,0,false
+EWY,B,"motif/Motif-cc789dc015f8e414/bull/trend",1,35,1,28,2,5,false
 EWY,C,"daily/Falling Window/bear/weekly",1,67,1,41,1,5,false
-EWJ,A,"motif/Motif-a1819acb5a804059/bear/weekly",1,81,1,69,0,15,false
-EWJ,B,"motif/Motif-a3dc74c98955bb64/bull/countertrend",0,11,0,11,0,4,false
+EWJ,A,"motif/Motif-6edb4944650b7d84/bear/trend",1,77,1,73,0,14,false
+EWJ,B,"motif/Motif-0d582652a8395b52/bear/volume",1,24,1,17,0,5,false
 EWJ,C,"motif/Motif-e2abf0c952fc4011/bull/countertrend",1,48,0,47,0,13,false
 ASHR,A,"daily/Hanging Man/bear/countertrend",1,10,1,5,0,1,false
-ASHR,B,"motif/Motif-58b809a762cdbbe3/bull/A",1,10,1,3,0,0,false
-ASHR,C,"motif/Motif-07a54e848d1b277d/bear/volume",1,6,1,6,0,0,false
-TQQQ,A,"motif/Motif-a1819acb5a804059/bear/volume",10,23,7,14,1,3,false
+ASHR,B,"daily/Hanging Man/bear/countertrend",1,10,1,5,0,1,false
+ASHR,C,"motif/Motif-233216724ea47ac9/bear/A",1,6,1,3,0,2,false
+TQQQ,A,"motif/Motif-767effa6f77a475e/bull/countertrend",12,28,13,31,3,9,false
 TQQQ,B,"motif/Motif-233216724ea47ac9/bear/volume",8,19,6,13,1,3,false
-TQQQ,C,"motif/Motif-93b549a0441513b6/bear/trend",9,18,11,25,2,6,false
+TQQQ,C,"motif/Motif-1e6598c037a4d7c9/bear/trend",15,34,16,37,4,8,false
 SQQQ,A,"motif/Motif-233216724ea47ac9/bear/countertrend",18,48,13,35,1,9,false
-SQQQ,B,"motif/Motif-e648f09280dedc95/bear/countertrend",5,10,4,7,0,0,false
-SQQQ,C,"motif/Motif-cc3c5cbeaab5d99a/bear/B",4,8,4,9,0,3,false
-SOXL,A,"motif/Motif-96917b0c4bffc297/bear/volume",8,13,4,4,2,4,false
+SQQQ,B,"motif/Motif-c3f0774629835cef/bull/trend",8,24,8,20,3,7,false
+SQQQ,C,"motif/Motif-d2244463bd71aa33/bear/countertrend",9,26,11,27,1,7,false
+SOXL,A,"motif/Motif-c3f0774629835cef/bull/countertrend",23,39,18,35,7,8,false
 SOXL,B,"motif/Motif-e2abf0c952fc4011/bull/countertrend",31,56,22,42,3,8,false
 SOXL,C,"motif/Motif-066047d1cb12a335/bear/volume",12,17,8,8,4,5,false
-SOXS,A,"motif/Motif-233216724ea47ac9/bear/countertrend",15,20,23,43,5,8,false
-SOXS,B,"motif/Motif-233216724ea47ac9/bear/countertrend",10,16,18,30,4,5,false
-SOXS,C,"motif/Motif-3e79e33227609e54/bear/countertrend",15,21,23,32,6,7,false
-SPXL,A,"motif/Motif-40c115145159dd15/bear/trend",5,12,4,9,0,1,false
-SPXL,B,"motif/Motif-ce88b57a71c338eb/bear/weekly",3,5,4,6,0,1,false
+SOXS,A,"motif/Motif-e8306afc21e2d082/bear/countertrend",5,5,6,8,0,0,false
+SOXS,B,"motif/Motif-bc6a268e383d6f64/bear/countertrend",7,8,13,17,1,1,false
+SOXS,C,"daily/Bearish Belt Hold/bear/countertrend",5,6,7,9,1,1,false
+SPXL,A,"motif/Motif-e9a867e1a24f4bce/bear/volume",3,5,3,4,0,0,false
+SPXL,B,"motif/Motif-cc3c5cbeaab5d99a/bear/plain",7,20,8,27,0,3,false
 SPXL,C,"motif/Motif-5486f30edc4ee124/bear/volume",4,7,4,5,0,0,false
 SPXS,A,"motif/Motif-80a335f81d984ef5/bull/trend",17,72,16,61,2,15,false
 SPXS,B,"daily/Rising Window/bull/plain",6,17,4,8,0,4,false
-SPXS,C,"motif/Motif-99f79a66e9a25a4a/bear/countertrend",4,12,5,12,0,0,false
-UPRO,A,"motif/Motif-40c115145159dd15/bear/volume",3,6,3,5,0,1,false
-UPRO,B,"motif/Motif-12c82404695ebb4f/bear/weekly",3,5,4,7,0,1,false
-UPRO,C,"motif/Motif-80a335f81d984ef5/bull/B",8,21,8,15,1,1,false
-TNA,A,"motif/Motif-c578e97974483c90/bear/weekly",15,35,11,32,1,9,false
-TNA,B,"motif/Motif-14d19d69a909c38c/bear/weekly",4,6,3,5,0,2,false
-TNA,C,"daily/Bearish Closing Marubozu/bear/volume",5,9,4,6,0,2,false
+SPXS,C,"motif/Motif-509d9fcb5d1c8989/bear/countertrend",5,13,3,7,0,1,false
+UPRO,A,"motif/Motif-45d98dc70c852548/bear/weekly",5,12,4,10,0,3,false
+UPRO,B,"daily/Inverted Hammer/bull/countertrend",3,5,2,3,0,0,false
+UPRO,C,"motif/Motif-e9a867e1a24f4bce/bear/plain",6,14,8,16,0,0,false
+TNA,A,"motif/Motif-5854abb74b8c87cc/bear/weekly",10,28,12,31,0,3,false
+TNA,B,"motif/Motif-cc789dc015f8e414/bull/B",4,7,5,10,0,0,false
+TNA,C,"motif/Motif-5854abb74b8c87cc/bear/volume",4,5,6,9,0,0,false
 TZA,A,"motif/Motif-80a335f81d984ef5/bull/B",14,41,14,43,0,7,false
-TZA,B,"motif/Motif-0f2f152a095f9a51/bull/plain",11,34,10,26,1,5,false
-TZA,C,"motif/Motif-12c82404695ebb4f/bear/B",3,5,3,5,0,0,false
+TZA,B,"motif/Motif-bc6a268e383d6f64/bear/countertrend",7,17,5,10,0,4,false
+TZA,C,"motif/Motif-233216724ea47ac9/bear/countertrend",19,56,17,43,0,11,false
 TSLL,A,"",0,0,0,0,0,0,false
 TSLL,B,"",0,0,0,0,0,0,false
 TSLL,C,"",0,0,0,0,0,0,false
@@ -1562,19 +1562,19 @@ SMCX,C,"",0,0,0,0,0,0,false
 CONL,A,"",0,0,0,0,0,0,false
 CONL,B,"",0,0,0,0,0,0,false
 CONL,C,"",0,0,0,0,0,0,false
-ONDS,A,"motif/Motif-2c7db37000527cf6/bear/volume",5,7,15,20,1,3,false
-ONDS,B,"motif/Motif-2c7db37000527cf6/bear/volume",4,5,15,18,1,3,false
-ONDS,C,"motif/Motif-38cd572b77582e10/bear/trend",6,8,22,39,6,9,false
-WULF,A,"motif/Motif-99b6ca14ea5f84c3/bull/trend",17,30,45,87,7,22,false
+ONDS,A,"motif/Motif-7983f4a044503a7c/bull/trend",6,9,29,51,0,8,false
+ONDS,B,"motif/Motif-c3f0774629835cef/bull/plain",7,11,27,50,2,9,false
+ONDS,C,"motif/Motif-aa5b222d0c3bfdd7/bear/countertrend",6,8,21,26,3,7,false
+WULF,A,"motif/Motif-767effa6f77a475e/bull/plain",12,19,49,96,12,24,false
 WULF,B,"motif/Motif-80a335f81d984ef5/bull/plain",13,23,60,100,7,24,true
-WULF,C,"motif/Motif-99f79a66e9a25a4a/bear/countertrend",6,6,16,19,5,7,false
-KEEL,A,"motif/Motif-80a335f81d984ef5/bull/A",12,18,30,60,4,11,false
-KEEL,B,"motif/Motif-c578e97974483c90/bear/weekly",7,9,24,43,5,10,false
-KEEL,C,"motif/Motif-f03258e2ac3bebf0/bear/volume",5,5,10,12,1,1,false
+WULF,C,"daily/Shooting Star/bear/countertrend",5,5,5,5,0,2,false
+KEEL,A,"motif/Motif-ca64fc8f7cc5f377/bull/trend",5,6,12,20,2,5,false
+KEEL,B,"motif/Motif-9413df14b33f806c/bear/weekly",8,11,26,49,7,10,false
+KEEL,C,"motif/Motif-6edb4944650b7d84/bear/volume",10,10,26,36,3,8,false
 NBIS,A,"",0,0,0,0,0,0,false
 NBIS,B,"",0,0,0,0,0,0,false
 NBIS,C,"",0,0,0,0,0,0,false
-MPT,A,"motif/Motif-80a335f81d984ef5/bull/countertrend",5,23,13,84,1,21,false
+MPT,A,"motif/Motif-6edb4944650b7d84/bear/B",2,6,8,25,2,6,false
 MPT,B,"motif/Motif-99b6ca14ea5f84c3/bull/countertrend",3,15,7,46,1,10,false
 MPT,C,"motif/Motif-80a335f81d984ef5/bull/A",2,5,5,17,2,2,false
 APH,A,"motif/Motif-99b6ca14ea5f84c3/bull/volume",1,9,1,8,2,6,false
@@ -1582,55 +1582,55 @@ APH,B,"daily/Tweezer Bottom/bull/countertrend",1,7,1,7,1,2,false
 APH,C,"motif/Motif-2bd5a12b2f37acf4/bull/countertrend",1,7,1,4,0,4,false
 IBRX,A,"motif/Motif-80a335f81d984ef5/bull/A",28,49,20,41,6,10,false
 IBRX,B,"daily/Bullish Engulfing/bull/level",4,5,3,3,0,0,false
-IBRX,C,"motif/Motif-2ca055b9c04a00a5/bull/A",12,14,4,4,3,4,false
+IBRX,C,"motif/Motif-6edb4944650b7d84/bear/A",26,39,23,34,2,6,false
 KLAC,A,"motif/Motif-638dfd826a2f5ec7/bear/trend",3,16,2,10,3,7,false
 KLAC,B,"daily/Bullish Engulfing/bull/countertrend",2,9,2,9,0,1,false
-KLAC,C,"motif/Motif-96917b0c4bffc297/bear/trend",5,53,3,31,2,9,false
-AXTI,A,"motif/Motif-fada48a9804e28cf/bull/trend",7,13,3,5,0,2,false
+KLAC,C,"motif/Motif-32e2e0c602803a7f/bear/trend",5,29,3,22,3,13,false
+AXTI,A,"daily/Hanging Man/bear/B",3,5,2,3,1,2,false
 AXTI,B,"weekly/Bullish Closing Marubozu/bull/plain",3,5,3,4,3,4,false
 AXTI,C,"motif/Motif-faf2327936ac950a/bull/A",4,7,7,15,9,9,false
 STM,A,"daily/Bullish Long-Legged Doji/bull/level",2,8,2,8,0,0,false
 STM,B,"daily/Bullish Long-Legged Doji/bull/level",2,8,3,8,0,0,false
-STM,C,"motif/Motif-2c7db37000527cf6/bear/plain",2,12,3,23,1,9,false
+STM,C,"weekly/Falling Window/bear/plain",1,5,1,3,0,0,false
 SBET,A,"",0,0,0,0,0,0,false
 SBET,B,"",0,0,0,0,0,0,false
 SBET,C,"",0,0,0,0,0,0,false
 GEN,A,"daily/Bearish Engulfing/bear/level",1,6,1,5,0,2,false
 GEN,B,"daily/Bullish Harami/bull/countertrend",2,5,2,7,0,1,false
 GEN,C,"motif/Motif-80a335f81d984ef5/bull/A",2,11,1,4,0,3,false
-POET,A,"motif/Motif-99b6ca14ea5f84c3/bull/A",11,24,9,19,1,3,false
+POET,A,"motif/Motif-1e6598c037a4d7c9/bear/volume",4,6,11,22,2,4,false
 POET,B,"motif/Motif-faf2327936ac950a/bull/volume",12,28,16,33,5,8,false
-POET,C,"motif/Motif-3e79e33227609e54/bear/B",5,7,8,14,5,5,true
+POET,C,"motif/Motif-f092a7e689d04d15/bear/countertrend",4,6,9,17,1,2,false
 O,A,"daily/Bearish Spinning Top/bear/trend",1,17,1,13,0,3,false
-O,B,"motif/Motif-faf2327936ac950a/bull/countertrend",0,22,0,11,0,1,false
+O,B,"motif/Motif-733783c0882cafb9/bear/volume",0,11,0,11,0,2,false
 O,C,"motif/Motif-99b6ca14ea5f84c3/bull/level",0,11,0,11,0,3,false
 FLO,A,"daily/Three Outside Down/bear/countertrend",1,8,1,7,0,2,false
-FLO,B,"daily/Three Outside Down/bear/plain",1,11,0,11,0,2,false
+FLO,B,"motif/Motif-b7b2a62835c9dd33/bear/weekly",1,17,0,11,0,0,false
 FLO,C,"motif/Motif-99b6ca14ea5f84c3/bull/trend",1,29,0,11,2,15,false
 QUBT,A,"motif/Motif-80a335f81d984ef5/bull/plain",46,92,85,198,12,47,true
-QUBT,B,"motif/Motif-0f2f152a095f9a51/bull/trend",5,6,12,16,2,2,false
+QUBT,B,"motif/Motif-767effa6f77a475e/bull/weekly",11,18,21,41,2,8,false
 QUBT,C,"motif/Motif-faf2327936ac950a/bull/A",10,11,13,14,5,7,false
 RCAT,A,"motif/Motif-80a335f81d984ef5/bull/trend",14,26,49,120,7,19,true
-RCAT,B,"motif/Motif-80a335f81d984ef5/bull/trend",10,15,32,65,4,10,true
-RCAT,C,"motif/Motif-26391ab9cdb40fb3/bear/volume",5,5,13,16,2,2,false
-SLS,A,"motif/Motif-30c9676abc3e72ba/bull/B",4,5,4,4,0,0,false
+RCAT,B,"motif/Motif-b1f3fb4225e08e76/bull/trend",4,5,11,17,1,2,false
+RCAT,C,"motif/Motif-0d582652a8395b52/bear/volume",9,11,21,35,4,6,true
+SLS,A,"motif/Motif-80a335f81d984ef5/bull/volume",35,87,36,78,10,16,false
 SLS,B,"motif/Motif-80a335f81d984ef5/bull/volume",27,58,24,52,5,11,false
-SLS,C,"motif/Motif-c578e97974483c90/bear/volume",18,25,13,19,4,4,false
-GLXY,A,"daily/Bullish Spinning Top/bull/countertrend",4,5,15,26,1,5,false
+SLS,C,"motif/Motif-ca64fc8f7cc5f377/bull/volume",6,6,3,3,1,1,false
+GLXY,A,"motif/Motif-767effa6f77a475e/bull/volume",8,9,13,22,1,5,false
 GLXY,B,"motif/Motif-e2abf0c952fc4011/bull/volume",10,13,23,35,3,6,false
-GLXY,C,"motif/Motif-066047d1cb12a335/bear/trend",11,15,31,51,11,18,false
+GLXY,C,"motif/Motif-6e9aab3497b23917/bear/trend",8,10,22,33,5,13,false
 MAT,A,"motif/Motif-faf2327936ac950a/bull/B",4,16,2,4,1,2,false
 MAT,B,"daily/Bullish Opening Marubozu/bull/A",2,6,2,4,0,0,false
-MAT,C,"daily/Falling Window/bear/volume",2,11,1,3,0,1,false
-AKAM,A,"daily/Bearish Spinning Top/bear/volume",2,9,1,5,0,0,false
-AKAM,B,"motif/Motif-a1819acb5a804059/bear/volume",3,42,3,27,0,8,false
-AKAM,C,"motif/Motif-2ca055b9c04a00a5/bull/A",1,7,1,9,0,1,false
-TMC,A,"motif/Motif-066047d1cb12a335/bear/plain",5,9,29,81,7,22,false
+MAT,C,"motif/Motif-5c9032eb384a4868/bull/countertrend",2,6,1,3,0,0,false
+AKAM,A,"motif/Motif-3a0fbb10bea08879/bear/plain",2,14,2,5,2,10,false
+AKAM,B,"motif/Motif-0d582652a8395b52/bear/volume",3,39,3,21,1,5,false
+AKAM,C,"motif/Motif-cc144e1d535dbe5f/bear/volume",1,7,1,7,0,0,false
+TMC,A,"motif/Motif-6e9aab3497b23917/bear/plain",4,6,21,54,5,16,false
 TMC,B,"motif/Motif-cc3c5cbeaab5d99a/bear/plain",3,5,23,54,7,17,false
-TMC,C,"motif/Motif-638dfd826a2f5ec7/bear/plain",7,8,43,83,11,21,false
-EIX,A,"daily/Falling Window/bear/trend",1,6,2,7,0,1,false
+TMC,C,"motif/Motif-5854abb74b8c87cc/bear/plain",5,5,36,64,8,17,false
+EIX,A,"motif/Motif-45d98dc70c852548/bear/trend",2,8,1,4,0,3,false
 EIX,B,"motif/Motif-f092a7e689d04d15/bear/plain",2,10,1,4,0,5,false
-EIX,C,"daily/Falling Window/bear/trend",1,6,1,7,0,1,false
-BW,A,"motif/Motif-a3dc74c98955bb64/bull/volume",6,10,6,7,1,2,false
+EIX,C,"motif/Motif-45d98dc70c852548/bear/trend",2,8,1,4,0,3,false
+BW,A,"motif/Motif-7983f4a044503a7c/bull/plain",35,92,36,87,8,23,false
 BW,B,"daily/Bearish Opening Marubozu/bear/A",8,14,5,7,1,2,false
-BW,C,"motif/Motif-c9e2faf1cb5c1e0b/bear/volume",15,22,8,12,0,0,false
+BW,C,"motif/Motif-32e2e0c602803a7f/bear/volume",19,33,14,22,2,3,false
