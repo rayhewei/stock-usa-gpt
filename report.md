@@ -1,6 +1,6 @@
 # V1-C candle research · 2026-12-18
 
-Round 18 covered 545 of 562 symbols. 68 named patterns and 62 generated sequences were tested.
+Round 19 covered 545 of 562 symbols. 68 named patterns and 62 generated sequences were tested.
 
 ## Forward testing
 
@@ -66,13 +66,13 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 | B | weekly/Bearish Opening Marubozu/bear/A+B | 44/120 (36.7%) | 41/125 (32.8%) | 9/33 (27.3%) |
 | B | weekly/Bullish Opening Marubozu/bull/B | 135/513 (26.3%) | 125/448 (27.9%) | 34/132 (25.8%) |
 | B | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 154/378 (40.7%) | 167/414 (40.3%) | 51/123 (41.5%) |
-| B | motif/Motif-8956b6262d9b071f/bull/A | 175/421 (41.6%) | 169/447 (37.8%) | 62/142 (43.7%) |
+| B | motif/Motif-28f63abd7c954a43/bull/A | 291/695 (41.9%) | 262/700 (37.4%) | 87/203 (42.9%) |
 | C | daily/Bearish Closing Marubozu/bear/A+B | 107/247 (43.3%) | 138/291 (47.4%) | 32/80 (40.0%) |
 | C | daily/Bearish Opening Marubozu/bear/B | 411/1139 (36.1%) | 460/1295 (35.5%) | 110/342 (32.2%) |
 | C | weekly/Bullish Opening Marubozu/bull/A+B | 55/152 (36.2%) | 50/107 (46.7%) | 6/24 (25.0%) |
 | C | weekly/Bearish Opening Marubozu/bear/A+B | 57/132 (43.2%) | 43/118 (36.4%) | 12/30 (40.0%) |
 | C | motif/Motif-3ebac5c642da0a4c/bear/A+B | 185/316 (58.5%) | 201/378 (53.2%) | 33/89 (37.1%) |
-| C | motif/Motif-7f447cd61b01e91b/bear/A+B | 208/393 (52.9%) | 257/496 (51.8%) | 51/134 (38.1%) |
+| C | motif/Motif-0df80e6bb6e0236f/bear/A+B | 140/237 (59.1%) | 128/236 (54.2%) | 30/63 (47.6%) |
 
 ## Forward qualifications
 
