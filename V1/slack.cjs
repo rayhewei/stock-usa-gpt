@@ -42,9 +42,20 @@ async function main(){
  if(lines.size&&!token)warnings.push('SLACK_BOT_TOKEN missing. Slack delivery disabled.')
  else if(lines.size){
   if(message.length>35000)throw Error('Slack digest too large')
+  for(let attempt=0;attempt<2;attempt++){
   const response=await fetch('https://slack.com/api/chat.postMessage',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({channel:recipient,text:message,unfurl_links:false,unfurl_media:false}),signal:AbortSignal.timeout(25000)})
+  if(response.status===429&&!attempt){
+   const seconds=Number(response.headers.get('retry-after')||10)
+   if(seconds>0&&seconds<=120){
+    await new Promise(resolve=>setTimeout(resolve,1000*seconds))
+    if(!require('./lab/forward.cjs').canIssue(day))throw Error('Next session already started')
+    continue
+   }
+  }
   const data=await response.json()
   if(!response.ok||!data.ok||!data.channel?.startsWith('D'))throw Error('Slack DM failed: '+(data.error||response.status))
+  break
+  }
   fs.writeFileSync('slack-delivered.txt',day)
   console.log('Slack accepted DM for '+lines.size+' signals')
  }

@@ -59,7 +59,8 @@ function run(){
  const seed='v1/'+day+'/'+round
  const retired=new Set((prev?.ledger.stats||[]).filter(s=>s.status==='retired').map(s=>s.id))
  const parents=(prev?.parents||[]).filter(p=>!retired.has(p.id))
- const rules=[...parents,...generate(seed,parents,96)]
+ const budget=require('../supervisor/budget.cjs')('A',day)
+ const rules=[...parents,...generate(seed,parents,budget)]
  const {tests,current}=evaluate(data,rules)
  const cohort=plan(tests,prev,day,migrate)
  const picks=[]
@@ -92,7 +93,7 @@ function run(){
  const state={version:1,day,round,generatedAt:new Date().toISOString(),generation:(prev?.generation||0)+1,
   dataHash:digest.digest('hex'),source:process.env.GITHUB_SHA||'local',parents:[...nextParents.values()],cohort,ledger,excluded}
  const report=['# V1 paper research · '+day,'',
-  'Generation '+state.generation+' tested 96 new rules plus '+parents.length+' parents across '+data.size+' of '+symbols.length+' symbols.',
+  'Generation '+state.generation+' tested '+budget+' new rules plus '+parents.length+' parents across '+data.size+' of '+symbols.length+' symbols.',
   'The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.','',
   '## Forward results','','Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
   today.length+' paper predictions for this close. '+complete.length+' completed, '+complete.filter(e=>e.status==='win').length+' hits, '+ledger.entries.filter(e=>e.status==='missing').length+' unresolved. '+promoted.length+' active rules qualified for the research shortlist.','',

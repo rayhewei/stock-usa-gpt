@@ -22,6 +22,16 @@ function plan(agents,round){
  }).sort((a,b)=>b.loss-a.loss||a.order-b.order)
  return {B:rank[0].category,D:rank[1].category,rank}
 }
+function budgets(agents){
+ const result={A:96,C:48}
+ for(const id of ['A','C']){
+  const rows=Object.values(agents[id]?.scores||{})
+  const n=rows.reduce((a,r)=>a+r.n,0),wins=rows.reduce((a,r)=>a+r.wins,0)
+  if(rows.some(r=>r.missing)||agents[id]?.health==='stalled')result[id]*=.75
+  else if(n>=20&&wins*10<=9*n)result[id]*=1.25
+ }
+ return result
+}
 function decide(id,run,source,day,now,attempts){
  const age=now-Date.parse(run.created_at),busy=run.status!=='completed'
  const current=source?.day===day
@@ -87,6 +97,7 @@ async function run(){
   }catch(e){issues.push(id+' '+e.message);state.agents[id]={health:'unavailable'}}
  }
  state.assignments=prior.round===round&&same?prior.assignments:plan(state.agents,round)
+ state.budgets=budgets(state.agents)
  state.round=round
  if(prior.round!==round)state.history.push({time:state.checked,action:'assign',B:state.assignments.B,D:state.assignments.D})
  state.history=state.history.filter(r=>Date.parse(r.time)>now-31*86400000)
@@ -98,7 +109,7 @@ async function run(){
   ...Object.entries(state.agents).map(([id,a])=>'| '+[id,a.day||'—',a.health,cats.map(c=>a.scores?.[c]?.n||0).join(' / ')].join(' | ')+' |'),
   '','Counts include correlated paper strategies. V1-E counts adaptive decisions. The close monitor uses a separate per-ticker ledger.',
   '', '## Research assignments','V1-B prioritizes category '+state.assignments.B+'. V1-D investigates category '+state.assignments.D+'.',
-  '', '## Operations',...(issues.length?issues.map(i=>'- '+i):['No exceptions detected.'])]
+  'Next search budget for V1-A is '+state.budgets.A+' rules and V1-C is '+state.budgets.C+' sequences.', '', '## Operations',...(issues.length?issues.map(i=>'- '+i):['No exceptions detected.'])]
  for(const horizon of [7,30]){
   const days=Object.entries(state.daily).filter(([d])=>Date.parse(day)-Date.parse(d)<horizon*86400000)
   lines.push('','## '+horizon+' calendar days',days.length+' closing snapshots.')
@@ -112,5 +123,5 @@ async function run(){
  console.log(lines.join('\n'))
  for(const i of issues)console.log('::warning::'+i)
 }
-module.exports={plan,decide,summary}
+module.exports={budgets,plan,decide,summary}
 if(require.main===module)run().catch(e=>{console.error(e.message);process.exitCode=1})

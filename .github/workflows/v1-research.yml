@@ -54,6 +54,10 @@ jobs:
             node V1/update.cjs
             node V1/backfill.cjs
           fi
+          if git fetch --depth=1 origin refs/heads/codex/v1-h-state; then
+            git show FETCH_HEAD:state.json > "$RUNNER_TEMP/v1-h.json"
+            export V1_H_STATE="$RUNNER_TEMP/v1-h.json"
+          fi
           node V1/lab/run.cjs
           cat V1/lab/output/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Share refreshed prices when monitor cache is absent

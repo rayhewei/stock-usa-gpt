@@ -36,3 +36,8 @@ test('ensemble requires historical and both independent forward gates',()=>{
  assert(ensemblePass(a,state,r));assert(!ensemblePass(a,state,[]))
  s.retired=true;assert(!ensemblePass(a,state,r))
 })
+test('bound search budgets and leave sparse evidence alone',()=>{
+ const {budgets}=require('./cloud.cjs')
+ assert.deepEqual(budgets({}),{A:96,C:48})
+ assert.deepEqual(budgets({A:{scores:{A:{n:20,wins:15}}},C:{health:'stalled'}}),{A:120,C:36})
+})

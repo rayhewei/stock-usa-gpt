@@ -48,7 +48,7 @@ async function run(){
  if(!migrate&&prev?.day===day&&prev.round===round)return console.log('Round already processed')
  const same=prev?.day===day
  const parents=prev?.parents||[],seed='V1-C/'+day+'/'+round
- const motifs=[...new Map([...parents,...(prev?.held||[]),...generate(seed,parents,48)].map(x=>[x.name,x])).values()]
+ const motifs=[...new Map([...parents,...(prev?.held||[]),...generate(seed,parents,require('../supervisor/budget.cjs')('C',day))].map(x=>[x.name,x])).values()]
  const ref=await confirm(data),scores=new Map(),active=new Map(),tickers=[]
  for(const [symbol,r] of rows){
   tickers.push(...scoreSymbol(symbol,r,contexts(r,detect),detect(r),scan(r,motifs),ref.get(symbol),scores,active))
