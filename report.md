@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-18
 
-Round 13 evaluated 47 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
+Round 14 evaluated 46 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -27,6 +27,18 @@ Thirty-day review. Continue collection. At least one engine has fewer than 20 co
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
 
+### Federal Contract Awards and Delayed Stock Repricing
+
+Can a prospective engine linking newly published federal contract awards to listed companies detect unusually large subsequent stock moves across rising and falling markets?
+
+[Paper](https://www.sciencedirect.com/science/article/pii/S0165176525001727) · [Dataset](https://www.usaspending.gov/download_center/award_data_archive) · Pending data review
+
+Proxy tested · bull beta60>=0.8 relVol>=1.4 residual5>=3 vol20>=2.5
+
+- A · 1721/6360 (27.1%) · 4.84 percentage points versus peers
+- B · 1488/5400 (27.6%) · 3.40 percentage points versus peers
+- C · 1934/6360 (30.4%) · 7.58 percentage points versus peers
+
 ### FDA Drug Recall Severity and Delayed Market Reactions
 
 Does the first public disclosure of a Class I drug recall increase the probability of a subsequent 11% five-day stock decline compared with less severe recalls?
@@ -45,12 +57,12 @@ Category C scores a move strictly above 15% in either direction from the signal 
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
+| A | bull rank20<=0.75 ret60<=-25 vol20>=5 | 1537/3473 (44.3%) | 1794/4453 (40.3%) | 499/1245 (40.1%) |
 | A | bull rank20<=0.25 ret60<=-25 vol20>=5 | 1059/2485 (42.6%) | 1448/3589 (40.3%) | 444/1059 (41.9%) |
 | A | bull rank20<=0.9 ret60<=-25 vol20>=5 | 1635/3681 (44.4%) | 1881/4699 (40.0%) | 509/1294 (39.3%) |
-| A | bull qqq20<=-5 vol20>=5 | 1232/2813 (43.8%) | 1355/3374 (40.2%) | 325/732 (44.4%) |
 | B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 513/1160 (44.2%) | 745/1699 (43.8%) | 218/485 (44.9%) |
 | B | bull rank20<=0.25 ret60<=-25 vol20>=5 | 697/1505 (46.3%) | 945/2179 (43.4%) | 268/603 (44.4%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 148/317 (46.7%) | 195/433 (45.0%) | 43/96 (44.8%) |
+| B | bull rank20<=0.75 ret60<=-25 vol20>=5 | 952/2041 (46.6%) | 1119/2642 (42.4%) | 306/694 (44.1%) |
 | C | bear beta60>=2 breadth<=0.25 vol20>=5 | 558/1054 (52.9%) | 1785/3484 (51.2%) | 461/957 (48.2%) |
 | C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 215/419 (51.3%) | 320/583 (54.9%) | 73/140 (52.1%) |
 | C | bull rank20<=0.1 ret60<=-25 vol20>=5 | 928/1883 (49.3%) | 1318/2731 (48.3%) | 423/805 (52.5%) |

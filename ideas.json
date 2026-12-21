@@ -59,5 +59,66 @@
         "liftPP": 3.798219743342707
       }
     ]
+  },
+  {
+    "topic": "Federal Contract Awards and Delayed Stock Repricing",
+    "question": "Can a prospective engine linking newly published federal contract awards to listed companies detect unusually large subsequent stock moves across rising and falling markets?",
+    "paper": "Trading on government contracts: The investment potential of public procurement awards",
+    "paperUrl": "https://www.sciencedirect.com/science/article/pii/S0165176525001727",
+    "dataset": "USAspending Federal Prime Contract Award Data Archive",
+    "datasetUrl": "https://www.usaspending.gov/download_center/award_data_archive",
+    "fieldsNeeded": "First observed publication timestamp, award ID, modification number, recipient UEI, historical parent company and ticker mapping, agency, incremental obligation, prior annual revenue, market capitalization and adjusted daily prices available at signal time.",
+    "risks": "Reporting delays, retrospective revisions, earlier corporate announcements, subsidiary mapping errors and sector concentration can distort results. Check redistribution rights for issuer mappings and market data. Archive original observations prospectively.",
+    "falsification": "Compare fresh awards exceeding 2% of prior annual revenue against matched nonrecipients and shuffled publication dates. Reject the hypothesis if forward hit rates show no improvement over controls in either SPY regime. Exclude pending outcomes.",
+    "experiment": "Test whether elevated volume and positive residual returns among volatile stocks anticipate gains exceeding 15% within 10 sessions, prioritizing B. Also score A above 11% in five and C strictly beyond 15% either way from signal close within five. Split by SPY20 sign. This proxy cannot establish contract effects.",
+    "direction": 1,
+    "conditions": [
+      {
+        "field": "beta60",
+        "op": ">=",
+        "value": 0.8
+      },
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.4
+      },
+      {
+        "field": "residual5",
+        "op": ">=",
+        "value": 3
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 2.5
+      }
+    ],
+    "id": "ca500692c6065307f029",
+    "firstSeen": "2026-12-18",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 6360,
+        "wins": 1721,
+        "peerRate": 0.22215391629085937,
+        "liftPP": 4.844356798587019
+      },
+      {
+        "category": "B",
+        "n": 5400,
+        "wins": 1488,
+        "peerRate": 0.24151162199695916,
+        "liftPP": 3.4043933558596406
+      },
+      {
+        "category": "C",
+        "n": 6360,
+        "wins": 1934,
+        "peerRate": 0.22824228531469493,
+        "liftPP": 7.584576499977047
+      }
+    ]
   }
 ]
