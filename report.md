@@ -24,6 +24,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Hidden Markov Excursion Moments | A | 5061/17189 (29.4%) | 6265/21222 (29.5%) | 1815/6194 (29.3%) | — | 0 | collecting |
 | Hidden Markov Excursion Moments | B | 3108/10603 (29.3%) | 3870/12680 (30.5%) | 1107/3673 (30.1%) | — | 0 | collecting |
 | Hidden Markov Excursion Moments | C | 5774/17189 (33.6%) | 7548/21222 (35.6%) | 2199/6194 (35.5%) | — | 0 | collecting |
+| Variance Targeted Gamma Filter Ensemble | A | 3654/9914 (36.9%) | 4948/13387 (37.0%) | 1388/3761 (36.9%) | — | 0 | collecting |
+| Variance Targeted Gamma Filter Ensemble | B | 2221/6101 (36.4%) | 3013/8193 (36.8%) | 838/2271 (36.9%) | — | 0 | collecting |
+| Variance Targeted Gamma Filter Ensemble | C | 4762/9914 (48.0%) | 6298/13387 (47.0%) | 1779/3761 (47.3%) | — | 0 | collecting |
 
 ## Recent paper misses
 
