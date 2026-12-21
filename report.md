@@ -1,11 +1,11 @@
 # V1-H supervision
-2026-12-21T13:10:53.161Z · US close 2026-12-18
+2026-12-21T19:58:43.992Z · US close 2026-12-18
 
 | Agent | Last snapshot | Health | Completed trials A / B / C |
 |---|---|---|---|
-| A | 2026-12-18 | running | 0 / 0 / 0 |
+| A | 2026-12-18 | retry requested | 0 / 0 / 0 |
 | B | 2026-12-18 | healthy | 0 / 0 / 0 |
-| C | 2026-12-18 | running | 0 / 0 / 0 |
+| C | 2026-12-18 | retry requested | 0 / 0 / 0 |
 | D | 2026-12-18 | healthy | 0 / 0 / 0 |
 | E | 2026-12-18 | healthy | 0 / 0 / 0 |
 | F | 2026-12-18 | healthy | 0 / 0 / 0 |
@@ -14,14 +14,19 @@
 Counts include correlated paper strategies. V1-E counts adaptive decisions. The close monitor uses a separate per-ticker ledger.
 
 ## Research assignments
-V1-B prioritizes category A. V1-D investigates category B.
+V1-B prioritizes category C. V1-D investigates category A.
 Next search budget for V1-A is 96 rules and V1-C is 48 sequences.
 
 ## Operations
-No exceptions detected.
+- A retry requested
+- C retry requested
 
 ## 7 calendar days
 1 closing snapshots.
+- A had 1 unresolved snapshots. Check the most recent run.
+- C had 1 unresolved snapshots. Check the most recent run.
 
 ## 30 calendar days
 1 closing snapshots.
+- A had 1 unresolved snapshots. Check the most recent run.
+- C had 1 unresolved snapshots. Check the most recent run.
