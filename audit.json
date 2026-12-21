@@ -1,0 +1,47 @@
+{
+  "day": "2026-12-18",
+  "reasons": [
+    {
+      "symbol": "FSLY",
+      "category": "A",
+      "method": "VolumeBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "RUN",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ANVS",
+      "category": "C",
+      "method": "OnlineLogit",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "HLF",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "validation",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    }
+  ],
+  "approved": [],
+  "coverage": [
+    545,
+    562
+  ],
+  "priceIssues": []
+}
