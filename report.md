@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-18
 
-Round 14 evaluated 46 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
+Round 15 evaluated 48 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
