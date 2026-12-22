@@ -6,7 +6,9 @@ const symbols=[...new Set(fs.readFileSync(path.join(__dirname,'../StockTicker.tx
 const day=process.argv.slice(2).find(a=>!a.startsWith('--'))||latest()
 if(!/^\d{4}-\d\d-\d\d$/.test(day)||!session(day)||symbols.some(s=>!/^[A-Z.-]+$/.test(s))) throw Error('Invalid input')
 fs.mkdirSync(out,{recursive:true})
-const coverage={},queue=symbols.slice()
+const target=process.argv.find(a=>a.startsWith('--confirm='))?.slice(10)
+if(target!==undefined&&(!symbols.includes(target)||process.argv.includes('--offline')))throw Error('Invalid confirmation request')
+const coverage={},queue=target?[target]:symbols.slice()
 const header='date,open,high,low,close,volume'
 function write(p,data){
  const tmp=p+'.'+process.pid+'.tmp'
@@ -18,7 +20,7 @@ async function download(s,type){
  const {stdout}=await exec('curl',['-fsSL','--compressed','--max-time','22','-A','Mozilla/5.0',url],{maxBuffer:5000000,windowsHide:true})
  const data=JSON.parse(stdout).data
  const bars=data?.tradesTable?.rows
- if(!bars?.length)throw Error('No data')
+ if(data?.symbol!==s||!bars?.length)throw Error('No matching symbol data')
  return bars.reverse().map(r=>{
   const [m,d,y]=r.date.split('/')
   return [[y,m,d].join('-'),...[r.open,r.high,r.low,r.close,r.volume].map(x=>Number(String(x).replace(/[$,]/g,'')))]
@@ -83,11 +85,11 @@ function merge(old,rows){
 }
 async function update(s){
  const p=path.join(out,s+'.csv')
- let old=[],reason='',source=previous[s]?.source||'cached',rows=[]
+ let old=[],reason='',source=previous[s]?.source||'cached',rows=[],confirmation=previous[s]?.confirmation
  try{
   old=read(p)
   rows=old
-  const repair=process.argv.includes('--repair')&&previous[s]?.reason
+  const repair=target===s||process.argv.includes('--repair')&&previous[s]?.reason
   if(process.argv.includes('--offline')){
    reason=validate(rows)[1]||previous[s]?.reason||''
    if(validate(rows)[1])throw Error(reason)
@@ -95,8 +97,16 @@ async function update(s){
    if(old.at(-1)?.[0]>day)throw Error('Cache newer than requested date')
    source='Nasdaq'
    let error
-   try{rows=await download(s,funds.has(s)?'etf':'stocks')}catch(e){error=e;rows=[]}
-   if(rows.at(-1)?.[0]!==day||validate(rows)[1]){
+   const review=target||confirmation||(!funds.has(s)&&require('./verified-history.cjs').suspicious(old))
+   if(!review)try{rows=await download(s,funds.has(s)?'etf':'stocks')}catch(e){error=e;rows=[]}
+   const suspect=rows.length>=250&&rows.filter(r=>!valid(r)).length>rows.length*.25
+   if(review||(!funds.has(s)&&suspect&&old.length<513)){
+    const reconciled=await require('./verified-history.cjs').retrieve(s,validate(old)[0],day)
+    rows=reconciled.rows
+    source='StockAnalysis verified with Sina'
+    confirmation={day,retained:reconciled.retained,corrected:reconciled.corrected,rounding:reconciled.rounding}
+    if(validate(rows)[1])throw Error('Invalid verified history')
+   }else if(rows.at(-1)?.[0]!==day||validate(rows)[1]){
     try{
      const alt=(await alternate(s)).filter(valid)
      if(alt.length&&(!rows.length||alt.at(-1)[0]>rows.at(-1)[0])){
@@ -131,13 +141,14 @@ async function update(s){
    if(!rows.length)throw Error(reason||'No data')
    if(old.at(-1)?.[0]>rows.at(-1)[0])throw Error('Feed older than cache')
    rows=merge(validate(old)[0],rows)
+   if(confirmation&&JSON.stringify(read(p))!==JSON.stringify(old))throw Error('Concurrent price refresh')
    write(p,header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n')
   }else reason=previous[s]?.reason||''
   if(rows.at(-1)?.[0]!==day)throw Error('stale through '+rows.at(-1)?.[0])
-  coverage[s]={status:'ok',reason,source}
+  coverage[s]={status:'ok',reason,source,confirmation}
  }catch(e){
   try{rows=read(p)}catch{rows=[]}
-  coverage[s]={status:'error',reason:(e.stderr||e.message).trim(),source:rows.length?source:'unavailable'}
+  coverage[s]={status:'error',confirmation,reason:(e.stderr||e.message).trim(),source:rows.length?source:'unavailable'}
  }
  Object.assign(coverage[s],{first:rows[0]?.[0]||null,last:rows.at(-1)?.[0]||null,rows:rows.length})
  if(Object.keys(coverage).length%20===0)save()
@@ -147,6 +158,7 @@ function save(){
  console.log(Object.keys(coverage).length,'done',Object.values(coverage).filter(r=>r.status==='ok').length,'ok')
 }
 async function worker(){while(queue.length)await update(queue.shift())}
-Promise.all(Array.from({length:12},worker)).then(save)
-
-
+Promise.all(Array.from({length:12},worker)).then(()=>{
+ if(target&&coverage[target].status!=='ok')throw Error(coverage[target].reason)
+ save()
+})
