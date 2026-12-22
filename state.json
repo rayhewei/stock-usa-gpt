@@ -1,20 +1,13 @@
 {
-  "day": "2026-12-21",
-  "checked": "2026-12-22T16:14:16.232Z",
-  "attempts": {
-    "A": 2,
-    "B": 1,
-    "C": 2,
-    "monitor": 1,
-    "D": 1,
-    "F": 1
-  },
+  "day": "2026-12-22",
+  "checked": "2026-12-22T21:32:16.575Z",
+  "attempts": {},
   "agents": {
     "A": {
       "day": "2026-12-21",
-      "run": 51088411194,
+      "run": 51165962120,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "waiting",
       "scores": {
         "A": {
           "wins": 0,
@@ -40,7 +33,7 @@
       "day": "2026-12-21",
       "run": 51036134380,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "waiting",
       "scores": {
         "A": {
           "wins": 0,
@@ -63,8 +56,8 @@
       }
     },
     "C": {
-      "day": "2026-12-21",
-      "run": 51093885086,
+      "day": "2026-12-22",
+      "run": 51169144178,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -90,9 +83,9 @@
     },
     "D": {
       "day": "2026-12-21",
-      "run": 51053732916,
+      "run": 51151652449,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "waiting",
       "scores": {
         "A": {
           "wins": 0,
@@ -118,7 +111,7 @@
       "day": "2026-12-21",
       "run": 51050982625,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "waiting",
       "scores": {
         "A": {
           "wins": 0,
@@ -144,7 +137,7 @@
       "day": "2026-12-21",
       "run": 51015060018,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "waiting",
       "scores": {
         "A": {
           "wins": 0,
@@ -170,7 +163,7 @@
       "day": "2026-12-21",
       "run": 50963284904,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "waiting",
       "scores": {
         "A": {
           "wins": 0,
@@ -301,24 +294,30 @@
       "action": "assign",
       "B": "C",
       "D": "A"
+    },
+    {
+      "time": "2026-12-22T21:32:16.575Z",
+      "action": "assign",
+      "B": "B",
+      "D": "C"
     }
   ],
   "assignments": {
-    "B": "C",
-    "D": "A",
+    "B": "B",
+    "D": "C",
     "rank": [
       {
-        "category": "C",
+        "category": "B",
         "loss": 0,
         "order": 0
       },
       {
-        "category": "A",
+        "category": "C",
         "loss": 0,
         "order": 1
       },
       {
-        "category": "B",
+        "category": "A",
         "loss": 0,
         "order": 2
       }
@@ -328,7 +327,7 @@
     "A": 96,
     "C": 48
   },
-  "round": 124858,
+  "round": 124859,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -634,6 +633,169 @@
       },
       "monitor": {
         "health": "healthy",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      }
+    },
+    "2026-12-22": {
+      "A": {
+        "health": "waiting",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "B": {
+        "health": "waiting",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "C": {
+        "health": "healthy",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "D": {
+        "health": "waiting",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "E": {
+        "health": "waiting",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "F": {
+        "health": "waiting",
+        "scores": {
+          "A": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "B": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          },
+          "C": {
+            "wins": 0,
+            "n": 0,
+            "missing": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "monitor": {
+        "health": "waiting",
         "scores": {
           "A": {
             "wins": 0,
