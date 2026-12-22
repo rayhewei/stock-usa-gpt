@@ -1,37 +1,73 @@
 {
-  "day": "2026-12-18",
+  "day": "2026-12-21",
   "reasons": [
     {
-      "symbol": "FSLY",
-      "category": "A",
-      "method": "VolumeBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "RUN",
-      "category": "C",
-      "method": "VolumeBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "ANVS",
-      "category": "C",
-      "method": "OnlineLogit",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "HLF",
+      "symbol": "EOSE",
       "category": "B",
       "method": "TrendPullback",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "RBLX",
+      "category": "B",
+      "method": "VolumeBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ASTS",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ONDS",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BILI",
+      "category": "C",
+      "method": "FailedBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "LCID",
+      "category": "A",
+      "method": "FailedBreakout",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "NVDA",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "validation",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "VKTX",
+      "category": "C",
+      "method": "GapFollowThrough",
       "reason": "validation",
       "wins": 0,
       "n": 0,
@@ -40,7 +76,7 @@
   ],
   "approved": [],
   "coverage": [
-    545,
+    546,
     562
   ],
   "priceIssues": []
