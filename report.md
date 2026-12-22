@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-21
 
-Round 17 evaluated 48 distinct rules across 544 of 562 symbols. 27 paper forecasts for this close. 0 forward qualifications.
+Round 18 evaluated 50 distinct rules across 544 of 562 symbols. 27 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -76,7 +76,7 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | B | bull rank20<=0.75 ret60<=-25 vol20>=5 | 952/2041 (46.6%) | 1119/2642 (42.4%) | 306/694 (44.1%) |
 | C | bear beta60>=2 breadth<=0.25 vol20>=5 | 558/1054 (52.9%) | 1785/3484 (51.2%) | 461/957 (48.2%) |
 | C | bull rank20>=0.9 ret60>=25 vol20>=5 | 1200/2373 (50.6%) | 1543/3006 (51.3%) | 355/714 (49.7%) |
-| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 215/419 (51.3%) | 320/583 (54.9%) | 73/140 (52.1%) |
+| C | bull rank20>=0.1 ret60>=25 vol20>=5 | 1617/3338 (48.4%) | 2077/4205 (49.4%) | 560/1146 (48.9%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
