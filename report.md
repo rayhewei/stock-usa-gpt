@@ -27,6 +27,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Variance Targeted Gamma Filter Ensemble | A | 3654/9914 (36.9%) | 4948/13387 (37.0%) | 1388/3761 (36.9%) | — | 3 | collecting |
 | Variance Targeted Gamma Filter Ensemble | B | 2221/6101 (36.4%) | 3013/8193 (36.8%) | 838/2271 (36.9%) | — | 3 | collecting |
 | Variance Targeted Gamma Filter Ensemble | C | 4762/9914 (48.0%) | 6298/13387 (47.0%) | 1779/3761 (47.3%) | — | 3 | collecting |
+| Volume Landscape First Passage Diffusion | A | 5547/17734 (31.3%) | 6815/21890 (31.1%) | 1884/6099 (30.9%) | — | 0 | collecting |
+| Volume Landscape First Passage Diffusion | B | 3349/10481 (32.0%) | 4022/12725 (31.6%) | 1144/3519 (32.5%) | — | 0 | collecting |
+| Volume Landscape First Passage Diffusion | C | 6460/17734 (36.4%) | 8390/21890 (38.3%) | 2302/6099 (37.7%) | — | 0 | collecting |
 
 ## Recent paper misses
 
