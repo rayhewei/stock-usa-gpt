@@ -26,6 +26,18 @@ Thirty-day review. Continue collection. At least one engine has fewer than 20 co
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
 
+### Patent Grant Surprises and Extreme Stock Moves
+
+Do unusually large weekly patent grant counts relative to an issuer's historical baseline predict extreme five-session stock moves across rising and falling markets?
+
+[Paper](https://www.nber.org/papers/w17769) · [Dataset](https://catalog.data.gov/dataset/patent-grant-bibliographic-text-1976-present) · Pending data review
+
+Proxy tested · bull beta60>=0.8 relVol>=1.5 residual5>=2 vol20>=3
+
+- A · 1517/4851 (31.3%) · 5.53 percentage points versus peers
+- B · 1307/4125 (31.7%) · 3.62 percentage points versus peers
+- C · 1673/4851 (34.5%) · 7.46 percentage points versus peers
+
 ### Federal Contract Awards and Delayed Stock Repricing
 
 Can a prospective engine linking newly published federal contract awards to listed companies detect unusually large subsequent stock moves across rising and falling markets?

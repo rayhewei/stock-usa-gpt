@@ -120,5 +120,66 @@
         "liftPP": 7.584576499977047
       }
     ]
+  },
+  {
+    "topic": "Patent Grant Surprises and Extreme Stock Moves",
+    "question": "Do unusually large weekly patent grant counts relative to an issuer's historical baseline predict extreme five-session stock moves across rising and falling markets?",
+    "paper": "Technological Innovation, Resource Allocation, and Growth",
+    "paperUrl": "https://www.nber.org/papers/w17769",
+    "dataset": "USPTO Patent Grant Bibliographic Text (1976 - Present)",
+    "datasetUrl": "https://catalog.data.gov/dataset/patent-grant-bibliographic-text-1976-present",
+    "fieldsNeeded": "Grant ID, first public release timestamp, application date, original assignee, technology class, historical issuer ownership, active ticker, prior 52-week grant counts and subsequent adjusted prices. Freeze all mappings at signal time.",
+    "risks": "Assignee ambiguity, subsidiary ownership changes, anticipated grants, technology sector concentration and survivorship bias. Verify bulk access and redistribution terms. Exclude future citations and retrospective ownership mappings.",
+    "falsification": "Compare grant surprises with matched ordinary release weeks and shuffled release dates. Reject if out-of-sample Category C lift disappears after volatility and sector matching or reverses across market regimes. Report eligible issuers and event counts.",
+    "experiment": "Build a weekly patent surprise engine. Immediate daily proxy tests unusual volume with positive residual returns and elevated volatility as signs of firm-specific news. This cannot identify patents. Score absolute moves strictly above 15% from signal close within five sessions. Split results by SPY trend. Pending forecasts provide no evidence.",
+    "direction": 1,
+    "conditions": [
+      {
+        "field": "beta60",
+        "op": ">=",
+        "value": 0.8
+      },
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "residual5",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "id": "f5a90af761ad5cbe1108",
+    "firstSeen": "2026-12-21",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 4851,
+        "wins": 1517,
+        "peerRate": 0.25742884350512285,
+        "liftPP": 5.529018349961847
+      },
+      {
+        "category": "B",
+        "n": 4125,
+        "wins": 1307,
+        "peerRate": 0.2806067448791137,
+        "liftPP": 3.624173996937117
+      },
+      {
+        "category": "C",
+        "n": 4851,
+        "wins": 1673,
+        "peerRate": 0.2702342248732641,
+        "liftPP": 7.464312000408076
+      }
+    ]
   }
 ]
