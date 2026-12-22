@@ -110,8 +110,8 @@ async function run(){
  })
  const lines=['# V1-E ensemble · '+day,'',
   data.size+' of '+symbols.length+' symbols screened. '+alerts.length+' qualified alerts. '+forecast.length+' adaptive paper predictions.',
-  '', 'Category C scores either move beyond 15% in five sessions. Direction shares use completed adaptive Category C forecasts across tickers with the same hint. Both means both boundaries first crossed on the same day.', '', '## Qualified signals','',
-  ...(!alerts.length?['No signal passed both forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+(a.category==='C'?label(a):a.direction)+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
+  '', 'Category C scores either move beyond 15% in five sessions. Direction shares use completed adaptive Category C forecasts for that ticker with the same hint. Both means both boundaries first crossed on the same day.', '', '## Qualified signals','',
+  ...(!alerts.length?['No signal passed the pooled and ticker-specific forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+(a.category==='C'?label(a):a.direction)+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
   '','## Ballots by ticker and horizon','',
   Object.entries(counts).map(([k,v])=>k+' '+v).join(' · '),
   '','## Prospective results','',

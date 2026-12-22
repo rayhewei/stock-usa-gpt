@@ -79,8 +79,36 @@ test('only ready sources permit a single C addition to a frozen slate',()=>{
  assert.throws(()=>issue(t,day,[r],model,false))
  const s={n:20,wins:20,dates:20,rising:{n:10,wins:10},falling:{n:10,wins:10}}
  t.stats['AB/C/1']=s;t.stats['adaptive/C/1']=s
+ assert.equal(issue(structuredClone(t),day,[r],model).alerts.length,0)
+ const origins=Object.fromEntries(Array.from({length:20},(_,i)=>[next('2025-01-02',i*5),true]))
+ for(const m of ['adaptive','AB'])t.byTicker['TEST/'+m+'/C/1']={...s,origins,unknown:{wins:0,n:0},missing:0,sides:{up:12,down:8,both:0,neither:0}}
  const {alerts:[a]}=issue(t,day,[r],model)
+ assert.equal(a.bullFirstPct,60)
  assert.deepEqual([a.threshold,a.bullAbove,a.bearBelow],[115,115,85])
  assert.deepEqual(t.open.slice(0,1),before)
  assert.throws(()=>issue(t,day,[r],model))
+})
+
+
+test('ticker evidence starts from frozen decisions and retires after a decline',()=>{
+ const t=empty(),data=new Map()
+ let d=day
+ for(let i=0;i<23;i++){
+  const row={...pick,regime:i%2?'rising':'falling'}
+  const {alerts}=issue(t,d,[row],model)
+  if(i===20)assert.equal(alerts.length,1)
+  const end=next(d,5)
+  data.set('TEST',Array.from({length:6},(_,k)=>({date:next(d,k),close:100,high:i<20?112:110,low:99})))
+  if(!i){
+   mature(t,end,new Map())
+   assert.equal(t.byTicker['TEST/AB/A/1'].missing,1)
+  }
+  mature(t,end,data)
+  const s=t.byTicker['TEST/AB/A/1']
+  assert.equal(s.missing,0)
+  assert.equal(s.dates,i+1)
+  assert.equal(s.wins,Math.min(20,i+1))
+  d=end
+ }
+ assert.equal(t.byTicker['TEST/AB/A/1'].retired,true)
 })

@@ -34,6 +34,11 @@ function screen(summary,prior,data,checks,now=new Date()){
 }
 function ensemblePass(a,state,replay){
  const d=a.direction==='bull'?1:-1
+ const {tickerPass}=require('../ensemble/ledger.cjs')
+ if(!tickerPass(state,a.symbol,a.category,d,a.group))return false
+ const exact=state.byTicker[[a.symbol,a.group,a.category,d].join('/')]
+ if(a.wins!==exact.wins||a.n!==exact.n||!state.open?.some(e=>e.symbol===a.symbol&&e.origin===a.day&&
+    e.category===a.category&&e.close===a.close&&e.due===a.through&&e.decisions.adaptive===d&&e.decisions[a.group]===d))return false
  const row=replay.find(r=>r[0]===a.group&&r[1]===a.category&&+r[2]===d)
  return !!row&&+row[6]>=10&&+row[5]>0&&['adaptive',a.group].every(m=>{
   const s=state.stats[key(m,a.category,d)]

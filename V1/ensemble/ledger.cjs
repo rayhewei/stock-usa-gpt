@@ -4,6 +4,22 @@ const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
 const {decide,measures,status,key,qualify}=require('./consensus.cjs')
 const pair=()=>({wins:0,n:0})
+function tickerStat(state,symbol,m,category,d){
+ const id=[symbol,m,category,d].join('/')
+ // Legacy totals lack origin and regime evidence. Keep them out of the new gate.
+ const old=state.byTicker[id]
+ if(!old?.origins)state.byTicker[id]={...pair(),dates:0,origins:{},missing:0,rising:pair(),falling:pair(),unknown:pair(),...(old?{legacy:old}:{})}
+ return state.byTicker[id]
+}
+function tickerPass(state,symbol,category,d,group){
+ if(!symbol||!group||![1,-1].includes(d))return false
+ return ['adaptive',group].every(m=>{
+  const s=state.byTicker?.[[symbol,m,category,d].join('/')]
+  return !!s?.origins&&s.n===s.dates&&Object.keys(s.origins).length===s.n&&s.missing===0&&
+   [s,s.rising,s.falling,s.unknown].every(r=>r&&Number.isInteger(r.n)&&Number.isInteger(r.wins)&&r.wins>=0&&r.wins<=r.n)&&
+   s.rising.n+s.falling.n+s.unknown.n===s.n&&s.rising.wins+s.falling.wins+s.unknown.wins===s.wins&&status(s)!=='research'
+ })
+}
 function empty(){
  return {version:1,day:null,stats:{},open:[],training:[],recentMisses:[],byTicker:{},misses:{}}
 }
@@ -22,6 +38,7 @@ function mature(state,day,data){
  const remaining=[]
  const index=new Map()
  for(const s of Object.values(state.stats))s.missing=0
+ for(const s of Object.values(state.byTicker))if(s.origins)s.missing=0
  for(const r of state.open){
   if(r.due>day){remaining.push(r);continue}
   const rows=data.get(r.symbol)
@@ -30,7 +47,10 @@ function mature(state,day,data){
   const {h,t,either}=spec(r.category)
   const missing=begin===undefined||rows[begin+h]?.date!==r.due||Math.abs(rows[begin].close/r.close-1)>.001
   if(missing){
-   for(const [m,d] of Object.entries(r.decisions))state.stats[key(m,r.category,d)].missing++
+   for(const [m,d] of Object.entries(r.decisions)){
+    state.stats[key(m,r.category,d)].missing++
+    tickerStat(state,r.symbol,m,r.category,d).missing++
+   }
    remaining.push(r);continue
   }
   let first='neither',up=false,down=false,bestUp=-Infinity,bestDown=-Infinity
@@ -45,8 +65,10 @@ function mature(state,day,data){
   state.training.push({origin,symbol,category,regime,votes,due,up,down,settled:day})
   for(const [m,d] of Object.entries(r.decisions)){
    const s=state.stats[key(m,category,d)],win=either?up||down:d===1?up:down
-   const ticker=state.byTicker[[symbol,m,category,d].join('/')]??=pair()
-   ticker.n++;if(win)ticker.wins++
+   const ticker=tickerStat(state,symbol,m,category,d)
+   if(ticker.origins[origin])throw Error('Duplicate ticker origin')
+   tally(ticker,win,r)
+   if(either)(ticker.sides??=counts())[first]++
    tally(s,win,r)
    if(either)(s.sides??=counts())[first]++
    if(!win){
@@ -63,7 +85,7 @@ function mature(state,day,data){
  }
  state.open=remaining
  // Count dates globally per side and method, including later repairs of missing observations.
- for(const s of Object.values(state.stats)){
+ for(const s of [...Object.values(state.stats),...Object.values(state.byTicker).filter(t=>t.origins)]){
   if(s.everQualified&&s.n&&10*s.wins<=9*s.n)s.retired=true
   s.tier=status(s)
   if(s.tier!=='research')s.everQualified=true
@@ -94,8 +116,14 @@ function issue(state,day,rows,model,cReady=true){
   const through=next(day,spec(r.category).h)
   const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,votes:r.votes,decisions:accepted}
   state.open.push(record)
-  const qualified=qualify(record,state.stats)
-  const split=r.category==='C'?rates(state.stats[key('adaptive','C',accepted.adaptive)]?.sides):{}
+  const pooled=qualify(record,state.stats)
+  let qualified=null
+  const adaptive=state.byTicker[[r.symbol,'adaptive',r.category,accepted.adaptive].join('/')]
+  if(pooled&&tickerPass(state,r.symbol,r.category,accepted.adaptive,pooled.group)){
+   const exact=state.byTicker[[r.symbol,pooled.group,r.category,accepted.adaptive].join('/')]
+   qualified={...pooled,wins:exact.wins,n:exact.n,dates:exact.dates,level:status(exact),adaptiveWins:adaptive.wins,adaptiveN:adaptive.n}
+  }
+  const split=r.category==='C'?rates(adaptive?.sides):{}
   issued.push({...record,...split,weights:pred.weights,qualified})
   if(qualified){
    const d=accepted.adaptive,levels=targets(r.close,r.category)
@@ -106,4 +134,4 @@ function issue(state,day,rows,model,cReady=true){
  state.day=day;state.cIssued=cReady
  return {alerts,issued}
 }
-module.exports={empty,mature,issue,regime}
+module.exports={empty,mature,issue,regime,tickerPass}

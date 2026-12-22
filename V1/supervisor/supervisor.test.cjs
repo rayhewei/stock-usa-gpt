@@ -30,10 +30,20 @@ test('new screen is frozen, never instant qualification',()=>{
 })
 test('ensemble requires historical and both independent forward gates',()=>{
  const s={n:20,dates:20,wins:20,rising:{wins:10,n:10},falling:{wins:10,n:10}}
- const a={category:'C',direction:'bear',group:'AB'}
+ const a={symbol:'TEST',category:'C',direction:'bear',group:'AB',day,through:'2026-12-28',close:100,wins:20,n:20}
  const r=[['AB','C','-1',0,0,8,12]]
  const state={stats:{'adaptive/C/-1':s,'AB/C/-1':s}}
+ assert(!ensemblePass(a,state,r))
+ const origins=Object.fromEntries(Array.from({length:20},(_,i)=>[String(i),true]))
+ const t={...s,origins,unknown:{wins:0,n:0},missing:0}
+ state.byTicker={'TEST/AB/C/-1':t,'TEST/adaptive/C/-1':structuredClone(t)}
+ state.open=[{symbol:'TEST',category:'C',origin:day,close:100,due:a.through,decisions:{adaptive:-1,AB:-1}}]
  assert(ensemblePass(a,state,r));assert(!ensemblePass(a,state,[]))
+ for(const changes of [{symbol:'ELSE'},{close:101},{wins:19},{direction:'bull'}])assert(!ensemblePass({...a,...changes},state,r))
+ for(const changes of [{missing:1},{dates:19},{retired:true},{origins:{}},{falling:{wins:4,n:4}}]){
+  state.byTicker['TEST/AB/C/-1']={...t,...changes};assert(!ensemblePass(a,state,r))
+ }
+ state.byTicker['TEST/AB/C/-1']=t
  s.retired=true;assert(!ensemblePass(a,state,r))
 })
 test('bound search budgets and leave sparse evidence alone',()=>{
