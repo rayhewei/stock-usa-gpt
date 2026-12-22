@@ -112,3 +112,23 @@ test('ticker evidence starts from frozen decisions and retires after a decline',
  }
  assert.equal(t.byTicker['TEST/AB/A/1'].retired,true)
 })
+
+
+test('ensemble withholds invalid windows from both learning and all ticker scores',()=>{
+ for(const edit of [a=>{a[0].close=NaN},a=>{a[0].close=102},a=>{a[4].low=0},a=>{a[3].date=a[2].date},a=>{a[1].high=NaN}]){
+  const t=empty(),changed=structuredClone(bars)
+  issue(t,day,[pick],model)
+  edit(changed)
+  mature(t,next(day,5),new Map([['TEST',changed]]))
+  assert.equal(t.training.length,0)
+  assert.equal(t.open.length,1)
+  assert(t.open[0].missingReason)
+  for(const s of [...Object.values(t.stats),...Object.values(t.byTicker)]){
+   assert.equal(s.n,0);assert.equal(s.missing,1)
+  }
+  mature(t,next(day,6),new Map([['TEST',bars]]))
+  assert.equal(t.training.length,1)
+  assert.equal(t.open.length,0)
+  assert.equal(t.byTicker['TEST/AB/A/1'].missing,0)
+ }
+})

@@ -3,6 +3,7 @@ const {spec,targets}=require('../categories.cjs')
 const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
 const {decide,measures,status,key,qualify}=require('./consensus.cjs')
+const {windowFor}=require('../settlement.cjs')
 const pair=()=>({wins:0,n:0})
 function tickerStat(state,symbol,m,category,d){
  const id=[symbol,m,category,d].join('/')
@@ -36,26 +37,22 @@ function tally(s,win,record){
 function mature(state,day,data){
  if(state.day&&state.day>=day)throw Error('Close already issued or backdated')
  const remaining=[]
- const index=new Map()
  for(const s of Object.values(state.stats))s.missing=0
  for(const s of Object.values(state.byTicker))if(s.origins)s.missing=0
  for(const r of state.open){
   if(r.due>day){remaining.push(r);continue}
-  const rows=data.get(r.symbol)
-  if(rows&&!index.has(r.symbol))index.set(r.symbol,new Map(rows.map((b,i)=>[b.date,i])))
-  const begin=index.get(r.symbol)?.get(r.origin)
-  const {h,t,either}=spec(r.category)
-  const missing=begin===undefined||rows[begin+h]?.date!==r.due||Math.abs(rows[begin].close/r.close-1)>.001
-  if(missing){
+  const {t,either}=spec(r.category)
+  const window=windowFor(data.get(r.symbol),r.origin,r.close,r.category,r.due)
+  if(!window.bars){
    for(const [m,d] of Object.entries(r.decisions)){
     state.stats[key(m,r.category,d)].missing++
     tickerStat(state,r.symbol,m,r.category,d).missing++
    }
-   remaining.push(r);continue
+   remaining.push({...r,...window});continue
   }
   let first='neither',up=false,down=false,bestUp=-Infinity,bestDown=-Infinity
-  for(let i=begin+1;i<=begin+h;i++){
-   const a=rows[i].high/r.close-1,b=1-rows[i].low/r.close
+  for(const bar of window.bars){
+   const a=bar.high/r.close-1,b=1-bar.low/r.close
    bestUp=Math.max(bestUp,a);bestDown=Math.max(bestDown,b)
    if(a>t+1e-10)up=true
    if(b>t+1e-10)down=true

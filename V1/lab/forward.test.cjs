@@ -23,12 +23,16 @@ test('freeze forecasts across serialization, allow renewal at expiry, reject bac
   rows[6].high = 112
   const a = run(state,5,rows,[pick,b])
   assert.equal(a.entries.length,3)
-  assert.equal(a.entries[0].status,'loss')
+  assert.equal(a.entries[0].status,'missing')
+  assert.equal(a.entries[0].missingReason,'revised_close')
+  assert.equal(a.entries[0].base,100)
+  rows[0].close=100
   assert.equal(a.entries[1].status,'pending')
   assert.equal(state.entries[0].status,'pending')
   assert.throws(()=>run(a,4,rows),/backdate/)
   const end = run(a,10,rows)
   assert.deepEqual(end.entries.map(e => e.status),['loss','loss','win'])
+  assert.equal(end.entries[0].missingReason,undefined)
   assert.equal(end.failures[0].reason,'opposite_move')
   assert.equal(end.failures[1].reason,'below_target')
 })
@@ -109,4 +113,39 @@ test('legacy ledgers accept C once before the next open, even if the first slate
   assert.deepEqual(submit(migrated,[{...c,id:'more'}]),migrated)
   assert.deepEqual(submit(submit(legacy,[]),[c]).entries,legacy.entries)
   assert.deepEqual(submit(legacy,[c],30).entries,legacy.entries)
+})
+
+
+test('missing or revised origins never settle until confirmed, across all horizons',()=>{
+ for(const category of ['A','B','C']){
+  const rows=bars(10)
+  rows[1].high=120
+  const state=run(null,0,rows,[{...pick,category}])
+  for(const suspect of [rows.slice(1),[rows[0],...rows],...[0,NaN,90,100.11,99.89].map(close=>[{...rows[0],close},...rows.slice(1)])]){
+   const held=run(state,10,suspect)
+   assert.equal(held.stats[0].n,0)
+   assert.equal(held.stats[0].missing,1)
+   assert.equal(held.entries[0].missingDate,origin)
+   const fixed=run(held,10,rows)
+   assert.equal(fixed.stats[0].wins,1)
+   assert.deepEqual(run(fixed,10,suspect),fixed)
+  }
+ }
+})
+test('0.1 percent tolerance uses the frozen base, never a revised target',()=>{
+ const rows=bars(5),s=run(null,0,rows,[pick])
+ rows[0].close=99.9
+ assert.equal(run(s,5,rows).entries[0].status,'loss')
+ rows[0].close=100.1
+ rows[5].high=111.01
+ assert.equal(run(s,5,rows).entries[0].status,'win')
+})
+test('incorrect expiry and duplicate final bar cannot count as an early win',()=>{
+ const rows=bars(6),s=run(null,0,rows,[pick])
+ rows[1].high=120
+ const bad=structuredClone(s)
+ bad.entries[0].due=date(4)
+ assert.equal(run(bad,6,rows).entries[0].missingReason,'incorrect_expiry')
+ rows.splice(5,0,rows[5])
+ assert.equal(run(s,6,rows).entries[0].missingReason,'missing_or_duplicate_session')
 })

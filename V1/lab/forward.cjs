@@ -4,32 +4,17 @@ const {session,next} = require('../calendar.cjs')
 const {categories,spec}=require('../categories.cjs')
 const key = ({id,category}) => JSON.stringify([id,category])
 const series = ({id,category,symbol}) => JSON.stringify([id,category,symbol])
-const validPrice = x => Number.isFinite(x) && x > 0
-
-// Require a unique bar for each expected exchange session.
-function bar(rows,date) {
-  if (!rows) return
-  let lo = 0, hi = rows.length
-  while (lo < hi) {
-    const mid = (lo+hi) >>> 1
-    if (rows[mid].date < date) lo = mid+1
-    else hi = mid
-  }
-  if (rows[lo]?.date === date && rows[lo+1]?.date !== date) return rows[lo]
-}
+const {windowFor,originClose}=require('../settlement.cjs')
 
 function settle(entry,day,rows) {
   if (entry.due > day || ['win','loss'].includes(entry.status)) return entry
   const {origin,due,base,direction,category} = entry
   const {t:threshold,either} = spec(category)
-  const revised=bar(rows,origin)?.close
-  if(validPrice(revised)&&Math.abs(revised/base-1)>.2)
-    return {...entry,status:'missing',missingDate:origin}
+  const window=windowFor(rows,origin,base,category,due)
+  if(!window.bars)return {...entry,status:'missing',...window}
   let best = -Infinity, worst = -Infinity, hit = null
-  for (let date = next(origin); date <= due; date = next(date)) {
-    const r = bar(rows,date)
-    if (!r || !validPrice(r.low) || !validPrice(r.high) || r.low > r.high)
-      return {...entry,status:'missing',missingDate:date}
+  for (const r of window.bars) {
+    const date=r.date
     const up = r.high/base-1, down = 1-r.low/base
     best = Math.max(best,either ? Math.max(up,down) : direction === 1 ? up : down)
     worst = Math.max(worst,direction === 1 ? down : up)
@@ -37,6 +22,7 @@ function settle(entry,day,rows) {
   }
   const result = {...entry,status:hit ? 'win' : 'loss',settled:day,best,worst,hit}
   delete result.missingDate
+  delete result.missingReason
   if (!hit) {
     result.reason = worst > threshold+1e-10 ? 'opposite_move' : 'below_target'
     result.shortfall = Math.max(0,threshold-best)
@@ -103,8 +89,8 @@ function advance(previous,day,bySymbol,picks,now=new Date()) {
       throw new Error('Invalid paper forecast')
     const k = series({id,symbol,category})
     if (blocked.has(k)) continue
-    const base = bar(bySymbol.get(symbol),day)?.close
-    if (!validPrice(base)) continue
+    const base = originClose(bySymbol.get(symbol),day)
+    if (!base) continue
     entries.push({id,symbol,category,direction,origin:day,base,
       due:next(day,spec(category).h),status:'pending'})
     blocked.add(k)
@@ -113,4 +99,4 @@ function advance(previous,day,bySymbol,picks,now=new Date()) {
   return {day,cIssued:true,entries,stats,failures:entries.filter(e => e.status === 'loss')}
 }
 
-module.exports = {advance,needsC,canIssue}
+module.exports = {advance,needsC,canIssue,summarize}
