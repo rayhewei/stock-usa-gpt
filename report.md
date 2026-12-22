@@ -1,23 +1,22 @@
-# V1-D research discovery · 2026-12-18
+# V1-D research discovery · 2026-12-21
 
-Round 15 evaluated 48 distinct rules across 544 of 562 symbols. 18 paper forecasts for this close. 0 forward qualifications.
+Round 16 evaluated 48 distinct rules across 544 of 562 symbols. 27 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
 | Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |
 |---|---|---|---|---|---|---|
-| A | 2026-12-18 | 38 | pending | 0 | 0 | 0 |
-| B | 2026-12-18 | 83 | pending | 0 | 0 | 0 |
-| C | 2026-12-18 | 51 | pending | 0 | 0 | 0 |
+| A | 2026-12-21 | 49 | pending | 0 | 0 | 0 |
+| B | 2026-12-21 | 143 | pending | 0 | 0 | 0 |
+| C | 2026-12-21 | 68 | pending | 0 | 0 | 0 |
 
-- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 38 pending.
-- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 83 pending.
-- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 51 pending.
-- A · Universe coverage — 17 excluded symbols. Check coverage bias.
+- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 49 pending.
+- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 143 pending.
+- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 68 pending.
+- A · Universe coverage — 16 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
-- A · Signal coverage — C bear has no recorded forecasts.
 - B · Universe coverage — 16 excluded symbols. Check coverage bias.
-- C · Universe coverage — 17 excluded symbols. Check coverage bias.
+- C · Universe coverage — 16 excluded symbols. Check coverage bias.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
 

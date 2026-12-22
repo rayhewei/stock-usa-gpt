@@ -2,9 +2,9 @@
   "engines": [
     {
       "engine": "A",
-      "day": "2026-12-18",
+      "day": "2026-12-21",
       "available": true,
-      "pending": 38,
+      "pending": 49,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -28,7 +28,7 @@
         {
           "category": "A",
           "side": "bear",
-          "pending": 14,
+          "pending": 19,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -52,7 +52,7 @@
         {
           "category": "B",
           "side": "bear",
-          "pending": 14,
+          "pending": 19,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -76,7 +76,7 @@
         {
           "category": "C",
           "side": "bear",
-          "pending": 0,
+          "pending": 1,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -86,15 +86,15 @@
           "unclassified": 0
         }
       ],
-      "excluded": 17,
+      "excluded": 16,
       "invalid": 0,
       "overdue": 0
     },
     {
       "engine": "B",
-      "day": "2026-12-18",
+      "day": "2026-12-21",
       "available": true,
-      "pending": 83,
+      "pending": 143,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -106,7 +106,7 @@
         {
           "category": "A",
           "side": "bull",
-          "pending": 6,
+          "pending": 17,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -118,7 +118,7 @@
         {
           "category": "A",
           "side": "bear",
-          "pending": 23,
+          "pending": 32,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -130,7 +130,7 @@
         {
           "category": "B",
           "side": "bull",
-          "pending": 7,
+          "pending": 18,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -142,7 +142,7 @@
         {
           "category": "B",
           "side": "bear",
-          "pending": 22,
+          "pending": 31,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -154,7 +154,7 @@
         {
           "category": "C",
           "side": "bull",
-          "pending": 4,
+          "pending": 15,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -166,7 +166,7 @@
         {
           "category": "C",
           "side": "bear",
-          "pending": 21,
+          "pending": 30,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -182,9 +182,9 @@
     },
     {
       "engine": "C",
-      "day": "2026-12-18",
+      "day": "2026-12-21",
       "available": true,
-      "pending": 51,
+      "pending": 68,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -196,7 +196,7 @@
         {
           "category": "A",
           "side": "bull",
-          "pending": 20,
+          "pending": 25,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -208,7 +208,7 @@
         {
           "category": "A",
           "side": "bear",
-          "pending": 5,
+          "pending": 6,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -220,7 +220,7 @@
         {
           "category": "B",
           "side": "bull",
-          "pending": 22,
+          "pending": 29,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -244,19 +244,19 @@
         {
           "category": "C",
           "side": "bull",
-          "pending": 1,
-          "wins": 0,
-          "n": 0,
-          "origins": 0,
-          "missing": 0,
-          "opposite": 0,
-          "shortfall": 0,
-          "unclassified": 0
-        },
-        {
-          "category": "C",
-          "side": "bear",
           "pending": 2,
+          "wins": 0,
+          "n": 0,
+          "origins": 0,
+          "missing": 0,
+          "opposite": 0,
+          "shortfall": 0,
+          "unclassified": 0
+        },
+        {
+          "category": "C",
+          "side": "bear",
+          "pending": 5,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -266,7 +266,7 @@
           "unclassified": 0
         }
       ],
-      "excluded": 17,
+      "excluded": 16,
       "invalid": 0,
       "overdue": 0
     }
@@ -275,37 +275,31 @@
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 38 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 49 pending.",
       "engine": "A"
     },
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 83 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 143 pending.",
       "engine": "B"
     },
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 51 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 68 pending.",
       "engine": "C"
     },
     {
       "topic": "Universe coverage",
       "priority": 3,
-      "reason": "17 excluded symbols. Check coverage bias.",
+      "reason": "16 excluded symbols. Check coverage bias.",
       "engine": "A"
     },
     {
       "topic": "Signal coverage",
       "priority": 3,
       "reason": "C bull has no recorded forecasts.",
-      "engine": "A"
-    },
-    {
-      "topic": "Signal coverage",
-      "priority": 3,
-      "reason": "C bear has no recorded forecasts.",
       "engine": "A"
     },
     {
@@ -317,18 +311,18 @@
     {
       "topic": "Universe coverage",
       "priority": 3,
-      "reason": "17 excluded symbols. Check coverage bias.",
+      "reason": "16 excluded symbols. Check coverage bias.",
       "engine": "C"
     }
   ],
   "weekly": {
-    "from": "2026-12-12",
-    "to": "2026-12-18",
+    "from": "2026-12-15",
+    "to": "2026-12-21",
     "engines": [
       {
         "engine": "A",
         "available": true,
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "pending": 0,
         "wins": 0,
         "n": 0,
@@ -341,7 +335,7 @@
       {
         "engine": "B",
         "available": true,
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "pending": 0,
         "wins": 0,
         "n": 0,
@@ -354,7 +348,7 @@
       {
         "engine": "C",
         "available": true,
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "pending": 0,
         "wins": 0,
         "n": 0,
@@ -373,13 +367,13 @@
     "summary": "Split research time equally across engines. Review the last seven days of due forecasts separately from open windows."
   },
   "monthly": {
-    "from": "2026-11-19",
-    "to": "2026-12-18",
+    "from": "2026-11-22",
+    "to": "2026-12-21",
     "engines": [
       {
         "engine": "A",
         "available": true,
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "pending": 0,
         "wins": 0,
         "n": 0,
@@ -392,7 +386,7 @@
       {
         "engine": "B",
         "available": true,
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "pending": 0,
         "wins": 0,
         "n": 0,
@@ -405,7 +399,7 @@
       {
         "engine": "C",
         "available": true,
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "pending": 0,
         "wins": 0,
         "n": 0,
