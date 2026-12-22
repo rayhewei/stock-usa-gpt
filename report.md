@@ -1,6 +1,6 @@
 # V1 paper research · 2026-12-21
 
-Generation 22 tested 96 new rules plus 10 parents across 546 of 562 symbols.
+Generation 23 tested 96 new rules plus 10 parents across 546 of 562 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
