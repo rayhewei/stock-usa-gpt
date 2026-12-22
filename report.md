@@ -1,28 +1,31 @@
-# V1 paper research · 2026-12-18
+# V1 paper research · 2026-12-21
 
-Generation 21 tested 96 new rules plus 10 parents across 545 of 562 symbols.
+Generation 22 tested 96 new rules plus 10 parents across 546 of 562 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
 
 Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
-10 paper predictions for this close. 0 completed, 0 hits, 0 unresolved. 0 active rules qualified for the research shortlist.
+11 paper predictions for this close. 0 completed, 0 hits, 0 unresolved. 0 active rules qualified for the research shortlist.
 
 | Rule | Category | Hits / completed | Dates | Pending | Status |
 |---|---|---|---|---|---|
-| 08ebf64fe0fcb2dd2060 | A | — | 0 | 7 | collecting |
-| 8dfab2e6113ce22d6143 | A | — | 0 | 7 | collecting |
+| 08ebf64fe0fcb2dd2060 | A | — | 0 | 9 | collecting |
+| 8dfab2e6113ce22d6143 | A | — | 0 | 8 | collecting |
 | a456b75b2cb9ccdc1dff | A | — | 0 | 5 | collecting |
-| 8dfab2e6113ce22d6143 | B | — | 0 | 7 | collecting |
-| 08ebf64fe0fcb2dd2060 | B | — | 0 | 7 | collecting |
+| 8dfab2e6113ce22d6143 | B | — | 0 | 8 | collecting |
+| 08ebf64fe0fcb2dd2060 | B | — | 0 | 9 | collecting |
 | a456b75b2cb9ccdc1dff | B | — | 0 | 5 | collecting |
-| 7d579846d55d18915f3a | A | — | 0 | 0 | collecting |
-| 4def84859d878e94c053 | B | — | 0 | 0 | collecting |
-| 6a8ddd555437b5dccb94 | C | — | 0 | 0 | collecting |
-| 6a8ddd555437b5dccb94 | A | — | 0 | 0 | collecting |
-| 98f4b2fc0f17549c59e2 | B | — | 0 | 0 | collecting |
+| 7d579846d55d18915f3a | A | — | 0 | 1 | collecting |
+| 4def84859d878e94c053 | B | — | 0 | 1 | collecting |
+| 6a8ddd555437b5dccb94 | C | — | 0 | 1 | collecting |
+| 6a8ddd555437b5dccb94 | A | — | 0 | 1 | collecting |
+| 98f4b2fc0f17549c59e2 | B | — | 0 | 1 | collecting |
 | fe1f1da71f5df7797e66 | C | — | 0 | 0 | collecting |
+| 4d3dae38473251444405 | A | — | 0 | 0 | collecting |
+| fe1f1da71f5df7797e66 | B | — | 0 | 0 | collecting |
+| 0ef7dfd87470110deade | C | — | 0 | 0 | collecting |
 
 ## Historical leaders by category
 
