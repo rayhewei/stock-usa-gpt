@@ -1,28 +1,26 @@
 # V1-D research discovery · 2026-12-22
 
-Round 20 evaluated 50 distinct rules across 544 of 562 symbols. 30 paper forecasts for this close. 0 forward qualifications.
+Round 21 evaluated 51 distinct rules across 5799 of 5923 symbols. 30 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
 | Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |
 |---|---|---|---|---|---|---|
-| A | 2026-12-21 | 49 | pending | 0 | 0 | 0 |
-| B | 2026-12-21 | 143 | pending | 0 | 0 | 0 |
+| A | 2026-12-22 | 63 | pending | 0 | 0 | 0 |
+| B | 2026-12-22 | 210 | pending | 0 | 0 | 0 |
 | C | 2026-12-22 | 85 | pending | 0 | 0 | 0 |
 
-- A · Refresh stale ledger — Latest snapshot dated 2026-12-21
-- B · Refresh stale ledger — Latest snapshot dated 2026-12-21
-- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 49 pending.
-- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 143 pending.
+- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 63 pending.
+- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 210 pending.
 - C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 85 pending.
-- A · Universe coverage — 16 excluded symbols. Check coverage bias.
+- A · Universe coverage — 14 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
-- B · Universe coverage — 16 excluded symbols. Check coverage bias.
-- C · Universe coverage — 34 excluded symbols. Check coverage bias.
+- B · Universe coverage — 79 excluded symbols. Check coverage bias.
+- C · Universe coverage — 128 excluded symbols. Check coverage bias.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
 
-Thirty-day review. Resolve ledger gaps before comparing engines.
+Thirty-day review. Continue collection. At least one engine has fewer than 20 completed origin dates in the last 30 days.
 
 ## Proposed domains
 
@@ -70,15 +68,15 @@ Category C scores a move strictly above 15% in either direction from the signal 
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull rank20<=0.75 ret60<=-25 vol20>=5 | 1537/3473 (44.3%) | 1794/4453 (40.3%) | 499/1245 (40.1%) |
-| A | bull rank20<=0.25 ret60<=-25 vol20>=5 | 1059/2485 (42.6%) | 1448/3589 (40.3%) | 444/1059 (41.9%) |
-| A | bull rank20<=0.9 ret60<=-25 vol20>=5 | 1635/3681 (44.4%) | 1881/4699 (40.0%) | 509/1294 (39.3%) |
-| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 513/1160 (44.2%) | 745/1699 (43.8%) | 218/485 (44.9%) |
-| B | bull rank20<=0.25 ret60<=-25 vol20>=5 | 697/1505 (46.3%) | 945/2179 (43.4%) | 268/603 (44.4%) |
-| B | bull rank20<=0.75 ret60<=-25 vol20>=5 | 952/2041 (46.6%) | 1119/2642 (42.4%) | 306/694 (44.1%) |
-| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 558/1054 (52.9%) | 1785/3484 (51.2%) | 461/957 (48.2%) |
-| C | bull rank20>=0.9 ret60>=25 vol20>=5 | 1200/2373 (50.6%) | 1543/3006 (51.3%) | 355/714 (49.7%) |
-| C | bull rank20>=0.1 ret60>=25 vol20>=5 | 1617/3338 (48.4%) | 2077/4205 (49.4%) | 560/1146 (48.9%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 1110/2482 (44.7%) | 2983/7412 (40.2%) | 1229/3226 (38.1%) |
+| A | bull rank20<=0.1 ret60<=-25 vol20>=5 | 2307/5374 (42.9%) | 8199/21300 (38.5%) | 4461/9979 (44.7%) |
+| A | bull rank20<=0.25 ret60<=-25 vol20>=5 | 3285/7335 (44.8%) | 9991/26070 (38.3%) | 5490/12622 (43.5%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 849/1785 (47.6%) | 2260/5255 (43.0%) | 854/2145 (39.8%) |
+| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 1546/3332 (46.4%) | 5456/13005 (42.0%) | 2686/5835 (46.0%) |
+| B | bull rank20<=0.25 ret60<=-25 vol20>=5 | 2161/4476 (48.3%) | 6481/15654 (41.4%) | 3228/7183 (44.9%) |
+| C | bull rank20>=0.9 ret60>=25 vol20>=5 | 3113/6542 (47.6%) | 10180/21525 (47.3%) | 3455/6931 (49.8%) |
+| C | bull rank20<=0.1 ret60<=-25 vol20>=5 | 2687/5374 (50.0%) | 9946/21300 (46.7%) | 5953/9979 (59.7%) |
+| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 1387/2761 (50.2%) | 8118/17600 (46.1%) | 5025/9030 (55.6%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
