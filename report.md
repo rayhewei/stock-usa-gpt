@@ -30,6 +30,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Volume Landscape First Passage Diffusion | A | 5547/17734 (31.3%) | 6815/21890 (31.1%) | 1884/6099 (30.9%) | — | 3 | collecting |
 | Volume Landscape First Passage Diffusion | B | 3349/10481 (32.0%) | 4022/12725 (31.6%) | 1144/3519 (32.5%) | — | 3 | collecting |
 | Volume Landscape First Passage Diffusion | C | 6460/17734 (36.4%) | 8390/21890 (38.3%) | 2302/6099 (37.7%) | — | 3 | collecting |
+| Haar Multiscale Energy Cascade | A | 3896/10911 (35.7%) | 5156/14706 (35.1%) | 1416/3885 (36.4%) | — | 0 | collecting |
+| Haar Multiscale Energy Cascade | B | 2454/6965 (35.2%) | 3151/9019 (34.9%) | 846/2356 (35.9%) | — | 0 | collecting |
+| Haar Multiscale Energy Cascade | C | 4883/10911 (44.8%) | 6435/14706 (43.8%) | 1727/3885 (44.5%) | — | 0 | collecting |
 
 ## Recent paper misses
 
