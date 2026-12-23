@@ -33,9 +33,19 @@ async function sync(board,cloud){
  const url='https://raw.githubusercontent.com/rayhewei/stock-usa-gpt/refs/heads/codex/v1-o-state/'
  async function get(name,version=Math.floor(Date.now()/900000)){
   if(cloud)return fs.readFileSync(file(name))
-  const response=await fetch(url+name+'?v='+version,{signal:AbortSignal.timeout(18000)})
-  if(!response.ok)throw Error('Board download HTTP '+response.status)
-  return Buffer.from(await response.arrayBuffer())
+  const alternate='https://api.github.com/repos/rayhewei/stock-usa-gpt/contents/'+name+'?ref=codex/v1-o-state'
+  const errors=[]
+  for(const endpoint of [url+name+'?v='+version,alternate]){
+   try{
+    const response=await fetch(endpoint,{headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(12000)})
+    if(!response.ok)throw Error('HTTP '+response.status)
+    const bytes=Buffer.from(await response.arrayBuffer())
+    if(name==='index.json')JSON.parse(bytes)
+    else assert.equal(K.digest(bytes.toString('base64')),version)
+    return bytes
+   }catch(e){errors.push(e.message.slice(0,90))}
+  }
+  throw Error('Board download unavailable '+errors.join(' / '))
  }
  const idx=cloud&&!fs.existsSync(file('index.json'))?{}:JSON.parse(await get('index.json'))
  const prior=cloud?{}:fs.existsSync(file('import.json'))?read(file('import.json')):{}
