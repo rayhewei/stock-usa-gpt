@@ -3,11 +3,18 @@ const {day,alerts,scanned,requested}=require('./summary.json')
 const {checks,day:checked}=require('./quote-check.json')
 const recipient='U057TNKNXPW'
 const token=process.env.SLACK_BOT_TOKEN
+function record(a,either){
+ const ensemble=process.env.V1_SOURCE==='ensemble'
+ const method=ensemble?'V1-E '+a.group:a.method
+ const measure=ensemble?'forward accuracy':'historical accuracy'
+ return method+' — '+a.n+' completed prediction'+(a.n===1?'':'s')+', '+a.wins+' hit'+(a.wins===1?'':'s')+
+  ', '+(100*a.wins/a.n).toFixed(2)+'% '+measure+(either?' (either direction)':'')
+}
 async function main(){
  if(day!==latest()||day!==checked)throw Error('Stale scan or close checks')
  const warnings=[]
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
- const lines=new Set()
+ const lines=new Map()
  let vision
  if(process.env.V1_VISION_READY==='success'&&process.env.V1_SOURCE!=='ensemble'){
   try{vision=require('./vision/contest.cjs').load()}catch{console.log('Vision evidence unavailable')}
@@ -32,7 +39,8 @@ async function main(){
   const {h,either}=require('./categories.cjs').spec(a.category)
   const {bullAbove,bearBelow}=require('./categories.cjs').targets(a.close,a.category)
   if(either&&(a.bullAbove!==bullAbove||a.bearBelow!==bearBelow))throw Error('Invalid C barriers')
-  if(!/^[A-Z.-]+$/.test(a.symbol)||!['bull','bear'].includes(a.direction)||a.day!==day||a.through!==next(day,h)||!(a.threshold>0&&a.wins*10>a.n*9&&a.wins<=a.n))throw Error('Invalid alert')
+  if(!Number.isSafeInteger(a.n)||a.n<1||!Number.isSafeInteger(a.wins)||a.wins*10<=a.n*9||a.wins>a.n)throw Error('Invalid prediction record')
+  if(!/^[A-Z.-]+$/.test(a.symbol)||!['bull','bear'].includes(a.direction)||a.day!==day||a.through!==next(day,h)||!(a.threshold>0))throw Error('Invalid alert')
   if(!checks.some(c=>c.symbol===a.symbol&&c.status==='matched'&&c.close===a.close)){
    warnings.push('Close unconfirmed for '+a.symbol);continue
   }
@@ -43,9 +51,12 @@ async function main(){
   try{
    if(vision&&require('./vision/contest.cjs').confirmed(vision,a))confirmation=' (V1-I confirmed)'
   }catch{console.log('Invalid vision record ignored')}
-  lines.add(['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target+confirmation].join(', '))
+  const key=['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target+confirmation].join(', ')
+  // Methods can share prediction dates. Keep each track record separate.
+  if(!lines.has(key))lines.set(key,new Set())
+  lines.get(key).add(record(a,either))
  }
- const message=[...lines].join('\n')
+ const message=[...lines].map(([line,records])=>line+', '+[...records].join(' | ')).join('\n')
  if(process.argv.includes('--preview')){console.log(lines.size?message:'No alerts');return}
  if(lines.size&&!token)warnings.push('SLACK_BOT_TOKEN missing. Slack delivery disabled.')
  else if(lines.size){

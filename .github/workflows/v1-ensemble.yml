@@ -45,6 +45,8 @@ jobs:
             git show FETCH_HEAD:summary.json > V1/ensemble/output/summary.json
             if [[ "$(node -p "require('./V1/ensemble/output/summary.json').day")" == "$day" ]]; then
               if [[ "$(node -p "require('./V1/ensemble/output/summary.json').cIssued")" == "true" ]]; then
+                # The Slack gate rechecks the original validation data on retries.
+                git show FETCH_HEAD:replay.csv > V1/ensemble/output/replay.csv
                 echo "Same close. Reuse recorded alerts."
                 exit 0
               fi
