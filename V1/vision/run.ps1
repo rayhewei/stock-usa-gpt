@@ -10,7 +10,12 @@ try{
  if(!$locked -or (Test-Path PAUSE)){return}
  $check=& $node -e "const d=require('../calendar.cjs').latest(),f=require('fs'); console.log(!require('../lab/forward.cjs').canIssue(d)?'closed':require('../summary.json').day!==d?'waiting':f.existsSync('work/report.json')&&require('./work/report.json').day===d?'done':d)"
  if($LASTEXITCODE){throw 'Could not check trading date'}
- if($check -in @('closed','waiting','done')){return}
+ if($check -in @('closed','waiting')){return}
+ if($check -eq 'done'){
+  & $node peers.cjs >> vision.log 2>&1
+  if($LASTEXITCODE){throw 'Peer comparison failed'}
+  return
+ }
  Add-Content vision.log "$(Get-Date -Format s) Starting $check"
  & $node prepare.cjs >> vision.log 2>&1
  if($LASTEXITCODE){throw 'Vision input failed'}
@@ -18,6 +23,8 @@ try{
  if($LASTEXITCODE){throw 'Vision training failed'}
  & $node contest.cjs >> vision.log 2>&1
  if($LASTEXITCODE){throw 'Vision contest failed'}
+ & $node peers.cjs >> vision.log 2>&1
+ if($LASTEXITCODE){throw 'Peer comparison failed'}
  Add-Content vision.log "$(Get-Date -Format s) Finished $check"
 }catch{
  Add-Content vision.log "$(Get-Date -Format s) $_"

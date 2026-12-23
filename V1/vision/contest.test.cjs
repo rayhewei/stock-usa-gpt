@@ -39,3 +39,11 @@ test('positive paired evidence needed even with perfect precision, missing data 
  assert.ok(!evidence(rows,'A').pass)
  assert.ok(!evidence(rows.slice(4,40),'A').pass)
 })
+test('peer comparison matches budgets, excludes changed closes and collapses C sides',()=>{
+ const {compare}=require('./peers.cjs')
+ const r={symbol:'AXTI',origin:day,category:'C',base:100,direction:1}
+ const rows=compare('C',{ledger:{entries:[r,{...r,direction:-1},{...r,symbol:'ZZ',base:99}]}},scores)
+ assert.equal(rows.filter(p=>p.monitor).length,1)
+ assert.equal(rows.filter(p=>p.vision).length,1)
+ assert.ok(rows.every(p=>p.category==='C'))
+})
