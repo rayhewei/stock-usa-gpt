@@ -19,13 +19,13 @@
     }
   },
   "operations": {
-    "messages": 5291,
+    "messages": 5295,
     "requests": 786,
     "completed": 786,
     "open": 0,
     "escalated": 0,
     "channels": {
-      "supervision": 2,
+      "supervision": 6,
       "regime": 263,
       "resources": 1,
       "data": 4,

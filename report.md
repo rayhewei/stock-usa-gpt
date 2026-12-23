@@ -4,7 +4,7 @@ cloud · frozen · paper comparison only
 
 ## H · Collaboration activity
 
-5291 messages, 786 completed requests, 0 open requests, 0 escalations.
+5295 messages, 786 completed requests, 0 open requests, 0 escalations.
 
 ## K · Independent measurement
 
@@ -16,7 +16,7 @@ cloud · frozen · paper comparison only
 
 ## Review channels
 
-- supervision · 2
+- supervision · 6
 - regime · 263
 - resources · 1
 - data · 4
