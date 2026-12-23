@@ -1,6 +1,6 @@
 {
   "day": "2026-12-22",
-  "checked": "2026-12-23T15:41:36.266Z",
+  "checked": "2026-12-23T20:55:49.369Z",
   "attempts": {
     "A": 1,
     "B": 1,
@@ -11,7 +11,7 @@
   "agents": {
     "A": {
       "day": "2026-12-22",
-      "run": 51360173527,
+      "run": 51432220949,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -63,7 +63,7 @@
     },
     "C": {
       "day": "2026-12-22",
-      "run": 51324217146,
+      "run": 51403946392,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -89,7 +89,7 @@
     },
     "D": {
       "day": "2026-12-22",
-      "run": 51332445126,
+      "run": 51375912398,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -225,7 +225,7 @@
     },
     "J": {
       "day": "2026-12-22",
-      "run": 51285799116,
+      "run": 51375153095,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -444,6 +444,12 @@
       "action": "assign",
       "B": "A",
       "D": "B"
+    },
+    {
+      "time": "2026-12-23T20:55:49.369Z",
+      "action": "assign",
+      "B": "B",
+      "D": "C"
     }
   ],
   "board": {
@@ -454,21 +460,21 @@
     "priorities": {}
   },
   "assignments": {
-    "B": "A",
-    "D": "B",
+    "B": "B",
+    "D": "C",
     "rank": [
       {
-        "category": "A",
+        "category": "B",
         "loss": 0,
         "order": 0
       },
       {
-        "category": "B",
+        "category": "C",
         "loss": 0,
         "order": 1
       },
       {
-        "category": "C",
+        "category": "A",
         "loss": 0,
         "order": 2
       }
@@ -478,7 +484,7 @@
     "A": 96,
     "C": 48
   },
-  "round": 124863,
+  "round": 124865,
   "daily": {
     "2026-12-18": {
       "A": {
