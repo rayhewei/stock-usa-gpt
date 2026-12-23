@@ -1,5 +1,5 @@
 # V1-H supervision
-2026-12-23T08:56:17.795Z · US close 2026-12-22
+2026-12-23T08:57:29.964Z · US close 2026-12-22
 
 | Agent | Last snapshot | Health | Completed trials A / B / C |
 |---|---|---|---|
