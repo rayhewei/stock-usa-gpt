@@ -10,10 +10,17 @@ try{
  if(!$held){return}
  $stage=& $node -e "const day=require('../calendar.cjs').latest(),fs=require('fs');const p=fs.existsSync('work/report.json')?require('./work/report.json'):{};console.log(!require('../lab/forward.cjs').canIssue(day)?'closed':p.day===day&&p.stage==='frozen'?'done':day)"
  if($LASTEXITCODE){throw 'Invalid status'}
- if($stage -in 'closed','done'){return}
+ if($stage -eq 'closed'){return}
+ if($stage -eq 'done'){
+  & $node replay.cjs >> research.log 2>&1
+  if($LASTEXITCODE){throw 'Frozen record failed replay'}
+  return
+ }
  Add-Content research.log "$(Get-Date -Format s) Starting $stage"
  & $node run.cjs >> research.log 2>&1
  if($LASTEXITCODE){throw 'J through N failed'}
+ & $node replay.cjs >> research.log 2>&1
+ if($LASTEXITCODE){throw 'Frozen record failed replay'}
 }finally{
  if($held){$guard.ReleaseMutex()}
  $guard.Dispose()
