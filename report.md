@@ -1,6 +1,6 @@
 # V1-C candle research · 2026-12-22
 
-Round 26 covered 5795 of 5923 symbols. 68 named patterns and 64 generated sequences were tested.
+Round 27 covered 5795 of 5923 symbols. 68 named patterns and 66 generated sequences were tested.
 
 ## Forward testing
 
@@ -38,20 +38,20 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 | A | daily/Bullish Opening Marubozu/bull/A+B | 241/767 (31.4%) | 631/2061 (30.6%) | 253/755 (33.5%) |
 | A | weekly/Bearish Opening Marubozu/bear/A+B | 135/458 (29.5%) | 306/1034 (29.6%) | 94/380 (24.7%) |
 | A | weekly/Bearish Opening Marubozu/bear/B | 394/1549 (25.4%) | 945/3654 (25.9%) | 299/1237 (24.2%) |
+| A | motif/Motif-b49f42fa5877e8bf/bull/A | 355/967 (36.7%) | 882/2556 (34.5%) | 424/1127 (37.6%) |
 | A | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 342/967 (35.4%) | 916/2564 (35.7%) | 414/1126 (36.8%) |
-| A | motif/Motif-fd6eb9c5f20fd78b/bull/A+B | 147/411 (35.8%) | 382/1125 (34.0%) | 181/457 (39.6%) |
 | B | daily/Inverted Hammer/bull/A | 73/173 (42.2%) | 189/527 (35.9%) | 83/243 (34.2%) |
 | B | daily/Bullish Opening Marubozu/bull/A+B | 277/851 (32.5%) | 775/2430 (31.9%) | 249/777 (32.0%) |
 | B | weekly/Bearish Opening Marubozu/bear/A+B | 132/420 (31.4%) | 318/1077 (29.5%) | 123/382 (32.2%) |
 | B | weekly/Bearish Opening Marubozu/bear/B | 417/1471 (28.3%) | 997/3843 (25.9%) | 406/1333 (30.5%) |
+| B | motif/Motif-b49f42fa5877e8bf/bull/A | 365/951 (38.4%) | 914/2507 (36.5%) | 425/1090 (39.0%) |
 | B | motif/Motif-faf2327936ac950a/bull/A+B | 405/1100 (36.8%) | 1147/3258 (35.2%) | 489/1310 (37.3%) |
-| B | motif/Motif-037d92344a348255/bull/A | 459/1271 (36.1%) | 1161/3268 (35.5%) | 524/1407 (37.2%) |
 | C | daily/Bearish Closing Marubozu/bear/A+B | 317/770 (41.2%) | 812/2029 (40.0%) | 365/818 (44.6%) |
 | C | daily/Bearish Opening Marubozu/bear/A+B | 367/933 (39.3%) | 1150/3070 (37.5%) | 537/1213 (44.3%) |
 | C | weekly/Bearish Opening Marubozu/bear/A+B | 185/458 (40.4%) | 355/1034 (34.3%) | 142/380 (37.4%) |
 | C | weekly/Bearish Closing Marubozu/bear/B | 228/671 (34.0%) | 800/2450 (32.7%) | 449/1135 (39.6%) |
 | C | motif/Motif-2534fe0b7461a037/bear/A+B | 267/479 (55.7%) | 585/1267 (46.2%) | 190/450 (42.2%) |
-| C | motif/Motif-720467c848a505f7/bear/A+B | 288/511 (56.4%) | 571/1275 (44.8%) | 199/477 (41.7%) |
+| C | motif/Motif-672b805b3490257f/bear/A+B | 212/371 (57.1%) | 426/932 (45.7%) | 161/327 (49.2%) |
 
 ## Forward qualifications
 
