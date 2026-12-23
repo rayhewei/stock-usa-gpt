@@ -68,7 +68,7 @@ jobs:
         env:
           PROPOSAL: ${{ inputs.proposal }}
         run: |
-          node V1/discovery/run.cjs
+          node --max-old-space-size=10240 V1/discovery/run.cjs
           cat V1/discovery/output/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save research history on separate branch
         if: steps.ledger.outputs.run == 'yes'
