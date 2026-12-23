@@ -88,3 +88,24 @@ test('independent replay rejects altered scorecards and mismatched call totals',
  assert.throws(()=>audit(b,[issue],a))
  b.close()
 })
+test('K blocks shared responses when context changes, rollback preserves the original policy',()=>{
+ const {audit}=require('./audit.cjs')
+ const b=new Board(':memory:','local','2026-12-21')
+ b.send('architecture','supervision','H','K','routing-plan','test',{selected:{M:['category']}})
+ b.day=day
+ const s=structuredClone(slate)
+ s.rows[1].stress=true
+ const e={...body,slate:s}
+ const events=[{...e,hash:K.digest(e)}]
+ const attempt=()=>b.transaction(()=>{
+  const result=cycle(b,events,report,{issues:[]},now,()=>now)
+  audit(b,events,result)
+  return result
+ })
+ assert.throws(attempt)
+ assert.equal(records(b).length,0)
+ b.disableReuse=true
+ assert.equal(attempt().counts.A.original,2)
+ assert.equal(records(b).length,1)
+ b.close()
+})

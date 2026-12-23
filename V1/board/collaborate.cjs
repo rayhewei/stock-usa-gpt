@@ -21,7 +21,7 @@ function learn(past){
 function request(board,thread,author,to,subject,context,parent,handler){
  const id=board.send(thread,'requests',author,to,'request',subject,context,parent)
  board.send(thread,'requests',to,author,'ack','Review accepted',{},id)
- const reply=handler()
+ const reply=board.route?board.route(thread,to,handler):handler()
  const ref=board.send(thread,reply.channel,to,author,'complete',reply.body,reply.data,id)
  return {ref,...JSON.parse(board.read(ref).data)}
 }

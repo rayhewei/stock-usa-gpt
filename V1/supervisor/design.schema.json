@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "newCapability": {
+      "type": "string"
+    },
+    "handoff": {
+      "type": "string"
+    },
+    "experiment": {
+      "type": "string"
+    },
+    "successMetric": {
+      "type": "string"
+    },
+    "rollback": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string",
+      "enum": [
+        "M",
+        "L",
+        "N"
+      ]
+    },
+    "partition": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "category",
+          "market",
+          "volatility",
+          "risk",
+          "stress",
+          "direction",
+          "counterTrend",
+          "votes",
+          "agentSet",
+          "agreement"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "problem",
+    "newCapability",
+    "handoff",
+    "experiment",
+    "successMetric",
+    "rollback",
+    "reviewer",
+    "partition"
+  ]
+}

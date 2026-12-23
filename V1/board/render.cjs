@@ -13,6 +13,16 @@ function markdown(report){
  lines.push('','## Review channels','',...Object.entries(operations.channels).map(([key,n])=>'- '+key+' · '+n),
   '','[Comparison metrics](report.json) · [Searchable HTML download](board.html) · [Daily records](days)','',
   'No change to live predictions. Frozen votes remain independent of this discussion. Performance is measured only on subsequent market observations.')
+ if(report.architecture){
+  const a=report.architecture
+  lines.push('','## H · Organization review','',
+   'Reviewer obligations · '+a.integrity.expected+' · discrepancies '+a.integrity.exceptions.length,
+   'Disposable fault test · '+a.trial.status,
+   'Repeated computations in eligible review groups · '+a.repeated+' of '+a.requests,
+   'Next-close shared review candidates · '+(Object.keys(a.selected).join(', ')||'None'),
+   ...a.recommendations.map(r=>'- '+r.owner+' · '+r.change))
+  if(a.proposal)lines.push('','### Design proposal',a.proposal.title,'',a.proposal.newCapability,'',a.proposal.experiment)
+ }
  return lines.join('\n')+'\n'
 }
 function html(report,rows){

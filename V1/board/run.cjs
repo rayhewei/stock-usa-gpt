@@ -2,12 +2,16 @@
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),assert=require('node:assert/strict')
 const {Board}=require('./store.cjs'),{discuss,supervise}=require('./collaborate.cjs')
 const K=require('../organization/validation.cjs'),measure=require('./measure.cjs')
+const architecture=require('../supervisor/architecture.cjs')
 const {replay}=require('../organization/replay.cjs')
 const {latest}=require('../calendar.cjs'),{html,markdown}=require('./render.cjs')
 const work=path.join(__dirname,'work')
 const scope=process.env.GITHUB_ACTIONS==='true'?'cloud':'local'
 const org=path.join(__dirname,'../organization/work')
-const policy=K.digest(['collaborate','measure'].map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8').replaceAll('\r','')))
+// The policy fingerprint describes the uncached reference implementation.
+// K independently replays that path and rejects any change to reviews or decisions.
+const policy=K.digest(['collaborate','measure'].map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8').replaceAll('\r','')
+ .replace('board.route?board.route(thread,to,handler):handler()','handler()')))
 const read=p=>JSON.parse(fs.readFileSync(p))
 const decode=b=>JSON.parse(z.gunzipSync(b,{maxOutputLength:96*1024*1024}))
 const file=name=>path.join(work,name)
@@ -72,7 +76,11 @@ function cycle(board,events,report,health,now,finish=()=>new Date()){
   else if(!K.clock(day,now))stage='window closed'
   else{
    const past=all.filter(x=>x.r.origin<day&&x.source===version&&x.version===policy&&x.o&&x.r.due<=day)
-   const actions=discuss(board,issue,past)
+   const route=architecture.router(issue,board.disableReuse?{}:architecture.priorPlan(board))
+   board.route=route.handle
+   let actions
+   try{actions=discuss(board,issue,past)}finally{delete board.route}
+   board.send('architecture/'+day,'resources','H','K','routing-use','Review computations shared in this close',route.stats)
    const closeTime=finish()
    assert(closeTime>=now,'Clock moved backwards')
    const sealed=measure.seal(issue,scope,closeTime,actions,last?.hash||'root',policy)
@@ -122,11 +130,18 @@ async function main(){
   replay(events,report)
   const health=read(path.join(__dirname,'../supervisor/private',cloud?'state.json':'local.json'))
   if(health.day!==day)throw Error('Supervisor snapshot is stale')
-  const result=b.transaction(()=>{
+  const execute=rollback=>b.transaction(()=>{
    const result=cycle(b,events,report,health,now)
    require('./audit.cjs').audit(b,events,result,true)
+   result.architecture=architecture.review(b,events,result,rollback)
    return result
   })
+  let result
+  try{result=execute(null)}catch(e){
+   if(!Object.keys(architecture.priorPlan(b)).length||records(b).at(-1)?.day===day)throw e
+   b.disableReuse=true
+   result=execute('Shared review failed validation')
+  }
   if(syncError)result.syncError=syncError
   const rows=b.today()
   if(cloud){
