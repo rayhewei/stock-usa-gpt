@@ -1,6 +1,6 @@
-# V1-D research discovery · 2026-12-22
+# V1-D research discovery · 2026-12-23
 
-Round 23 evaluated 51 distinct rules across 4537 of 4628 symbols. 12 paper forecasts for this close. 0 forward qualifications.
+Round 24 evaluated 50 distinct rules across 4422 of 4643 symbols. 45 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -10,17 +10,22 @@ Round 23 evaluated 51 distinct rules across 4537 of 4628 symbols. 12 paper forec
 | B | 2026-12-22 | 105 | pending | 0 | 0 | 0 |
 | C | 2026-12-22 | 40 | pending | 0 | 0 | 0 |
 
+- A · Refresh stale ledger — Latest snapshot dated 2026-12-22
+- A · Resolve data gaps — 0 missing windows, 3 overdue, 0 invalid entries.
+- B · Refresh stale ledger — Latest snapshot dated 2026-12-22
+- B · Resolve data gaps — 0 missing windows, 5 overdue, 0 invalid entries.
+- C · Refresh stale ledger — Latest snapshot dated 2026-12-22
 - A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 31 pending.
 - B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 105 pending.
 - C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 40 pending.
 - A · Universe coverage — 104 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
 - B · Universe coverage — 79 excluded symbols. Check coverage bias.
-- C · Universe coverage — 128 excluded symbols. Check coverage bias.
+- C · Universe coverage — 110 excluded symbols. Check coverage bias.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
 
-Thirty-day review. Continue collection. At least one engine has fewer than 20 completed origin dates in the last 30 days.
+Thirty-day review. Resolve ledger gaps before comparing engines.
 
 ## Proposed domains
 
@@ -80,15 +85,15 @@ Category C scores a move strictly above 15% in either direction from the signal 
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 362/806 (44.9%) | 719/1791 (40.1%) | 323/831 (38.9%) |
-| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 681/1577 (43.2%) | 1005/2614 (38.4%) | 475/1205 (39.4%) |
-| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 567/1423 (39.8%) | 1322/3479 (38.0%) | 510/1370 (37.2%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 294/610 (48.2%) | 590/1307 (45.1%) | 250/573 (43.6%) |
-| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 513/1123 (45.7%) | 792/1876 (42.2%) | 330/803 (41.1%) |
-| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 911/1913 (47.6%) | 2159/5352 (40.3%) | 1185/2447 (48.4%) |
-| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 388/806 (48.1%) | 867/1791 (48.4%) | 513/831 (61.7%) |
-| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 666/1502 (44.3%) | 3204/7593 (42.2%) | 2002/3801 (52.7%) |
-| C | bull rank20>=0.75 ret60<=-25 vol20>=5 | 684/1577 (43.4%) | 1216/2614 (46.5%) | 711/1205 (59.0%) |
+| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 360/800 (45.0%) | 714/1779 (40.1%) | 330/850 (38.8%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 675/1563 (43.2%) | 999/2592 (38.5%) | 499/1227 (40.7%) |
+| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 562/1415 (39.7%) | 1316/3445 (38.2%) | 520/1381 (37.7%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 289/604 (47.8%) | 587/1297 (45.3%) | 254/583 (43.6%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 507/1114 (45.5%) | 785/1863 (42.1%) | 346/815 (42.5%) |
+| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 898/1888 (47.6%) | 2157/5348 (40.3%) | 1201/2477 (48.5%) |
+| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 385/800 (48.1%) | 868/1779 (48.8%) | 531/850 (62.5%) |
+| C | bull rank20>=0.75 ret60<=-25 vol20>=5 | 683/1563 (43.7%) | 1214/2592 (46.8%) | 742/1227 (60.5%) |
+| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 654/1483 (44.1%) | 3166/7522 (42.1%) | 1977/3724 (53.1%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
