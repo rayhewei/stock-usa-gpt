@@ -14,11 +14,21 @@ function summary(ledger){
   return [c,{wins:total('wins'),n:total('n'),missing:total('missing'),qualified:rows.filter(r=>r.status==='qualified').length}]
  }))
 }
-function plan(agents,round){
+function boardStatus(report){
+ if(!report||report.scope!=='cloud'||report.liveEnabled!==false)return null
+ const priorities={}
+ for(const row of report.stats||[]){
+  const o=row.comparison?.find(s=>s.model==='O')
+  if(!cats.includes(row.category)||!o||!Number.isInteger(o.n)||o.n<20||!Number.isInteger(o.hits)||o.hits<0||o.hits>o.n)continue
+  priorities[row.category]=(o.n-o.hits)/o.n
+ }
+ return {day:report.day,stage:report.stage,open:report.operations?.open,escalated:report.operations?.escalated,priorities}
+}
+function plan(agents,round,board=null){
  const rank=cats.map((category,i)=>{
   const data=Object.values(agents).map(a=>a.scores?.[category]).filter(Boolean)
   const priority=agents.J?.research?.assignments?.find(r=>r.category===category)?.priority||0
-  const loss=data.reduce((s,r)=>s+(r.n?(r.n-r.wins)/r.n:0)+Number(r.missing>0),priority)
+  const loss=data.reduce((s,r)=>s+(r.n?(r.n-r.wins)/r.n:0)+Number(r.missing>0),priority+(board?.priorities[category]||0))
   return {category,loss,order:(i+round)%3}
  }).sort((a,b)=>b.loss-a.loss||a.order-b.order)
  return {B:rank[0].category,D:rank[1].category,rank}
@@ -113,7 +123,8 @@ async function run(){
    if(!['healthy','waiting','running'].includes(agent.health))issues.push(id+' '+agent.health)
   }catch(e){issues.push(id+' '+e.message);state.agents[id]={health:'unavailable'}}
  }
- state.assignments=prior.round===round&&same?prior.assignments:plan(state.agents,round)
+ state.board=boardStatus(read('O.json'))
+ state.assignments=prior.round===round&&same?prior.assignments:plan(state.agents,round,state.board)
  state.budgets=budgets(state.agents)
  state.round=round
  if(prior.round!==round)state.history.push({time:state.checked,action:'assign',B:state.assignments.B,D:state.assignments.D})
@@ -127,6 +138,9 @@ async function run(){
   '','Counts include correlated paper strategies. V1-E counts adaptive decisions. The close monitor uses a separate per-ticker ledger.',
   '', '## Research assignments','V1-B prioritizes category '+state.assignments.B+'. V1-D investigates category '+state.assignments.D+'.',
   'Next search budget for V1-A is '+state.budgets.A+' rules and V1-C is '+state.budgets.C+' sequences.', '', '## Operations',...(issues.length?issues.map(i=>'- '+i):['No exceptions detected.'])]
+ if(state.board){
+  lines.push('','## V1-O board','[Most recent board checkpoint](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.md) · '+state.board.day+' · '+state.board.stage+' · open requests '+state.board.open+' · escalations '+state.board.escalated)
+ }
  if(state.agents.J?.departments){
   lines.push('','## Independent research',state.agents.J.stage+' · '+Object.entries(state.agents.J.departments).map(([id,role])=>id+' '+role).join(' · '),
    'Suggested research focus · '+state.agents.J.research.specialist)
@@ -147,5 +161,5 @@ async function run(){
 function upstream(id){
  return ({E:['A','B','C','D'],F:['E'],I:['monitor'],J:['monitor']})[id]||[]
 }
-module.exports={budgets,plan,decide,summary,upstream}
+module.exports={budgets,plan,decide,summary,upstream,boardStatus}
 if(require.main===module)run().catch(e=>{console.error(e.message);process.exitCode=1})

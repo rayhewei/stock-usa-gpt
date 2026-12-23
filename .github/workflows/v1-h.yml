@@ -38,6 +38,10 @@ jobs:
             git update-ref refs/supervisor/prior FETCH_HEAD
             git show FETCH_HEAD:state.json > "$dst/state.json"
           fi
+          if grep -Fq 'refs/heads/codex/v1-o-state' "$RUNNER_TEMP/heads"; then
+            git fetch --depth=1 origin refs/heads/codex/v1-o-state
+            git show FETCH_HEAD:report.json > "$dst/O.json"
+          fi
           for spec in A:research B:b C:candles D:discovery E:ensemble F:f monitor:h-monitor I:vision J:organization; do
             id=${spec%:*}
             branch="refs/heads/codex/v1-${spec#*:}-state"

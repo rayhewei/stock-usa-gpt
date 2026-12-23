@@ -30,10 +30,10 @@ function loadDay(board,day,body,hash){
  return posts.length
 }
 async function sync(board,cloud){
- const url='https://raw.githubusercontent.com/rayhewei/stock-usa-gpt/codex/v1-o-state/'
- async function get(name){
+ const url='https://raw.githubusercontent.com/rayhewei/stock-usa-gpt/refs/heads/codex/v1-o-state/'
+ async function get(name,version=Math.floor(Date.now()/900000)){
   if(cloud)return fs.readFileSync(file(name))
-  const response=await fetch(url+name,{signal:AbortSignal.timeout(18000)})
+  const response=await fetch(url+name+'?v='+version,{signal:AbortSignal.timeout(18000)})
   if(!response.ok)throw Error('Board download HTTP '+response.status)
   return Buffer.from(await response.arrayBuffer())
  }
@@ -42,7 +42,7 @@ async function sync(board,cloud){
  for(const [day,hash] of Object.entries(idx)){
   assert(/^20\d\d-\d\d-\d\d$/.test(day)&&/^[0-9a-f]{64}$/.test(hash))
   if(!cloud&&prior[day]===hash&&board.db.prepare("SELECT 1 FROM posts WHERE scope='cloud' AND day=?").get(day))continue
-  const bytes=await get('days/'+day+'.json.gz')
+  const bytes=await get('days/'+day+'.json.gz',hash)
   board.transaction(()=>loadDay(board,day,bytes,hash))
  }
  if(!cloud)save('import.json',JSON.stringify(idx))

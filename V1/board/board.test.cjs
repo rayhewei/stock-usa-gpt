@@ -66,3 +66,13 @@ test('K reports tradeoffs, no credit for pending, missing or full abstention',()
  assert.equal(score([{r:row,d:1}]).missing,1)
  assert.equal(evaluate([{r:row,d:1}],day,undefined,undefined)[0].pending,1)
 })
+test('H only receives aggregate priorities with at least twenty settled O calls',()=>{
+ const {boardStatus,plan}=require('../supervisor/cloud.cjs')
+ const report={scope:'cloud',liveEnabled:false,stats:[{category:'C',comparison:[{model:'O',hits:4,n:20}]}]}
+ const status=boardStatus(report)
+ assert.equal(plan({},0,status).B,'C')
+ assert.deepEqual(status.priorities,{C:.8})
+ report.stats[0].comparison[0].n=19
+ assert.deepEqual(boardStatus(report).priorities,{})
+ assert.equal(boardStatus({...report,scope:'local'}),null)
+})
