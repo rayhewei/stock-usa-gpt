@@ -1,5 +1,5 @@
 # V1-H supervision
-2026-12-23T08:23:22.354Z · US close 2026-12-22
+2026-12-23T08:38:37.450Z · US close 2026-12-22
 
 | Agent | Last snapshot | Health | Completed trials A / B / C |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | F | 2026-12-22 | healthy | 0 / 0 / 0 |
 | monitor | 2026-12-22 | healthy | 0 / 0 / 0 |
 | I | 2026-12-22 | healthy | 0 / 0 / 0 |
-| J | 2026-12-22 | running | 0 / 0 / 0 |
+| J | 2026-12-22 | healthy | 0 / 0 / 0 |
 
 Counts include correlated paper strategies. V1-E counts adaptive decisions. The close monitor uses a separate per-ticker ledger.
 
