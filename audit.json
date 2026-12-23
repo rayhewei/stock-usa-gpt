@@ -718,11 +718,5 @@
     5802,
     5923
   ],
-  "priceIssues": [
-    "ARBE",
-    "CELU",
-    "DJTU",
-    "HAIN",
-    "RDWU"
-  ]
+  "priceIssues": []
 }
