@@ -27,8 +27,7 @@ async function main(){
   if(process.env.V1_SOURCE==='ensemble'){
    const {ensemblePass}=require('./supervisor/gate.cjs')
    const state=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('results/ledger.json.gz')))
-   const replay=fs.readFileSync('results/replay.csv','utf8').trim().split(/\r?\n/).map(x=>x.split(','))
-   allowed=a=>state.day===day&&ensemblePass(a,state,replay)
+   allowed=a=>state.day===day&&ensemblePass(a,state)
   }else{
    const audit=require('./supervisor/private/audit.json')
    if(audit.day!==day)throw Error('Stale supervisor audit')

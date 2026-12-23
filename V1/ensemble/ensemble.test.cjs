@@ -33,11 +33,20 @@ test('no overlap or duplicate issue, missing data blocks and later repair settle
  assert.equal(t.stats['AB/A/1'].missing,0);assert.equal(t.recentMisses[0].reason,'insufficient')
  mature(t,next(day,7),new Map([['TEST',bars]]));assert.equal(t.training.length,1)
 })
-test('must pass adaptive and exact subset with distinct dates and stable regimes',()=>{
- const s={n:20,wins:20,dates:20,rising:{n:10,wins:10},falling:{n:10,wins:10}}
+test('only the ticker can qualify its adaptive and agreement records',()=>{
+ const origins=Object.fromEntries(Array.from({length:20},(_,i)=>[next('2025-01-02',i*5),true]))
+ const s={n:20,wins:20,dates:20,origins,missing:0,unknown:{n:0,wins:0},rising:{n:10,wins:10},falling:{n:10,wins:10}}
  const row={...pick,decisions:{adaptive:1,AB:1}}
- assert.equal(qualify(row,{'AB/A/1':s}),null)
- assert.equal(qualify(row,{'AB/A/1':s,'adaptive/A/1':s}).group,'AB')
+ const own={'TEST/AB/A/1':s,'TEST/adaptive/A/1':s}
+ assert.equal(qualify(row,{'AB/A/1':s,'adaptive/A/1':s}),null)
+ assert.equal(qualify(row,{'OTHER/AB/A/1':s,'TEST/adaptive/A/1':s}),null)
+ assert.equal(qualify(row,own).group,'AB')
+ for(const changes of [{votes:[1,0,0,0]},{votes:[1,1,0,null]},{regime:'unknown'},{decisions:{adaptive:1}}])
+  assert.equal(qualify({...row,...changes},own),null)
+ for(const m of ['adaptive','AB']){
+  const weak={...s,wins:18,falling:{n:10,wins:8}}
+  assert.equal(qualify(row,{...own,['TEST/'+m+'/A/1']:weak}),null)
+ }
  for(const x of [{wins:18},{missing:1},{dates:19},{rising:{n:10,wins:9}},{retired:true}])assert.equal(status({...s,...x}),'research')
 })
 test('historical periods never accumulate or cross boundaries',()=>{

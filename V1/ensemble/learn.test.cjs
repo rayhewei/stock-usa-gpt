@@ -56,3 +56,14 @@ test('method selection can switch after matured out-of-sample trials',()=>{
   assert.equal(m.summary.A.selected,'stack')
   assert.equal(m.predict(row).adaptive,m.predict(row).stack)
 })
+test('losses on other stocks cannot change weights, selection or the live vote',()=>{
+  const own=history(20,{votes:[1,1,0,0]}).map((r,i)=>({...r,origin:day(7*i),due:day(7*i+5),regime:i%2?'rising':'falling'}))
+  const others=Array.from({length:5},(_,i)=>own.map(r=>({...r,symbol:'OTHER'+i,up:false}))).flat()
+  const solo=train(own,day(141)),mixed=train([...own,...others],day(141))
+  assert.equal(mixed.summary.A.records,120)
+  assert.equal(solo.predict(own[0]).adaptive,1)
+  assert.deepEqual(mixed.predict(own[0]),solo.predict(own[0]))
+  assert.equal(mixed.predict(others[0]).adaptive,0)
+  const fresh={...own[0],symbol:'NEW'}
+  assert.deepEqual(mixed.predict(fresh),train([],day(141)).predict(fresh))
+})

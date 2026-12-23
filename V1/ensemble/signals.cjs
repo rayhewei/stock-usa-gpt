@@ -26,9 +26,9 @@ function combine(v,d){
 function rulesFor(states,category){
  const cohort=engine=>(states[engine]?.cohort||[]).filter(r=>r.category===category)
  const A=cohort('A').map(({id,rule})=>({id,rule,description:rule.description||id}))
+ // Keep B's research admissions. Its pooled paper retirement cannot veto a ticker's vote.
  const B=(states.B?.candidates||[]).filter(c=>!c.archived&&!c.error&&
-  c.history?.some(h=>h.category===category&&h.admitted)&&
-  !states.B.ledger?.stats?.some(s=>s.category===category&&s.id===c.id&&s.status==='retired')
+  c.history?.some(h=>h.category===category&&h.admitted)
  ).map(c=>({id:c.id,p:c.p,description:c.p.family}))
  const C=cohort('C').map(({id})=>{
   const [kind,name,side,filter]=id.split('/')

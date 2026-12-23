@@ -99,7 +99,7 @@ function settle(h,r,pred){
     s.coeff=s.coeff.map((b,i)=>b+step*(error*x[i]-.01*b))
   }
 }
-function train(records,day){
+function fit(records,day){
   const models=Object.fromEntries(categories.map(c=>[c,horizon()]))
   // Delayed repairs are visible only at settlement. Replay the prediction
   // before consuming its label, even for overlapping forecast windows.
@@ -131,5 +131,25 @@ function train(records,day){
       up:h.sides[1].global,down:h.sides[-1].global}
   }
   return {predict:r=>predict(models[r.category],r),summary}
+}
+function train(records,day){
+  // Keep the combined comparison for research. Never use its weights,
+  // abstentions or choice of model to decide a symbol's live vote.
+  const groups=new Map(),fitted=new Map()
+  for(const r of records){
+    if(!groups.has(r.symbol))groups.set(r.symbol,[])
+    groups.get(r.symbol).push(r)
+  }
+  const neutral=fit([],day)
+  const comparison=records.length?fit(records,day):neutral
+  const summary={...comparison.summary,scope:'market research',predictionScope:'ticker'}
+  return {summary,predict(r){
+    if(!fitted.has(r.symbol)){
+      const history=groups.get(r.symbol)
+      fitted.set(r.symbol,!history?neutral:groups.size===1?comparison:fit(history,day))
+    }
+    const model=fitted.get(r.symbol)
+    return {...model.predict(r),selected:model.summary[r.category].selected}
+  }}
 }
 module.exports={train}

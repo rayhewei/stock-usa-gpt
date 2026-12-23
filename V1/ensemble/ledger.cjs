@@ -2,7 +2,7 @@
 const {spec,targets}=require('../categories.cjs')
 const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
-const {decide,measures,status,key,qualify}=require('./consensus.cjs')
+const {decide,measures,status,key,qualify,tickerPass}=require('./consensus.cjs')
 const {windowFor}=require('../settlement.cjs')
 const {eligible}=require('../universe.cjs')
 const pair=()=>({wins:0,n:0})
@@ -12,15 +12,6 @@ function tickerStat(state,symbol,m,category,d){
  const old=state.byTicker[id]
  if(!old?.origins)state.byTicker[id]={...pair(),dates:0,origins:{},missing:0,rising:pair(),falling:pair(),unknown:pair(),...(old?{legacy:old}:{})}
  return state.byTicker[id]
-}
-function tickerPass(state,symbol,category,d,group){
- if(!symbol||!group||![1,-1].includes(d))return false
- return ['adaptive',group].every(m=>{
-  const s=state.byTicker?.[[symbol,m,category,d].join('/')]
-  return !!s?.origins&&s.n===s.dates&&Object.keys(s.origins).length===s.n&&s.missing===0&&
-   [s,s.rising,s.falling,s.unknown].every(r=>r&&Number.isInteger(r.n)&&Number.isInteger(r.wins)&&r.wins>=0&&r.wins<=r.n)&&
-   s.rising.n+s.falling.n+s.unknown.n===s.n&&s.rising.wins+s.falling.wins+s.unknown.wins===s.wins&&status(s)!=='research'
- })
 }
 function empty(){
  return {version:1,day:null,stats:{},open:[],training:[],recentMisses:[],byTicker:{},misses:{}}
@@ -115,15 +106,10 @@ function issue(state,day,rows,model,cReady=true){
   const through=next(day,spec(r.category).h)
   const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,votes:r.votes,decisions:accepted}
   state.open.push(record)
-  const pooled=qualify(record,state.stats)
-  let qualified=null
+  const qualified=qualify(record,state.byTicker)
   const adaptive=state.byTicker[[r.symbol,'adaptive',r.category,accepted.adaptive].join('/')]
-  if(pooled&&tickerPass(state,r.symbol,r.category,accepted.adaptive,pooled.group)){
-   const exact=state.byTicker[[r.symbol,pooled.group,r.category,accepted.adaptive].join('/')]
-   qualified={...pooled,wins:exact.wins,n:exact.n,dates:exact.dates,level:status(exact),adaptiveWins:adaptive.wins,adaptiveN:adaptive.n}
-  }
   const split=r.category==='C'?rates(adaptive?.sides):{}
-  issued.push({...record,...split,weights:pred.weights,qualified})
+  issued.push({...record,...split,weights:pred.weights,selected:pred.selected,qualified})
   if(qualified){
    const d=accepted.adaptive,levels=targets(r.close,r.category)
    alerts.push({symbol:r.symbol,category:r.category,day,through,close:r.close,direction:d===1?'bull':'bear',

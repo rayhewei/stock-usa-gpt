@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const {advance,canIssue}=require('../lab/forward.cjs')
 const {latest}=require('../calendar.cjs')
 const {eligible}=require('../universe.cjs')
-const {status,key}=require('../ensemble/consensus.cjs')
+const {qualify}=require('../ensemble/consensus.cjs')
 const id=a=>[a.symbol,a.method,a.direction].join('/')
 const rate=s=>s&&Number.isInteger(s.wins)&&s.wins<=s.n&&10*s.wins>9*s.n
 function pass(s,entries){
@@ -34,19 +34,14 @@ function screen(summary,prior,data,checks,now=new Date()){
  })
  return {day,ledger,reasons,approved}
 }
-function ensemblePass(a,state,replay){
- if(!eligible(a.close))return false
+function ensemblePass(a,state){
+ if(!eligible(a.close)||!['bull','bear'].includes(a.direction))return false
  const d=a.direction==='bull'?1:-1
- const {tickerPass}=require('../ensemble/ledger.cjs')
- if(!tickerPass(state,a.symbol,a.category,d,a.group))return false
- const exact=state.byTicker[[a.symbol,a.group,a.category,d].join('/')]
- if(a.wins!==exact.wins||a.n!==exact.n||!state.open?.some(e=>e.symbol===a.symbol&&e.origin===a.day&&
-    e.category===a.category&&e.close===a.close&&e.due===a.through&&e.decisions.adaptive===d&&e.decisions[a.group]===d))return false
- const row=replay.find(r=>r[0]===a.group&&r[1]===a.category&&+r[2]===d)
- return !!row&&+row[6]>=10&&+row[5]>0&&['adaptive',a.group].every(m=>{
-  const s=state.stats[key(m,a.category,d)]
-  return s&&status(s)!=='research'&&s.dates>=20&&rate(s)
- })
+ const ballot=state.open?.find(e=>e.symbol===a.symbol&&e.origin===a.day&&e.category===a.category&&
+  e.close===a.close&&e.due===a.through&&e.decisions?.adaptive===d)
+ if(!ballot)return false
+ const exact=qualify(ballot,state.byTicker)
+ return !!exact&&a.group===exact.group&&a.wins===exact.wins&&a.n===exact.n
 }
 function main(){
  const root=path.resolve(__dirname,'..'),dir=path.join(__dirname,'private')

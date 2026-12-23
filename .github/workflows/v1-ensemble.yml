@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           node V1/ai-research/compiler.cjs
-          node --test V1/ensemble/*.test.cjs
+          node --test V1/ensemble/*.test.cjs V1/supervisor/supervisor.test.cjs V1/slack.test.cjs
           day=$(node -p "require('./V1/calendar.cjs').latest()")
           echo "day=$day" >> "$GITHUB_OUTPUT"
           mkdir -p V1/ensemble/{inputs,output}
@@ -45,8 +45,6 @@ jobs:
             git show FETCH_HEAD:summary.json > V1/ensemble/output/summary.json
             if [[ "$(node -p "require('./V1/ensemble/output/summary.json').day")" == "$day" ]]; then
               if [[ "$(node -p "require('./V1/ensemble/output/summary.json').cIssued")" == "true" ]]; then
-                # The Slack gate rechecks the original validation data on retries.
-                git show FETCH_HEAD:replay.csv > V1/ensemble/output/replay.csv
                 echo "Same close. Reuse recorded alerts."
                 exit 0
               fi

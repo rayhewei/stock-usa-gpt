@@ -9,7 +9,7 @@ const base={day,symbol:'TEST',category:'A',direction:'bull',through:'2026-12-30'
  method:'TrendPullback',wins:5,n:5,valN:48,valWins:11}
 const either={...base,category:'C',threshold:115,bullAbove:115,bearBelow:85,wins:10,n:11,
  directionN:11,bullFirstPct:54.5,bearFirstPct:36.4,neitherPct:9.1}
-async function deliver(alerts,{approved=alerts,matched=true,ensemble=false}={}){
+async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger}={}){
  // Run the actual CLI in isolation. Both Slack and the receipt file are in memory.
  const sent=[],receipts=[],errors=[]
  const process={env:{SLACK_BOT_TOKEN:'stub',V1_SOURCE:ensemble?'ensemble':'monitor'},argv:[]}
@@ -20,9 +20,12 @@ async function deliver(alerts,{approved=alerts,matched=true,ensemble=false}={}){
   './summary.json':{day,alerts,scanned:1,requested:1},
   './quote-check.json':{day,checks:matched?[{symbol:'TEST',status:'matched',close:alerts[0].close}]:[]},
   './supervisor/private/audit.json':{day,approved},'./lab/forward.cjs':{canIssue:()=>true},
-  './supervisor/gate.cjs':{ensemblePass:a=>approved.includes(a)},
-  'node:zlib':{gunzipSync:()=>JSON.stringify({day})},
-  'node:fs':{writeFileSync:(file,value)=>receipts.push([file,value]),readFileSync:()=>''}
+  './supervisor/gate.cjs':ledger?require('./supervisor/gate.cjs'):{ensemblePass:a=>approved.includes(a)},
+  'node:zlib':{gunzipSync:()=>JSON.stringify(ledger||{day})},
+  'node:fs':{writeFileSync:(file,value)=>receipts.push([file,value]),readFileSync:file=>{
+    assert.equal(file,'results/ledger.json.gz')
+    return ''
+  }}
  }
  await vm.runInNewContext(source,{
   process,AbortSignal,console:{log(){},error:e=>errors.push(e)},
@@ -55,6 +58,32 @@ test('ensemble uses the ticker agreement record, independent of direction and ad
  const {sent}=await deliver([{...either,group:'ABD',method:'V1-E adaptive 25/25',wins:19,n:20}],{ensemble:true})
  assert.match(sent[0],/historical n=11/)
  assert.match(sent[0],/V1-E ABD — 20 completed predictions, 19 hits, 95\.00% forward accuracy \(either direction\)/)
+})
+test('an eligible ticker reaches Slack despite losing peers and no market replay file',async()=>{
+ const {empty,issue}=require('./ensemble/ledger.cjs')
+ const {train}=require('./ensemble/learn.cjs')
+ const {next}=require('./calendar.cjs')
+ const ledger=empty()
+ const pick={symbol:'TEST',category:'A',close:100,regime:'rising',votes:[1,1,0,0]}
+ const own=Array.from({length:20},(_,i)=>{
+  const origin=next('2026-01-02',6*i)
+  return {...pick,origin,due:next(origin,5),regime:i%2?'rising':'falling',up:true,down:false}
+ })
+ const history=[...own,...Array.from({length:5},(_,i)=>own.map(r=>({...r,symbol:'OTHER'+i,up:false}))).flat()]
+ const s={n:20,wins:20,dates:20,missing:0,origins:Object.fromEntries(own.map(r=>[r.origin,true])),
+  rising:{n:10,wins:10},falling:{n:10,wins:10},unknown:{n:0,wins:0}}
+ for(const m of ['AB','adaptive']){
+  ledger.byTicker['TEST/'+m+'/A/1']=structuredClone(s)
+  ledger.stats[m+'/A/1']={...s,n:120,wins:20,retired:true}
+ }
+ const {alerts}=issue(ledger,day,[pick],train(history,day))
+ assert.equal(alerts.length,1)
+ const result=await deliver(alerts,{ensemble:true,ledger})
+ assert.deepEqual(result.errors,[])
+ assert.match(result.sent[0],/TEST, Bullish.*V1-E AB — 20 completed predictions, 20 hits, 100\.00% forward accuracy/)
+ assert.deepEqual(result.receipts,[['slack-delivered.txt',day]])
+ ledger.byTicker['TEST/AB/A/1'].missing=1
+ assert.deepEqual((await deliver(alerts,{ensemble:true,ledger})).sent,[])
 })
 test('no sends or receipts without approval, price match and a valid record above 90%',async()=>{
  for(const ensemble of [false,true])for(const close of [8.99,9,undefined,NaN]){

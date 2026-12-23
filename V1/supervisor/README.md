@@ -8,7 +8,7 @@ Every four hours the supervisor prioritizes categories with missed targets and m
 
 ## Delivery policy
 
-Research reports retain raw exploratory signals. The close monitor stores prospective screened signals in a separate branch before Slack delivery. A ticker, method, direction and category require over 90% on at least 20 distinct settled origin dates, no outstanding missing outcomes and over 90% on at least five dates in each market regime. The regime compares SPY with its 20-session earlier close, falling back to QQQ. A validation history requires at least ten windows and a hit. Previously qualified methods that drop to 90% or below are retired. V1-E retains its adaptive and exact-agreement forward gates and adds the historical sample check. Only matched prices may be delivered. A recheck cannot rewrite an issued forecast. Previously sent exploratory alerts are not reclassified or resent.
+The standard monitor checks the ticker, method, direction and category together. It requires at least ten historical validation windows with a hit. V1-E checks the frozen agreement and the adaptive vote separately for that ticker, direction and category. Neither delivery path uses market-wide performance or pooled historical replay for approval. Both require over 90% on at least 20 distinct settled dates, no missing outcomes and over 90% on at least five dates in each market regime. SPY’s 20-session price change defines the regime. The standard monitor can use QQQ as a fallback. Previously qualified ticker records retire at 90% or below. Only verified closes above $9 qualify. A recheck preserves issued forecasts and prior delivery receipts.
 
 ## Local operation
 

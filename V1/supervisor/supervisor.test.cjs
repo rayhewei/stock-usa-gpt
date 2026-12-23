@@ -1,5 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {plan,decide}=require('./cloud.cjs'),{pass,screen,ensemblePass}=require('./gate.cjs')
+const {next}=require('../calendar.cjs')
 const day='2026-12-18',now=Date.parse('2026-12-19T10:00Z')
 const old={status:'completed',conclusion:'failure',created_at:'2026-12-19T08:00Z'}
 test('avoid duplicate delivery and bound retries',()=>{
@@ -28,23 +29,42 @@ test('new screen is frozen, never instant qualification',()=>{
  assert.deepEqual(screen(x,f.ledger,data,[],new Date(now)).ledger,f.ledger)
  assert.equal(screen(x,null,data,[],new Date('2026-12-21T16:00Z')).ledger.entries.length,0)
 })
-test('ensemble requires historical and both independent forward gates',()=>{
+test('same method on a losing stock cannot veto a standard alert',()=>{
+ const a={symbol:'AAA',category:'A',direction:'bull',method:'shared',close:10,valN:12,valWins:3}
+ const prior={day:'2026-12-17',stats:[],entries:[]}
+ const dates=Array.from({length:20},(_,i)=>next('2025-01-02',5*i))
+ for(const [i,origin] of dates.entries())for(const symbol of ['AAA','BBB']){
+  prior.entries.push({symbol,id:symbol+'/shared/bull',category:'A',direction:1,origin,
+   due:next(origin,5),base:10,regime:i<10?'rising':'falling',status:symbol==='AAA'?'win':'loss'})
+ }
+ const data=new Map([['AAA',[{date:day,close:10}]],['SPY',Array(21).fill({close:100})]])
+ const quotes=[{symbol:'AAA',status:'matched',close:10}]
+ const check=()=>screen({day,alerts:[a],scanned:2,requested:2},prior,data,quotes,new Date(now))
+ assert.equal(check().approved.length,1)
+ for(const e of prior.entries)e.status=e.status==='win'?'loss':'win'
+ assert.equal(check().approved.length,0)
+})
+test('ensemble approval uses only the matching ballot and both ticker records',()=>{
  const s={n:20,dates:20,wins:20,rising:{wins:10,n:10},falling:{wins:10,n:10}}
  const a={symbol:'TEST',category:'C',direction:'bear',group:'AB',day,through:'2026-12-28',close:100,wins:20,n:20}
- const r=[['AB','C','-1',0,0,8,12]]
  const state={stats:{'adaptive/C/-1':s,'AB/C/-1':s}}
- assert(!ensemblePass(a,state,r))
+ assert(!ensemblePass(a,state))
  const origins=Object.fromEntries(Array.from({length:20},(_,i)=>[String(i),true]))
  const t={...s,origins,unknown:{wins:0,n:0},missing:0}
  state.byTicker={'TEST/AB/C/-1':t,'TEST/adaptive/C/-1':structuredClone(t)}
- state.open=[{symbol:'TEST',category:'C',origin:day,close:100,due:a.through,decisions:{adaptive:-1,AB:-1}}]
- assert(ensemblePass(a,state,r));assert(!ensemblePass(a,state,[]))
- for(const changes of [{symbol:'ELSE'},{close:101},{wins:19},{direction:'bull'}])assert(!ensemblePass({...a,...changes},state,r))
+ state.open=[{symbol:'TEST',category:'C',origin:day,close:100,due:a.through,regime:'rising',votes:[-1,-1,0,0],decisions:{adaptive:-1,AB:-1}}]
+ assert(ensemblePass(a,state))
+ for(const changes of [{symbol:'ELSE'},{close:101},{wins:19},{direction:'bull'},{group:'AD'},{through:'2026-12-29'}])assert(!ensemblePass({...a,...changes},state))
  for(const changes of [{missing:1},{dates:19},{retired:true},{origins:{}},{falling:{wins:4,n:4}}]){
-  state.byTicker['TEST/AB/C/-1']={...t,...changes};assert(!ensemblePass(a,state,r))
+  state.byTicker['TEST/AB/C/-1']={...t,...changes};assert(!ensemblePass(a,state))
  }
  state.byTicker['TEST/AB/C/-1']=t
- s.retired=true;assert(!ensemblePass(a,state,r))
+ Object.assign(s,{retired:true,missing:1,wins:1})
+ assert(ensemblePass(a,state))
+ delete state.stats
+ assert(ensemblePass(a,state))
+ state.byTicker['TEST/adaptive/C/-1'].retired=true
+ assert(!ensemblePass(a,state))
 })
 test('bound search budgets and leave sparse evidence alone',()=>{
  const {budgets}=require('./cloud.cjs')

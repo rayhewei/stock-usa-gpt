@@ -29,13 +29,26 @@ function status(s){
  return 'qualified'
 }
 const key=(method,cat,d)=>[method,cat,d].join('/')
-function qualify(row,stats){
- const d=row.decisions.adaptive
- if(![1,-1].includes(d)||row.votes.includes(null)||row.regime==='unknown')return null
+function tickerPass(state,symbol,category,d,group){
+ if(!symbol||!group||![1,-1].includes(d))return false
+ return ['adaptive',group].every(m=>{
+  const s=state.byTicker?.[[symbol,m,category,d].join('/')]
+  return !!s?.origins&&s.n===s.dates&&Object.keys(s.origins).length===s.n&&s.missing===0&&
+   [s,s.rising,s.falling,s.unknown].every(r=>r&&Number.isInteger(r.n)&&Number.isInteger(r.wins)&&r.wins>=0&&r.wins<=r.n)&&
+   s.rising.n+s.falling.n+s.unknown.n===s.n&&s.rising.wins+s.falling.wins+s.unknown.wins===s.wins&&status(s)!=='research'
+ })
+}
+// Use the same frozen ballot and ticker evidence at issuance and delivery.
+// Market-wide scores and historical replay are research outputs only.
+function qualify(row,byTicker){
+ const d=row.decisions?.adaptive
+ if(![1,-1].includes(d)||!Array.isArray(row.votes)||row.votes.length!==4||
+    row.votes.includes(null)||!['rising','falling'].includes(row.regime))return null
  const group=support(row.votes,d,row.dependent)
  if(group.length<2||row.decisions[group]!==d)return null
- const a=stats[key('adaptive',row.category,d)],b=stats[key(group,row.category,d)]
- if(status(a)==='research'||status(b)==='research')return null
+ if(!tickerPass({byTicker},row.symbol,row.category,d,group))return null
+ const record=m=>byTicker[[row.symbol,m,row.category,d].join('/')]
+ const a=record('adaptive'),b=record(group)
  return {group,wins:b.wins,n:b.n,dates:b.dates,level:status(b),adaptiveWins:a.wins,adaptiveN:a.n}
 }
-module.exports={names,measures,decide,key,status,support,qualify}
+module.exports={names,measures,decide,key,status,support,qualify,tickerPass}
