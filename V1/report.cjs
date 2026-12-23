@@ -3,7 +3,17 @@ process.chdir(__dirname)
 const {day,requested,priceScreen:p,scanned,excluded,summary,alerts}=JSON.parse(fs.readFileSync('summary.json'))
 const check=JSON.parse(fs.readFileSync('quote-check.json'))
 const quotes=new Map(check.day===day?check.checks.map(x=>[x.symbol,x.status]):[])
-const {snapshot}=JSON.parse(fs.readFileSync('latest.json'))
+const {historicalTickers}=require('./qualification.cjs')
+const {snapshot,watch,day:watchDay}=JSON.parse(fs.readFileSync('latest.json'))
+if(watchDay!==day||watch.some(r=>r.day!==day))throw Error('Stale watchlist')
+const qualified=historicalTickers(watch)
+const total=new Set(qualified.map(r=>r.symbol)).size
+const five=new Set(qualified.filter(r=>r.atLeastFive).map(r=>r.symbol)).size
+const records=qualified.map(r=>{
+ const history=r.records.map(x=>x.method+' '+x.direction+(x.category==='C'?' hint':'')+' '+x.wins+'/'+x.n+' ('+(100*x.wins/x.n).toFixed(2)+'%)')
+ return [day,r.category,r.symbol,r.methods,r.atLeastFive,history.join(' | ')].join(',')
+})
+fs.writeFileSync('qualified-tickers.csv',['closeDate,category,ticker,distinctMethods,hasMethodWithFiveOrMorePredictions,historicalRecords',...records].join('\n')+'\n')
 const cRows=snapshot.filter(x=>x.category==='C')
 if(cRows.length!==scanned||cRows.some(x=>x.day!==day))throw Error('Stale Category C snapshot')
 const cTable=cRows.map(x=>[
@@ -20,6 +30,20 @@ const out=[
  p.above+' of '+p.total+' tickers closed above $'+p.minimum+'. '+p.atOrBelow+' closed at or below the cutoff. '+p.missing+' lacked a valid close.',
  '',
  scanned+' tickers passed all data checks. The coverage denominator of '+requested+' includes missing closes. [Full coverage](universe.csv) · [All forecasts](snapshot.csv) · [Category C results](category-c.csv)',
+ '',
+ '## Historically qualified tickers',
+ '',
+ total+' unique tickers have at least one method strictly above 90%. '+five+' have a qualifying method with at least five completed predictions. Category counts overlap. [Ticker and method records](qualified-tickers.csv)',
+ '',
+ '| Category | Qualified tickers | One method | Multiple methods | At least five predictions on a qualifying method |',
+ '|---|---:|---:|---:|---:|',
+ ...summary.map(({category})=>{
+  const rows=qualified.filter(r=>r.category===category)
+  const single=rows.filter(r=>r.methods===1).length
+  return '| '+[category,rows.length,single,rows.length-single,rows.filter(r=>r.atLeastFive).length].join(' | ')+' |'
+ }),
+ '',
+ 'Each method uses its own completed windows for this ticker, category and side. Category C sides are hints. Further methods are optional. A live notification also requires a current signal, prospective evidence and price checks.',
  '',
  '## Fixed benchmark, completed 2026 windows',
  '',

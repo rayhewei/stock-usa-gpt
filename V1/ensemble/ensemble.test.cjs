@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict')
-const {decide,names,status,qualify}=require('./consensus.cjs')
+const {decide,names,status,qualifyingMethods}=require('./consensus.cjs')
 const {empty,issue,mature}=require('./ledger.cjs')
 const {matrix,ready}=require('./run.cjs')
 const {next}=require('../calendar.cjs')
@@ -33,19 +33,24 @@ test('no overlap or duplicate issue, missing data blocks and later repair settle
  assert.equal(t.stats['AB/A/1'].missing,0);assert.equal(t.recentMisses[0].reason,'insufficient')
  mature(t,next(day,7),new Map([['TEST',bars]]));assert.equal(t.training.length,1)
 })
-test('only the ticker can qualify its adaptive and agreement records',()=>{
+test('any one valid frozen method qualifies on its own ticker record',()=>{
  const origins=Object.fromEntries(Array.from({length:20},(_,i)=>[next('2025-01-02',i*5),true]))
  const s={n:20,wins:20,dates:20,origins,missing:0,unknown:{n:0,wins:0},rising:{n:10,wins:10},falling:{n:10,wins:10}}
  const row={...pick,decisions:{adaptive:1,AB:1}}
  const own={'TEST/AB/A/1':s,'TEST/adaptive/A/1':s}
- assert.equal(qualify(row,{'AB/A/1':s,'adaptive/A/1':s}),null)
- assert.equal(qualify(row,{'OTHER/AB/A/1':s,'TEST/adaptive/A/1':s}),null)
- assert.equal(qualify(row,own).group,'AB')
- for(const changes of [{votes:[1,0,0,0]},{votes:[1,1,0,null]},{regime:'unknown'},{decisions:{adaptive:1}}])
-  assert.equal(qualify({...row,...changes},own),null)
+ const methods=(r,records)=>qualifyingMethods(r,records).map(x=>x.group).sort()
+ assert.deepEqual(methods(row,{'AB/A/1':s,'adaptive/A/1':s}),[])
+ assert.deepEqual(methods(row,{'OTHER/AB/A/1':s,'TEST/adaptive/A/1':s}),['adaptive'])
+ assert.deepEqual(methods(row,own),['AB','adaptive'])
+ const solo={...row,votes:[1,null,0,-1],decisions:{A:1}}
+ const single={'TEST/A/A/1':s}
+ assert.deepEqual(methods(solo,single),['A'])
+ for(const changes of [{votes:[-1,1,1,1]},{regime:'unknown'},{decisions:{}},{category:'B'},{symbol:'OTHER'}])
+  assert.deepEqual(methods({...solo,...changes},single),[])
+ assert.deepEqual(methods({...row,decisions:{AB:1},votes:[1,0,0,null]},own),[])
  for(const m of ['adaptive','AB']){
   const weak={...s,wins:18,falling:{n:10,wins:8}}
-  assert.equal(qualify(row,{...own,['TEST/'+m+'/A/1']:weak}),null)
+  assert.deepEqual(methods(row,{...own,['TEST/'+m+'/A/1']:weak}),[m==='AB'?'adaptive':'AB'])
  }
  for(const x of [{wins:18},{missing:1},{dates:19},{rising:{n:10,wins:9}},{retired:true}])assert.equal(status({...s,...x}),'research')
 })
@@ -105,7 +110,7 @@ test('ticker evidence starts from frozen decisions and retires after a decline',
  for(let i=0;i<23;i++){
   const row={...pick,regime:i%2?'rising':'falling'}
   const {alerts}=issue(t,d,[row],model)
-  if(i===20)assert.equal(alerts.length,1)
+  if(i===20)assert.deepEqual(alerts.map(a=>a.group).sort(),['A','AB','B','adaptive','weighted'])
   const end=next(d,5)
   data.set('TEST',Array.from({length:6},(_,k)=>({date:next(d,k),close:100,high:i<20?112:110,low:99})))
   if(!i){

@@ -5,7 +5,9 @@ $work=Join-Path $PSScriptRoot 'private'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 $codex=(Get-Command codex.exe -ErrorAction SilentlyContinue).Source
 if(!$codex){$codex=Join-Path (Get-AppxPackage OpenAI.Codex | Select-Object -First 1).InstallLocation 'app\resources\codex.exe'}
-$prompt=Get-Content instructions.txt -Raw
+$policy=(Get-Content -LiteralPath (Join-Path $PSScriptRoot '../ticker-policy.txt') -Raw -Encoding UTF8).Trim()
+if(!$policy){throw 'Empty ticker policy'}
+$prompt=$policy+"`n"+(Get-Content instructions.txt -Raw)
 if(Test-Path "$work/feedback.json"){$prompt+="`n"+(Get-Content "$work/feedback.json" -Raw)}
 $paper=Join-Path $work "$(Get-Date -Format yyyy-MM-dd)-literature.json"
 if(Test-Path $paper){

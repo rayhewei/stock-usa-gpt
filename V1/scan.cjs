@@ -5,6 +5,7 @@ const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
 if(require('node:worker_threads').isMainThread)process.chdir(__dirname)
 const read=p=>fs.readFileSync(p,'utf8').trim()
 const {universe,eligible,minimum}=require('./universe.cjs')
+const {above90}=require('./qualification.cjs')
 const day=latest()
 const write=(p,s)=>{fs.writeFileSync(p+'.tmp',s);fs.renameSync(p+'.tmp',p)}
 const csv=(p,rows,emptyHeader)=>write(p,[rows.length?Object.keys(rows[0]).join(','):emptyHeader,...rows.map(r=>Object.values(r).map(v=>JSON.stringify(v)).join(','))].join('\n')+'\n')
@@ -92,7 +93,7 @@ function evaluate(symbols,coverage){
  const active=signals.at(-1)===d && rows.length-1>=eligible
  const r={...key,valWins:val.w,valN:val.n,valPct:val.pct,testWins:test.w,testN:test.n,testPct:test.pct,monitorWins:live.w,monitorN:live.n,active,selected:false,...split}
  stats.push(r);pool.push(r)
- if(live.w*10>9*live.n){
+ if(above90(live.w,live.n)){
  const item={...key,day,close,...targets(close,category),through:next(day,h),valWins:val.w,valN:val.n,threshold:+(close*(1+d*t)).toFixed(6),wins:live.w,n:live.n,active,...split}
  watch.push(item)
  if(active)alerts.push(item)

@@ -28,7 +28,7 @@ jobs:
       - id: close
         run: |
           node V1/test.cjs
-          node --test V1/verify.test.cjs V1/universe.test.cjs V1/slack.test.cjs
+          node --test V1/verify.test.cjs V1/universe.test.cjs V1/qualification.test.cjs V1/slack.test.cjs
           day=$(node -p "require('./V1/calendar.cjs').latest()")
           echo "day=$day" >> "$GITHUB_OUTPUT"
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$day" == "$(TZ=America/New_York date +%F)" ]]; then
@@ -87,6 +87,7 @@ jobs:
           path: |
             V1/report.md
             V1/alerts.csv
+            V1/qualified-tickers.csv
             V1/category-c.csv
             V1/snapshot.csv
             V1/universe.csv

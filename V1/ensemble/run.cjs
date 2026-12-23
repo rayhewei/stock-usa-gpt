@@ -77,7 +77,7 @@ async function run(){
  if(latest()!==day||!canIssue(day))throw Error('Close changed during run')
  const {alerts,issued}=issue(state,day,rows,model,cReady)
  for(const a of alerts){
-  a.method='V1-E '+a.group.split('').join('+')+' agreement, '+a.level+', adaptive '+a.adaptiveWins+'/'+a.adaptiveN
+  a.method='V1-E '+a.group+', '+a.level
  }
  const summary={day,scanned:data.size,requested,excluded,identities,counts,regime:regime(data),alerts,cIssued:cReady}
  const prior=name=>append?fs.readFileSync(file(name),'utf8').trimEnd().split(/\r?\n/).slice(1):[]
@@ -111,13 +111,13 @@ async function run(){
   return [r.symbol,r.category,r.close,r.regime,...r.raw.map(v=>v??'NA'),r.dependent,r.label,...['weighted','stack','adaptive'].map(m=>f?.decisions[m]||0),!!f?.qualified].join(',')
  })
  const lines=['# V1-E ensemble · '+day,'',
-  data.size+' of '+requested+' symbols screened. '+alerts.length+' qualified alerts. '+forecast.length+' adaptive paper predictions.',
-  '', 'Category C scores either move beyond 15% in five sessions. Direction shares use completed adaptive Category C forecasts for that ticker with the same hint. Both means both boundaries first crossed on the same day.', '', '## Qualified signals','',
-  ...(!alerts.length?['No signal passed both forward checks for its own ticker.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+(a.category==='C'?label(a):a.direction)+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
+  data.size+' of '+requested+' symbols screened. '+new Set(alerts.map(a=>a.symbol)).size+' tickers with '+alerts.length+' qualifying method signals. '+forecast.length+' adaptive paper predictions.',
+  '', 'Category C scores either move beyond 15% in five sessions. Direction shares use completed forecasts for the triggering method, ticker and hint. Both means both boundaries first crossed on the same day.', '', '## Qualified signals','',
+  ...(!alerts.length?['No current signal passed its own forward checks.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+(a.category==='C'?label(a):a.direction)+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
   '','## Ballots by ticker and horizon','',
   Object.entries(counts).map(([k,v])=>k+' '+v).join(' · '),
   '','## Market-wide results for research','',
-  'Alert eligibility uses the individual ticker’s adaptive and agreement records. The pooled scores below have no role in approval.','',
+  'One method with a qualifying record for this ticker, category and direction is sufficient. The pooled scores below have no role in approval.','',
   '| Method | Category | Side | Hits / completed | Origin dates | Overdue | Status |','|---|---|---|---|---|---|---|',
   ...Object.values(state.stats).filter(s=>['weighted','stack','adaptive'].includes(s.method)||status(s)!=='research').map(s=>'| '+[s.method,s.category,s.direction===1?'bull':'bear',fmt(s.wins,s.n),s.dates,s.missing,status(s)].join(' | ')+' |'),
   '','## Paper forecasts','',

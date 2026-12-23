@@ -77,13 +77,35 @@ test('an eligible ticker reaches Slack despite losing peers and no market replay
   ledger.stats[m+'/A/1']={...s,n:120,wins:20,retired:true}
  }
  const {alerts}=issue(ledger,day,[pick],train(history,day))
- assert.equal(alerts.length,1)
+ assert.equal(alerts.length,2)
  const result=await deliver(alerts,{ensemble:true,ledger})
  assert.deepEqual(result.errors,[])
+ assert.equal(result.sent.length,1)
+ assert.match(result.sent[0],/V1-E adaptive/)
  assert.match(result.sent[0],/TEST, Bullish.*V1-E AB — 20 completed predictions, 20 hits, 100\.00% forward accuracy/)
  assert.deepEqual(result.receipts,[['slack-delivered.txt',day]])
  ledger.byTicker['TEST/AB/A/1'].missing=1
+ const remaining=await deliver(alerts,{ensemble:true,ledger})
+ assert.match(remaining.sent[0],/V1-E adaptive/)
+ assert.doesNotMatch(remaining.sent[0],/V1-E AB/)
+ ledger.byTicker['TEST/adaptive/A/1'].retired=true
  assert.deepEqual((await deliver(alerts,{ensemble:true,ledger})).sent,[])
+})
+test('one bearish method can reach Slack alone even if other engines abstain or disagree',async()=>{
+ const {empty,issue}=require('./ensemble/ledger.cjs')
+ const ledger=empty()
+ const s={n:20,dates:20,wins:20,missing:0,origins:Object.fromEntries(Array.from({length:20},(_,i)=>[i,true])),
+  rising:{n:10,wins:10},falling:{n:10,wins:10},unknown:{n:0,wins:0},sides:{up:3,down:17,both:0,neither:0}}
+ for(const c of ['A','B','C'])ledger.byTicker['TEST/D/'+c+'/-1']=s
+ const picks=['A','B','C'].map(category=>({symbol:'TEST',category,regime:'falling',close:100,votes:[null,0,1,-1]}))
+ const {alerts}=issue(ledger,day,picks,require('./ensemble/learn.cjs').train([],day))
+ assert.deepEqual(alerts.map(a=>a.group),['D','D','D'])
+ const {sent,errors}=await deliver(alerts,{ensemble:true,ledger})
+ assert.deepEqual(errors,[])
+ assert.match(sent[0],/Category A, TEST, Bearish, 5 trading days through 2026-12-30, below \$89, V1-E D/)
+ assert.match(sent[0],/Category B, TEST, Bearish, 10 trading days through 2027-01-07, below \$85, V1-E D/)
+ assert.match(sent[0],/Category C, TEST, Bullish first 15% \/ Bearish first 85%.*V1-E D/)
+ assert.deepEqual((await deliver(alerts,{ensemble:true,ledger,matched:false})).sent,[])
 })
 test('no sends or receipts without approval, price match and a valid record above 90%',async()=>{
  for(const ensemble of [false,true])for(const close of [8.99,9,undefined,NaN]){

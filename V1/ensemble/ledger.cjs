@@ -2,7 +2,7 @@
 const {spec,targets}=require('../categories.cjs')
 const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
-const {decide,measures,status,key,qualify,tickerPass}=require('./consensus.cjs')
+const {decide,measures,status,key,qualifyingMethods,tickerPass}=require('./consensus.cjs')
 const {windowFor}=require('../settlement.cjs')
 const {eligible}=require('../universe.cjs')
 const pair=()=>({wins:0,n:0})
@@ -106,14 +106,17 @@ function issue(state,day,rows,model,cReady=true){
   const through=next(day,spec(r.category).h)
   const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,votes:r.votes,decisions:accepted}
   state.open.push(record)
-  const qualified=qualify(record,state.byTicker)
+  const matches=qualifyingMethods(record,state.byTicker)
   const adaptive=state.byTicker[[r.symbol,'adaptive',r.category,accepted.adaptive].join('/')]
   const split=r.category==='C'?rates(adaptive?.sides):{}
-  issued.push({...record,...split,weights:pred.weights,selected:pred.selected,qualified})
-  if(qualified){
-   const d=accepted.adaptive,levels=targets(r.close,r.category)
+  issued.push({...record,...split,weights:pred.weights,selected:pred.selected,
+   qualified:matches[0]||null,qualifyingMethods:matches.map(m=>m.group)})
+  for(const qualified of matches){
+   const d=accepted[qualified.group],levels=targets(r.close,r.category)
+   const evidence=state.byTicker[[r.symbol,qualified.group,r.category,d].join('/')]
+   const methodSplit=r.category==='C'?rates(evidence.sides):{}
    alerts.push({symbol:r.symbol,category:r.category,day,through,close:r.close,direction:d===1?'bull':'bear',
-    threshold:d===1?levels.bullAbove:levels.bearBelow,...(spec(r.category).either?levels:{}),...qualified,...split})
+    threshold:d===1?levels.bullAbove:levels.bearBelow,...(spec(r.category).either?levels:{}),...qualified,...methodSplit})
   }
  }
  state.day=day;state.cIssued=cReady

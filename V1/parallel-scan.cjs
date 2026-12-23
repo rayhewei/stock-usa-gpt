@@ -2,7 +2,7 @@
 const {Worker,isMainThread,parentPort,workerData}=require('node:worker_threads')
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),z=require('node:zlib')
 const root=path.join(__dirname,'supervisor','private','scan-cache')
-const files=['scan','parallel-scan','research','evolve','calendar','categories','direction','price-file','universe']
+const files=['scan','parallel-scan','research','evolve','calendar','categories','direction','price-file','universe','qualification']
 const version=files.map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8')).join('\n')
 function hash(symbols,coverage,day){
  const h=crypto.createHash('sha256').update(version).update(day)

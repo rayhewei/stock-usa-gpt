@@ -3,9 +3,10 @@ const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const {advance,canIssue}=require('../lab/forward.cjs')
 const {latest}=require('../calendar.cjs')
 const {eligible}=require('../universe.cjs')
-const {qualify}=require('../ensemble/consensus.cjs')
+const {qualifyingMethods}=require('../ensemble/consensus.cjs')
+const {above90}=require('../qualification.cjs')
 const id=a=>[a.symbol,a.method,a.direction].join('/')
-const rate=s=>s&&Number.isInteger(s.wins)&&s.wins<=s.n&&10*s.wins>9*s.n
+const rate=s=>s&&above90(s.wins,s.n)
 function pass(s,entries){
  if(!s||s.status!=='qualified'||!rate(s)||s.origins<20||s.missing)return false
  return ['rising','falling'].every(regime=>{
@@ -38,10 +39,9 @@ function ensemblePass(a,state){
  if(!eligible(a.close)||!['bull','bear'].includes(a.direction))return false
  const d=a.direction==='bull'?1:-1
  const ballot=state.open?.find(e=>e.symbol===a.symbol&&e.origin===a.day&&e.category===a.category&&
-  e.close===a.close&&e.due===a.through&&e.decisions?.adaptive===d)
+  e.close===a.close&&e.due===a.through&&e.decisions?.[a.group]===d)
  if(!ballot)return false
- const exact=qualify(ballot,state.byTicker)
- return !!exact&&a.group===exact.group&&a.wins===exact.wins&&a.n===exact.n
+ return qualifyingMethods(ballot,state.byTicker).some(m=>a.group===m.group&&a.wins===m.wins&&a.n===m.n)
 }
 function main(){
  const root=path.resolve(__dirname,'..'),dir=path.join(__dirname,'private')

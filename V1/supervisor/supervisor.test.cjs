@@ -44,7 +44,7 @@ test('same method on a losing stock cannot veto a standard alert',()=>{
  for(const e of prior.entries)e.status=e.status==='win'?'loss':'win'
  assert.equal(check().approved.length,0)
 })
-test('ensemble approval uses only the matching ballot and both ticker records',()=>{
+test('ensemble approval uses only the matching ballot and triggering ticker record',()=>{
  const s={n:20,dates:20,wins:20,rising:{wins:10,n:10},falling:{wins:10,n:10}}
  const a={symbol:'TEST',category:'C',direction:'bear',group:'AB',day,through:'2026-12-28',close:100,wins:20,n:20}
  const state={stats:{'adaptive/C/-1':s,'AB/C/-1':s}}
@@ -64,6 +64,11 @@ test('ensemble approval uses only the matching ballot and both ticker records',(
  delete state.stats
  assert(ensemblePass(a,state))
  state.byTicker['TEST/adaptive/C/-1'].retired=true
+ assert(ensemblePass(a,state))
+ assert(!ensemblePass({...a,group:'adaptive'},state))
+ delete state.open[0].decisions.adaptive
+ assert(ensemblePass(a,state))
+ delete state.open[0].decisions.AB
  assert(!ensemblePass(a,state))
 })
 test('bound search budgets and leave sparse evidence alone',()=>{

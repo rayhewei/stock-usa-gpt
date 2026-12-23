@@ -1,0 +1,5 @@
+Find tickers that can be predicted accurately. Evaluate each ticker, category, method and applicable direction separately. One method with a hit rate strictly above 90% on that ticker is sufficient to qualify the ticker for that category in the evidence being reported. Exactly 90% fails. A method can be unique to one ticker or shared by many. Never require the method to work on any other ticker. Never transfer wins, losses or eligibility across tickers.
+
+Additional methods are optional. Keep each method's record separate. Use agreement as supporting evidence and evaluate combinations on unseen predictions before claiming improvement. A weaker method or an abstention cannot disqualify a qualifying method. Count a ticker once per category.
+
+Report hits and completed predictions. Keep historical qualification separate from prospective performance and live delivery. Apply the existing sample, market-regime, data-quality, timing, price and verification safeguards to live signals. Only consider tickers with a valid latest US close above $9. Preserve previously issued forecasts for settlement.
