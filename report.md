@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-22
 
-Round 21 evaluated 51 distinct rules across 5799 of 5923 symbols. 30 paper forecasts for this close. 0 forward qualifications.
+Round 21 evaluated 49 distinct rules across 5796 of 5923 symbols. 30 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -25,6 +25,18 @@ Thirty-day review. Continue collection. At least one engine has fewer than 20 co
 ## Proposed domains
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
+
+### Settlement Fail Surprises and Extreme Stock Moves
+
+Do unusually large newly disclosed settlement fail balances predict absolute stock moves strictly above 15% within five trading sessions, across both rising and falling markets?
+
+[Paper](https://doi.org/10.1016/j.jfineco.2014.07.012) · [Dataset](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) · Pending data review
+
+Proxy tested · bull relVol>=1.4 residual5<=-4 vol20>=3
+
+- A · 12700/42684 (29.8%) · 4.90 percentage points versus peers
+- B · 10879/36265 (30.0%) · 3.34 percentage points versus peers
+- C · 13958/42684 (32.7%) · 6.19 percentage points versus peers
 
 ### Patent Grant Surprises and Extreme Stock Moves
 
@@ -68,14 +80,14 @@ Category C scores a move strictly above 15% in either direction from the signal 
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 1110/2482 (44.7%) | 2983/7412 (40.2%) | 1229/3226 (38.1%) |
-| A | bull rank20<=0.1 ret60<=-25 vol20>=5 | 2307/5374 (42.9%) | 8199/21300 (38.5%) | 4461/9979 (44.7%) |
-| A | bull rank20<=0.25 ret60<=-25 vol20>=5 | 3285/7335 (44.8%) | 9991/26070 (38.3%) | 5490/12622 (43.5%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 1110/2482 (44.7%) | 2982/7411 (40.2%) | 1229/3226 (38.1%) |
+| A | bull rank20<=0.1 ret60<=-25 vol20>=5 | 2307/5374 (42.9%) | 8199/21295 (38.5%) | 4462/9978 (44.7%) |
+| A | bull rank20<=0.25 ret60<=-25 vol20>=5 | 3285/7335 (44.8%) | 9993/26064 (38.3%) | 5489/12621 (43.5%) |
 | B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 849/1785 (47.6%) | 2260/5255 (43.0%) | 854/2145 (39.8%) |
-| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 1546/3332 (46.4%) | 5456/13005 (42.0%) | 2686/5835 (46.0%) |
-| B | bull rank20<=0.25 ret60<=-25 vol20>=5 | 2161/4476 (48.3%) | 6481/15654 (41.4%) | 3228/7183 (44.9%) |
-| C | bull rank20>=0.9 ret60>=25 vol20>=5 | 3113/6542 (47.6%) | 10180/21525 (47.3%) | 3455/6931 (49.8%) |
-| C | bull rank20<=0.1 ret60<=-25 vol20>=5 | 2687/5374 (50.0%) | 9946/21300 (46.7%) | 5953/9979 (59.7%) |
+| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 1546/3332 (46.4%) | 5456/13001 (42.0%) | 2686/5835 (46.0%) |
+| B | bull rank20<=0.25 ret60<=-25 vol20>=5 | 2161/4476 (48.3%) | 6482/15651 (41.4%) | 3228/7183 (44.9%) |
+| C | bull rank20>=0.9 ret60>=25 vol20>=5 | 3113/6542 (47.6%) | 10179/21526 (47.3%) | 3455/6928 (49.9%) |
+| C | bull rank20<=0.1 ret60<=-25 vol20>=5 | 2687/5374 (50.0%) | 9947/21295 (46.7%) | 5953/9978 (59.7%) |
 | C | bear beta60>=2 breadth<=0.25 vol20>=5 | 1387/2761 (50.2%) | 8118/17600 (46.1%) | 5025/9030 (55.6%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.

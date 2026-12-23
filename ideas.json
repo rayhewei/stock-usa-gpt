@@ -181,5 +181,61 @@
         "liftPP": 7.464312000408076
       }
     ]
+  },
+  {
+    "topic": "Settlement Fail Surprises and Extreme Stock Moves",
+    "question": "Do unusually large newly disclosed settlement fail balances predict absolute stock moves strictly above 15% within five trading sessions, across both rising and falling markets?",
+    "paper": "Fails-to-deliver, short selling, and market quality",
+    "paperUrl": "https://doi.org/10.1016/j.jfineco.2014.07.012",
+    "dataset": "SEC Fails-to-Deliver Data",
+    "datasetUrl": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data",
+    "fieldsNeeded": "Build a settlement disclosure engine recording first public availability, settlement date, historical security identifiers, outstanding fail shares, contemporaneous shares outstanding, prior disclosed balances, adjusted prices, volume and market regime.",
+    "risks": "Publication delays create look-ahead risk. Outstanding balances include older fails and do not establish short selling. Check identifier licensing, corporate actions, delistings and historical reporting changes.",
+    "falsification": "Compare prospective Category C hit rates against same-date stocks matched on volatility, volume and market sensitivity. Reject the hypothesis if incremental lift fails in either SPY regime. Exclude pending outcomes and test shuffled disclosure dates.",
+    "experiment": "Daily proxy only. Test whether elevated volatility, unusual volume and beta-adjusted losses precede an absolute move strictly above 15% from signal close within five sessions. Score both directions separately by SPY regime. This proxy does not establish settlement failures and remains untested.",
+    "direction": 1,
+    "conditions": [
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.4
+      },
+      {
+        "field": "residual5",
+        "op": "<=",
+        "value": -4
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "id": "21191c23c0d8d48e966a",
+    "firstSeen": "2026-12-22",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 42684,
+        "wins": 12700,
+        "peerRate": 0.24853712369311515,
+        "liftPP": 4.8998252560281905
+      },
+      {
+        "category": "B",
+        "n": 36265,
+        "wins": 10879,
+        "peerRate": 0.26660619209589886,
+        "liftPP": 3.3380020505783197
+      },
+      {
+        "category": "C",
+        "n": 42684,
+        "wins": 13958,
+        "peerRate": 0.26513666949000303,
+        "liftPP": 6.187110860014785
+      }
+    ]
   }
 ]
