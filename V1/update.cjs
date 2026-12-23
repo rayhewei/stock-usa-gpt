@@ -8,7 +8,7 @@ if(!/^\d{4}-\d\d-\d\d$/.test(day)||!session(day)||symbols.some(s=>!/^[A-Z.-]+$/.
 fs.mkdirSync(out,{recursive:true})
 const target=process.argv.find(a=>a.startsWith('--confirm='))?.slice(10)
 if(target!==undefined&&(!symbols.includes(target)||process.argv.includes('--offline')))throw Error('Invalid confirmation request')
-const coverage={},queue=target?[target]:symbols.slice()
+
 const header='date,open,high,low,close,volume'
 function write(p,data){
  const tmp=p+'.'+process.pid+'.tmp'
@@ -27,6 +27,7 @@ async function download(s,type){
  })
 }
 const previous=fs.existsSync(report)?JSON.parse(fs.readFileSync(report,'utf8')):{}
+const coverage={},queue=target?[target]:process.argv.includes('--precision')?symbols.filter(s=>previous[s]?.last<day&&previous[s]?.reason==='Inconsistent overlap'&&previous[s]?.rows>=20&&read(path.join(out,s+'.csv')).at(-1)?.[4]<=1):symbols.slice()
 const funds=new Set('SPY QQQ IWM DIA VOO IVV VTI RSP SPYM OEF MDY IJH IJR IWN IWO IWF IWD XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY SMH SOXX IGV XBI KRE KBE GDX XOP XME XRT XHB JETS MSOS MOO DRAM MAGS ARKK EEM EFA IEFA IEMG VEA KWEB FXI EWZ EWY EWJ ASHR TQQQ SQQQ SOXL SOXS SPXL SPXS UPRO TNA TZA TSLL TSLR NVDL AMDL MSTU SMCX CONL'.split(' '))
 async function alternate(s){
  const url='https://api.stockanalysis.com/api/symbol/'+(funds.has(s)?'e':'s')+'/'+s+'/history?range=Max'
@@ -85,7 +86,7 @@ function merge(old,rows){
 }
 async function update(s){
  const p=path.join(out,s+'.csv')
- let old=[],reason='',source=previous[s]?.source||'cached',rows=[],confirmation=previous[s]?.confirmation
+ let precision=previous[s]?.precision,old=[],reason='',source=previous[s]?.source||'cached',rows=[],confirmation=previous[s]?.confirmation
  try{
   old=read(p)
   rows=old
@@ -93,6 +94,13 @@ async function update(s){
   if(process.argv.includes('--offline')){
    reason=validate(rows)[1]||previous[s]?.reason||''
    if(validate(rows)[1])throw Error(reason)
+  }else if(!repair&&!confirmation&&old.length>=20&&old.at(-1)[0]<day&&old.at(-1)[4]<=1&&!validate(old)[1]){
+   const fix=await require('./precision.cjs').recent(s,day,old,funds.has(s))
+   rows=fix.rows
+   if(validate(rows)[1]||JSON.stringify(read(p))!==JSON.stringify(old))throw Error('Invalid or changed price history')
+   precision=fix.precision
+   source='StockAnalysis with Nasdaq overlap checks'
+   write(p,header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n')
   }else if(old.at(-1)?.[0]!==day||repair||validate(old)[1]){
    if(old.at(-1)?.[0]>day)throw Error('Cache newer than requested date')
    source='Nasdaq'
@@ -145,7 +153,7 @@ async function update(s){
    write(p,header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n')
   }else reason=previous[s]?.reason||''
   if(rows.at(-1)?.[0]!==day)throw Error('stale through '+rows.at(-1)?.[0])
-  coverage[s]={status:'ok',reason,source,confirmation}
+  coverage[s]={status:'ok',reason,source,confirmation,precision}
  }catch(e){
   try{rows=read(p)}catch{rows=[]}
   coverage[s]={status:'error',confirmation,reason:(e.stderr||e.message).trim(),source:rows.length?source:'unavailable'}
