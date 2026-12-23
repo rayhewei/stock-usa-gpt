@@ -1,6 +1,6 @@
-# V1-D research discovery · 2026-12-21
+# V1-D research discovery · 2026-12-22
 
-Round 19 evaluated 51 distinct rules across 544 of 562 symbols. 27 paper forecasts for this close. 0 forward qualifications.
+Round 20 evaluated 50 distinct rules across 544 of 562 symbols. 30 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -8,19 +8,21 @@ Round 19 evaluated 51 distinct rules across 544 of 562 symbols. 27 paper forecas
 |---|---|---|---|---|---|---|
 | A | 2026-12-21 | 49 | pending | 0 | 0 | 0 |
 | B | 2026-12-21 | 143 | pending | 0 | 0 | 0 |
-| C | 2026-12-21 | 68 | pending | 0 | 0 | 0 |
+| C | 2026-12-22 | 85 | pending | 0 | 0 | 0 |
 
+- A · Refresh stale ledger — Latest snapshot dated 2026-12-21
+- B · Refresh stale ledger — Latest snapshot dated 2026-12-21
 - A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 49 pending.
 - B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 143 pending.
-- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 68 pending.
+- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 85 pending.
 - A · Universe coverage — 16 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
 - B · Universe coverage — 16 excluded symbols. Check coverage bias.
-- C · Universe coverage — 16 excluded symbols. Check coverage bias.
+- C · Universe coverage — 34 excluded symbols. Check coverage bias.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
 
-Thirty-day review. Continue collection. At least one engine has fewer than 20 completed origin dates in the last 30 days.
+Thirty-day review. Resolve ledger gaps before comparing engines.
 
 ## Proposed domains
 
