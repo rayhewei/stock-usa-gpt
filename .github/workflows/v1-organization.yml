@@ -1,0 +1,85 @@
+name: V1-J through V1-N research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 4,8,11,12 * * 2-6'
+permissions:
+  contents: write
+concurrency:
+  group: v1-organization
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test isolated controls
+        run: node --test V1/organization/*.test.cjs
+      - name: Restore frozen evidence
+        id: close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day=$(node -p "require('./V1/calendar.cjs').latest()")
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if [[ "$(node -p "require('./V1/lab/forward.cjs').canIssue('$day')")" != true ]]; then exit 0; fi
+          ref=refs/heads/codex/v1-organization-state
+          dst=V1/organization/work
+          mkdir -p "$dst"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          prior=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$prior" ]]; then
+            git fetch --depth=1 origin "$ref"
+            git update-ref refs/organization/prior FETCH_HEAD
+            git show FETCH_HEAD:ledger.json.gz > "$dst/ledger.json.gz"
+            git show FETCH_HEAD:report.json > "$dst/report.json"
+            node -e "const k=require('./V1/organization/validation.cjs'),events=JSON.parse(require('zlib').gunzipSync(require('fs').readFileSync('$dst/ledger.json.gz')));k.check(events);require('node:assert/strict').equal(events.at(-1)?.hash||'root',require('./$dst/report.json').chain)"
+            if [[ "$(node -p "const r=require('./$dst/report.json');r.day==='$day'&&r.stage==='frozen'")" == true ]]; then
+              echo 'Already frozen for this close' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          echo 'ready=yes' >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        if: steps.close.outputs.ready == 'yes'
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.close.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          fail-on-cache-miss: true
+      - name: Compare and validate same-close forecasts
+        if: steps.close.outputs.ready == 'yes'
+        run: |
+          node V1/organization/run.cjs
+          cat V1/organization/work/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Append shadow evidence
+        if: steps.close.outputs.ready == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/codex/v1-organization-state
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/organization-index"
+          git read-tree --empty
+          for name in report.json report.md ledger.json.gz slate.json review.json; do
+            blob=$(git hash-object -w "V1/organization/work/$name")
+            git update-index --add --cacheinfo "100644,$blob,$name"
+          done
+          args=()
+          if git rev-parse --verify -q refs/organization/prior >/dev/null; then
+            args=(-p "$(git rev-parse refs/organization/prior)")
+          fi
+          sha=$(git commit-tree "$(git write-tree)" "${args[@]}" -m "Paper research $GITHUB_RUN_ID")
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git push origin "$sha:$ref"
