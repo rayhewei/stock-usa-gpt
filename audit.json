@@ -2,6 +2,168 @@
   "day": "2026-12-22",
   "reasons": [
     {
+      "symbol": "CYPH",
+      "category": "C",
+      "method": "OnlineLogit",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ATOM",
+      "category": "C",
+      "method": "OnlineLogit",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SMST",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CRCD",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MPG",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BXBL",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MRNX",
+      "category": "B",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BMNG",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BMNU",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CIFU",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CIFU",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DJTU",
+      "category": "A",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DJTU",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "KLXE",
+      "category": "C",
+      "method": "RangeExpansion",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CIFG",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CIFG",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "OKLL",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "OKLL",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
       "symbol": "UAMY",
       "category": "A",
       "method": "ShockReversal",
@@ -20,10 +182,145 @@
       "dates": 0
     },
     {
+      "symbol": "CGEM",
+      "category": "A",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CIEG",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DJTU",
+      "category": "B",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "KLXE",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MENS",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "OKLL",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SECZ",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "TONX",
+      "category": "B",
+      "method": "FailedBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
       "symbol": "COHR",
       "category": "A",
       "method": "ShockReversal",
       "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ALOY",
+      "category": "B",
+      "method": "RangeExpansion",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CELU",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "COHH",
+      "category": "C",
+      "method": "GapFollowThrough",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "COHX",
+      "category": "C",
+      "method": "GapFollowThrough",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "HAIN",
+      "category": "C",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "KODK",
+      "category": "A",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "KODK",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -51,6 +348,186 @@
       "category": "C",
       "method": "TrendPullback",
       "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ARBE",
+      "category": "A",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ARBE",
+      "category": "B",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ARBE",
+      "category": "C",
+      "method": "VolumeBreakout",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTX",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTX",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTX",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BIOA",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BIOA",
+      "category": "B",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BWET",
+      "category": "A",
+      "method": "RangeExpansion",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BWET",
+      "category": "B",
+      "method": "RangeExpansion",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "BWET",
+      "category": "C",
+      "method": "RangeExpansion",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DAVA",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DNA",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "IBX",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MPG",
+      "category": "C",
+      "method": "GapFollowThrough",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ONDG",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ONDG",
+      "category": "C",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "RDWU",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SOC",
+      "category": "C",
+      "method": "GapFollowThrough",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "XRX",
+      "category": "C",
+      "method": "GapFollowThrough",
+      "reason": "overlap or changed price",
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -90,12 +567,162 @@
       "wins": 0,
       "n": 0,
       "dates": 0
+    },
+    {
+      "symbol": "AD",
+      "category": "B",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ASPN",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CLMT",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "FLYT",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "FLYT",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "FLYT",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "IOND",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "IOND",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MPG",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MPG",
+      "category": "B",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MPG",
+      "category": "C",
+      "method": "ShockReversal",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "PCVX",
+      "category": "B",
+      "method": "OnlineLogit",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "RDWU",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SNY",
+      "category": "A",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SNY",
+      "category": "B",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SNY",
+      "category": "C",
+      "method": "TrendPullback",
+      "reason": "overlap or changed price",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
     }
   ],
   "approved": [],
   "coverage": [
-    548,
-    562
+    5802,
+    5923
   ],
-  "priceIssues": []
+  "priceIssues": [
+    "ARBE",
+    "CELU",
+    "DJTU",
+    "HAIN",
+    "RDWU"
+  ]
 }
