@@ -1,6 +1,6 @@
 {
   "day": "2026-12-22",
-  "checked": "2026-12-23T12:29:35.194Z",
+  "checked": "2026-12-23T15:41:36.266Z",
   "attempts": {
     "A": 1,
     "B": 1,
@@ -11,7 +11,7 @@
   "agents": {
     "A": {
       "day": "2026-12-22",
-      "run": 51324218422,
+      "run": 51360173527,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -38,8 +38,8 @@
     "B": {
       "day": "2026-12-22",
       "run": 51332444502,
-      "conclusion": null,
-      "health": "running",
+      "conclusion": "success",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 0,
@@ -90,8 +90,8 @@
     "D": {
       "day": "2026-12-22",
       "run": 51332445126,
-      "conclusion": null,
-      "health": "running",
+      "conclusion": "success",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 0,
@@ -116,8 +116,8 @@
     "E": {
       "day": "2026-12-22",
       "run": 51332444520,
-      "conclusion": null,
-      "health": "running",
+      "conclusion": "success",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 0,
@@ -831,7 +831,7 @@
         }
       },
       "B": {
-        "health": "running",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 0,
@@ -877,7 +877,7 @@
         }
       },
       "D": {
-        "health": "running",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 0,
@@ -900,7 +900,7 @@
         }
       },
       "E": {
-        "health": "running",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 0,
