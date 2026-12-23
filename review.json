@@ -4,7 +4,7 @@
       "engine": "A",
       "day": "2026-12-22",
       "available": true,
-      "pending": 63,
+      "pending": 31,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -16,7 +16,7 @@
         {
           "category": "A",
           "side": "bull",
-          "pending": 11,
+          "pending": 4,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -28,18 +28,6 @@
         {
           "category": "A",
           "side": "bear",
-          "pending": 20,
-          "wins": 0,
-          "n": 0,
-          "origins": 0,
-          "missing": 0,
-          "opposite": 0,
-          "shortfall": 0,
-          "unclassified": 0
-        },
-        {
-          "category": "B",
-          "side": "bull",
           "pending": 11,
           "wins": 0,
           "n": 0,
@@ -51,8 +39,20 @@
         },
         {
           "category": "B",
+          "side": "bull",
+          "pending": 4,
+          "wins": 0,
+          "n": 0,
+          "origins": 0,
+          "missing": 0,
+          "opposite": 0,
+          "shortfall": 0,
+          "unclassified": 0
+        },
+        {
+          "category": "B",
           "side": "bear",
-          "pending": 20,
+          "pending": 11,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -86,7 +86,7 @@
           "unclassified": 0
         }
       ],
-      "excluded": 14,
+      "excluded": 104,
       "invalid": 0,
       "overdue": 0
     },
@@ -94,7 +94,7 @@
       "engine": "B",
       "day": "2026-12-22",
       "available": true,
-      "pending": 210,
+      "pending": 105,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -106,7 +106,7 @@
         {
           "category": "A",
           "side": "bull",
-          "pending": 25,
+          "pending": 13,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -118,7 +118,7 @@
         {
           "category": "A",
           "side": "bear",
-          "pending": 47,
+          "pending": 22,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -130,7 +130,7 @@
         {
           "category": "B",
           "side": "bull",
-          "pending": 27,
+          "pending": 15,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -142,7 +142,7 @@
         {
           "category": "B",
           "side": "bear",
-          "pending": 43,
+          "pending": 24,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -154,7 +154,7 @@
         {
           "category": "C",
           "side": "bull",
-          "pending": 23,
+          "pending": 11,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -166,7 +166,7 @@
         {
           "category": "C",
           "side": "bear",
-          "pending": 45,
+          "pending": 20,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -184,7 +184,7 @@
       "engine": "C",
       "day": "2026-12-22",
       "available": true,
-      "pending": 85,
+      "pending": 40,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -196,7 +196,7 @@
         {
           "category": "A",
           "side": "bull",
-          "pending": 31,
+          "pending": 8,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -208,7 +208,7 @@
         {
           "category": "A",
           "side": "bear",
-          "pending": 7,
+          "pending": 4,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -220,7 +220,7 @@
         {
           "category": "B",
           "side": "bull",
-          "pending": 37,
+          "pending": 23,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -244,7 +244,7 @@
         {
           "category": "C",
           "side": "bull",
-          "pending": 3,
+          "pending": 1,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -256,7 +256,7 @@
         {
           "category": "C",
           "side": "bear",
-          "pending": 6,
+          "pending": 3,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -275,25 +275,25 @@
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 63 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 31 pending.",
       "engine": "A"
     },
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 210 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 105 pending.",
       "engine": "B"
     },
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 85 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 40 pending.",
       "engine": "C"
     },
     {
       "topic": "Universe coverage",
       "priority": 3,
-      "reason": "14 excluded symbols. Check coverage bias.",
+      "reason": "104 excluded symbols. Check coverage bias.",
       "engine": "A"
     },
     {
