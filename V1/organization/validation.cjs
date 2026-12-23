@@ -17,11 +17,12 @@ function clock(day,at){
 function validate(s){
  assert(clock(s.day,s.recorded),'Outside issuance window')
  assert(s.requested>0&&s.scanned>=s.requested*.9&&s.scanned<=s.requested)
+ if(s.minCloseExclusive!==undefined)assert(Number.isFinite(s.minCloseExclusive)&&s.minCloseExclusive>0)
  assert(s.trainedThrough<=s.day&&s.policy&&s.dataHash)
  const seen=new Set()
  for(const r of s.rows){
   assert(r.origin===s.day&&r.due===next(s.day,spec(r.category).h))
-  assert(/^[A-Z.-]+$/.test(r.symbol)&&Number.isFinite(r.base)&&r.base>0)
+  assert(/^[A-Z.-]+$/.test(r.symbol)&&Number.isFinite(r.base)&&r.base>(s.minCloseExclusive??0))
   const k=r.symbol+'/'+r.category
   assert(!seen.has(k));seen.add(k)
   assert(!['outcome','win','firstUp','firstDown','hit','settled'].some(k=>k in r))
@@ -70,6 +71,7 @@ function append(events,event){
 function freeze(events,slate,now=new Date()){
  assert(slate.day===latest()&&clock(slate.day,now),'Stale forecast')
  if(check(events).has(slate.day))return false
+ assert.equal(slate.minCloseExclusive,require('../universe.cjs').minimum,'Wrong price screen')
  append(events,{kind:'issue',day:slate.day,slate:{...slate,recorded:now.toISOString()}})
  return true
 }

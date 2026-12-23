@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto')
-const {bars}=require('../scan.cjs'),{latest}=require('../calendar.cjs')
+const {researchInputs,settlementRows}=require('./inputs.cjs'),{latest}=require('../calendar.cjs')
 const {generate,signal}=require('./discover.cjs'),{evaluate}=require('./backtest.cjs')
 const {categories}=require('../categories.cjs')
 const {advance,needsC,canIssue}=require('./forward.cjs')
@@ -44,18 +44,9 @@ function run(){
  if(!migrate&&prev?.day===day&&prev.round===round){console.log('Already tested this round');return}
  const sameClose=prev?.day===day
  if(prev?.day>day)throw Error('Refusing to rewind')
- const symbols=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
- const data=new Map(),excluded={}
+ const {data,errors:excluded,requested}=researchInputs(day,61)
  const digest=createHash('sha256')
- for(const s of symbols){
-  try{
-   const rows=bars(s,day)
-   if(rows.length<61)throw Error('Insufficient history')
-   data.set(s,rows)
-   digest.update(s).update(fs.readFileSync('../StockData/'+require('../price-file.cjs').priceFile(s)))
-  }catch(e){excluded[s]=e.message}
- }
- if(data.size<symbols.length*.9)throw Error('Insufficient current coverage '+data.size+'/'+symbols.length)
+ for(const s of data.keys())digest.update(s).update(fs.readFileSync('../StockData/'+require('../price-file.cjs').priceFile(s)))
  const seed='v1/'+day+'/'+round
  const retired=new Set((prev?.ledger.stats||[]).filter(s=>s.status==='retired').map(s=>s.id))
  const parents=(prev?.parents||[]).filter(p=>!retired.has(p.id))
@@ -76,7 +67,7 @@ function run(){
   picks.push(...list.slice(0,3))
  }
  if((!sameClose||migrate)&&!canIssue(day))throw Error('Next session already open. Refusing to backdate paper picks.')
- const ledger=sameClose&&!migrate?prev.ledger:advance(prev?.ledger||null,day,data,picks)
+ const ledger=sameClose&&!migrate?prev.ledger:advance(prev?.ledger||null,day,settlementRows(prev?.ledger.entries,day,data),picks)
  const nextParents=new Map()
  for(const c of categories){
   for(const t of tests.filter(t=>t.category===c&&t.rank>0).slice(0,4))nextParents.set(t.rule.id,t.rule)
@@ -88,12 +79,12 @@ function run(){
  }
  const currentStats=ledger.stats.filter(s=>cohort.some(r=>key(r)===key(s)))
  const promoted=currentStats.filter(s=>s.status==='qualified')
- const today=ledger.entries.filter(e=>e.origin===day)
+ const today=ledger.entries.filter(e=>e.origin===day&&data.has(e.symbol))
  const complete=ledger.entries.filter(e=>['win','loss'].includes(e.status))
  const state={version:1,day,round,generatedAt:new Date().toISOString(),generation:(prev?.generation||0)+1,
   dataHash:digest.digest('hex'),source:process.env.GITHUB_SHA||'local',parents:[...nextParents.values()],cohort,ledger,excluded}
  const report=['# V1 paper research · '+day,'',
-  'Generation '+state.generation+' tested '+budget+' new rules plus '+parents.length+' parents across '+data.size+' of '+symbols.length+' symbols.',
+  'Generation '+state.generation+' tested '+budget+' new rules plus '+parents.length+' parents across '+data.size+' of '+requested+' symbols.',
   'The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.','',
   '## Forward results','','Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
   today.length+' paper predictions for this close. '+complete.length+' completed, '+complete.filter(e=>e.status==='win').length+' hits, '+ledger.entries.filter(e=>e.status==='missing').length+' unresolved. '+promoted.length+' active rules qualified for the research shortlist.','',

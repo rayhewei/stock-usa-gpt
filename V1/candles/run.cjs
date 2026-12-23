@@ -1,5 +1,6 @@
 'use strict'
 const {load,confirm}=require('./inputs.cjs')
+const {settlementRows}=require('../lab/inputs.cjs')
 const {next}=require('../calendar.cjs')
 const {categories}=require('../categories.cjs')
 const {advance,canIssue,needsC}=require('../lab/forward.cjs')
@@ -65,12 +66,12 @@ async function run(){
   picks.push(...list.slice(0,3))
  }
  if(picks.length&&!canIssue(day))throw Error("Next session already open")
- const ledger=same&&!migrate?prev.ledger:advance(prev?.ledger||null,day,rows,picks)
+ const ledger=same&&!migrate?prev.ledger:advance(prev?.ledger||null,day,settlementRows(prev?.ledger.entries,day,rows),picks)
  const winners=[...new Set(tests.filter(x=>x.kind==='motif'&&x.rank>0).map(x=>x.name))].slice(0,6)
  const state={version:1,day,round,generatedAt:new Date().toISOString(),source:process.env.GITHUB_SHA||'local',
   generation:(prev?.generation||0)+1,dataHash:data.hash,excluded,ledger,cohort,
   parents:motifs.filter(x=>winners.includes(x.name)),held:motifs.filter(x=>cohort.some(y=>x.name===y.name))}
- const today=ledger.entries.filter(e=>e.origin===day)
+ const today=ledger.entries.filter(e=>e.origin===day&&rows.has(e.symbol))
  const qualified=ledger.stats.filter(x=>x.status==='qualified')
  const report=['# V1-C candle research · '+day,'',
   'Round '+state.generation+' covered '+rows.size+' of '+(rows.size+excluded.length)+' symbols. '+names.length+' named patterns and '+motifs.length+' generated sequences were tested.','',

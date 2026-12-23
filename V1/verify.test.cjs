@@ -1,6 +1,13 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {parse,assess}=require('./verify.cjs')
 const day='2026-12-16',q={open:100,high:105,low:95,close:100,volume:100}
+test('price confirmation cannot round across the strict $9 boundary',()=>{
+ const feeds={nasdaq:{...q,close:9},stockAnalysis:{...q,close:9.001}}
+ assert.equal(assess(9.001,feeds,null,[]),'review')
+ assert.equal(assess(9,feeds,null,[]),'review')
+ feeds.nasdaq.close=9.001
+ assert.equal(assess(9.001,feeds,null,[]),'matched')
+})
 test('a missing primary needs two distinct feeds, disagreement never passes',()=>{
  assert.equal(assess(100,{nasdaq:null,stockAnalysis:q},null,[]),'unavailable')
  assert.equal(assess(100,{nasdaq:null,stockAnalysis:q,sina:q},null,[]),'matched')

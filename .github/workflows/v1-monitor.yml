@@ -28,7 +28,7 @@ jobs:
       - id: close
         run: |
           node V1/test.cjs
-          node --test V1/verify.test.cjs
+          node --test V1/verify.test.cjs V1/universe.test.cjs V1/slack.test.cjs
           day=$(node -p "require('./V1/calendar.cjs').latest()")
           echo "day=$day" >> "$GITHUB_OUTPUT"
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$day" == "$(TZ=America/New_York date +%F)" ]]; then

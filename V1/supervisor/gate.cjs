@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const {advance,canIssue}=require('../lab/forward.cjs')
 const {latest}=require('../calendar.cjs')
+const {eligible}=require('../universe.cjs')
 const {status,key}=require('../ensemble/consensus.cjs')
 const id=a=>[a.symbol,a.method,a.direction].join('/')
 const rate=s=>s&&Number.isInteger(s.wins)&&s.wins<=s.n&&10*s.wins>9*s.n
@@ -17,14 +18,15 @@ function screen(summary,prior,data,checks,now=new Date()){
  const market=data.get('SPY')||data.get('QQQ')
  const regime=!market||market.length<21?'unknown':market.at(-1).close>=market.at(-21).close?'rising':'falling'
  const timely=canIssue(day,now)
- const picks=timely?alerts.map(a=>({...a,id:id(a),direction:a.direction==='bull'?1:-1})):[]
+ const inScope=a=>eligible(a.close)&&data.get(a.symbol)?.at(-1)?.close===a.close
+ const picks=timely?alerts.filter(inScope).map(a=>({...a,id:id(a),direction:a.direction==='bull'?1:-1})):[]
  const ledger=advance(prior,day,data,picks,now)
  for(const e of ledger.entries)if(!e.regime&&e.origin===day)e.regime=regime
  const reasons=[]
  const approved=alerts.filter(a=>{
   const s=ledger.stats.find(s=>s.id===id(a)&&s.category===a.category)
   const fresh=ledger.entries.some(e=>e.id===id(a)&&e.category===a.category&&e.origin===day&&e.base===a.close)
-  const reason=!timely?'expired':summary.scanned<.9*summary.requested?'coverage':!fresh?'overlap or changed price':
+  const reason=!inScope(a)?'price screen':!timely?'expired':summary.scanned<.9*summary.requested?'coverage':!fresh?'overlap or changed price':
     regime==='unknown'?'unknown regime':!Number.isInteger(a.valN)||a.valN<10||!(a.valWins>0)?'validation':
     !pass(s,ledger.entries)?'forward evidence':!checks.some(c=>c.symbol===a.symbol&&c.close===a.close&&c.status==='matched')?'price verification':'approved'
   reasons.push({symbol:a.symbol,category:a.category,method:a.method,reason,wins:s?.wins||0,n:s?.n||0,dates:s?.origins||0})
@@ -33,6 +35,7 @@ function screen(summary,prior,data,checks,now=new Date()){
  return {day,ledger,reasons,approved}
 }
 function ensemblePass(a,state,replay){
+ if(!eligible(a.close))return false
  const d=a.direction==='bull'?1:-1
  const {tickerPass}=require('../ensemble/ledger.cjs')
  if(!tickerPass(state,a.symbol,a.category,d,a.group))return false

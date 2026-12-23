@@ -1,4 +1,5 @@
 const fs=require('node:fs'),{latest,next}=require('./calendar.cjs')
+const {eligible}=require('./universe.cjs')
 const {day,alerts,scanned,requested}=require('./summary.json')
 const {checks,day:checked}=require('./quote-check.json')
 const recipient='U057TNKNXPW'
@@ -35,6 +36,7 @@ async function main(){
   }
  }
  for(const a of alerts){
+  if(!eligible(a.close)){console.log('Outside price screen',a.symbol,a.category);continue}
   if(!allowed(a)){console.log('V1-H withheld',a.symbol,a.category);continue}
   const {h,either}=require('./categories.cjs').spec(a.category)
   const {bullAbove,bearBelow}=require('./categories.cjs').targets(a.close,a.category)

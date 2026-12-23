@@ -2,7 +2,7 @@
 const {label}=require('../direction.cjs')
 const {categories}=require('../categories.cjs')
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),crypto=require('node:crypto')
-const {bars}=require('../scan.cjs'),{latest,next}=require('../calendar.cjs')
+const {researchInputs,settlementRows}=require('../lab/inputs.cjs'),{latest}=require('../calendar.cjs')
 const {canIssue}=require('../candles/run.cjs')
 const {measures,status,key}=require('./consensus.cjs')
 const {empty,mature,issue,regime}=require('./ledger.cjs')
@@ -32,14 +32,9 @@ function inputs(day,append=false){
   if(s.day!==day||s.ledger.day!==day)throw Error('Waiting for '+id+' on '+day+' (found '+s.day+')')
   states[id]=s;identities[id]=crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')
  }
- const data=new Map(),excluded=[]
- const symbols=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
- for(const symbol of symbols){
-  try{const rows=bars(symbol,day);if(rows.length<121)throw Error('short history');data.set(symbol,rows)}
-  catch{excluded.push(symbol)}
- }
- if(!data.has('SPY')||data.size<symbols.length*.9)throw Error('Insufficient coverage')
- return {states,identities,data,excluded,symbols}
+ const {data,excluded,requested}=researchInputs(day,121)
+ if(!data.has('SPY'))throw Error('Missing SPY regime reference')
+ return {states,identities,data,excluded,requested}
 }
 function matrix(signals,data,active=categories){
  const regimeName=regime(data),rows=[],details={},counts={agreement:0,conflict:0,missing:0,solo:0,abstain:0}
@@ -71,33 +66,40 @@ async function run(){
  if(!canIssue(day))throw Error('Next session already open. No backdating.')
  const input=inputs(day,append)
  if(!input)return console.log('Waiting for C sources')
- const {states,identities,data,excluded,symbols}=input
+ const {states,identities,data,excluded,requested}=input
  const cReady=ready(states,day)
  const active=append?['C']:cReady?categories:['A','B']
  const signals=await build(states,data,active)
  const historical=replay(data,signals,active)
  const {rows,details,counts}=matrix(signals,data,active)
- if(!append)mature(state,day,data)
- const model=train(state.training,day)
+ if(!append)mature(state,day,settlementRows(state.open,day,data))
+ const model=train(state.training.filter(r=>data.has(r.symbol)),day)
  if(latest()!==day||!canIssue(day))throw Error('Close changed during run')
  const {alerts,issued}=issue(state,day,rows,model,cReady)
  for(const a of alerts){
   a.method='V1-E '+a.group.split('').join('+')+' agreement, '+a.level+', adaptive '+a.adaptiveWins+'/'+a.adaptiveN
  }
- const summary={day,scanned:data.size,requested:symbols.length,excluded,identities,counts,regime:regime(data),alerts,cIssued:cReady}
+ const summary={day,scanned:data.size,requested,excluded,identities,counts,regime:regime(data),alerts,cIssued:cReady}
+ const prior=name=>append?fs.readFileSync(file(name),'utf8').trimEnd().split(/\r?\n/).slice(1):[]
+ const previousMatrix=[]
  // A same-close migration extends the original ballots without reconstructing A/B.
  if(append){
   const old=read(file('summary.json'))
   if(old.day!==day||old.cIssued)throw Error('Inconsistent frozen snapshot')
-  alerts.unshift(...old.alerts)
+  const current=r=>data.get(r.symbol)?.at(-1).close===r.close
+  alerts.unshift(...old.alerts.filter(current))
   issued.unshift(...read(file('issued.json')))
-  for(const key of Object.keys(counts))counts[key]+=old.counts[key]
+  for(const line of prior('matrix.csv')){
+   const fields=line.split(',')
+   if(!current({symbol:fields[0],close:+fields[2]}))continue
+   previousMatrix.push(line)
+   counts[fields[9]]++
+  }
   const previous=JSON.parse(z.gunzipSync(fs.readFileSync(file('signals.json.gz'))))
-  for(const [symbol,d] of Object.entries(previous))details[symbol]={...d,...details[symbol]}
+  for(const [symbol,d] of Object.entries(previous))if(data.has(symbol))details[symbol]={...d,...details[symbol]}
   Object.assign(summary,{identities:old.identities,cIdentities:identities})
  }
- const forecast=issued.filter(r=>r.decisions.adaptive)
- const prior=name=>append?fs.readFileSync(file(name),'utf8').trimEnd().split(/\r?\n/).slice(1):[]
+ const forecast=issued.filter(r=>r.decisions.adaptive&&data.has(r.symbol))
  const board=measures.flatMap(m=>categories.flatMap(c=>[1,-1].map(d=>{
   const s=state.stats[key(m,c,d)]
   return [m,c,d>0?'bull':'bear',s?.wins||0,s?.n||0,s?.dates||0,s?.missing||0,s?.rising.n||0,s?.falling.n||0,s?status(s):'research'].join(',')
@@ -109,7 +111,7 @@ async function run(){
   return [r.symbol,r.category,r.close,r.regime,...r.raw.map(v=>v??'NA'),r.dependent,r.label,...['weighted','stack','adaptive'].map(m=>f?.decisions[m]||0),!!f?.qualified].join(',')
  })
  const lines=['# V1-E ensemble · '+day,'',
-  data.size+' of '+symbols.length+' symbols screened. '+alerts.length+' qualified alerts. '+forecast.length+' adaptive paper predictions.',
+  data.size+' of '+requested+' symbols screened. '+alerts.length+' qualified alerts. '+forecast.length+' adaptive paper predictions.',
   '', 'Category C scores either move beyond 15% in five sessions. Direction shares use completed adaptive Category C forecasts for that ticker with the same hint. Both means both boundaries first crossed on the same day.', '', '## Qualified signals','',
   ...(!alerts.length?['No signal passed the pooled and ticker-specific forward gates.']:alerts.map(a=>'- '+a.symbol+' '+a.category+' '+(a.category==='C'?label(a):a.direction)+' by '+a.through+' · '+(a.category==='C'?'above '+a.bullAbove+' or below '+a.bearBelow:a.threshold)+' · '+a.group+' '+fmt(a.wins,a.n))),
   '','## Ballots by ticker and horizon','',
@@ -122,7 +124,7 @@ async function run(){
   ...forecast.map(r=>'| '+[r.symbol,r.category,r.category==='C'?label(r):r.decisions.adaptive===1?'bull':'bear',r.due,r.votes.map(x=>x??'NA').join('/')].join(' | ')+' |'),
   '','[Full matrix](matrix.csv) · [Forward scores](forward.csv) · [Historical replay](replay.csv) · [Failure details](failures.json)',
   '','Replay uses current cohorts on historical data. It is selection-biased and never used for qualification. A stock price threshold does not establish an option return.']
- save('summary.json',summary);save('matrix.csv',[header,...prior('matrix.csv'),...csv].join('\n')+'\n')
+ save('summary.json',summary);save('matrix.csv',[header,...previousMatrix,...csv].join('\n')+'\n')
  save('forward.csv',['method,category,side,wins,completed,originDates,missing,risingN,fallingN,status',...board].join('\n')+'\n')
  save('replay.csv',['group,category,direction,developmentWins,developmentN,validationWins,validationN,replayWins,replayN',...prior('replay.csv'),...historical.map(r=>[r.group,r.category,r.direction,...r.dev,...r.validation,...r.replay].join(','))].join('\n')+'\n')
  save('failures.json',{counts:state.misses,recent:state.recentMisses})

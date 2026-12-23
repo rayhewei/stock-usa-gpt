@@ -16,6 +16,9 @@ async function source(id){
 }
 function compare(id,agent,score){
  const day=score.day
+ const {eligible}=require('../universe.cjs')
+ score={...score,scores:Object.fromEntries(Object.entries(score.scores).filter(([,p])=>eligible(p[0])))}
+ if(!Object.keys(score.scores).length)return []
  const rows=id==='E'?agent.open:agent.ledger.entries
  const alerts=[]
  for(const r of rows){
@@ -38,6 +41,8 @@ async function main(){
  const file=path.join(work,'peers.json.gz')
  const score=require('./work/scores.json'),day=latest(),frozen=load()
  if(day!==score.day||day!==frozen?.day||score.round!==frozen.round)throw Error('Waiting for frozen slate')
+ const {closes}=require('../universe.cjs').universe(day)
+ score.scores=Object.fromEntries(Object.entries(score.scores).filter(([s,p])=>closes.get(s)===p[0]))
  const ledger=fs.existsSync(file)?JSON.parse(z.gunzipSync(fs.readFileSync(file))):{rows:[],dates:{}}
  const {bars}=require('../scan.cjs')
  const cache=new Map()

@@ -128,6 +128,9 @@ def main():
     ends=np.cumsum(counts)
     data=np.memmap(ROOT/'bars.bin',dtype='float64',mode='r').reshape(-1,6)
     assert ends[-1]==len(data) and np.all(data[ends-1,0]==int(info['day'].replace('-','')))
+    closes=data[ends-1,4]
+    if not np.all(np.isfinite(closes)&(closes>info.get('minimumClose',np.inf))):
+        raise ValueError('Stale or ineligible chart inputs. Run prepare.cjs.')
     prior=ROOT/'experiment.json'
     history=json.loads(prior.read_text()) if prior.exists() else {}
     round_id=history.get('round',0)+1

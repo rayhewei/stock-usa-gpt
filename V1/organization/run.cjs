@@ -4,6 +4,7 @@ const {latest,next}=require('../calendar.cjs')
 const {spec}=require('../categories.cjs')
 const K=require('./validation.cjs'),AI=require('./intelligence.cjs'),{collect}=require('./sources.cjs')
 const {bars}=require('../scan.cjs')
+const {universe,minimum,eligible}=require('../universe.cjs')
 const work=path.join(__dirname,'work')
 const file=name=>path.join(work,name)
 const cloud=process.env.GITHUB_ACTIONS==='true'
@@ -17,6 +18,20 @@ function plan(day,sources,now){
  if(!K.clock(day,now))return 'closed'
  if(available.length<3)return 'waiting'
  return available.length===expected.length||now>=Date.parse(next(day)+'T11:00:00Z')?'frozen':'preview'
+}
+function pricePanel(screen,read=bars,retain=()=>{}){
+ const prices=new Map()
+ for(const s of screen.symbols){
+  let rows
+  try{rows=read(s,screen.day)}catch{continue}
+  const last=rows.at(-1)
+  if(last?.date!==screen.day||!eligible(last.close)||last.close!==screen.closes.get(s))continue
+  const f=AI.features(rows)
+  if(f)prices.set(s,f)
+  retain(s,rows)
+ }
+ if(!screen.requested||prices.size<.9*screen.requested)throw Error('Insufficient price coverage')
+ return prices
 }
 function document(r){
  const lines=['# V1 research organization · '+r.day,'',r.stage+' · '+r.scanned+' of '+r.requested+' tickers · paper research only','',
@@ -49,12 +64,12 @@ function lateReview(feedback,data,day){
 async function run(){
  const start=Date.now(),day=latest()
  fs.mkdirSync(work,{recursive:true})
- const policy=K.digest(['validation','intelligence','sources','run'].map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8').replaceAll('\r','')))
  const events=fs.existsSync(file('ledger.json.gz'))?JSON.parse(z.gunzipSync(fs.readFileSync(file('ledger.json.gz')))):[]
  const checked=K.check(events)
  if(events.at(-1)?.day>day)throw Error('Clock moved backwards')
  const old=events.find(e=>e.kind==='issue'&&e.day===day)?.slate
- const prices=new Map(),saved=new Map()
+ const policy=old?.policy||require('./replay.cjs').policy
+ const saved=new Map()
  const need=new Map()
  for(const items of checked.values())for(const {r,outcome} of items)if((!outcome&&r.due<=day)||outcome&&next(r.due,2)<=day){
   if(!need.has(r.symbol))need.set(r.symbol,new Set())
@@ -71,16 +86,11 @@ async function run(){
   }
   saved.set(s,subset)
  }
- const names=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
+ const screen=old?null:universe(day)
  const sources=old?old.sources:await collect(day,cloud)
- for(const s of names){
-  let rows
-  try{rows=bars(s,day)}catch{continue}
-  const f=AI.features(rows)
-  if(f)prices.set(s,f)
-  retain(s,rows)
- }
- if(!names.length||prices.size<.9*names.length||day!==latest())throw Error('Insufficient price coverage or stale session')
+ const prices=old?null:pricePanel(screen,bars,retain)
+ if(day!==latest())throw Error('Stale session')
+ // Settle older calls even when their symbols have left the research universe.
  function data(s){
   if(!saved.has(s)){try{retain(s,bars(s,day))}catch{saved.set(s,null)}}
   return saved.get(s)
@@ -95,7 +105,7 @@ async function run(){
  const rows=old?.rows||AI.combine(AI.panel(day,prices,sources,market),AI.knowledge(done),evolution.population)
  const inputs=Object.fromEntries(Object.entries(sources).map(([id,{picks,...meta}])=>[id,meta]))
  const slate=old||{day,sources:inputs,policy,dataHash:K.digest([...prices]),trainedThrough:done.map(x=>x.r.due).sort().at(-1)||'',
-    scanned:prices.size,requested:names.length,market,evolution,rows}
+    scanned:prices.size,requested:screen.requested,minCloseExclusive:minimum,market,evolution,rows}
  let stage=old?'frozen':plan(day,inputs,Date.now())
  if(!old&&stage==='frozen'){
   if(!rows.length||Object.values(inputs).filter(x=>x.accepted>0).length<2)stage='waiting'
@@ -116,5 +126,5 @@ async function run(){
  save('report.json',JSON.stringify(report,null,2))
  console.log(day,stage,report.scanned,counts,'eligible',stats.filter(s=>s.eligible).length)
 }
-module.exports={plan}
+module.exports={plan,pricePanel}
 if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1})

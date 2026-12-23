@@ -4,6 +4,7 @@ const {latest,next}=require('../calendar.cjs')
 const {spec}=require('../categories.cjs')
 const {canIssue}=require('../lab/forward.cjs')
 const {windowFor}=require('../settlement.cjs')
+const {eligible}=require('../universe.cjs')
 const work=path.join(__dirname,'work')
 const groups=['A','B','C']
 const key=a=>[a.category,a.symbol,a.category==='C'?'either':a.direction].join('/')
@@ -89,6 +90,7 @@ function advance(prior,scores,summary,data,now=new Date()){
  if(prior?.day>day)throw Error('Cannot backdate')
  if(prior?.day===day)return prior
  if(!canIssue(day,now))throw Error('Forecast deadline passed')
+ if(Object.values(scores.scores).some(p=>!eligible(p[0])))throw Error('Ineligible chart close')
  const previous=(prior?.rows||[]).map(a=>settle(a,day,data))
  const stats=groups.map(c=>evidence(previous,c))
  const picks=contests(scores,summary)
@@ -96,6 +98,7 @@ function advance(prior,scores,summary,data,now=new Date()){
     scanned:Object.keys(scores.scores).length,stats,rows:previous.concat(picks)}
 }
 function confirmed(state,a){
+ if(!eligible(a.close))return false
  if(!state||a.day!==state.day||!canIssue(state.day,new Date(state.recorded))||!state.stats.some(s=>s.category===a.category&&s.pass))return false
  if(!evidence(state.rows.filter(r=>r.origin<a.day),a.category).pass)return false
  return state.rows.some(r=>r.origin===a.day&&r.fusion&&r.monitor&&key(r)===key(a)&&r.base===a.close)
@@ -113,6 +116,8 @@ function main(){
  const summary=require('../summary.json')
  const scores=read('scores.json'),prior=load()
  if(summary.day!==latest()||scores.day!==summary.day)throw Error('Stale inputs')
+ const {closes}=require('../universe.cjs').universe(summary.day)
+ if(Object.entries(scores.scores).some(([s,p])=>closes.get(s)!==p[0]))throw Error('Revised chart close')
  const {bars}=require('../scan.cjs'),cache=new Map()
  const state=advance(prior,scores,summary,s=>{
   if(!cache.has(s)){try{cache.set(s,bars(s))}catch{cache.set(s,[])}}

@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const {simulate,idOf,validate}=require('./sandbox.cjs')
-const {bars}=require('../scan.cjs')
+const {researchInputs,settlementRows}=require('../lab/inputs.cjs')
 const {canIssue,advance}=require('../lab/forward.cjs')
 const {latest}=require('../calendar.cjs')
 const out=path.join(__dirname,'output')
@@ -36,13 +36,7 @@ async function run(){
  const day=latest()
  const old=fs.existsSync(file('state'))?JSON.parse(fs.readFileSync(file('state'))):null
  if(old&&(old.version!==1||old.day>day))throw Error('Unexpected V1-B state')
- const list=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
- const data=new Map(),excluded=[]
- for(const s of list){
-  try{const r=bars(s,day);if(r.length<64)throw Error();data.set(s,r)}
-  catch{excluded.push(s)}
- }
- if(data.size<list.length*.9)throw Error('Insufficient current data')
+ const {data,excluded,requested}=researchInputs(day,64)
  const candidates=old?.candidates||[]
  const proposed=[require('./bootstrap.json'),require('./seed.json')]
  if(process.env.PROPOSAL)proposed.push(JSON.parse(process.env.PROPOSAL))
@@ -96,14 +90,14 @@ async function run(){
  }
  if(!candidates.some(c=>c.history&&!c.error))throw Error('No runnable algorithms')
  if(previous?.day!==day&&!canIssue(day))throw Error('Late paper forecast blocked')
- const ledger=advance(previous||null,day,data,picks)
+ const ledger=advance(previous||null,day,settlementRows(previous?.entries,day,data),picks)
  // Cap daily scoring cost. Keep qualified models and the latest 64 other designs.
  const protectedIds=new Set(ledger.stats.filter(s=>s.status==='qualified').map(s=>s.id))
  const pool=candidates.filter(c=>!c.archived&&!c.error&&!protectedIds.has(c.id))
  for(const c of pool.slice(0,Math.max(0,pool.length-64)))c.archived=day
  const state={version:1,day,ledger,candidates,excluded,source:process.env.GITHUB_SHA||'local'}
  const feedback=candidates.slice(-12).map(c=>({family:c.p.family,id:c.id,error:c.error||null,development:c.history?.map(r=>r.dev)||[]}))
- const report=['# V1-B research · '+day,'',data.size+' of '+list.length+' symbols passed. '+ledger.entries.filter(e=>e.origin===day).length+' paper forecasts originated on this close. '+ledger.failures.length+' completed misses across all dates.','',
+ const report=['# V1-B research · '+day,'',data.size+' of '+requested+' symbols passed. '+ledger.entries.filter(e=>e.origin===day&&data.has(e.symbol)).length+' paper forecasts originated on this close. '+ledger.failures.length+' completed misses across all dates.','',
  'Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.','',
  '| Family | Category | 2015–21 | 2022–25 | 2026 through Dec 16 | Forward | Pending | Research status |',
  '|---|---|---|---|---|---|---|---|']

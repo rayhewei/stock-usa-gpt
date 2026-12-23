@@ -1,11 +1,33 @@
 'use strict'
 const test=require('node:test'),assert=require('node:assert/strict')
-const K=require('./validation.cjs'),AI=require('./intelligence.cjs'),{plan}=require('./run.cjs')
+const K=require('./validation.cjs'),AI=require('./intelligence.cjs'),{plan,pricePanel}=require('./run.cjs')
 const {next}=require('../calendar.cjs')
 const day='2026-12-22',recorded='2026-12-23T04:00:00Z',due=next(day,5)
 const sources=Object.fromEntries(AI.peers.map(id=>[id,{day,hash:'hash',picks:[]}]))
 const r={origin:day,due,symbol:'AXTI',base:100,market:'rising',category:'A',votes:{A:1,B:1},calls:{J:{p:.5,d:1},equal:{p:.5,d:1}}}
 const slate={day,recorded,sources,trainedThrough:'',dataHash:'data',policy:'test',requested:100,scanned:99,rows:[r]}
+test('new panels only train on current closes above $9 and count unknown quotes against coverage',()=>{
+ const screen={day,symbols:['UP'],below:['DOWN'],missing:[],requested:1,closes:new Map([['UP',9.01],['DOWN',9]])}
+ const read=(symbol,date)=>{
+  assert.equal(symbol,'UP')
+  return Array.from({length:61},(_,i)=>({date,open:5,close:i===60?9.01:5,volume:10}))
+ }
+ const panel=pricePanel(screen,read)
+ assert.equal(panel.get('UP').base,9.01)
+ assert.equal(panel.size,1)
+ assert.throws(()=>pricePanel({...screen,missing:['UNKNOWN'],requested:2},read),/coverage/)
+ assert.throws(()=>pricePanel(screen,()=>read('UP','2026-12-21')),/coverage/)
+ assert.throws(()=>pricePanel(screen,()=>[...read('UP',day),{date:day,close:9}]),/coverage/)
+})
+test('K enforces the price screen for new votes and can replay older issued votes',()=>{
+ for(const base of [8.99,9,9.01]){
+  const legacy={...slate,rows:[{...r,base}]}
+  K.validate(legacy)
+  const screened={...legacy,minCloseExclusive:9}
+  if(base>9)K.validate(screened)
+  else assert.throws(()=>K.validate(screened))
+ }
+})
 test('K checks market boundaries, future training dates and incomplete coverage',()=>{
  K.validate(slate)
  for(const bad of [{recorded:'2026-12-22T20:59:00Z'},{recorded:'2026-12-23T14:30:00Z'},{scanned:89},{trainedThrough:due},{rows:[r,r]},{rows:[{...r,hit:true}]},{rows:[{...r,due:day}]}])

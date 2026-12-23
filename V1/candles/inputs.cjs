@@ -1,23 +1,15 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
-const {bars}=require('../scan.cjs')
-const {latest,next}=require('../calendar.cjs')
+const {researchInputs}=require('../lab/inputs.cjs')
+const {latest}=require('../calendar.cjs')
 const {simulate,idOf}=require('../ai-research/sandbox.cjs')
 const {encode}=require('../ai-research/evaluate.cjs')
 const model=require('../ai-research/seed.json')
 function load(){
- const day=latest(),rows=new Map(),excluded=[]
- const symbols=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
+ const day=latest()
+ const {data:rows,excluded}=researchInputs(day,64)
  const digest=crypto.createHash('sha256').update(idOf(model))
- for(const s of symbols){
-  try{
-   const r=bars(s,day)
-   if(r.length<64)throw Error('short history')
-   digest.update(s).update(JSON.stringify(r))
-   rows.set(s,r)
-  }catch{excluded.push(s)}
- }
- if(rows.size<symbols.length*.9)throw Error('Insufficient coverage')
+ for(const [s,r] of rows)digest.update(s).update(JSON.stringify(r))
  return {day,rows,excluded,hash:digest.digest('hex')}
 }
 async function confirm(data){

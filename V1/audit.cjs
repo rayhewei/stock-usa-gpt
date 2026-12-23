@@ -1,13 +1,20 @@
 const {categories,spec,targets}=require('./categories.cjs')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {bars,score}=require('./scan.cjs'),{research}=require('./research.cjs')
-const {day,requested,scanned,excluded,summary,alerts,watch,snapshot}=JSON.parse(fs.readFileSync('latest.json'))
-const names=new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))
+const {day,requested,priceScreen,scanned,excluded,summary,alerts,watch,snapshot}=JSON.parse(fs.readFileSync('latest.json'))
+const {universe,eligible,minimum}=require('./universe.cjs')
+const {all,symbols,below,missing,closes}=universe(day)
+assert.deepEqual(priceScreen,{minimum,total:all.length,above:symbols.length,atOrBelow:below.length,missing:missing.length})
+const names=new Set([...symbols,...missing])
 assert.equal(names.size,requested)
 assert.equal(scanned+excluded.length,requested)
 assert.deepEqual(summary.map(s=>s.category),categories)
 assert.equal(snapshot.length,scanned*categories.length)
 for(const r of excluded)assert(names.delete(r.symbol))
+for(const r of [...snapshot,...watch]){
+ assert(names.has(r.symbol)&&eligible(r.close))
+ assert.equal(r.close,closes.get(r.symbol))
+}
 for(const s of summary){
  const a=snapshot.filter(r=>r.category===s.category)
  assert.equal(new Set(a.map(x=>x.symbol)).size,scanned)

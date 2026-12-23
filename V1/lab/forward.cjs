@@ -5,6 +5,7 @@ const {categories,spec}=require('../categories.cjs')
 const key = ({id,category}) => JSON.stringify([id,category])
 const series = ({id,category,symbol}) => JSON.stringify([id,category,symbol])
 const {windowFor,originClose}=require('../settlement.cjs')
+const {eligible}=require('../universe.cjs')
 
 function settle(entry,day,rows) {
   if (entry.due > day || ['win','loss'].includes(entry.status)) return entry
@@ -90,7 +91,7 @@ function advance(previous,day,bySymbol,picks,now=new Date()) {
     const k = series({id,symbol,category})
     if (blocked.has(k)) continue
     const base = originClose(bySymbol.get(symbol),day)
-    if (!base) continue
+    if (!eligible(base)) continue
     entries.push({id,symbol,category,direction,origin:day,base,
       due:next(day,spec(category).h),status:'pending'})
     blocked.add(k)

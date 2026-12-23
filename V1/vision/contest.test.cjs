@@ -47,3 +47,12 @@ test('peer comparison matches budgets, excludes changed closes and collapses C s
  assert.equal(rows.filter(p=>p.vision).length,1)
  assert.ok(rows.every(p=>p.category==='C'))
 })
+test('ineligible cached charts cannot issue or participate in peer comparisons',()=>{
+ const {compare}=require('./peers.cjs')
+ const mixed={...scores,scores:{...scores.scores,CHEAP:[9,1,0,1,0,1]}}
+ assert.throws(()=>advance(null,mixed,summary,null,now),/Ineligible/)
+ const entry={symbol:'CHEAP',origin:day,category:'A',base:9,direction:1}
+ const rows=compare('C',{ledger:{entries:[entry,{...entry,symbol:'AXTI',base:100}]}},mixed)
+ assert.ok(rows.some(r=>r.symbol==='AXTI'&&r.monitor))
+ assert.ok(rows.every(r=>r.symbol!=='CHEAP'))
+})

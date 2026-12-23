@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path')
-const {bars}=require('../scan.cjs'),{latest,next}=require('../calendar.cjs')
+const {modelRows}=require('./inputs.cjs'),{latest,next}=require('../calendar.cjs')
 const {spec,targets,categories}=require('../categories.cjs')
 const {advance,canIssue}=require('../lab/forward.cjs')
 const root=path.join(__dirname,'work')
@@ -18,12 +18,12 @@ function select(stats,category,fallback){
  return candidates.filter(s=>s.status!=='retired').sort((a,b)=>(b.wins+1)/(b.n+2)-(a.wins+1)/(a.n+2))[0]?.id
 }
 function run(){
- const input=read('input'),{day,included}=input,f=read('forecast')
+ const input=read('input'),{day}=input,f=read('forecast')
  const prior=exists('state')?read('state'):null
  if(day!==latest()||f.day!==day||prior?.day>day)throw Error('Stale inputs')
  if(prior?.day===day)return console.log('Forecast already frozen')
  if(!canIssue(day))throw Error('Next session open')
- const data=new Map(included.map(([symbol])=>[symbol,bars(symbol,day)]))
+ const data=modelRows(input,f.predictions)
  const aligned=exists('summary')&&exists('issued')&&read('summary').day===day
  const votes=new Map()
  if(aligned)for(const r of read('issued')){
@@ -51,7 +51,8 @@ function run(){
   }
  }
  if(latest()!==day||!canIssue(day))throw Error('Close changed during evaluation')
- const ledger=advance(prior?.ledger||null,day,data,picks)
+ const settlement=require('../lab/inputs.cjs').settlementRows(prior?.ledger?.entries||[],day,data)
+ const ledger=advance(prior?.ledger||null,day,settlement,picks)
  const issued=ledger.entries.filter(e=>e.origin===day)
  const lines=['# V1-F paper research for '+day,'',data.size+' symbols. V1-E matched forecasts available for '+votes.size+' ticker/category pairs.',
  '','## 2026 retrospective results','','|Category|Training|Hits|Trials|Hit rate|Brier score|Constant baseline Brier|',

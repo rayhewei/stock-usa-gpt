@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path')
-const {bars}=require('../scan.cjs'),{latest,next}=require('../calendar.cjs')
+const {researchInputs,settlementRows}=require('../lab/inputs.cjs'),{latest,next}=require('../calendar.cjs')
 const {categories}=require('../categories.cjs')
 const {canIssue,advance,needsC}=require('../lab/forward.cjs')
 const {features}=require('./features.cjs'),{analyze}=require('./gaps.cjs')
@@ -46,14 +46,11 @@ function run(){
   if(fs.existsSync(source))states[id]=read(source)
  }
  if(!Object.keys(states).length)throw Error('No prior research available')
- const review=analyze(states,day)
- const data=new Map(),excluded=[]
- const symbols=[...new Set(fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/))]
- for(const s of symbols){
-  try{const rows=bars(s,day);if(rows.length<121)throw Error();data.set(s,rows)}
-  catch{excluded.push(s)}
+ const {data,excluded,requested}=researchInputs(day,121)
+ for(const s of Object.values(states))if(Array.isArray(s.ledger?.entries)){
+  s.ledger.entries=s.ledger.entries.filter(e=>data.has(e.symbol))
  }
- if(data.size<symbols.length*.9)throw Error('Insufficient fresh coverage')
+ const review=analyze(states,day)
  const factors=features(data)
  const ideas=prev?.ideas||[]
  for(const idea of [proposal(require('./seed.json')),incoming]){
@@ -76,12 +73,12 @@ function run(){
   const slate=t.active.slice().sort((a,b)=>digest(day+a).localeCompare(digest(day+b)))
   for(const symbol of slate.slice(0,3))picks.push({symbol,id:c.id,category:c.category,direction:t.rule.direction})
  }
- const ledger=same&&!addC?prev.ledger:advance(prev?.ledger||null,day,data,picks)
+ const ledger=same&&!addC?prev.ledger:advance(prev?.ledger||null,day,settlementRows(prev?.ledger.entries,day,data),picks)
  const leaders=[...new Map(categories.flatMap(category=>tests.filter(t=>t.category===category&&t.rank>0).slice(0,4).map(t=>[t.rule.id,t.rule]))).values()]
  const state={day,version:1,round,seed,generation:(prev?.generation||0)+(same&&prev.round===round?0:1),source:process.env.GITHUB_SHA||'local',parents:leaders,generated,cohort,ledger,excluded,ideas}
  const context={topics:ideas.slice(-40).map(x=>x.topic),gaps:review.gaps.slice(0,12).map(g=>g.topic),engines:review.engines.map(({engine,pending,n,wins,opposite,shortfall})=>({engine,pending,n,wins,opposite,shortfall}))}
  const lines=['# V1-D research discovery · '+day,'',
-  'Round '+state.generation+' evaluated '+rules.length+' distinct rules across '+data.size+' of '+symbols.length+' symbols. '+ledger.entries.filter(e=>e.origin===day).length+' paper forecasts for this close. '+ledger.stats.filter(s=>s.status==='qualified').length+' forward qualifications.','',
+  'Round '+state.generation+' evaluated '+rules.length+' distinct rules across '+data.size+' of '+requested+' symbols. '+ledger.entries.filter(e=>e.origin===day&&data.has(e.symbol)).length+' paper forecasts for this close. '+ledger.stats.filter(s=>s.status==='qualified').length+' forward qualifications.','',
   '## Existing engines','',
   '| Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |','|---|---|---|---|---|---|---|',
   ...review.engines.map(s=>'| '+[s.engine,s.day||'unavailable',s.pending,fmt(s),s.opposite,s.shortfall,s.missing].join(' | ')+' |'),

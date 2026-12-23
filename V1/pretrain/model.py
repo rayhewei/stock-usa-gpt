@@ -108,6 +108,8 @@ def load():
     for sym,n in meta['included']:
         b=raw[start:start+n]
         assert len(b)==n and str(int(b[-1,0]))==meta['day'].replace('-','')
+        if not np.isfinite(b[-1,4]) or not b[-1,4]>meta.get('minimumClose',np.inf):
+            raise ValueError('Stale or ineligible model inputs. Run prepare.cjs.')
         y,d=labels(b)
         xs.append(features(b));ys.append(y);ds.append(d)
         valid.append(np.arange(n)>=L)

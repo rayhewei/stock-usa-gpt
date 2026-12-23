@@ -4,6 +4,7 @@ const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
 const {decide,measures,status,key,qualify}=require('./consensus.cjs')
 const {windowFor}=require('../settlement.cjs')
+const {eligible}=require('../universe.cjs')
 const pair=()=>({wins:0,n:0})
 function tickerStat(state,symbol,m,category,d){
  const id=[symbol,m,category,d].join('/')
@@ -98,6 +99,7 @@ function issue(state,day,rows,model,cReady=true){
  for(const r of state.open)for(const m of Object.keys(r.decisions))blocked.add([r.symbol,r.category,m].join('/'))
  const alerts=[],issued=[]
  for(const r of rows){
+  if(!eligible(r.close))continue
   if(!r.votes.some(v=>v===1||v===-1))continue
   const pred=model.predict(r),decisions=decide(r.votes)
   for(const m of ['weighted','stack','adaptive'])decisions[m]=pred[m]

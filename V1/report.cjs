@@ -1,6 +1,6 @@
 const fs=require('node:fs')
 process.chdir(__dirname)
-const {day,requested,scanned,excluded,summary,alerts}=JSON.parse(fs.readFileSync('summary.json'))
+const {day,requested,priceScreen:p,scanned,excluded,summary,alerts}=JSON.parse(fs.readFileSync('summary.json'))
 const check=JSON.parse(fs.readFileSync('quote-check.json'))
 const quotes=new Map(check.day===day?check.checks.map(x=>[x.symbol,x.status]):[])
 const {snapshot}=JSON.parse(fs.readFileSync('latest.json'))
@@ -17,7 +17,9 @@ fs.writeFileSync('category-c.csv',['symbol,signalCloseDate,close,through,above,b
 const out=[
  '# V1 closing scan for '+day,
  '',
- scanned+' of '+requested+' symbols passed data checks. '+excluded.length+' excluded. [Full coverage](universe.csv) · [All forecasts](snapshot.csv) · [Category C results](category-c.csv)',
+ p.above+' of '+p.total+' tickers closed above $'+p.minimum+'. '+p.atOrBelow+' closed at or below the cutoff. '+p.missing+' lacked a valid close.',
+ '',
+ scanned+' tickers passed all data checks. The coverage denominator of '+requested+' includes missing closes. [Full coverage](universe.csv) · [All forecasts](snapshot.csv) · [Category C results](category-c.csv)',
  '',
  '## Fixed benchmark, completed 2026 windows',
  '',

@@ -2,7 +2,7 @@
 const fs=require('node:fs'),{next}=require('./calendar.cjs')
 process.chdir(__dirname)
 const log=fs.existsSync('backfill.json')?JSON.parse(fs.readFileSync('backfill.json')):{}
-const queue=fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/).filter(x=>/^[A-Z.-]+$/.test(x))
+const queue=require('./universe.cjs').universe().symbols
 function save(){fs.writeFileSync('backfill.json.tmp',JSON.stringify(log,null,2));fs.renameSync('backfill.json.tmp','backfill.json')}
 async function extend(s){
  const p='../StockData/'+require('./price-file.cjs').priceFile(s)

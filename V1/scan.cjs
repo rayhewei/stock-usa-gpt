@@ -4,9 +4,10 @@ const groups=categories.map(c=>[c,spec(c).h,spec(c).t])
 const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
 if(require('node:worker_threads').isMainThread)process.chdir(__dirname)
 const read=p=>fs.readFileSync(p,'utf8').trim()
-const day=latest(),symbols=[...new Set(read('../StockTicker.txt').split(/\s+/))]
+const {universe,eligible,minimum}=require('./universe.cjs')
+const day=latest()
 const write=(p,s)=>{fs.writeFileSync(p+'.tmp',s);fs.renameSync(p+'.tmp',p)}
-const csv=(p,rows)=>write(p,[Object.keys(rows[0]).join(','),...rows.map(r=>Object.values(r).map(v=>JSON.stringify(v)).join(','))].join('\n')+'\n')
+const csv=(p,rows,emptyHeader)=>write(p,[rows.length?Object.keys(rows[0]).join(','):emptyHeader,...rows.map(r=>Object.values(r).map(v=>JSON.stringify(v)).join(','))].join('\n')+'\n')
 function bars(symbol,asOf=day){
  if(!/^[A-Z.-]+$/.test(symbol))throw Error(symbol)
  let [header,...lines]=read('../StockData/'+require('./price-file.cjs').priceFile(symbol)).split(/\r?\n/)
@@ -57,26 +58,15 @@ module.exports={score,outcome,bars,evaluate}
 function evaluate(symbols,coverage){
  const {research}=require('./research.cjs')
 
- const historical=[],audit=[],shadow=[],stats=[],events=[],watch=[],snapshot=[],alerts=[]
+ const audit=[],shadow=[],stats=[],events=[],watch=[],snapshot=[],alerts=[]
  for(const symbol of symbols){
  let rows
  try {
    if(coverage[symbol]?.status==='error')throw Error(coverage[symbol].reason||'refresh failed')
    rows=bars(symbol)
+   if(!eligible(rows.at(-1).close))throw Error('Close outside price screen')
    if(rows.length<61)throw Error('Insufficient history for 60-session features')
  }catch(e){
-   const last=coverage[symbol]?.last
-   if(last&&last<day&&fs.existsSync('../StockData/'+require('./price-file.cjs').priceFile(symbol))){
-     try{
-       const old=bars(symbol,last)
-       for(const [category,h,t] of groups){
-         for(const {name,signals} of research(old,h,t))for(const d of [1,-1]){
-           const val=score(old,signals,h,t,d,'2022','2026'),test=score(old,signals,h,t,d,'2026','2027')
-           historical.push({symbol,last,category,method:name,direction:d===1?'bull':'bear',valWins:val.w,valN:val.n,testWins:test.w,testN:test.n,testPct:test.pct})
-         }
-       }
-     }catch(err){e.message+=' | historical check failed '+err.message}
-   }
    audit.push({symbol,status:'excluded',first:coverage[symbol]?.first||'',last:coverage[symbol]?.last||'',rows:coverage[symbol]?.rows||0,reason:e.message.replaceAll('"',"'")})
    continue
  }
@@ -114,18 +104,27 @@ function evaluate(symbols,coverage){
  if(best)best.selected=true
  snapshot.push({symbol,category,day,...Object.fromEntries(Object.entries(rates()).map(([k,v])=>[k,best?.[k]??v])),close,through:next(day,h),bullAbove:+(close*(1+t)).toFixed(6),bearBelow:+(close*(1-t)).toFixed(6),method:best?.method||'',selectedDirection:best?.direction||'',forecast:best?.active?best.direction:'abstain',wins:best?.testWins||0,n:best?.testN||0,signals:pool.filter(r=>r.active).map(r=>r.direction+' '+r.method).join(' | ')})
  }}
- return {historical,audit,shadow,stats,events,watch,snapshot,alerts}
+ return {audit,shadow,stats,events,watch,snapshot,alerts}
 }
 async function main(){
  const coverage=fs.existsSync('coverage.json')?JSON.parse(read('coverage.json')):{}
- const {historical,audit,shadow,stats,events,watch,snapshot,alerts}=symbols.length>=1000?
+ const {all,symbols,requested,closes,below,missing}=universe(day)
+ const {audit,shadow,stats,events,watch,snapshot,alerts}=symbols.length>=1000?
   await require('./parallel-scan.cjs').run(symbols,coverage,day):evaluate(symbols,coverage)
  if(latest()!==day||audit.length!==symbols.length||audit.some((r,i)=>r.symbol!==symbols[i]))throw Error('Scan date or symbol order changed')
- csv('universe.csv',audit)
- if(historical.length)csv('historical-only.csv',historical);else write('historical-only.csv','symbol,last,category,method,direction,valWins,valN,testWins,testN,testPct\n')
- const excluded=audit.filter(x=>x.status==='excluded')
- if(!snapshot.length)throw Error('No valid history. See universe.csv')
- csv('challengers.csv',shadow);csv('scores.csv',stats);csv('snapshot.csv',snapshot)
+ if(snapshot.some(r=>r.close!==closes.get(r.symbol)))throw Error('Close changed during scan')
+ const bySymbol=new Map(audit.map(r=>[r.symbol,r]))
+ const records=all.map(symbol=>{
+  const meta=coverage[symbol],close=closes.get(symbol)
+  const row=bySymbol.get(symbol)||{symbol,status:close===undefined?'excluded':'price',first:meta?.first||'',last:meta?.last||'',rows:meta?.rows||0,
+   reason:close===undefined?'No valid close for '+day:'Close at or below $'+minimum}
+  return {...row,close:close??''}
+ })
+ csv('universe.csv',records,'symbol,status,first,last,rows,reason,close')
+ const excluded=records.filter(x=>x.status==='excluded')
+ csv('challengers.csv',shadow,'symbol,category,step,floor,direction,recentWins,recentN,forwardWins,forwardN,active,leader')
+ csv('scores.csv',stats,'symbol,category,method,direction,valWins,valN,valPct,testWins,testN,testPct,monitorWins,monitorN,active,selected,directionN,bullFirstPct,bearFirstPct,bothSameDayPct,neitherPct')
+ csv('snapshot.csv',snapshot,'symbol,category,day,directionN,bullFirstPct,bearFirstPct,bothSameDayPct,neitherPct,close,through,bullAbove,bearBelow,method,selectedDirection,forecast,wins,n,signals')
  if(events.length)csv('events.csv',events);else write('events.csv','symbol,category,method,direction,date,close,through,firstHit,extremePct,firstSide,hintHit\n')
  watch.sort((a,b)=>b.n-a.n)
  alerts.sort((a,b)=>b.n-a.n)
@@ -139,15 +138,17 @@ async function main(){
    const subset=watch.filter(x=>x.category===category)
    return {category,selected:picks.length,hits,n,pct:n?+(100*hits/n).toFixed(2):null,watch:subset.length,perfect:subset.filter(x=>x.wins===x.n).length,maxN:Math.max(0,...subset.map(x=>x.n)),alerts:subset.filter(x=>x.active).length}
  })
- const report={day,requested:symbols.length,scanned:snapshot.length/categories.length,excluded,summary,alerts}
+ const priceScreen={minimum,total:all.length,above:symbols.length,atOrBelow:below.length,missing:missing.length}
+ const report={day,requested,priceScreen,scanned:snapshot.length/categories.length,excluded,summary,alerts}
  const result={...report,watch,snapshot,leaders:shadow.filter(x=>x.leader)}
  write('latest.json',JSON.stringify(result,null,2))
  write('summary.json',JSON.stringify(report,null,2))
  fs.mkdirSync('history',{recursive:true})
- const id=require('node:crypto').createHash('sha256').update(JSON.stringify([categories,audit])).digest('hex').slice(0,12)
+ const id=require('node:crypto').createHash('sha256').update(JSON.stringify([categories,priceScreen,records])).digest('hex').slice(0,12)
  const path='history/'+day+'-'+id+'.json'
  if(!fs.existsSync(path))write(path,JSON.stringify(result,null,2))
- console.log(JSON.stringify({day,scanned:report.scanned,excluded:excluded.length,summary}))
+ console.log(JSON.stringify({day,priceScreen,scanned:report.scanned,excluded:excluded.length,summary}))
+ if(!snapshot.length&&requested)throw Error('No valid history. See universe.csv')
 }
 
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1})

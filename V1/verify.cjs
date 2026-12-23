@@ -1,5 +1,6 @@
 'use strict'
 const fs=require('node:fs')
+const {eligible}=require('./universe.cjs')
 const {execFile}=require('node:child_process')
 const curl=require('node:util').promisify(execFile)
 const number=x=>Number(String(x).replace(/[$,]/g,''))
@@ -42,6 +43,7 @@ async function lookup(provider,symbol,day,errors){
 }
 function assess(close,sources,history,alerts){
  const quotes=Object.values(sources).filter(Boolean)
+ if(!eligible(close)||quotes.some(q=>!eligible(q.close)))return 'review'
  if(quotes.some(q=>Math.abs(q.close/close-1)>.001+1e-10))return 'review'
  if(quotes.length<2)return 'unavailable'
  const gap=alerts.filter(a=>a.method==='GapFollowThrough')
@@ -63,7 +65,7 @@ function assess(close,sources,history,alerts){
 async function main(){
  process.chdir(__dirname)
  const {day,alerts}=JSON.parse(fs.readFileSync('summary.json'))
- const queue=[...new Set(alerts.map(a=>a.symbol))],checks=[]
+ const queue=[...new Set(alerts.filter(a=>eligible(a.close)).map(a=>a.symbol))],checks=[]
  async function worker(){
   while(queue.length){
    const symbol=queue.shift(),items=alerts.filter(a=>a.symbol===symbol),close=items[0].close,errors=[]

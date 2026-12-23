@@ -2,7 +2,7 @@
 // Independently replay forecasts in issuance order. No current price files are read here.
 const fs=require('node:fs'),z=require('node:zlib'),path=require('node:path'),assert=require('node:assert/strict')
 const K=require('./validation.cjs'),AI=require('./intelligence.cjs')
-const policy=K.digest(['validation','intelligence','sources','run'].map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8').replaceAll('\r','')))
+const policy=K.digest(['validation','intelligence','sources','run','../universe'].map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8').replaceAll('\r','')))
 function replay(events,report){
  K.check(events)
  const done=[],origins=new Map()
@@ -40,4 +40,4 @@ if(require.main===module){
  const report=JSON.parse(fs.readFileSync(path.join(dir,'report.json')))
  console.log(replay(events,report))
 }
-module.exports={replay}
+module.exports={replay,policy}

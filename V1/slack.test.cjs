@@ -16,8 +16,9 @@ async function deliver(alerts,{approved=alerts,matched=true,ensemble=false}={}){
  const modules={
   './calendar.cjs':{latest:()=>day,next:require('./calendar.cjs').next},
   './categories.cjs':require('./categories.cjs'),'./direction.cjs':require('./direction.cjs'),
+  './universe.cjs':require('./universe.cjs'),
   './summary.json':{day,alerts,scanned:1,requested:1},
-  './quote-check.json':{day,checks:matched?[{symbol:'TEST',status:'matched',close:100}]:[]},
+  './quote-check.json':{day,checks:matched?[{symbol:'TEST',status:'matched',close:alerts[0].close}]:[]},
   './supervisor/private/audit.json':{day,approved},'./lab/forward.cjs':{canIssue:()=>true},
   './supervisor/gate.cjs':{ensemblePass:a=>approved.includes(a)},
   'node:zlib':{gunzipSync:()=>JSON.stringify({day})},
@@ -56,6 +57,12 @@ test('ensemble uses the ticker agreement record, independent of direction and ad
  assert.match(sent[0],/V1-E ABD — 20 completed predictions, 19 hits, 95\.00% forward accuracy \(either direction\)/)
 })
 test('no sends or receipts without approval, price match and a valid record above 90%',async()=>{
+ for(const ensemble of [false,true])for(const close of [8.99,9,undefined,NaN]){
+  const r=await deliver([{...base,close}],{ensemble})
+  assert.deepEqual(r.errors,[])
+  assert.deepEqual(r.sent,[])
+  assert.deepEqual(r.receipts,[])
+ }
  for(const opts of [{approved:[]},{ensemble:true,approved:[]},{matched:false}]){
   const result=await deliver([base],opts)
   assert.deepEqual(result.sent,[])
