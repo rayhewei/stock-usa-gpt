@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path')
 const {latest,next}=require('../calendar.cjs')
 const {canIssue}=require('../lab/forward.cjs')
 const dir=path.join(__dirname,'private')
-const jobs={A:'research',B:'b',C:'candles',D:'discovery',E:'ensemble',F:'f',monitor:'monitor'}
+const jobs={A:'research',B:'b',C:'candles',D:'discovery',E:'ensemble',F:'f',monitor:'monitor',I:'vision',J:'organization'}
 const cats=['A','B','C']
 const read=(name,def=null)=>fs.existsSync(path.join(dir,name))?JSON.parse(fs.readFileSync(path.join(dir,name))):def
 const write=(name,value)=>fs.writeFileSync(path.join(dir,name),typeof value==='string'?value:JSON.stringify(value,null,2))
@@ -17,7 +17,8 @@ function summary(ledger){
 function plan(agents,round){
  const rank=cats.map((category,i)=>{
   const data=Object.values(agents).map(a=>a.scores?.[category]).filter(Boolean)
-  const loss=data.reduce((s,r)=>s+(r.n?(r.n-r.wins)/r.n:0)+Number(r.missing>0),0)
+  const priority=agents.J?.research?.assignments?.find(r=>r.category===category)?.priority||0
+  const loss=data.reduce((s,r)=>s+(r.n?(r.n-r.wins)/r.n:0)+Number(r.missing>0),priority)
   return {category,loss,order:(i+round)%3}
  }).sort((a,b)=>b.loss-a.loss||a.order-b.order)
  return {B:rank[0].category,D:rank[1].category,rank}
@@ -36,8 +37,8 @@ function decide(id,run,source,day,now,attempts){
  const age=now-Date.parse(run.created_at),busy=run.status!=='completed'
  const current=source?.day===day
  const frequent=['A','C','D'].includes(id)
- const due=Date.parse(day+'T22:30:00Z')+({monitor:1,A:2,B:2,C:2,D:4,E:8,F:9}[id])*3600000
- if(busy)return age>3600000?'stalled':'running'
+ const due=Date.parse(day+'T22:30:00Z')+({monitor:1,A:2,B:2,C:2,D:4,E:4,F:5,I:2,J:8}[id])*3600000
+ if(busy)return age>(id==='monitor'?300:60)*60000?'stalled':'running'
  if(run.conclusion!=='success'&&id==='monitor')return 'delivery review'
  if(now<due&&!current)return 'waiting'
  const stale=!current||frequent&&age>6*3600000
@@ -68,9 +69,22 @@ async function run(){
    }
    const endpoint='workflows/v1-'+job+'.yml/'
    const last=(await api(endpoint+'runs?branch=main&per_page=1')).workflow_runs[0]
+   if(!last){state.agents[id]={health:'waiting'};continue}
    const count=state.attempts[id]||0
-   let health=decide(id,last,source,day,now,count)
+   let health=decide(id,last,id==='J'&&source?.stage==='waiting'?null:source,day,now,count)
    const agent=state.agents[id]={day:source?.day||null,run:last.id,conclusion:last.conclusion,health,scores:summary(ledger)}
+   if(id==='I'||id==='J'){
+    agent.scores=summary({stats:(source?.stats||[]).filter(s=>id==='I'||s.model==='J').map(s=>({
+     ...s,...(s.fusion||{}),missing:s.unresolved||s.missing||0,status:s.eligible||s.pass?'qualified':'collecting'
+    }))})
+   }
+   if(id==='J'){
+    agent.stage=source?.stage
+    agent.departments=source?.departments
+    agent.research=source?.opportunities
+    if(source?.missing)issues.push('K unresolved outcomes '+source.missing)
+    if(source?.stage==='preview'&&source.day===day&&now>=Date.parse(next(day)+'T11:30:00Z')&&canIssue(day,new Date(now))&&last.status==='completed')health=agent.health=count<2&&now-Date.parse(last.created_at)>=1800000?'retry':'review'
+   }
    if(id==='monitor'){
     if(last.conclusion==='failure'){
      const steps=(await api('runs/'+last.id+'/jobs')).jobs.flatMap(j=>j.steps||[])
@@ -84,11 +98,14 @@ async function run(){
     if(agent.priceIssues.length)issues.push('Price review '+agent.priceIssues.join(' '))
    }
    if(health==='retry'){
-    if(['E','F'].includes(id)&&['A','B','C','D',...(id==='F'?['E']:[])].some(k=>state.agents[k]?.day!==day))agent.health='waiting upstream'
+    if(upstream(id).some(k=>state.agents[k]?.day!==day))agent.health='waiting upstream'
+    else if(id==='I'&&state.agents.monitor.conclusion!=='success')agent.health='waiting upstream'
     else if(id==='monitor'&&source?.day===day)agent.health='delivery review'
     else {
      state.attempts[id]=count+1
-     await api(endpoint+'dispatches',{ref:'main'})
+     const request={ref:'main'}
+     if(id==='I')request.inputs={monitor_run:String(state.agents.monitor.run)}
+     await api(endpoint+'dispatches',request)
      agent.health='retry requested'
      state.history.push({time:state.checked,id,action:'retry',run:last.id})
     }
@@ -110,6 +127,10 @@ async function run(){
   '','Counts include correlated paper strategies. V1-E counts adaptive decisions. The close monitor uses a separate per-ticker ledger.',
   '', '## Research assignments','V1-B prioritizes category '+state.assignments.B+'. V1-D investigates category '+state.assignments.D+'.',
   'Next search budget for V1-A is '+state.budgets.A+' rules and V1-C is '+state.budgets.C+' sequences.', '', '## Operations',...(issues.length?issues.map(i=>'- '+i):['No exceptions detected.'])]
+ if(state.agents.J?.departments){
+  lines.push('','## Independent research',state.agents.J.stage+' · '+Object.entries(state.agents.J.departments).map(([id,role])=>id+' '+role).join(' · '),
+   'Suggested research focus · '+state.agents.J.research.specialist)
+ }
  for(const horizon of [7,30]){
   const days=Object.entries(state.daily).filter(([d])=>Date.parse(day)-Date.parse(d)<horizon*86400000)
   lines.push('','## '+horizon+' calendar days',days.length+' closing snapshots.')
@@ -123,5 +144,8 @@ async function run(){
  console.log(lines.join('\n'))
  for(const i of issues)console.log('::warning::'+i)
 }
-module.exports={budgets,plan,decide,summary}
+function upstream(id){
+ return ({E:['A','B','C','D'],F:['E'],I:['monitor'],J:['monitor']})[id]||[]
+}
+module.exports={budgets,plan,decide,summary,upstream}
 if(require.main===module)run().catch(e=>{console.error(e.message);process.exitCode=1})

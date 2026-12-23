@@ -51,3 +51,12 @@ test('bound search budgets and leave sparse evidence alone',()=>{
  assert.deepEqual(budgets({}),{A:96,C:48})
  assert.deepEqual(budgets({A:{scores:{A:{n:20,wins:15}}},C:{health:'stalled'}}),{A:120,C:36})
 })
+test('coordinate downstream retries and allow long-running expanded close',()=>{
+ const {upstream}=require('./cloud.cjs')
+ assert.deepEqual(upstream('E'),['A','B','C','D'])
+ assert.deepEqual(upstream('F'),['E'])
+ assert.deepEqual(upstream('J'),['monitor'])
+ assert.deepEqual(upstream('I'),['monitor'])
+ assert.equal(decide('monitor',{...old,status:'in_progress'},null,day,now,0),'running')
+ assert.equal(decide('J',old,null,day,now,2),'review')
+})
