@@ -1,0 +1,449 @@
+{
+  "day": "2026-12-22",
+  "scope": "cloud",
+  "stage": "frozen",
+  "policy": "e3826f3d781f11fe983ba1498d97d395ba7a51c4cca660a2f0ca8e7020129ea4",
+  "source": "71a5c7bbf3167a455f9169bf25d3c7c2590df07b472b5efa7be64648e0128765",
+  "counts": {
+    "A": {
+      "original": 50,
+      "kept": 9
+    },
+    "B": {
+      "original": 97,
+      "kept": 20
+    },
+    "C": {
+      "original": 37,
+      "kept": 32
+    }
+  },
+  "operations": {
+    "messages": 5291,
+    "requests": 786,
+    "completed": 786,
+    "open": 0,
+    "escalated": 0,
+    "channels": {
+      "supervision": 2,
+      "regime": 263,
+      "resources": 1,
+      "data": 4,
+      "findings": 2476,
+      "opportunities": 184,
+      "disagreements": 103,
+      "requests": 1731,
+      "failures": 262,
+      "competition": 265
+    },
+    "duplicateVotesCollapsed": 46,
+    "meanResponseMs": 0.06997455470737914
+  },
+  "stats": [
+    {
+      "category": "A",
+      "comparison": [
+        {
+          "model": "A",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "B",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "C",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "D",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "E",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "F",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "G",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "I",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "J",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "O",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        }
+      ],
+      "pending": 9,
+      "missing": 0,
+      "blocks": 0,
+      "zeroDays": 0,
+      "lift": null,
+      "e": 1,
+      "regimes": {},
+      "n": 0,
+      "hits": 0,
+      "baseN": 0,
+      "baseHits": 0,
+      "veto": [
+        "sample",
+        "precision",
+        "incremental lift",
+        "regime coverage",
+        "sequential evidence"
+      ],
+      "eligible": false
+    },
+    {
+      "category": "B",
+      "comparison": [
+        {
+          "model": "A",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "B",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "C",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "D",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "E",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "F",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "G",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "I",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "J",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "O",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        }
+      ],
+      "pending": 20,
+      "missing": 0,
+      "blocks": 0,
+      "zeroDays": 0,
+      "lift": null,
+      "e": 1,
+      "regimes": {},
+      "n": 0,
+      "hits": 0,
+      "baseN": 0,
+      "baseHits": 0,
+      "veto": [
+        "sample",
+        "precision",
+        "incremental lift",
+        "regime coverage",
+        "sequential evidence"
+      ],
+      "eligible": false
+    },
+    {
+      "category": "C",
+      "comparison": [
+        {
+          "model": "A",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "B",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "C",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "D",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "E",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "F",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "G",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "I",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "J",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        },
+        {
+          "model": "O",
+          "hits": 0,
+          "n": 0,
+          "missed": 0,
+          "precision": null,
+          "coverage": null,
+          "recall": null,
+          "falsePositiveRate": null,
+          "brier": null
+        }
+      ],
+      "pending": 32,
+      "missing": 0,
+      "blocks": 0,
+      "zeroDays": 0,
+      "lift": null,
+      "e": 1,
+      "regimes": {},
+      "n": 0,
+      "hits": 0,
+      "baseN": 0,
+      "baseHits": 0,
+      "veto": [
+        "sample",
+        "precision",
+        "incremental lift",
+        "regime coverage",
+        "sequential evidence"
+      ],
+      "eligible": false
+    }
+  ],
+  "liveEnabled": false,
+  "chain": "4ed23f86e45a1f603188b1f3ca8f5087601e9e91edf9c0137327468560ca4de1",
+  "recorded": "2026-12-23T08:38:52.485Z"
+}
