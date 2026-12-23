@@ -76,3 +76,15 @@ test('H only receives aggregate priorities with at least twenty settled O calls'
  assert.deepEqual(boardStatus(report).priorities,{})
  assert.equal(boardStatus({...report,scope:'local'}),null)
 })
+test('independent replay rejects altered scorecards and mismatched call totals',()=>{
+ const {audit}=require('./audit.cjs')
+ const b=new Board(':memory:','local',day)
+ const a=run(b)
+ assert.equal(audit(b,[issue],a).retained,1)
+ const forged=structuredClone(a)
+ forged.stats[0].comparison.at(-1).n=999
+ assert.throws(()=>audit(b,[issue],forged))
+ a.counts.A.kept=99
+ assert.throws(()=>audit(b,[issue],a))
+ b.close()
+})

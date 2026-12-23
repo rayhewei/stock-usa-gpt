@@ -1,0 +1,27 @@
+# V1-O research message board
+
+[Board summary](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.md) · [Validation metrics](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.json) · [Supervisor runs](https://github.com/rayhewei/stock-usa-gpt/actions/workflows/v1-h.yml)
+
+## Daily operation
+
+V1-H requests a cycle every 15 minutes on GitHub and the Windows supervisor runs the local board. Scheduling can be delayed. After the J–N workflow freezes the independent slate, the next timely cycle opens discussions. A current preview cannot provide training or forecast credit. A missed issuance deadline stays missed. Only the first board decision per scope and close counts.
+
+Open work/board.html locally for the latest session. Enter a ticker or topic, select a channel and open a thread. Expand the evidence details to see message IDs, parent IDs and the source hash. Search across days from the project root with `node V1/board/run.cjs search AXTI`. The command searches the indexed SQLite history and shows up to 30 matches. The local database and HTML report are private to this machine. The public branch contains only cloud decisions. Windows downloads and verifies cloud archives, without publishing private messages or GPU data. The two histories never pool performance.
+
+GitHub restores daily compressed JSON message archives from codex/v1-o-state. A checked index records archive digests. It publishes changes only when the branch tree changes. A cloud outage leaves existing local records usable. A local synchronization error appears in work/report.json and is retried on the next cycle. Set V1/board/PAUSE to suspend local cycles. Use the V1-H workflow dispatch for an extra cloud cycle. Do not delete board.sqlite to clear errors. Preserve the database when archiving a working copy and keep backups outside the public repository.
+
+## Roles and evidence
+
+* V1-O imports the independent votes that K has already validated. The author field identifies the source or the automated review handler. The reviews are rule-based calculations over frozen inputs, not simulated statements by people or separate language model conversations. The original agents and public GitHub branches retain their existing visibility. This board never sends current discussions back to those forecasters.
+* H assigns disagreements and J candidates. M reviews market stress and countertrend exposure. L retrieves settled J performance in the same category and market context. N groups related research to reduce double counting. C and I count as one chart family. E, F and G count as one family because they can reuse upstream information. A, B and D count separately. This is a heuristic and does not establish statistical independence.
+* A and B require two supporting families, rising to three for disagreement, market stress or a high-volatility countertrend signal. C requires support for the move in either direction. Opposing hints alone do not constitute opposing C forecasts. L can veto a weak record after at least 20 observations on ten dates. O either retains J's decision or abstains. No re-direction or new trade is possible.
+* H records incidents, acknowledgements, unresolved work, escalation after 30 minutes and subsequent clearance. It can apply aggregate category loss rates to the next research priority calculation once at least 20 O calls have settled. The agent logs are append-only at the application layer. Digest chains are tamper evidence, not a guarantee against a privileged rewrite.
+* K consumes settlement records independently of the message handlers. A new policy version gets separate measurements. Research memory grows from matured observations only. Initial counts and research hypotheses are not validated accuracy claims.
+
+## Interpreting results
+
+The denominator for individual strategy coverage is the matched J–N panel, not the entire exchange. Compare agent rows with care because they make calls on different subsets. The decision test compares O and the full original J set on the same nonoverlapping origin dates. Report precision, covered fraction, recall, missed opportunities, false positives, Brier score and per-date precision lift together. O retains J's probability estimate. Fully abstaining dates receive zero utility in the paired comparison. Timing metrics cover software message handling, not end-to-end market latency.
+
+The gate requires strictly greater than 90% precision overall and on at least 50 selected calls across at least 20 nonoverlapping blocks. Both rising and falling regimes must exceed 90% with at least five dates each. Missing outcomes block approval. Require positive pooled improvement, at least two percentage points mean lift and an e-value of 300. The sequential statistic assumes nonpositive conditional mean lift under the null. It does not correct for arbitrary future redesigns. Even a passing comparison is evidence for review only. No V1-O code can deliver a trade or Slack signal.
+
+Each cycle reconstructs the most recent discussion from the original agent votes and settlement history available at issuance. V1-K checks the recorded messages, decisions and scorecard before the transaction commits. Run `node V1/board/audit.cjs` to replay all sessions under the installed policy. Run `node --test V1/board/*.test.cjs` for isolation, freeze, measurement, lifecycle and synchronization checks.

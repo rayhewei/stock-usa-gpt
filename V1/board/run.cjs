@@ -112,7 +112,11 @@ async function main(){
   replay(events,report)
   const health=read(path.join(__dirname,'../supervisor/private',cloud?'state.json':'local.json'))
   if(health.day!==day)throw Error('Supervisor snapshot is stale')
-  const result=b.transaction(()=>cycle(b,events,report,health,now))
+  const result=b.transaction(()=>{
+   const result=cycle(b,events,report,health,now)
+   require('./audit.cjs').audit(b,events,result,true)
+   return result
+  })
   if(syncError)result.syncError=syncError
   const rows=b.today()
   if(cloud){
