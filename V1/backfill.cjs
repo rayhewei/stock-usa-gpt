@@ -5,7 +5,7 @@ const log=fs.existsSync('backfill.json')?JSON.parse(fs.readFileSync('backfill.js
 const queue=fs.readFileSync('../StockTicker.txt','utf8').trim().split(/\s+/).filter(x=>/^[A-Z.-]+$/.test(x))
 function save(){fs.writeFileSync('backfill.json.tmp',JSON.stringify(log,null,2));fs.renameSync('backfill.json.tmp','backfill.json')}
 async function extend(s){
- const p='../StockData/'+s+'.csv'
+ const p='../StockData/'+require('./price-file.cjs').priceFile(s)
  if(!fs.existsSync(p))return
  const orig=fs.readFileSync(p,'utf8'),[head,...lines]=orig.trim().split(/\r?\n/),start=lines[0].slice(0,10)
  if(start<'2016-12-12'||start>'2017-01-10')return

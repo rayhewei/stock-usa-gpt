@@ -52,7 +52,7 @@ function run(){
    const rows=bars(s,day)
    if(rows.length<61)throw Error('Insufficient history')
    data.set(s,rows)
-   digest.update(s).update(fs.readFileSync('../StockData/'+s+'.csv'))
+   digest.update(s).update(fs.readFileSync('../StockData/'+require('../price-file.cjs').priceFile(s)))
   }catch(e){excluded[s]=e.message}
  }
  if(data.size<symbols.length*.9)throw Error('Insufficient current coverage '+data.size+'/'+symbols.length)

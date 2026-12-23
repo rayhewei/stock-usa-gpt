@@ -2,14 +2,14 @@ const {counts,rates}=require('./direction.cjs')
 const {categories,spec,targets,isEither}=require('./categories.cjs')
 const groups=categories.map(c=>[c,spec(c).h,spec(c).t])
 const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
-process.chdir(__dirname)
+if(require('node:worker_threads').isMainThread)process.chdir(__dirname)
 const read=p=>fs.readFileSync(p,'utf8').trim()
 const day=latest(),symbols=[...new Set(read('../StockTicker.txt').split(/\s+/))]
 const write=(p,s)=>{fs.writeFileSync(p+'.tmp',s);fs.renameSync(p+'.tmp',p)}
 const csv=(p,rows)=>write(p,[Object.keys(rows[0]).join(','),...rows.map(r=>Object.values(r).map(v=>JSON.stringify(v)).join(','))].join('\n')+'\n')
 function bars(symbol,asOf=day){
  if(!/^[A-Z.-]+$/.test(symbol))throw Error(symbol)
- let [header,...lines]=read('../StockData/'+symbol+'.csv').split(/\r?\n/)
+ let [header,...lines]=read('../StockData/'+require('./price-file.cjs').priceFile(symbol)).split(/\r?\n/)
  if(header.toLowerCase()!=='date,open,high,low,close,volume')throw Error(header)
  let last=null
  const rows=lines.filter(l=>l>='2015'&&l.slice(0,10)<=day).map(l=>{
@@ -53,10 +53,10 @@ function score(rows,signals,h,t,d,start,end,log){
  }
  return {w,n,pct:n?+(w*100/n).toFixed(2):''}
 }
-module.exports={score,outcome,bars}
-if(require.main===module){
+module.exports={score,outcome,bars,evaluate}
+function evaluate(symbols,coverage){
  const {research}=require('./research.cjs')
- const coverage=fs.existsSync('coverage.json')?JSON.parse(read('coverage.json')):{}
+
  const historical=[],audit=[],shadow=[],stats=[],events=[],watch=[],snapshot=[],alerts=[]
  for(const symbol of symbols){
  let rows
@@ -66,7 +66,7 @@ if(require.main===module){
    if(rows.length<61)throw Error('Insufficient history for 60-session features')
  }catch(e){
    const last=coverage[symbol]?.last
-   if(last&&last<day&&fs.existsSync('../StockData/'+symbol+'.csv')){
+   if(last&&last<day&&fs.existsSync('../StockData/'+require('./price-file.cjs').priceFile(symbol))){
      try{
        const old=bars(symbol,last)
        for(const [category,h,t] of groups){
@@ -114,6 +114,13 @@ if(require.main===module){
  if(best)best.selected=true
  snapshot.push({symbol,category,day,...Object.fromEntries(Object.entries(rates()).map(([k,v])=>[k,best?.[k]??v])),close,through:next(day,h),bullAbove:+(close*(1+t)).toFixed(6),bearBelow:+(close*(1-t)).toFixed(6),method:best?.method||'',selectedDirection:best?.direction||'',forecast:best?.active?best.direction:'abstain',wins:best?.testWins||0,n:best?.testN||0,signals:pool.filter(r=>r.active).map(r=>r.direction+' '+r.method).join(' | ')})
  }}
+ return {historical,audit,shadow,stats,events,watch,snapshot,alerts}
+}
+async function main(){
+ const coverage=fs.existsSync('coverage.json')?JSON.parse(read('coverage.json')):{}
+ const {historical,audit,shadow,stats,events,watch,snapshot,alerts}=symbols.length>=1000?
+  await require('./parallel-scan.cjs').run(symbols,coverage,day):evaluate(symbols,coverage)
+ if(latest()!==day||audit.length!==symbols.length||audit.some((r,i)=>r.symbol!==symbols[i]))throw Error('Scan date or symbol order changed')
  csv('universe.csv',audit)
  if(historical.length)csv('historical-only.csv',historical);else write('historical-only.csv','symbol,last,category,method,direction,valWins,valN,testWins,testN,testPct\n')
  const excluded=audit.filter(x=>x.status==='excluded')
@@ -142,3 +149,5 @@ if(require.main===module){
  if(!fs.existsSync(path))write(path,JSON.stringify(result,null,2))
  console.log(JSON.stringify({day,scanned:report.scanned,excluded:excluded.length,summary}))
 }
+
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1})

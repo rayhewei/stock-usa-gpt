@@ -1,5 +1,9 @@
 const fs=require('node:fs'), path=require('node:path')
-const exec=require('node:util').promisify(require('node:child_process').execFile)
+async function fetchHistory(url){
+ const r=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(16000)})
+ if(!r.ok)throw Error('History HTTP '+r.status)
+ return (await r.json()).data
+}
 const {latest,session,next}=require('./calendar.cjs')
 const out=path.join(__dirname,'../StockData'), report=path.join(__dirname,'coverage.json')
 const symbols=[...new Set(fs.readFileSync(path.join(__dirname,'../StockTicker.txt'),'utf8').trim().split(/\s+/))]
@@ -17,8 +21,7 @@ function write(p,data){
 }
 async function download(s,type){
  const url='https://api.nasdaq.com/api/quote/'+s+'/historical?assetclass='+type+'&fromdate=2015-01-01&todate='+day+'&limit=5000'
- const {stdout}=await exec('curl',['-fsSL','--compressed','--max-time','22','-A','Mozilla/5.0',url],{maxBuffer:5000000,windowsHide:true})
- const data=JSON.parse(stdout).data
+ const data=await fetchHistory(url)
  const bars=data?.tradesTable?.rows
  if(data?.symbol!==s||!bars?.length)throw Error('No matching symbol data')
  return bars.reverse().map(r=>{
@@ -27,14 +30,22 @@ async function download(s,type){
  })
 }
 const previous=fs.existsSync(report)?JSON.parse(fs.readFileSync(report,'utf8')):{}
-const coverage={},queue=target?[target]:process.argv.includes('--precision')?symbols.filter(s=>previous[s]?.last<day&&previous[s]?.reason==='Inconsistent overlap'&&previous[s]?.rows>=20&&read(path.join(out,s+'.csv')).at(-1)?.[4]<=1):symbols.slice()
+const coverage={},queue=target?[target]:process.argv.includes('--precision')?symbols.filter(s=>previous[s]?.last<day&&previous[s]?.reason==='Inconsistent overlap'&&previous[s]?.rows>=20&&read(path.join(out,require('./price-file.cjs').priceFile(s))).at(-1)?.[4]<=1):symbols.slice()
 const funds=new Set('SPY QQQ IWM DIA VOO IVV VTI RSP SPYM OEF MDY IJH IJR IWN IWO IWF IWD XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY SMH SOXX IGV XBI KRE KBE GDX XOP XME XRT XHB JETS MSOS MOO DRAM MAGS ARKK EEM EFA IEFA IEMG VEA KWEB FXI EWZ EWY EWJ ASHR TQQQ SQQQ SOXL SOXS SPXL SPXS UPRO TNA TZA TSLL TSLR NVDL AMDL MSTU SMCX CONL'.split(' '))
+const optionList=path.join(out,'OptionUniverse','universe.csv')
+if(!fs.existsSync(optionList)){
+ for(const symbol of fs.readFileSync(path.join(__dirname,'etfs.txt'),'utf8').trim().split(/\s+/))funds.add(symbol)
+}else{
+ for(const line of fs.readFileSync(optionList,'utf8').split(/\r?\n/).slice(1)){
+  const [symbol,,etf]=line.split(',')
+  if(etf==='Y')funds.add(symbol)
+ }
+}
 async function alternate(s){
  const url='https://api.stockanalysis.com/api/symbol/'+(funds.has(s)?'e':'s')+'/'+s+'/history?range=Max'
- const {stdout}=await exec('curl',['-fsSL','--compressed','--retry','1','--max-time','20','-A','Mozilla/5.0',url],{maxBuffer:5000000,windowsHide:true})
- const data=JSON.parse(stdout).data
+ const data=await fetchHistory(url)
  if(!Array.isArray(data)||!data.length)throw Error('No alternate data')
- return data.reverse().filter(r=>r.t>= '2015-01-01'&&r.t<=day).map(r=>[r.t,r.o,r.h,r.l,r.c,r.v])
+ return data.reverse().filter(r=>r.t>= '2015-01-01'&&r.t<=day).map(r=>[r.t,r.o,r.h,r.l,r.c,Number.isFinite(r.v)?Math.round(r.v):NaN])
 }
 // Sina is unadjusted. Keep only a contiguous suffix ending before any suspected split.
 async function sina(s){
@@ -85,7 +96,7 @@ function merge(old,rows){
  return prefix.map(([d,...a])=>[d,...a.slice(0,4).map(x=>+(x*scale).toFixed(8)),Math.round(a[4]/scale)]).concat(rows)
 }
 async function update(s){
- const p=path.join(out,s+'.csv')
+ const p=path.join(out,require('./price-file.cjs').priceFile(s))
  let precision=previous[s]?.precision,old=[],reason='',source=previous[s]?.source||'cached',rows=[],confirmation=previous[s]?.confirmation
  try{
   old=read(p)

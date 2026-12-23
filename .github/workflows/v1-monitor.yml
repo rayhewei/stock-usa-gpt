@@ -17,7 +17,7 @@ jobs:
   monitor:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,7 @@ jobs:
             node V1/update.cjs
             node V1/backfill.cjs
           fi
-          node V1/scan.cjs
+          node --max-old-space-size=4096 V1/scan.cjs
           node V1/audit.cjs
           node V1/verify.cjs
           node V1/report.cjs
