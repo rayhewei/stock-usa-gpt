@@ -1,6 +1,6 @@
 {
   "day": "2026-12-22",
-  "checked": "2026-12-23T08:38:37.450Z",
+  "checked": "2026-12-23T08:41:06.913Z",
   "attempts": {
     "A": 1,
     "B": 1,
@@ -440,6 +440,13 @@
       "D": "C"
     }
   ],
+  "board": {
+    "day": "2026-12-22",
+    "stage": "frozen",
+    "open": 0,
+    "escalated": 0,
+    "priorities": {}
+  },
   "assignments": {
     "B": "B",
     "D": "C",

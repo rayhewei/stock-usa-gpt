@@ -1,5 +1,5 @@
 # V1-H supervision
-2026-12-23T08:38:37.450Z · US close 2026-12-22
+2026-12-23T08:41:06.913Z · US close 2026-12-22
 
 | Agent | Last snapshot | Health | Completed trials A / B / C |
 |---|---|---|---|
@@ -21,6 +21,9 @@ Next search budget for V1-A is 96 rules and V1-C is 48 sequences.
 
 ## Operations
 No exceptions detected.
+
+## V1-O board
+[Most recent board checkpoint](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.md) · 2026-12-22 · frozen · open requests 0 · escalations 0
 
 ## Independent research
 frozen · J adaptive votes · K forward audit · L miss attribution · M market regime · N controlled evolution
