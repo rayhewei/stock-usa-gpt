@@ -1,31 +1,19 @@
 # V1-C candle research · 2026-12-22
 
-Round 27 covered 5795 of 5923 symbols. 68 named patterns and 66 generated sequences were tested.
+Round 28 covered 4520 of 4630 symbols. 68 named patterns and 66 generated sequences were tested.
 
 ## Forward testing
 
 Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
-17 paper predictions for this close. 0 completed across all dates. 0 qualified strategies. No live notifications.
+5 paper predictions for this close. 0 completed across all dates. 0 qualified strategies. No live notifications.
 
 | Ticker | Category | Direction | Close | Through | Rule |
 |---|---|---|---|---|---|
-| MSTU | B | bullish | 4.95 | 2027-01-07 | daily/Bullish Closing Marubozu/bull/A+B |
 | SPXS | B | bullish | 27.175 | 2027-01-07 | daily/Inverted Hammer/bull/B |
 | SQQQ | B | bullish | 40.77 | 2027-01-07 | daily/Inverted Hammer/bull/B |
-| MSTU | A | bullish | 4.95 | 2026-12-30 | motif/Motif-faf2327936ac950a/bull/A+B |
-| FLO | A | bullish | 5.325 | 2026-12-30 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| MSTU | A | bullish | 4.95 | 2026-12-30 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| FLO | A | bullish | 5.325 | 2026-12-30 | motif/Motif-e2abf0c952fc4011/bull/A+B |
 | SOXS | A | bullish | 37.72 | 2026-12-30 | motif/Motif-e2abf0c952fc4011/bull/A+B |
-| FLO | B | bullish | 5.325 | 2027-01-07 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| MSTU | B | bullish | 4.95 | 2027-01-07 | motif/Motif-80a335f81d984ef5/bull/A+B |
 | ELF | B | bullish | 96.215 | 2027-01-07 | motif/Motif-310aa1367f75a08b/bull/B |
-| MSTU | B | bullish | 4.95 | 2027-01-07 | motif/Motif-faf2327936ac950a/bull/A+B |
-| ONDS | A | bearish | 4.7 | 2026-12-30 | daily/Bearish Closing Marubozu/bear/A+B |
-| ONDS | C | bearish | 4.7 | 2026-12-30 | daily/Bearish Closing Marubozu/bear/A+B |
-| FLO | A | bullish | 5.325 | 2026-12-30 | daily/Rising Window/bull/A+B |
-| FLO | C | bullish | 5.325 | 2026-12-30 | daily/Rising Window/bull/A+B |
 | SOXS | B | bullish | 37.72 | 2027-01-07 | motif/Motif-037d92344a348255/bull/A |
 
 ## Historical leaders
@@ -34,24 +22,24 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 
 | Category | Pattern and filter | 2015–21 | 2022–25 | 2026 through Dec 16 |
 |---|---|---|---|---|
-| A | daily/Inverted Hammer/bull/A | 69/174 (39.7%) | 184/535 (34.4%) | 80/249 (32.1%) |
-| A | daily/Bullish Opening Marubozu/bull/A+B | 241/767 (31.4%) | 631/2061 (30.6%) | 253/755 (33.5%) |
-| A | weekly/Bearish Opening Marubozu/bear/A+B | 135/458 (29.5%) | 306/1034 (29.6%) | 94/380 (24.7%) |
-| A | weekly/Bearish Opening Marubozu/bear/B | 394/1549 (25.4%) | 945/3654 (25.9%) | 299/1237 (24.2%) |
-| A | motif/Motif-b49f42fa5877e8bf/bull/A | 355/967 (36.7%) | 882/2556 (34.5%) | 424/1127 (37.6%) |
-| A | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 342/967 (35.4%) | 916/2564 (35.7%) | 414/1126 (36.8%) |
-| B | daily/Inverted Hammer/bull/A | 73/173 (42.2%) | 189/527 (35.9%) | 83/243 (34.2%) |
-| B | daily/Bullish Opening Marubozu/bull/A+B | 277/851 (32.5%) | 775/2430 (31.9%) | 249/777 (32.0%) |
-| B | weekly/Bearish Opening Marubozu/bear/A+B | 132/420 (31.4%) | 318/1077 (29.5%) | 123/382 (32.2%) |
-| B | weekly/Bearish Opening Marubozu/bear/B | 417/1471 (28.3%) | 997/3843 (25.9%) | 406/1333 (30.5%) |
-| B | motif/Motif-b49f42fa5877e8bf/bull/A | 365/951 (38.4%) | 914/2507 (36.5%) | 425/1090 (39.0%) |
-| B | motif/Motif-faf2327936ac950a/bull/A+B | 405/1100 (36.8%) | 1147/3258 (35.2%) | 489/1310 (37.3%) |
-| C | daily/Bearish Closing Marubozu/bear/A+B | 317/770 (41.2%) | 812/2029 (40.0%) | 365/818 (44.6%) |
-| C | daily/Bearish Opening Marubozu/bear/A+B | 367/933 (39.3%) | 1150/3070 (37.5%) | 537/1213 (44.3%) |
-| C | weekly/Bearish Opening Marubozu/bear/A+B | 185/458 (40.4%) | 355/1034 (34.3%) | 142/380 (37.4%) |
-| C | weekly/Bearish Closing Marubozu/bear/B | 228/671 (34.0%) | 800/2450 (32.7%) | 449/1135 (39.6%) |
-| C | motif/Motif-2534fe0b7461a037/bear/A+B | 267/479 (55.7%) | 585/1267 (46.2%) | 190/450 (42.2%) |
-| C | motif/Motif-672b805b3490257f/bear/A+B | 212/371 (57.1%) | 426/932 (45.7%) | 161/327 (49.2%) |
+| A | daily/Bullish Spinning Top/bull/B | 443/1888 (23.5%) | 1280/5538 (23.1%) | 574/2158 (26.6%) |
+| A | daily/Bearish Long-Legged Doji/bear/A | 62/177 (35.0%) | 87/341 (25.5%) | 45/145 (31.0%) |
+| A | weekly/Bearish Opening Marubozu/bear/A+B | 85/284 (29.9%) | 97/429 (22.6%) | 23/159 (14.5%) |
+| A | weekly/Bearish Opening Marubozu/bear/B | 245/996 (24.6%) | 357/1731 (20.6%) | 85/585 (14.5%) |
+| A | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 181/568 (31.9%) | 351/1138 (30.8%) | 208/601 (34.6%) |
+| A | motif/Motif-037d92344a348255/bull/A | 254/834 (30.5%) | 505/1687 (29.9%) | 251/770 (32.6%) |
+| B | daily/Bullish Closing Marubozu/bull/A+B | 115/428 (26.9%) | 242/944 (25.6%) | 109/411 (26.5%) |
+| B | daily/Bullish Opening Marubozu/bull/B | 505/2067 (24.4%) | 1073/4635 (23.1%) | 448/1682 (26.6%) |
+| B | weekly/Bullish Engulfing/bull/B | 95/361 (26.3%) | 173/598 (28.9%) | 40/191 (20.9%) |
+| B | weekly/Tweezer Bottom/bull/B | 58/243 (23.9%) | 107/426 (25.1%) | 39/127 (30.7%) |
+| B | motif/Motif-037d92344a348255/bull/A | 281/817 (34.4%) | 523/1654 (31.6%) | 234/725 (32.3%) |
+| B | motif/Motif-296b146c3618936e/bull/A | 178/535 (33.3%) | 348/1100 (31.6%) | 152/441 (34.5%) |
+| C | daily/Bearish Closing Marubozu/bear/A+B | 192/490 (39.2%) | 323/907 (35.6%) | 122/364 (33.5%) |
+| C | daily/Bearish Closing Marubozu/bear/B | 523/1462 (35.8%) | 802/2814 (28.5%) | 301/1088 (27.7%) |
+| C | weekly/Bearish Closing Marubozu/bear/B | 122/415 (29.4%) | 345/1269 (27.2%) | 154/516 (29.8%) |
+| C | weekly/Bearish Closing Marubozu/bear/A+B | 46/161 (28.6%) | 113/381 (29.7%) | 63/184 (34.2%) |
+| C | motif/Motif-4f0411b19c1c73aa/bear/A+B | 103/191 (53.9%) | 149/318 (46.9%) | 50/110 (45.5%) |
+| C | motif/Motif-e96ba7b3acb28e43/bear/A+B | 176/312 (56.4%) | 237/530 (44.7%) | 61/175 (34.9%) |
 
 ## Forward qualifications
 
