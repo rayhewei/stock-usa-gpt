@@ -1,0 +1,59 @@
+name: V1-I chart research
+on:
+  workflow_run:
+    workflows: ['V1 stock close monitor']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      monitor_run:
+        description: Completed main close run ID
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: v1-vision
+  cancel-in-progress: false
+jobs:
+  research:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.monitor_run || github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e '.head_branch=="main" and .path==".github/workflows/v1-monitor.yml" and .conclusion=="success" and (.event=="workflow_dispatch" or .event=="schedule")'
+          day=$(node -p "require('./V1/calendar.cjs').latest()")
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" | jq -e --arg n "close-$day" 'any(.artifacts[]; .name==$n)'; then
+            gh run download "$RUN" -n "close-$day" -D "$RUNNER_TEMP/close"
+            cp "$RUNNER_TEMP/close/summary.json" V1/summary.json
+            echo 'ready=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/restore@v4
+        if: steps.close.outputs.ready == 'yes'
+        with:
+          path: StockData
+          key: bars-v1-${{ steps.close.outputs.day }}-${{ hashFiles('StockTicker.txt') }}
+          fail-on-cache-miss: true
+      - name: Run independent chart tournament and record paired forecasts
+        if: steps.close.outputs.ready == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash V1/vision/cloud.sh paper

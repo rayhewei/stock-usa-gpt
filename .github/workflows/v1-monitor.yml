@@ -101,9 +101,18 @@ jobs:
         with:
           path: slack-delivered.txt
           key: slack-dm-v1-${{ steps.close.outputs.day }}
+      - name: Check previously promoted chart challenger
+        id: vision
+        if: steps.close.outputs.run == 'yes' && steps.receipt.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash V1/vision/cloud.sh live
       - name: Notify Slack
         if: steps.close.outputs.run == 'yes' && steps.receipt.outputs.cache-hit != 'true'
         env:
+          V1_VISION_READY: ${{ steps.vision.outcome }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.SLACK_APP }}
         run: node V1/slack.cjs
       - uses: actions/cache/save@v4

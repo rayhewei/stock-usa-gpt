@@ -8,6 +8,10 @@ async function main(){
  const warnings=[]
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
  const lines=new Set()
+ let vision
+ if(process.env.V1_VISION_READY==='success'&&process.env.V1_SOURCE!=='ensemble'){
+  try{vision=require('./vision/contest.cjs').load()}catch{console.log('Vision evidence unavailable')}
+ }
  let allowed=()=>true
  if(!process.argv.includes('--preview')){
   const {canIssue}=require('./lab/forward.cjs')
@@ -35,7 +39,11 @@ async function main(){
   const up=a.direction==='bull'
   const side=either?require('./direction.cjs').label(a):up?'Bullish':'Bearish'
   const target=either?'above $'+bullAbove+' or below $'+bearBelow:(up?'above $':'below $')+a.threshold
-  lines.add(['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target].join(', '))
+  let confirmation=''
+  try{
+   if(vision&&require('./vision/contest.cjs').confirmed(vision,a))confirmation=' (V1-I confirmed)'
+  }catch{console.log('Invalid vision record ignored')}
+  lines.add(['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target+confirmation].join(', '))
  }
  const message=[...lines].join('\n')
  if(process.argv.includes('--preview')){console.log(lines.size?message:'No alerts');return}
