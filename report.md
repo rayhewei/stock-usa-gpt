@@ -30,3 +30,12 @@ cloud · frozen · paper comparison only
 [Comparison metrics](report.json) · [Searchable HTML download](board.html) · [Daily records](days)
 
 No change to live predictions. Frozen votes remain independent of this discussion. Performance is measured only on subsequent market observations.
+
+## H · Organization review
+
+Reviewer obligations · 786 · discrepancies 0
+Disposable fault test · passed
+Repeated computations in eligible review groups · 749 of 786
+Next-close shared review candidates · M, L, N
+- K · Reconcile origin prices before research handoff
+- N · Compare correlated votes and independent support in contested cases

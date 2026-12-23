@@ -445,5 +445,240 @@
   ],
   "liveEnabled": false,
   "chain": "4ed23f86e45a1f603188b1f3ca8f5087601e9e91edf9c0137327468560ca4de1",
-  "recorded": "2026-12-23T08:38:52.485Z"
+  "recorded": "2026-12-23T08:38:52.485Z",
+  "architecture": {
+    "selected": {
+      "M": [
+        "stress",
+        "volatility",
+        "counterTrend"
+      ],
+      "L": [
+        "category",
+        "market",
+        "volatility",
+        "risk",
+        "stress"
+      ],
+      "N": [
+        "category",
+        "direction",
+        "votes"
+      ]
+    },
+    "trials": [
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "volatility",
+          "counterTrend"
+        ],
+        "n": 262,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 260,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "volatility",
+          "counterTrend"
+        ],
+        "n": 262,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 260,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "counterTrend"
+        ],
+        "n": 262,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 260,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "volatility"
+        ],
+        "n": 262,
+        "unique": 1,
+        "mismatches": 115,
+        "saved": 261,
+        "pass": false
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 262,
+        "unique": 4,
+        "mismatches": 0,
+        "saved": 258,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "market",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 262,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 260,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 262,
+        "unique": 4,
+        "mismatches": 0,
+        "saved": 258,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "risk",
+          "stress"
+        ],
+        "n": 262,
+        "unique": 4,
+        "mismatches": 0,
+        "saved": 258,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "stress"
+        ],
+        "n": 262,
+        "unique": 3,
+        "mismatches": 0,
+        "saved": 259,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "risk"
+        ],
+        "n": 262,
+        "unique": 4,
+        "mismatches": 0,
+        "saved": 258,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "direction",
+          "votes"
+        ],
+        "n": 262,
+        "unique": 31,
+        "mismatches": 0,
+        "saved": 231,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "direction",
+          "votes"
+        ],
+        "n": 262,
+        "unique": 21,
+        "mismatches": 0,
+        "saved": 241,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "votes"
+        ],
+        "n": 262,
+        "unique": 31,
+        "mismatches": 0,
+        "saved": 231,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "direction"
+        ],
+        "n": 262,
+        "unique": 8,
+        "mismatches": 67,
+        "saved": 254,
+        "pass": false
+      }
+    ],
+    "requests": 786,
+    "repeated": 749,
+    "recommendations": [
+      {
+        "owner": "K",
+        "change": "Reconcile origin prices before research handoff",
+        "sources": [
+          "C"
+        ],
+        "metric": "Rejected rows at identical closes"
+      },
+      {
+        "owner": "N",
+        "change": "Compare correlated votes and independent support in contested cases",
+        "metric": "Paired settled precision and missed moves"
+      }
+    ],
+    "integrity": {
+      "assignments": 262,
+      "expected": 786,
+      "exceptions": []
+    },
+    "trial": {
+      "status": "passed",
+      "injected": 30,
+      "matched": 30,
+      "falsePositives": 0
+    },
+    "plan": "58f71d91f7525ad181406c0642da7b91b048ab8cbf7251680ff907400fedf405"
+  }
 }
