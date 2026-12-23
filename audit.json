@@ -1,9 +1,54 @@
 {
-  "day": "2026-12-21",
+  "day": "2026-12-22",
   "reasons": [
     {
-      "symbol": "EOSE",
+      "symbol": "UAMY",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "UAMY",
       "category": "B",
+      "method": "ShockReversal",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "COHR",
+      "category": "A",
+      "method": "ShockReversal",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MP",
+      "category": "A",
+      "method": "GapFollowThrough",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MP",
+      "category": "B",
+      "method": "GapFollowThrough",
+      "reason": "forward evidence",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTI",
+      "category": "C",
       "method": "TrendPullback",
       "reason": "forward evidence",
       "wins": 0,
@@ -11,61 +56,34 @@
       "dates": 0
     },
     {
-      "symbol": "RBLX",
-      "category": "B",
-      "method": "VolumeBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "ASTS",
+      "symbol": "NBIS",
       "category": "C",
-      "method": "VolumeBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "ONDS",
-      "category": "C",
-      "method": "VolumeBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "BILI",
-      "category": "C",
-      "method": "FailedBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "LCID",
-      "category": "A",
-      "method": "FailedBreakout",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "NVDA",
-      "category": "C",
-      "method": "VolatileMomentum",
+      "method": "TrendPullback",
       "reason": "validation",
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "VKTX",
+      "symbol": "AXTI",
+      "category": "A",
+      "method": "GapFollowThrough",
+      "reason": "validation",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTI",
+      "category": "B",
+      "method": "GapFollowThrough",
+      "reason": "validation",
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTI",
       "category": "C",
       "method": "GapFollowThrough",
       "reason": "validation",
@@ -76,7 +94,7 @@
   ],
   "approved": [],
   "coverage": [
-    546,
+    547,
     562
   ],
   "priceIssues": []
