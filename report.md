@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-23
 
-4517 of 4640 symbols passed. 81 paper forecasts originated on this close. 6 completed misses across all dates.
+4561 of 4642 symbols passed. 81 paper forecasts originated on this close. 6 completed misses across all dates.
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
@@ -33,6 +33,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Haar Multiscale Energy Cascade | A | 3896/10911 (35.7%) | 5156/14706 (35.1%) | 1416/3885 (36.4%) | — | 3 | collecting |
 | Haar Multiscale Energy Cascade | B | 2454/6965 (35.2%) | 3151/9019 (34.9%) | 846/2356 (35.9%) | — | 3 | collecting |
 | Haar Multiscale Energy Cascade | C | 4883/10911 (44.8%) | 6435/14706 (43.8%) | 1727/3885 (44.5%) | — | 3 | collecting |
+| Mirrored Passive Aggressive Excursion Learning | A | 5420/20029 (27.1%) | 10698/45611 (23.5%) | 6659/21711 (30.7%) | — | 0 | collecting |
+| Mirrored Passive Aggressive Excursion Learning | B | 4243/18881 (22.5%) | 8695/44815 (19.4%) | 4900/18356 (26.7%) | — | 0 | screened out |
+| Mirrored Passive Aggressive Excursion Learning | C | 6237/20029 (31.1%) | 11968/45611 (26.2%) | 8090/21711 (37.3%) | — | 0 | collecting |
 
 ## Recent paper misses
 
