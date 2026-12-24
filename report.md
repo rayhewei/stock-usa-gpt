@@ -1,19 +1,19 @@
-# V1 research organization · 2026-12-22
+# V1 research organization · 2026-12-23
 
-frozen · 5802 of 5923 tickers · paper research only
+preview · 4522 of 4642 tickers · paper research only
 
 ## Input alignment
 
 | Agent | Close | Accepted votes | Dropped rows | Combined duplicates |
 |---|---|---:|---:|---:|
-| A | 2026-12-22 | 14 | 0 | 0 |
-| B | 2026-12-22 | 27 | 4 | 36 |
-| C | 2026-12-22 | 3 | 11 | 3 |
-| D | 2026-12-22 | 23 | 0 | 7 |
-| E | 2026-12-22 | 318 | 0 | 0 |
-| F | 2026-12-22 | 1754 | 3 | 0 |
+| A | 2026-12-23 | 10 | 4 | 4 |
+| B | 2026-12-23 | 43 | 6 | 32 |
+| C | 2026-12-23 | 43 | 0 | 12 |
+| D | 2026-12-23 | 34 | 2 | 9 |
+| E | 2026-12-23 | 91 | 4 | 0 |
+| F | 2026-12-22 | — | — | — |
 | G | Local only | — | — | — |
-| I | 2026-12-22 | 75 | 0 | 0 |
+| I | 2026-12-23 | 25 | 0 | 0 |
 
 ## J and K · Forward contest
 
@@ -21,9 +21,9 @@ A preview can change before the next open. Only a frozen forecast can earn credi
 
 | Category | J calls | Completed | Hits | Precision | Eligible |
 |---|---:|---:|---:|---:|---|
-| A | 50 | 0 | 0 | Pending | No |
-| B | 97 | 0 | 0 | Pending | No |
-| C | 37 | 0 | 0 | Pending | No |
+| A | 5 | 0 | 0 | Pending | No |
+| B | 6 | 0 | 0 | Pending | No |
+| C | 5 | 0 | 0 | Pending | No |
 
 ## L · Error analysis
 
@@ -31,7 +31,7 @@ A preview can change before the next open. Only a frozen forecast can earn credi
 
 ## M · Market conditions
 
-rising trend, normal volatility. 50.7% above their close 20 sessions earlier.
+rising trend, normal volatility. 54.8% above their close 20 sessions earlier.
 
 ## N · Search
 
