@@ -1,1 +1,66 @@
-[]
+[
+  {
+    "id": "8dfab2e6113ce22d6143",
+    "symbol": "TSLR",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-16",
+    "base": 14.85,
+    "due": "2026-12-23",
+    "status": "loss",
+    "settled": "2026-12-23",
+    "best": -0.043771043771043905,
+    "worst": 0.24040404040404062,
+    "hit": null,
+    "reason": "opposite_move",
+    "shortfall": 0.1537710437710439
+  },
+  {
+    "id": "8dfab2e6113ce22d6143",
+    "symbol": "WULF",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-16",
+    "base": 10.06,
+    "due": "2026-12-23",
+    "status": "loss",
+    "settled": "2026-12-23",
+    "best": 0.040755467196819106,
+    "worst": 0.12624254473161023,
+    "hit": null,
+    "reason": "opposite_move",
+    "shortfall": 0.0692445328031809
+  },
+  {
+    "id": "8dfab2e6113ce22d6143",
+    "symbol": "KEEL",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-16",
+    "base": 1.38,
+    "due": "2026-12-23",
+    "status": "loss",
+    "settled": "2026-12-23",
+    "best": 0.02898550724637672,
+    "worst": 0.10869565217391308,
+    "hit": null,
+    "reason": "below_target",
+    "shortfall": 0.08101449275362328
+  },
+  {
+    "id": "a456b75b2cb9ccdc1dff",
+    "symbol": "APLD",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-16",
+    "base": 11,
+    "due": "2026-12-23",
+    "status": "loss",
+    "settled": "2026-12-23",
+    "best": 0.057272727272727364,
+    "worst": 0.13909090909090893,
+    "hit": null,
+    "reason": "opposite_move",
+    "shortfall": 0.05272727272727264
+  }
+]
