@@ -4,7 +4,7 @@ cloud · waiting for independent forecasts · paper comparison only
 
 ## H · Collaboration activity
 
-11 messages, 0 completed requests, 4 open requests, 0 escalations.
+19 messages, 4 completed requests, 2 open requests, 0 escalations.
 
 ## K · Independent measurement
 
@@ -16,8 +16,8 @@ cloud · waiting for independent forecasts · paper comparison only
 
 ## Review channels
 
-- incidents · 4
-- supervision · 4
+- incidents · 6
+- supervision · 10
 - competition · 3
 
 [Comparison metrics](report.json) · [Searchable HTML download](board.html) · [Daily records](days)
