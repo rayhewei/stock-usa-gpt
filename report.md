@@ -1,70 +1,124 @@
-# V1-C candle research · 2026-12-23
+# V1-C candle research · 2026-12-24
 
-Round 32 covered 4521 of 4642 symbols. 68 named patterns and 67 generated sequences were tested.
+Round 33 covered 4531 of 4667 symbols. 68 named patterns and 67 generated sequences were tested.
 
 ## Forward testing
 
 Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
-55 paper predictions for this close. 0 completed across all dates. 0 qualified strategies. No live notifications.
+109 paper predictions for this close. 3 completed across all dates. 0 qualified strategies. No live notifications.
 
 | Ticker | Category | Direction | Close | Through | Rule |
 |---|---|---|---|---|---|
-| NBTX | A | bullish | 21.315 | 2026-12-31 | daily/Bullish Spinning Top/bull/A |
-| UNX | A | bullish | 13.957 | 2026-12-31 | daily/Bullish Spinning Top/bull/A |
-| LMND | A | bearish | 43.33 | 2026-12-31 | daily/Bearish Opening Marubozu/bear/A+B |
-| HSAI | A | bearish | 16.81 | 2026-12-31 | daily/Bearish Opening Marubozu/bear/A+B |
-| BTGD | B | bullish | 12.54 | 2027-01-08 | daily/Bullish Closing Marubozu/bull/A+B |
-| BTCW | B | bullish | 49.78 | 2027-01-08 | daily/Bullish Closing Marubozu/bull/A+B |
-| TSLQ | B | bullish | 10.97 | 2027-01-08 | daily/Inverted Hammer/bull/B |
-| AXTQ | A | bullish | 23.89 | 2026-12-31 | motif/Motif-faf2327936ac950a/bull/A+B |
-| UNX | A | bullish | 13.957 | 2026-12-31 | motif/Motif-faf2327936ac950a/bull/A+B |
-| SOXS | A | bullish | 35.91 | 2026-12-31 | motif/Motif-faf2327936ac950a/bull/A+B |
-| AOMC | A | bullish | 10.81 | 2026-12-31 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| BLSH | A | bullish | 25.8 | 2026-12-31 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| BITY | A | bullish | 14.745 | 2026-12-31 | motif/Motif-e2abf0c952fc4011/bull/A+B |
-| AOMC | A | bullish | 10.81 | 2026-12-31 | motif/Motif-e2abf0c952fc4011/bull/A+B |
-| YINN | A | bullish | 19.96 | 2026-12-31 | motif/Motif-e2abf0c952fc4011/bull/A+B |
-| ATEN | B | bullish | 46.48 | 2027-01-08 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| ORCZ | B | bullish | 16.28 | 2027-01-08 | motif/Motif-80a335f81d984ef5/bull/A+B |
-| OXM | B | bullish | 24.4 | 2027-01-08 | motif/Motif-310aa1367f75a08b/bull/B |
-| UPSX | B | bullish | 19.01 | 2027-01-08 | motif/Motif-310aa1367f75a08b/bull/B |
-| VIR | B | bullish | 9.02 | 2027-01-08 | motif/Motif-310aa1367f75a08b/bull/B |
-| AXTQ | B | bullish | 23.89 | 2027-01-08 | motif/Motif-faf2327936ac950a/bull/A+B |
-| UNX | B | bullish | 13.957 | 2027-01-08 | motif/Motif-faf2327936ac950a/bull/A+B |
-| SOXS | B | bullish | 35.91 | 2027-01-08 | motif/Motif-faf2327936ac950a/bull/A+B |
-| AOMC | A | bullish | 10.81 | 2026-12-31 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
-| AOMC | B | bullish | 10.81 | 2027-01-08 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
-| ORCZ | C | bullish | 16.28 | 2026-12-31 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| NBIZ | C | bullish | 35.31 | 2026-12-31 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| LFTO | C | bullish | 33.91 | 2026-12-31 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| BL | A | bearish | 26.09 | 2026-12-31 | daily/Bearish Marubozu/bear/B |
-| BITY | B | bullish | 14.745 | 2027-01-08 | daily/Bullish Marubozu/bull/A+B |
-| LMND | C | bearish | 43.33 | 2026-12-31 | daily/Bearish Opening Marubozu/bear/B |
-| BAND | C | bearish | 43.25 | 2026-12-31 | daily/Bearish Opening Marubozu/bear/B |
-| HSAI | C | bearish | 16.81 | 2026-12-31 | daily/Bearish Opening Marubozu/bear/B |
-| AOMC | A | bullish | 10.81 | 2026-12-31 | motif/Motif-fd6eb9c5f20fd78b/bull/A+B |
-| ORCZ | B | bullish | 16.28 | 2027-01-08 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| LFTO | B | bullish | 33.91 | 2027-01-08 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| AXTQ | B | bullish | 23.89 | 2027-01-08 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| FLYT | C | bearish | 36.97 | 2026-12-31 | motif/Motif-233216724ea47ac9/bear/A+B |
-| MSFL | C | bearish | 20.147 | 2026-12-31 | motif/Motif-233216724ea47ac9/bear/A+B |
-| YINN | A | bullish | 19.96 | 2026-12-31 | daily/Rising Window/bull/A+B |
-| LMND | B | bearish | 43.33 | 2027-01-08 | daily/Bearish Opening Marubozu/bear/A+B |
-| HSAI | B | bearish | 16.81 | 2027-01-08 | daily/Bearish Opening Marubozu/bear/A+B |
-| YINN | C | bullish | 19.96 | 2026-12-31 | daily/Rising Window/bull/A+B |
-| ORCZ | A | bullish | 16.28 | 2026-12-31 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| NBIZ | A | bullish | 35.31 | 2026-12-31 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| LFTO | A | bullish | 33.91 | 2026-12-31 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| CSBR | B | bullish | 9.965 | 2027-01-08 | motif/Motif-037d92344a348255/bull/A |
-| BITY | A | bullish | 14.745 | 2026-12-31 | daily/Bullish Marubozu/bull/A+B |
-| SLVR | B | bullish | 34.82 | 2027-01-08 | daily/Bullish Belt Hold/bull/B |
-| BITY | C | bullish | 14.745 | 2026-12-31 | daily/Bullish Marubozu/bull/A+B |
-| CSBR | A | bullish | 9.965 | 2026-12-31 | motif/Motif-296b146c3618936e/bull/A |
-| ORCZ | B | bullish | 16.28 | 2027-01-08 | motif/Motif-8956b6262d9b071f/bull/A |
-| CSBR | B | bullish | 9.965 | 2027-01-08 | motif/Motif-8956b6262d9b071f/bull/A |
-| CSBR | A | bullish | 9.965 | 2026-12-31 | motif/Motif-037d92344a348255/bull/A |
-| CSBR | B | bullish | 9.965 | 2027-01-08 | motif/Motif-296b146c3618936e/bull/A |
+| MRVU | A | bullish | 40.26 | 2027-01-04 | daily/Bullish Spinning Top/bull/A |
+| BBNX | A | bullish | 26.25 | 2027-01-04 | daily/Bullish Opening Marubozu/bull/A+B |
+| CHTR | B | bullish | 184.47 | 2027-01-11 | daily/Bullish Opening Marubozu/bull/A+B |
+| SMHC | B | bullish | 31.43 | 2027-01-11 | daily/Inverted Hammer/bull/B |
+| RCUS | B | bullish | 15.54 | 2027-01-11 | daily/Inverted Hammer/bull/B |
+| NVCT | B | bullish | 18.09 | 2027-01-11 | daily/Inverted Hammer/bull/B |
+| ELF | A | bearish | 96.14 | 2027-01-04 | weekly/Bearish Opening Marubozu/bear/A+B |
+| BKV | A | bullish | 11.03 | 2027-01-04 | weekly/Bullish Spinning Top/bull/A |
+| AGLT | A | bullish | 17.86 | 2027-01-04 | weekly/Bullish Opening Marubozu/bull/B |
+| ASST | A | bullish | 12.15 | 2027-01-04 | weekly/Bullish Opening Marubozu/bull/B |
+| RBLU | A | bullish | 11.76 | 2027-01-04 | weekly/Bullish Opening Marubozu/bull/B |
+| AGLT | B | bullish | 17.86 | 2027-01-11 | weekly/Bullish Opening Marubozu/bull/B |
+| ASST | B | bullish | 12.15 | 2027-01-11 | weekly/Bullish Opening Marubozu/bull/B |
+| RBLU | B | bullish | 11.76 | 2027-01-11 | weekly/Bullish Opening Marubozu/bull/B |
+| NCIQ | B | bullish | 12.628 | 2027-01-11 | weekly/Bullish Engulfing/bull/B |
+| BTGD | B | bullish | 13.148 | 2027-01-11 | weekly/Bullish Engulfing/bull/B |
+| BITB | B | bullish | 26.92 | 2027-01-11 | weekly/Bullish Engulfing/bull/B |
+| MULL | A | bullish | 9.69 | 2027-01-04 | motif/Motif-faf2327936ac950a/bull/A+B |
+| OOMA | A | bullish | 25.76 | 2027-01-04 | motif/Motif-faf2327936ac950a/bull/A+B |
+| OPI | A | bullish | 14.84 | 2027-01-04 | motif/Motif-faf2327936ac950a/bull/A+B |
+| VKTX | A | bullish | 28.77 | 2027-01-04 | motif/Motif-80a335f81d984ef5/bull/A+B |
+| ASYS | A | bullish | 13.7 | 2027-01-04 | motif/Motif-80a335f81d984ef5/bull/A+B |
+| FLD | A | bullish | 9.8 | 2027-01-04 | motif/Motif-80a335f81d984ef5/bull/A+B |
+| XIFR | A | bullish | 10.78 | 2027-01-04 | motif/Motif-e2abf0c952fc4011/bull/A+B |
+| QMCO | A | bullish | 20.86 | 2027-01-04 | motif/Motif-e2abf0c952fc4011/bull/A+B |
+| ASYS | B | bullish | 13.7 | 2027-01-11 | motif/Motif-80a335f81d984ef5/bull/A+B |
+| UPSX | B | bullish | 19.32 | 2027-01-11 | motif/Motif-80a335f81d984ef5/bull/A+B |
+| PENG | B | bullish | 39.88 | 2027-01-11 | motif/Motif-310aa1367f75a08b/bull/B |
+| ASYS | B | bullish | 13.7 | 2027-01-11 | motif/Motif-310aa1367f75a08b/bull/B |
+| USGG | B | bullish | 10.56 | 2027-01-11 | motif/Motif-faf2327936ac950a/bull/A+B |
+| MULL | B | bullish | 9.69 | 2027-01-11 | motif/Motif-faf2327936ac950a/bull/A+B |
+| OOMA | B | bullish | 25.76 | 2027-01-11 | motif/Motif-faf2327936ac950a/bull/A+B |
+| BCAX | B | bullish | 9.24 | 2027-01-11 | daily/Bullish Long-Legged Doji/bull/B |
+| IMOS | B | bullish | 36.55 | 2027-01-11 | daily/Bullish Long-Legged Doji/bull/B |
+| COHR | B | bullish | 257.4 | 2027-01-11 | daily/Bullish Long-Legged Doji/bull/B |
+| BITI | A | bearish | 53.3 | 2027-01-04 | weekly/Bearish Closing Marubozu/bear/B |
+| SBIT | A | bearish | 72.86 | 2027-01-04 | weekly/Bearish Closing Marubozu/bear/B |
+| VKTX | B | bearish | 28.77 | 2027-01-11 | weekly/Bearish Belt Hold/bear/B |
+| QMCO | A | bullish | 20.86 | 2027-01-04 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
+| QMCO | B | bullish | 20.86 | 2027-01-11 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
+| ATEN | C | bullish | 46.05 | 2027-01-04 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| PLTG | C | bullish | 21.81 | 2027-01-04 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| MVLL | C | bullish | 9.68 | 2027-01-04 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| TSLL | A | bearish | 9.94 | 2027-01-04 | daily/Bearish Marubozu/bear/B |
+| TSLT | A | bearish | 13.86 | 2027-01-04 | daily/Bearish Marubozu/bear/B |
+| HOOX | C | bearish | 14.343 | 2027-01-04 | daily/Bearish Opening Marubozu/bear/B |
+| BTCO | A | bullish | 49.33 | 2027-01-04 | weekly/Bullish Closing Marubozu/bull/B |
+| BTCW | A | bullish | 52.42 | 2027-01-04 | weekly/Bullish Closing Marubozu/bull/B |
+| BKV | B | bullish | 11.03 | 2027-01-11 | weekly/Bullish Spinning Top/bull/A |
+| ELF | C | bearish | 96.14 | 2027-01-04 | weekly/Bearish Opening Marubozu/bear/A+B |
+| QMCO | A | bullish | 20.86 | 2027-01-04 | motif/Motif-fd6eb9c5f20fd78b/bull/A+B |
+| ATEN | B | bullish | 46.05 | 2027-01-11 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| HOOX | B | bullish | 14.343 | 2027-01-11 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| PLTG | B | bullish | 21.81 | 2027-01-11 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| COHQ | C | bearish | 13.575 | 2027-01-04 | motif/Motif-233216724ea47ac9/bear/A+B |
+| RAMZ | C | bearish | 16.15 | 2027-01-04 | motif/Motif-233216724ea47ac9/bear/A+B |
+| XIFR | A | bullish | 10.78 | 2027-01-04 | daily/Rising Window/bull/A+B |
+| XIFR | C | bullish | 10.78 | 2027-01-04 | daily/Rising Window/bull/A+B |
+| BWET | B | bullish | 770.45 | 2027-01-11 | weekly/Bullish Marubozu/bull/B |
+| BITI | C | bearish | 53.3 | 2027-01-04 | weekly/Bearish Closing Marubozu/bear/B |
+| SBIT | C | bearish | 72.86 | 2027-01-04 | weekly/Bearish Closing Marubozu/bear/B |
+| ATEN | A | bullish | 46.05 | 2027-01-04 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| PLTG | A | bullish | 21.81 | 2027-01-04 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| MVLL | A | bullish | 9.68 | 2027-01-04 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| RAL | B | bullish | 80.6 | 2027-01-11 | motif/Motif-037d92344a348255/bull/A |
+| HOOG | B | bullish | 12.73 | 2027-01-11 | motif/Motif-037d92344a348255/bull/A |
+| RCEL | B | bullish | 19.57 | 2027-01-11 | motif/Motif-037d92344a348255/bull/A |
+| XRPT | B | bullish | 9.92 | 2027-01-11 | daily/Bullish Belt Hold/bull/B |
+| ELF | A | bearish | 96.14 | 2027-01-04 | weekly/Bearish Belt Hold/bear/B |
+| BTCO | B | bullish | 49.33 | 2027-01-11 | weekly/Bullish Closing Marubozu/bull/B |
+| BTCW | B | bullish | 52.42 | 2027-01-11 | weekly/Bullish Closing Marubozu/bull/B |
+| MEXX | B | bullish | 22.91 | 2027-01-11 | weekly/Bullish Closing Marubozu/bull/B |
+| PDBC | C | bearish | 10.75 | 2027-01-04 | weekly/Falling Window/bear/B |
+| PIT | C | bearish | 56.71 | 2027-01-04 | weekly/Falling Window/bear/B |
+| METQ | C | bearish | 11.04 | 2027-01-04 | weekly/Falling Window/bear/B |
+| XIFR | A | bullish | 10.78 | 2027-01-04 | motif/Motif-296b146c3618936e/bull/A |
+| RELY | A | bullish | 27.39 | 2027-01-04 | motif/Motif-296b146c3618936e/bull/A |
+| HOOG | A | bullish | 12.73 | 2027-01-04 | motif/Motif-296b146c3618936e/bull/A |
+| GPGI | B | bullish | 17.05 | 2027-01-11 | motif/Motif-8956b6262d9b071f/bull/A |
+| ERAS | B | bullish | 19.61 | 2027-01-11 | motif/Motif-8956b6262d9b071f/bull/A |
+| RAL | B | bullish | 80.6 | 2027-01-11 | motif/Motif-8956b6262d9b071f/bull/A |
+| ARCX | A | bearish | 11.33 | 2027-01-04 | daily/Bearish Long-Legged Doji/bear/A |
+| COHQ | A | bearish | 13.575 | 2027-01-04 | daily/Bearish Long-Legged Doji/bear/A |
+| ARCX | C | bearish | 11.33 | 2027-01-04 | daily/Bearish Long-Legged Doji/bear/A |
+| COHQ | C | bearish | 13.575 | 2027-01-04 | daily/Bearish Long-Legged Doji/bear/A |
+| PATX | B | bullish | 17.768 | 2027-01-11 | weekly/Tweezer Bottom/bull/B |
+| XIFR | C | bullish | 10.78 | 2027-01-04 | weekly/Tweezer Bottom/bull/B |
+| RAL | A | bullish | 80.6 | 2027-01-04 | motif/Motif-037d92344a348255/bull/A |
+| HOOG | A | bullish | 12.73 | 2027-01-04 | motif/Motif-037d92344a348255/bull/A |
+| RCEL | A | bullish | 19.57 | 2027-01-04 | motif/Motif-037d92344a348255/bull/A |
+| XIFR | B | bullish | 10.78 | 2027-01-11 | motif/Motif-296b146c3618936e/bull/A |
+| RELY | B | bullish | 27.39 | 2027-01-11 | motif/Motif-296b146c3618936e/bull/A |
+| HOOG | B | bullish | 12.73 | 2027-01-11 | motif/Motif-296b146c3618936e/bull/A |
+| SLS | B | bullish | 10.28 | 2027-01-11 | daily/Bullish Spinning Top/bull/B |
+| GFS | B | bullish | 37.66 | 2027-01-11 | daily/Bullish Spinning Top/bull/B |
+| FDMT | B | bullish | 9.48 | 2027-01-11 | daily/Bullish Spinning Top/bull/B |
+| AGLT | A | bullish | 17.86 | 2027-01-04 | weekly/Rising Window/bull/B |
+| METU | A | bullish | 29.645 | 2027-01-04 | weekly/Rising Window/bull/B |
+| FBL | A | bullish | 30.81 | 2027-01-04 | weekly/Rising Window/bull/B |
+| AGLT | B | bullish | 17.86 | 2027-01-11 | weekly/Rising Window/bull/B |
+| METU | B | bullish | 29.645 | 2027-01-11 | weekly/Rising Window/bull/B |
+| CARS | B | bullish | 17.01 | 2027-01-11 | weekly/Rising Window/bull/B |
+| BTGD | C | bullish | 13.148 | 2027-01-04 | weekly/Bullish Engulfing/bull/B |
+| BITB | C | bullish | 26.92 | 2027-01-04 | weekly/Bullish Engulfing/bull/B |
+| HODL | C | bullish | 14.02 | 2027-01-04 | weekly/Bullish Engulfing/bull/B |
+| GPGI | A | bullish | 17.05 | 2027-01-04 | motif/Motif-8956b6262d9b071f/bull/A |
+| ERAS | A | bullish | 19.61 | 2027-01-04 | motif/Motif-8956b6262d9b071f/bull/A |
+| RAL | A | bullish | 80.6 | 2027-01-04 | motif/Motif-8956b6262d9b071f/bull/A |
+| QMCO | B | bullish | 20.86 | 2027-01-11 | motif/Motif-fd6eb9c5f20fd78b/bull/A+B |
 
 ## Historical leaders
 
@@ -72,29 +126,30 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 
 | Category | Pattern and filter | 2015–21 | 2022–25 | 2026 through Dec 16 |
 |---|---|---|---|---|
-| A | daily/Bearish Long-Legged Doji/bear/A | 62/175 (35.4%) | 91/346 (26.3%) | 46/143 (32.2%) |
-| A | daily/Bullish Spinning Top/bull/B | 446/1883 (23.7%) | 1284/5546 (23.2%) | 595/2187 (27.2%) |
-| A | weekly/Bearish Opening Marubozu/bear/A+B | 85/284 (29.9%) | 96/426 (22.5%) | 23/161 (14.3%) |
-| A | weekly/Bearish Opening Marubozu/bear/B | 245/997 (24.6%) | 359/1741 (20.6%) | 87/589 (14.8%) |
-| A | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 181/566 (32.0%) | 351/1141 (30.8%) | 213/606 (35.1%) |
-| A | motif/Motif-037d92344a348255/bull/A | 255/833 (30.6%) | 508/1689 (30.1%) | 257/781 (32.9%) |
-| B | daily/Bullish Closing Marubozu/bull/A+B | 115/426 (27.0%) | 242/953 (25.4%) | 107/410 (26.1%) |
-| B | daily/Bullish Opening Marubozu/bull/A+B | 135/527 (25.6%) | 318/1280 (24.8%) | 133/422 (31.5%) |
-| B | weekly/Bullish Engulfing/bull/B | 94/360 (26.1%) | 172/595 (28.9%) | 41/194 (21.1%) |
-| B | weekly/Tweezer Bottom/bull/B | 57/243 (23.5%) | 110/426 (25.8%) | 37/125 (29.6%) |
-| B | motif/Motif-037d92344a348255/bull/A | 281/817 (34.4%) | 522/1655 (31.5%) | 238/736 (32.3%) |
-| B | motif/Motif-faf2327936ac950a/bull/A+B | 231/696 (33.2%) | 489/1570 (31.1%) | 250/698 (35.8%) |
-| C | daily/Bearish Closing Marubozu/bear/A+B | 189/485 (39.0%) | 324/918 (35.3%) | 125/373 (33.5%) |
-| C | daily/Bearish Closing Marubozu/bear/B | 520/1457 (35.7%) | 812/2838 (28.6%) | 304/1096 (27.7%) |
-| C | weekly/Bearish Closing Marubozu/bear/B | 123/413 (29.8%) | 352/1280 (27.5%) | 158/521 (30.3%) |
-| C | weekly/Bearish Closing Marubozu/bear/A+B | 46/159 (28.9%) | 115/384 (29.9%) | 64/188 (34.0%) |
-| C | motif/Motif-7788c48f60028cee/bear/A+B | 90/156 (57.7%) | 105/210 (50.0%) | 23/65 (35.4%) |
-| C | motif/Motif-3da0ea14b34b2b86/bear/A+B | 75/121 (62.0%) | 93/186 (50.0%) | 19/51 (37.3%) |
+| A | daily/Bullish Spinning Top/bull/B | 446/1881 (23.7%) | 1301/5590 (23.3%) | 592/2191 (27.0%) |
+| A | daily/Bearish Long-Legged Doji/bear/A | 62/175 (35.4%) | 89/345 (25.8%) | 45/143 (31.5%) |
+| A | weekly/Bearish Opening Marubozu/bear/A+B | 85/284 (29.9%) | 98/431 (22.7%) | 25/165 (15.2%) |
+| A | weekly/Bearish Opening Marubozu/bear/B | 243/991 (24.5%) | 361/1749 (20.6%) | 88/595 (14.8%) |
+| A | motif/Motif-99b6ca14ea5f84c3/bull/A+B | 181/566 (32.0%) | 354/1148 (30.8%) | 214/616 (34.7%) |
+| A | motif/Motif-037d92344a348255/bull/A | 256/830 (30.8%) | 515/1702 (30.3%) | 255/786 (32.4%) |
+| B | daily/Bullish Closing Marubozu/bull/A+B | 112/422 (26.5%) | 244/954 (25.6%) | 106/409 (25.9%) |
+| B | daily/Bullish Opening Marubozu/bull/B | 500/2062 (24.2%) | 1079/4671 (23.1%) | 453/1697 (26.7%) |
+| B | weekly/Bullish Engulfing/bull/B | 94/359 (26.2%) | 174/596 (29.2%) | 40/192 (20.8%) |
+| B | weekly/Tweezer Bottom/bull/B | 57/240 (23.8%) | 109/428 (25.5%) | 42/131 (32.1%) |
+| B | motif/Motif-037d92344a348255/bull/A | 282/814 (34.6%) | 531/1667 (31.9%) | 240/740 (32.4%) |
+| B | motif/Motif-faf2327936ac950a/bull/A+B | 232/696 (33.3%) | 493/1580 (31.2%) | 250/697 (35.9%) |
+| C | daily/Bearish Closing Marubozu/bear/A+B | 191/487 (39.2%) | 326/918 (35.5%) | 128/375 (34.1%) |
+| C | daily/Bearish Opening Marubozu/bear/A+B | 211/547 (38.6%) | 403/1376 (29.3%) | 188/508 (37.0%) |
+| C | weekly/Bearish Closing Marubozu/bear/B | 122/410 (29.8%) | 351/1283 (27.4%) | 158/520 (30.4%) |
+| C | weekly/Bearish Closing Marubozu/bear/A+B | 46/159 (28.9%) | 116/385 (30.1%) | 64/188 (34.0%) |
+| C | motif/Motif-7788c48f60028cee/bear/A+B | 90/154 (58.4%) | 107/210 (51.0%) | 25/68 (36.8%) |
+| C | motif/Motif-3da0ea14b34b2b86/bear/A+B | 75/120 (62.5%) | 95/185 (51.4%) | 19/52 (36.5%) |
 
 ## Forward qualifications
 
 
 ## Recent failures
 
+- ACN 2026-12-17 daily/Bearish Opening Marubozu/bear/A+B · below_target
 
 [Ticker results](tickers.csv) · [Full scores](scores.json) · [Paper ledger](state.json)
