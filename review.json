@@ -176,7 +176,7 @@
           "unclassified": 0
         }
       ],
-      "excluded": 81,
+      "excluded": 52,
       "invalid": 0,
       "overdue": 0
     },
@@ -335,7 +335,7 @@
     {
       "topic": "Universe coverage",
       "priority": 3,
-      "reason": "81 excluded symbols. Check coverage bias.",
+      "reason": "52 excluded symbols. Check coverage bias.",
       "engine": "B"
     },
     {

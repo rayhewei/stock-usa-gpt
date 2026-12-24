@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-23
 
-Round 25 evaluated 51 distinct rules across 4559 of 4642 symbols. 45 paper forecasts for this close. 0 forward qualifications.
+Round 26 evaluated 52 distinct rules across 4558 of 4642 symbols. 45 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -20,7 +20,7 @@ Round 25 evaluated 51 distinct rules across 4559 of 4642 symbols. 45 paper forec
 - C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 87 pending.
 - A · Universe coverage — 120 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
-- B · Universe coverage — 81 excluded symbols. Check coverage bias.
+- B · Universe coverage — 52 excluded symbols. Check coverage bias.
 - C · Universe coverage — 127 excluded symbols. Check coverage bias.
 
 Seven-day review. Assign 40% of research time to C for its fewest completed origin dates in 30 days. Allocate 30% to each other engine.
@@ -98,14 +98,14 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
 | A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 366/807 (45.4%) | 723/1802 (40.1%) | 338/872 (38.8%) |
-| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 682/1579 (43.2%) | 1013/2625 (38.6%) | 503/1260 (39.9%) |
-| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 567/1422 (39.9%) | 1332/3494 (38.1%) | 532/1422 (37.4%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 682/1579 (43.2%) | 1013/2625 (38.6%) | 503/1261 (39.9%) |
+| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 566/1422 (39.8%) | 1332/3495 (38.1%) | 532/1422 (37.4%) |
 | B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 293/611 (48.0%) | 595/1316 (45.2%) | 258/598 (43.1%) |
-| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 513/1125 (45.6%) | 798/1886 (42.3%) | 348/838 (41.5%) |
-| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 907/1909 (47.5%) | 2174/5389 (40.3%) | 1229/2536 (48.5%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 514/1125 (45.7%) | 798/1886 (42.3%) | 348/839 (41.5%) |
+| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 908/1910 (47.5%) | 2175/5389 (40.4%) | 1229/2537 (48.4%) |
 | C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 879/1802 (48.8%) | 543/872 (62.3%) |
-| C | bull rank20>=0.25 ret60<=-25 vol20>=5 | 1915/4136 (46.3%) | 1841/4228 (43.5%) | 1083/1965 (55.1%) |
-| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 658/1492 (44.1%) | 3215/7594 (42.3%) | 2096/3942 (53.2%) |
+| C | bull rank20>=0.25 ret60<=-25 vol20>=5 | 1915/4138 (46.3%) | 1841/4228 (43.5%) | 1083/1965 (55.1%) |
+| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 659/1493 (44.1%) | 3215/7594 (42.3%) | 2096/3943 (53.2%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
