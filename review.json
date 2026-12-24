@@ -88,7 +88,7 @@
       ],
       "excluded": 120,
       "invalid": 0,
-      "overdue": 0
+      "overdue": 3
     },
     {
       "engine": "B",
@@ -178,13 +178,13 @@
       ],
       "excluded": 52,
       "invalid": 0,
-      "overdue": 0
+      "overdue": 9
     },
     {
       "engine": "C",
       "day": "2026-12-23",
       "available": true,
-      "pending": 87,
+      "pending": 79,
       "wins": 0,
       "n": 0,
       "origins": 0,
@@ -196,7 +196,7 @@
         {
           "category": "A",
           "side": "bull",
-          "pending": 25,
+          "pending": 21,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -220,7 +220,7 @@
         {
           "category": "B",
           "side": "bull",
-          "pending": 39,
+          "pending": 36,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -244,7 +244,7 @@
         {
           "category": "C",
           "side": "bull",
-          "pending": 5,
+          "pending": 4,
           "wins": 0,
           "n": 0,
           "origins": 0,
@@ -268,10 +268,46 @@
       ],
       "excluded": 121,
       "invalid": 0,
-      "overdue": 0
+      "overdue": 3
     }
   ],
   "gaps": [
+    {
+      "topic": "Refresh stale ledger",
+      "priority": 1,
+      "reason": "Latest snapshot dated 2026-12-23",
+      "engine": "A"
+    },
+    {
+      "topic": "Resolve data gaps",
+      "priority": 1,
+      "reason": "0 missing windows, 3 overdue, 0 invalid entries.",
+      "engine": "A"
+    },
+    {
+      "topic": "Refresh stale ledger",
+      "priority": 1,
+      "reason": "Latest snapshot dated 2026-12-23",
+      "engine": "B"
+    },
+    {
+      "topic": "Resolve data gaps",
+      "priority": 1,
+      "reason": "0 missing windows, 9 overdue, 0 invalid entries.",
+      "engine": "B"
+    },
+    {
+      "topic": "Refresh stale ledger",
+      "priority": 1,
+      "reason": "Latest snapshot dated 2026-12-23",
+      "engine": "C"
+    },
+    {
+      "topic": "Resolve data gaps",
+      "priority": 1,
+      "reason": "0 missing windows, 3 overdue, 0 invalid entries.",
+      "engine": "C"
+    },
     {
       "topic": "Forward evidence",
       "priority": 2,
@@ -317,7 +353,7 @@
     {
       "topic": "Forward evidence",
       "priority": 2,
-      "reason": "0 distinct completed origin dates out of 20 for review. 87 pending.",
+      "reason": "0 distinct completed origin dates out of 20 for review. 79 pending.",
       "engine": "C"
     },
     {
@@ -346,14 +382,14 @@
     }
   ],
   "weekly": {
-    "from": "2026-12-17",
-    "to": "2026-12-23",
+    "from": "2026-12-18",
+    "to": "2026-12-24",
     "engines": [
       {
         "engine": "A",
         "available": true,
         "day": "2026-12-23",
-        "pending": 0,
+        "pending": 3,
         "wins": 0,
         "n": 3,
         "origins": 1,
@@ -366,7 +402,7 @@
         "engine": "B",
         "available": true,
         "day": "2026-12-23",
-        "pending": 0,
+        "pending": 9,
         "wins": 0,
         "n": 5,
         "origins": 1,
@@ -379,7 +415,7 @@
         "engine": "C",
         "available": true,
         "day": "2026-12-23",
-        "pending": 0,
+        "pending": 3,
         "wins": 0,
         "n": 0,
         "origins": 0,
@@ -390,21 +426,21 @@
       }
     ],
     "budget": {
-      "A": 30,
-      "B": 30,
-      "C": 40
+      "A": 33.333333333333336,
+      "B": 33.333333333333336,
+      "C": 33.333333333333336
     },
-    "summary": "Assign 40% of research time to C for its fewest completed origin dates in 30 days. Allocate 30% to each other engine."
+    "summary": "Split research time equally across engines. Review the last seven days of due forecasts separately from open windows."
   },
   "monthly": {
-    "from": "2026-11-24",
-    "to": "2026-12-23",
+    "from": "2026-11-25",
+    "to": "2026-12-24",
     "engines": [
       {
         "engine": "A",
         "available": true,
         "day": "2026-12-23",
-        "pending": 0,
+        "pending": 3,
         "wins": 0,
         "n": 3,
         "origins": 1,
@@ -417,7 +453,7 @@
         "engine": "B",
         "available": true,
         "day": "2026-12-23",
-        "pending": 0,
+        "pending": 9,
         "wins": 0,
         "n": 5,
         "origins": 1,
@@ -430,7 +466,7 @@
         "engine": "C",
         "available": true,
         "day": "2026-12-23",
-        "pending": 0,
+        "pending": 3,
         "wins": 0,
         "n": 0,
         "origins": 0,
@@ -440,6 +476,6 @@
         "unclassified": 0
       }
     ],
-    "summary": "Continue collection. At least one engine has fewer than 20 completed origin dates in the last 30 days."
+    "summary": "Resolve ledger gaps before comparing engines."
   }
 }
