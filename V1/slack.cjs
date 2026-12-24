@@ -4,12 +4,13 @@ const {day,alerts,scanned,requested}=require('./summary.json')
 const {checks,day:checked}=require('./quote-check.json')
 const recipient='U057TNKNXPW'
 const token=process.env.SLACK_BOT_TOKEN
-function record(a,either){
+function record(a,either,forward){
  const ensemble=process.env.V1_SOURCE==='ensemble'
  const method=ensemble?'V1-E '+a.group:a.method
  const measure=ensemble?'forward accuracy':'historical accuracy'
- return method+' — '+a.n+' completed prediction'+(a.n===1?'':'s')+', '+a.wins+' hit'+(a.wins===1?'':'s')+
-  ', '+(100*a.wins/a.n).toFixed(2)+'% '+measure+(either?' (either direction)':'')
+ const extra=forward?.n?' · Forward '+forward.wins+'/'+forward.n+' ('+(100*forward.wins/forward.n).toFixed(2)+'%)':''
+ return method+' — '+a.n+' completed predictions, '+a.wins+' hits, '+(100*a.wins/a.n).toFixed(2)+'% '+measure+
+  (either?' (either direction)':'')+extra
 }
 async function main(){
  if(day!==latest()||day!==checked)throw Error('Stale scan or close checks')
@@ -20,27 +21,36 @@ async function main(){
  if(process.env.V1_VISION_READY==='success'&&process.env.V1_SOURCE!=='ensemble'){
   try{vision=require('./vision/contest.cjs').load()}catch{console.log('Vision evidence unavailable')}
  }
- let allowed=()=>true
- if(!process.argv.includes('--preview')){
+ let decision
+ {
   const {canIssue}=require('./lab/forward.cjs')
-  if(!canIssue(day))throw Error('Next session already started')
+  if(!process.argv.includes('--preview')&&!canIssue(day))throw Error('Next session already started')
   if(process.env.V1_SOURCE==='ensemble'){
    const {ensemblePass}=require('./supervisor/gate.cjs')
    const state=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('results/ledger.json.gz')))
-   allowed=a=>state.day===day&&ensemblePass(a,state)
+   decision=a=>state.day===day&&ensemblePass(a,state)?{level:2}:null
   }else{
    const audit=require('./supervisor/private/audit.json')
    if(audit.day!==day)throw Error('Stale supervisor audit')
-   allowed=a=>audit.approved.some(x=>JSON.stringify(x)===JSON.stringify(a))
+   if(!Array.isArray(audit.notifications))throw Error('Run the two-level supervisor audit before delivery')
+   decision=a=>{
+    const same=x=>JSON.stringify(x)===JSON.stringify(a)
+    const item=audit.notifications.find(x=>same(x.alert))
+    if(!item||![1,2].includes(item.level))return null
+    if((item.level===2)!==audit.approved.some(same))return null
+    return item
+   }
   }
  }
  for(const a of alerts){
   if(!eligible(a.close)){console.log('Outside price screen',a.symbol,a.category);continue}
-  if(!allowed(a)){console.log('V1-H withheld',a.symbol,a.category);continue}
+  const item=decision(a)
+  if(!item){console.log('V1-H withheld',a.symbol,a.category);continue}
   const {h,either}=require('./categories.cjs').spec(a.category)
   const {bullAbove,bearBelow}=require('./categories.cjs').targets(a.close,a.category)
   if(either&&(a.bullAbove!==bullAbove||a.bearBelow!==bearBelow))throw Error('Invalid C barriers')
   if(!Number.isSafeInteger(a.n)||a.n<1||!Number.isSafeInteger(a.wins)||a.wins*10<=a.n*9||a.wins>a.n)throw Error('Invalid prediction record')
+  if(a.n<5)continue
   if(!/^[A-Z.-]+$/.test(a.symbol)||!['bull','bear'].includes(a.direction)||a.day!==day||a.through!==next(day,h)||!(a.threshold>0))throw Error('Invalid alert')
   if(!checks.some(c=>c.symbol===a.symbol&&c.status==='matched'&&c.close===a.close)){
    warnings.push('Close unconfirmed for '+a.symbol);continue
@@ -52,10 +62,11 @@ async function main(){
   try{
    if(vision&&require('./vision/contest.cjs').confirmed(vision,a))confirmation=' (V1-I confirmed)'
   }catch{console.log('Invalid vision record ignored')}
-  const key=['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target+confirmation].join(', ')
+  const label=item.level===2?'Level 2 — Forward validated':'Level 1 — Historical opportunity'
+  const key=label+' | '+['Category '+a.category,a.symbol,side,h+' trading days through '+a.through,target+confirmation].join(', ')
   // Methods can share prediction dates. Keep each track record separate.
   if(!lines.has(key))lines.set(key,new Set())
-  lines.get(key).add(record(a,either))
+  lines.get(key).add(record(a,either,item.forward))
  }
  const message=[...lines].map(([line,records])=>line+', '+[...records].join(' | ')).join('\n')
  if(process.argv.includes('--preview')){console.log(lines.size?message:'No alerts');return}

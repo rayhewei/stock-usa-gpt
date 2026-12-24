@@ -9,7 +9,7 @@ const base={day,symbol:'TEST',category:'A',direction:'bull',through:'2026-12-30'
  method:'TrendPullback',wins:5,n:5,valN:48,valWins:11}
 const either={...base,category:'C',threshold:115,bullAbove:115,bearBelow:85,wins:10,n:11,
  directionN:11,bullFirstPct:54.5,bearFirstPct:36.4,neitherPct:9.1}
-async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger}={}){
+async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger,audit}={}){
  // Run the actual CLI in isolation. Both Slack and the receipt file are in memory.
  const sent=[],receipts=[],errors=[]
  const process={env:{SLACK_BOT_TOKEN:'stub',V1_SOURCE:ensemble?'ensemble':'monitor'},argv:[]}
@@ -19,7 +19,7 @@ async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledge
   './universe.cjs':require('./universe.cjs'),
   './summary.json':{day,alerts,scanned:1,requested:1},
   './quote-check.json':{day,checks:matched?[{symbol:'TEST',status:'matched',close:alerts[0].close}]:[]},
-  './supervisor/private/audit.json':{day,approved},'./lab/forward.cjs':{canIssue:()=>true},
+  './supervisor/private/audit.json':audit||{day,approved:[],notifications:approved.map(alert=>({alert,level:1}))},'./lab/forward.cjs':{canIssue:()=>true},
   './supervisor/gate.cjs':ledger?require('./supervisor/gate.cjs'):{ensemblePass:a=>approved.includes(a)},
   'node:zlib':{gunzipSync:()=>JSON.stringify(ledger||{day})},
   'node:fs':{writeFileSync:(file,value)=>receipts.push([file,value]),readFileSync:file=>{
@@ -44,10 +44,24 @@ test('Slack shows per-method completed history without duplicate alerts or pooli
  const result=await deliver([base,base,other,b])
  assert.deepEqual(result.errors,[])
  assert.deepEqual(result.sent,[
-  'Category A, TEST, Bullish, 5 trading days through 2026-12-30, above $111, TrendPullback — 5 completed predictions, 5 hits, 100.00% historical accuracy | VolumeBreakout — 21 completed predictions, 20 hits, 95.24% historical accuracy\n'+
-  'Category B, TEST, Bearish, 10 trading days through 2027-01-07, below $85, TrendPullback — 8 completed predictions, 8 hits, 100.00% historical accuracy'
+  'Level 1 — Historical opportunity | Category A, TEST, Bullish, 5 trading days through 2026-12-30, above $111, TrendPullback — 5 completed predictions, 5 hits, 100.00% historical accuracy | VolumeBreakout — 21 completed predictions, 20 hits, 95.24% historical accuracy\n'+
+  'Level 1 — Historical opportunity | Category B, TEST, Bearish, 10 trading days through 2027-01-07, below $85, TrendPullback — 8 completed predictions, 8 hits, 100.00% historical accuracy'
  ])
  assert.deepEqual(result.receipts,[['slack-delivered.txt',day]])
+})
+test('one digest labels each method at its highest approved level and shows forward results',async()=>{
+ const audit={day,approved:[base],notifications:[
+  {alert:base,level:2,forward:{wins:29,n:30,dates:30}},
+  {alert:either,level:1,forward:{wins:3,n:4,dates:4}}]}
+ const {sent,errors}=await deliver([base,base,either],{audit})
+ assert.deepEqual(errors,[])
+ assert.equal(sent.length,1)
+ const lines=sent[0].split('\n')
+ assert.equal(lines.length,2)
+ assert.match(lines[0],/^Level 2 — Forward validated .*Category A.*Forward 29\/30 \(96\.67%\)/)
+ assert.match(lines[1],/^Level 1 — Historical opportunity .*Category C.*Forward 3\/4 \(75\.00%\)/)
+ assert.deepEqual((await deliver([base],{audit:{...audit,approved:[]}})).sent,[])
+ assert.deepEqual((await deliver([{...base,n:4,wins:4}])).sent,[])
 })
 test('C reports either-side hit rate separately from first-direction frequencies',async()=>{
  const {sent}=await deliver([either])
@@ -56,6 +70,7 @@ test('C reports either-side hit rate separately from first-direction frequencies
 })
 test('ensemble uses the ticker agreement record, independent of direction and adaptive counts',async()=>{
  const {sent}=await deliver([{...either,group:'ABD',method:'V1-E adaptive 25/25',wins:19,n:20}],{ensemble:true})
+ assert.match(sent[0],/^Level 2 — Forward validated/)
  assert.match(sent[0],/historical n=11/)
  assert.match(sent[0],/V1-E ABD — 20 completed predictions, 19 hits, 95\.00% forward accuracy \(either direction\)/)
 })

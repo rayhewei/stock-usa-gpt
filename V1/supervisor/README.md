@@ -8,7 +8,12 @@ Every four hours the supervisor prioritizes categories with missed targets and m
 
 ## Delivery policy
 
-The standard monitor checks the ticker, method, direction and category together. It requires at least ten historical validation windows with a hit. The [ticker policy](../ticker-policy.txt) allows one method per ticker, category and applicable direction to qualify independently. V1-E checks that method's frozen decision and own forward evidence. Extra methods are optional. Neither delivery path uses market-wide performance or pooled historical replay for approval. Both require over 90% on at least 20 distinct settled dates, no missing outcomes and over 90% on at least five dates in each market regime. SPY’s 20-session price change defines the regime. The standard monitor can use QQQ as a fallback. Previously qualified ticker records retire at 90% or below. Only verified closes above $9 qualify. A recheck preserves issued forecasts and prior delivery receipts.
+The [ticker policy](../ticker-policy.txt) applies to each ticker, method, category and direction independently. Extra methods are optional. The standard monitor emits one Slack level per method and opportunity, giving Level 2 priority.
+
+* Level 1 — Historical opportunity. The active method must exceed 90% on at least five completed historical predictions. Show completed forward results when available. This label does not imply forward validation.
+* Level 2 — Forward validated. The standard monitor also requires at least ten validation windows with a hit, more than 90% accuracy on at least 20 distinct settled forward dates, no missing outcomes and more than 90% on at least five dates in each market regime. SPY’s 20-session price change defines the regime, with QQQ as a fallback. Previously qualified ticker records retire at 90% or below. V1-E remains forward-only and uses its own frozen ticker and method evidence for Level 2.
+
+Both levels require a timely frozen signal, sufficient scan coverage, a verified close above $9 and duplicate prevention. The audit's notifications list controls Slack. The approved list remains exclusive to forward validation. Rechecks preserve issued forecasts and prior delivery receipts.
 
 ## Local operation
 

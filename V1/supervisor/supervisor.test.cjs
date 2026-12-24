@@ -29,8 +29,23 @@ test('new screen is frozen, never instant qualification',()=>{
  assert.deepEqual(screen(x,f.ledger,data,[],new Date(now)).ledger,f.ledger)
  assert.equal(screen(x,null,data,[],new Date('2026-12-21T16:00Z')).ledger.entries.length,0)
 })
+test('historical opportunity requires five completed predictions and all operational checks',()=>{
+ const a={symbol:'AAA',category:'A',direction:'bull',method:'solo',close:10,n:5,wins:5,valN:0,valWins:0}
+ const quotes=[{symbol:'AAA',status:'matched',close:10}]
+ const run=(changes={},checks=quotes,prior=null,time=now,scanned=1)=>screen(
+  {day,alerts:[{...a,...changes}],scanned,requested:1},prior,
+  new Map([['AAA',[{date:day,close:10}]]]),checks,new Date(time))
+ const first=run()
+ assert.equal(first.notifications[0].level,1)
+ assert.equal(first.approved.length,0)
+ assert.deepEqual(run({},quotes,first.ledger).notifications,first.notifications)
+ for(const result of [run({wins:4,n:4}),run({wins:9,n:10}),run({},[]),run({close:9}),
+   run({},quotes,null,now,0),run({},quotes,null,'2026-12-21T16:00Z'),run({method:'other'},quotes,first.ledger)]){
+  assert.deepEqual(result.notifications,[])
+ }
+})
 test('same method on a losing stock cannot veto a standard alert',()=>{
- const a={symbol:'AAA',category:'A',direction:'bull',method:'shared',close:10,valN:12,valWins:3}
+ const a={symbol:'AAA',category:'A',direction:'bull',method:'shared',close:10,valN:12,valWins:3,wins:5,n:5}
  const prior={day:'2026-12-17',stats:[],entries:[]}
  const dates=Array.from({length:20},(_,i)=>next('2025-01-02',5*i))
  for(const [i,origin] of dates.entries())for(const symbol of ['AAA','BBB']){
@@ -41,8 +56,13 @@ test('same method on a losing stock cannot veto a standard alert',()=>{
  const quotes=[{symbol:'AAA',status:'matched',close:10}]
  const check=()=>screen({day,alerts:[a],scanned:2,requested:2},prior,data,quotes,new Date(now))
  assert.equal(check().approved.length,1)
+ assert.deepEqual(check().notifications.map(x=>x.level),[2])
+ a.valN=9
+ assert.deepEqual(check().notifications.map(x=>x.level),[1])
+ a.valN=12
  for(const e of prior.entries)e.status=e.status==='win'?'loss':'win'
  assert.equal(check().approved.length,0)
+ assert.deepEqual(check().notifications.map(x=>x.level),[1])
 })
 test('ensemble approval uses only the matching ballot and triggering ticker record',()=>{
  const s={n:20,dates:20,wins:20,rising:{wins:10,n:10},falling:{wins:10,n:10}}

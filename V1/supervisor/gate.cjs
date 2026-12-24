@@ -23,17 +23,23 @@ function screen(summary,prior,data,checks,now=new Date()){
  const picks=timely?alerts.filter(inScope).map(a=>({...a,id:id(a),direction:a.direction==='bull'?1:-1})):[]
  const ledger=advance(prior,day,data,picks,now)
  for(const e of ledger.entries)if(!e.regime&&e.origin===day)e.regime=regime
- const reasons=[]
+ // Keep approved exclusively for forward validation and desktop consumers.
+ const reasons=[],notifications=[]
  const approved=alerts.filter(a=>{
   const s=ledger.stats.find(s=>s.id===id(a)&&s.category===a.category)
   const fresh=ledger.entries.some(e=>e.id===id(a)&&e.category===a.category&&e.origin===day&&e.base===a.close)
-  const reason=!inScope(a)?'price screen':!timely?'expired':summary.scanned<.9*summary.requested?'coverage':!fresh?'overlap or changed price':
-    regime==='unknown'?'unknown regime':!Number.isInteger(a.valN)||a.valN<10||!(a.valWins>0)?'validation':
-    !pass(s,ledger.entries)?'forward evidence':!checks.some(c=>c.symbol===a.symbol&&c.close===a.close&&c.status==='matched')?'price verification':'approved'
-  reasons.push({symbol:a.symbol,category:a.category,method:a.method,reason,wins:s?.wins||0,n:s?.n||0,dates:s?.origins||0})
-  return reason==='approved'
+  const blocked=!inScope(a)?'price screen':!timely?'expired':summary.scanned<.9*summary.requested?'coverage':!fresh?'overlap or changed price':
+    !rate(a)||a.n<5?'historical evidence':
+    !checks.some(c=>c.symbol===a.symbol&&c.close===a.close&&c.status==='matched')?'price verification':null
+  const reason=blocked||(regime==='unknown'?'unknown regime':!Number.isInteger(a.valN)||a.valN<10||!(a.valWins>0)?'validation':
+    !pass(s,ledger.entries)?'forward evidence':'approved')
+  const level=blocked?0:reason==='approved'?2:1
+  const evidence={wins:s?.wins||0,n:s?.n||0,dates:s?.origins||0}
+  reasons.push({symbol:a.symbol,category:a.category,method:a.method,direction:a.direction,reason,level,...evidence})
+  if(level)notifications.push({alert:a,level,forward:evidence})
+  return level===2
  })
- return {day,ledger,reasons,approved}
+ return {day,ledger,reasons,approved,notifications}
 }
 function ensemblePass(a,state){
  if(!eligible(a.close)||!['bull','bear'].includes(a.direction))return false
@@ -61,7 +67,7 @@ function main(){
  audit.coverage=[summary.scanned,summary.requested]
  audit.priceIssues=quotes.checks.filter(c=>c.status!=='matched').map(c=>c.symbol)
  fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(audit,null,2))
- console.log('V1-H',audit.day,'approved',audit.approved.length,'of',summary.alerts.length)
+ console.log('V1-H',audit.day,'Level 1',audit.notifications.length-audit.approved.length,'Level 2',audit.approved.length,'of',summary.alerts.length)
 }
 module.exports={screen,pass,ensemblePass}
 if(require.main===module)main()
