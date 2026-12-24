@@ -1,35 +1,47 @@
 # V1-D research discovery · 2026-12-23
 
-Round 24 evaluated 50 distinct rules across 4422 of 4643 symbols. 45 paper forecasts for this close. 0 forward qualifications.
+Round 25 evaluated 51 distinct rules across 4559 of 4642 symbols. 45 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
 | Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |
 |---|---|---|---|---|---|---|
-| A | 2026-12-22 | 31 | pending | 0 | 0 | 0 |
-| B | 2026-12-22 | 105 | pending | 0 | 0 | 0 |
-| C | 2026-12-22 | 40 | pending | 0 | 0 | 0 |
+| A | 2026-12-23 | 46 | 0/3 (0.0%) | 3 | 0 | 0 |
+| B | 2026-12-23 | 176 | 0/5 (0.0%) | 3 | 2 | 0 |
+| C | 2026-12-23 | 87 | pending | 0 | 0 | 0 |
 
-- A · Refresh stale ledger — Latest snapshot dated 2026-12-22
-- A · Resolve data gaps — 0 missing windows, 3 overdue, 0 invalid entries.
-- B · Refresh stale ledger — Latest snapshot dated 2026-12-22
-- B · Resolve data gaps — 0 missing windows, 5 overdue, 0 invalid entries.
-- C · Refresh stale ledger — Latest snapshot dated 2026-12-22
-- A · Forward evidence — 0 distinct completed origin dates out of 20 for review. 31 pending.
-- B · Forward evidence — 0 distinct completed origin dates out of 20 for review. 105 pending.
-- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 40 pending.
-- A · Universe coverage — 104 excluded symbols. Check coverage bias.
+- A · Forward evidence — 1 distinct completed origin dates out of 20 for review. 46 pending.
+- A · Direction errors — A bear had 3 opposite moves in 3 completed forecasts. Test market regime controls.
+- B · Forward evidence — 1 distinct completed origin dates out of 20 for review. 176 pending.
+- B · Direction errors — A bull had 1 opposite moves in 2 completed forecasts. Test market regime controls.
+- B · Move size — A bull had 1 below-target losses in 2 completed forecasts. Test volatility filters.
+- B · Direction errors — A bear had 2 opposite moves in 3 completed forecasts. Test market regime controls.
+- B · Move size — A bear had 1 below-target losses in 3 completed forecasts. Test volatility filters.
+- C · Forward evidence — 0 distinct completed origin dates out of 20 for review. 87 pending.
+- A · Universe coverage — 120 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
-- B · Universe coverage — 79 excluded symbols. Check coverage bias.
-- C · Universe coverage — 110 excluded symbols. Check coverage bias.
+- B · Universe coverage — 81 excluded symbols. Check coverage bias.
+- C · Universe coverage — 127 excluded symbols. Check coverage bias.
 
-Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
+Seven-day review. Assign 40% of research time to C for its fewest completed origin dates in 30 days. Allocate 30% to each other engine.
 
-Thirty-day review. Resolve ledger gaps before comparing engines.
+Thirty-day review. Continue collection. At least one engine has fewer than 20 completed origin dates in the last 30 days.
 
 ## Proposed domains
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
+
+### Earnings Disclosure Volume and Delayed Stock Repricing
+
+Can unusually high trading volume following public earnings disclosures predict a gain exceeding 15% within ten trading sessions for individual tickers in both rising and falling markets?
+
+[Paper](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-679X.2006.00193.x) · [Dataset](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · Pending data review
+
+Proxy tested · bull relVol>=1.5 residual5>=3 ret60>=-15 vol20>=2.5
+
+- A · 4964/25182 (19.7%) · 3.49 percentage points versus peers
+- B · 4267/21889 (19.5%) · 1.90 percentage points versus peers
+- C · 4766/25182 (18.9%) · 3.85 percentage points versus peers
 
 ### Settlement Fail Surprises and Extreme Stock Moves
 
@@ -85,15 +97,15 @@ Category C scores a move strictly above 15% in either direction from the signal 
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 360/800 (45.0%) | 714/1779 (40.1%) | 330/850 (38.8%) |
-| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 675/1563 (43.2%) | 999/2592 (38.5%) | 499/1227 (40.7%) |
-| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 562/1415 (39.7%) | 1316/3445 (38.2%) | 520/1381 (37.7%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 289/604 (47.8%) | 587/1297 (45.3%) | 254/583 (43.6%) |
-| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 507/1114 (45.5%) | 785/1863 (42.1%) | 346/815 (42.5%) |
-| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 898/1888 (47.6%) | 2157/5348 (40.3%) | 1201/2477 (48.5%) |
-| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 385/800 (48.1%) | 868/1779 (48.8%) | 531/850 (62.5%) |
-| C | bull rank20>=0.75 ret60<=-25 vol20>=5 | 683/1563 (43.7%) | 1214/2592 (46.8%) | 742/1227 (60.5%) |
-| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 654/1483 (44.1%) | 3166/7522 (42.1%) | 1977/3724 (53.1%) |
+| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 366/807 (45.4%) | 723/1802 (40.1%) | 338/872 (38.8%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 682/1579 (43.2%) | 1013/2625 (38.6%) | 503/1260 (39.9%) |
+| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 567/1422 (39.9%) | 1332/3494 (38.1%) | 532/1422 (37.4%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 293/611 (48.0%) | 595/1316 (45.2%) | 258/598 (43.1%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 513/1125 (45.6%) | 798/1886 (42.3%) | 348/838 (41.5%) |
+| B | bull rank20<=0.1 ret60<=-25 vol20>=5 | 907/1909 (47.5%) | 2174/5389 (40.3%) | 1229/2536 (48.5%) |
+| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 879/1802 (48.8%) | 543/872 (62.3%) |
+| C | bull rank20>=0.25 ret60<=-25 vol20>=5 | 1915/4136 (46.3%) | 1841/4228 (43.5%) | 1083/1965 (55.1%) |
+| C | bear beta60>=2 breadth<=0.25 vol20>=5 | 658/1492 (44.1%) | 3215/7594 (42.3%) | 2096/3942 (53.2%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 

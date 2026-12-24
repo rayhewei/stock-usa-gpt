@@ -237,5 +237,66 @@
         "liftPP": 6.187110860014785
       }
     ]
+  },
+  {
+    "topic": "Earnings Disclosure Volume and Delayed Stock Repricing",
+    "question": "Can unusually high trading volume following public earnings disclosures predict a gain exceeding 15% within ten trading sessions for individual tickers in both rising and falling markets?",
+    "paper": "Volume, Opinion Divergence, and Returns: A Study of Post–Earnings Announcement Drift",
+    "paperUrl": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-679X.2006.00193.x",
+    "dataset": "SEC EDGAR Submissions API and Form 8-K Item 2.02 earnings disclosures",
+    "datasetUrl": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "fieldsNeeded": "CIK, historical ticker mapping, accession number, Item 2.02, public dissemination timestamp, original earnings exhibit, fiscal quarter, reported EPS, prior-year EPS, contemporaneous volume, verified close, corporate actions and SPY returns.",
+    "risks": "Earnings releases may precede EDGAR filings. Amendments, survivorship, concurrent news and thin samples can distort results. Respect SEC access limits and market-data licensing. No completed prospective evidence or qualifying ticker is established here.",
+    "falsification": "Freeze disclosure rules prospectively. Compare against matched nonevent dates within each ticker and SPY regime. Reject incremental value if uplift disappears. Report hits and completed predictions separately by ticker, category, method and applicable direction. Require strictly above 90% for qualification.",
+    "experiment": "Category B bullish proxy tests whether elevated volume and positive residual returns precede gains exceeding 15% within ten sessions. Daily fields cannot identify earnings disclosures. Test rising and falling SPY regimes separately. Require verified latest close above $9. Preserve all categories and existing live safeguards.",
+    "direction": 1,
+    "conditions": [
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "residual5",
+        "op": ">=",
+        "value": 3
+      },
+      {
+        "field": "ret60",
+        "op": ">=",
+        "value": -15
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 2.5
+      }
+    ],
+    "id": "e502a3f244f1d8af2ee9",
+    "firstSeen": "2026-12-23",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 25182,
+        "wins": 4964,
+        "peerRate": 0.16224221854486962,
+        "liftPP": 3.4882711961047304
+      },
+      {
+        "category": "B",
+        "n": 21889,
+        "wins": 4267,
+        "peerRate": 0.17590767563753357,
+        "liftPP": 1.9030421123396577
+      },
+      {
+        "category": "C",
+        "n": 25182,
+        "wins": 4766,
+        "peerRate": 0.1507702740082669,
+        "liftPP": 3.8491897383997418
+      }
+    ]
   }
 ]
