@@ -37,8 +37,11 @@
       "collapsed": 0
     },
     "F": {
-      "day": "2026-12-22",
-      "stale": true
+      "day": "2026-12-23",
+      "hash": "1611b70c202b50a9c17e94f87be122eb48862482f9d913bab9269d51e602e2a1",
+      "rejected": 0,
+      "accepted": 32,
+      "collapsed": 0
     },
     "G": {
       "localOnly": true
@@ -218,6 +221,62 @@
     {
       "origin": "2026-12-23",
       "due": "2027-01-08",
+      "base": 13.35,
+      "category": "B",
+      "symbol": "AEYE",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.04870384917517678,
+      "gap": -0.012345679012345623,
+      "relativeVolume": 0.41398105092128806,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 9.21,
+      "category": "C",
+      "symbol": "ALM",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.360413589364845,
+      "gap": 0.057485029940119725,
+      "relativeVolume": 2.7898190091443404,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
       "base": 64.24,
       "category": "B",
       "symbol": "AMDG",
@@ -323,6 +382,62 @@
       },
       "weights": {
         "C": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 14.99,
+      "category": "B",
+      "symbol": "APHU",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.1892038078753786,
+      "gap": -0.26209798617373004,
+      "relativeVolume": 1.0854519290070583,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 14.99,
+      "category": "C",
+      "symbol": "APHU",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.1892038078753786,
+      "gap": -0.26209798617373004,
+      "relativeVolume": 1.0854519290070583,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -605,6 +720,34 @@
         "I": 0.25
       },
       "agreement": 0,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 19.5,
+      "category": "B",
+      "symbol": "AVEX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.6971279373368147,
+      "gap": -0.019905213270142275,
+      "relativeVolume": 0.8559323715202416,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
       "reliability": 0.5
     },
     {
@@ -1279,6 +1422,34 @@
     },
     {
       "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 21.69,
+      "category": "B",
+      "symbol": "CBIO",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.6126394052044613,
+      "gap": -0.002123142250530785,
+      "relativeVolume": 0.9260527642019151,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
       "due": "2026-12-31",
       "base": 38.34,
       "category": "A",
@@ -1891,6 +2062,34 @@
     },
     {
       "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 9.19,
+      "category": "B",
+      "symbol": "CTNM",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.0554984583761563,
+      "gap": 0.004223864836325086,
+      "relativeVolume": 0.8279030978383439,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
       "due": "2026-12-31",
       "base": 25.67,
       "category": "A",
@@ -2368,6 +2567,34 @@
       },
       "weights": {
         "C": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 9.11,
+      "category": "B",
+      "symbol": "FOA",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.029818956336528313,
+      "gap": -0.024242424242424288,
+      "relativeVolume": 1.2871801434884405,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -3689,6 +3916,34 @@
     {
       "origin": "2026-12-23",
       "due": "2027-01-08",
+      "base": 40.08,
+      "category": "B",
+      "symbol": "MP",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.11612364243943207,
+      "gap": 0.05339211364192997,
+      "relativeVolume": 5.939726068476016,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
       "base": 1449.62,
       "category": "B",
       "symbol": "MPWR",
@@ -3794,6 +4049,34 @@
       },
       "weights": {
         "D": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 16.75,
+      "category": "B",
+      "symbol": "MSFX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.2922933919215819,
+      "gap": -0.1388748099341106,
+      "relativeVolume": 0.7735598841441556,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -4267,6 +4550,118 @@
     },
     {
       "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 10.49,
+      "category": "B",
+      "symbol": "NVDQ",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.08367768595041336,
+      "gap": 0.012195121951219301,
+      "relativeVolume": 0.3433601807225229,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 22.63,
+      "category": "A",
+      "symbol": "NVDS",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.013943355119825696,
+      "gap": -0.0848348348348349,
+      "relativeVolume": 0.2258287203497245,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 22.63,
+      "category": "B",
+      "symbol": "NVDS",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.013943355119825696,
+      "gap": -0.0848348348348349,
+      "relativeVolume": 0.2258287203497245,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 22.63,
+      "category": "C",
+      "symbol": "NVDS",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.013943355119825696,
+      "gap": -0.0848348348348349,
+      "relativeVolume": 0.2258287203497245,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
       "due": "2026-12-31",
       "base": 25.7,
       "category": "A",
@@ -4541,6 +4936,34 @@
       },
       "weights": {
         "E": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 39.11,
+      "category": "C",
+      "symbol": "PSIX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.2539275408784867,
+      "gap": -0.00840092699884143,
+      "relativeVolume": 1.7763579501324505,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -5229,18 +5652,39 @@
       "gap": -0.02382335851249273,
       "relativeVolume": 1.6384848504856164,
       "votes": {
+        "F": -1,
         "I": 1
       },
       "calls": {
         "equal": {
+          "d": -1,
+          "p": 0.5
+        },
+        "J": {
           "d": 1,
           "p": 0.5
+        },
+        "N1": {
+          "d": 1,
+          "p": 0.5,
+          "id": "af51addc2bac034f"
+        },
+        "N2": {
+          "d": 1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
+        },
+        "N4": {
+          "d": 1,
+          "p": 0.5,
+          "id": "97b5cb27583a965a"
         }
       },
       "weights": {
+        "F": 0.16666666666666666,
         "I": 0.25
       },
-      "agreement": 1,
+      "agreement": 0.20000000000000004,
       "reliability": 0.5
     },
     {
@@ -5257,18 +5701,39 @@
       "gap": -0.02382335851249273,
       "relativeVolume": 1.6384848504856164,
       "votes": {
+        "F": -1,
         "I": 1
       },
       "calls": {
         "equal": {
+          "d": -1,
+          "p": 0.5
+        },
+        "J": {
           "d": 1,
           "p": 0.5
+        },
+        "N1": {
+          "d": 1,
+          "p": 0.5,
+          "id": "af51addc2bac034f"
+        },
+        "N2": {
+          "d": 1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
+        },
+        "N4": {
+          "d": 1,
+          "p": 0.5,
+          "id": "97b5cb27583a965a"
         }
       },
       "weights": {
+        "F": 0.16666666666666666,
         "I": 0.25
       },
-      "agreement": 1,
+      "agreement": 0.20000000000000004,
       "reliability": 0.5
     },
     {
@@ -5285,81 +5750,142 @@
       "gap": -0.02382335851249273,
       "relativeVolume": 1.6384848504856164,
       "votes": {
+        "F": -1,
         "I": 2
       },
       "calls": {
         "equal": {
-          "d": 2,
+          "d": -1,
+          "p": 0.5
+        },
+        "J": {
+          "d": -1,
+          "p": 0.5
+        },
+        "N1": {
+          "d": -1,
+          "p": 0.5,
+          "id": "af51addc2bac034f"
+        },
+        "N2": {
+          "d": -1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
+        },
+        "N3": {
+          "d": -1,
+          "p": 0.5,
+          "id": "dfb68e4e564d052f"
+        },
+        "N4": {
+          "d": -1,
+          "p": 0.5,
+          "id": "97b5cb27583a965a"
+        }
+      },
+      "weights": {
+        "F": 0.16666666666666666,
+        "I": 0.25
+      },
+      "agreement": 0.4,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 25.73,
+      "category": "A",
+      "symbol": "SNDQ",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.4362401402278703,
+      "gap": 0.03548264021365899,
+      "relativeVolume": 0.284170334367644,
+      "votes": {
+        "E": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
           "p": 0.5
         }
       },
       "weights": {
-        "I": 0.25
+        "E": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 25.73,
+      "category": "B",
+      "symbol": "SNDQ",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.4362401402278703,
+      "gap": 0.03548264021365899,
+      "relativeVolume": 0.284170334367644,
+      "votes": {
+        "E": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "E": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 10.51,
+      "category": "A",
+      "symbol": "SNK",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.37103530819868347,
+      "gap": -0.04472271914132375,
+      "relativeVolume": 0.9484354303452919,
+      "votes": {
+        "E": 1,
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        },
+        "N2": {
+          "d": 1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
+        }
+      },
+      "weights": {
+        "E": 0.16666666666666666,
+        "F": 0.16666666666666666
       },
       "agreement": 0,
       "reliability": 0.5
     },
     {
       "origin": "2026-12-23",
-      "due": "2026-12-31",
-      "base": 25.73,
-      "category": "A",
-      "symbol": "SNDQ",
-      "market": "rising",
-      "volatility": "normal",
-      "stress": false,
-      "risk": "high",
-      "trend": -0.4362401402278703,
-      "gap": 0.03548264021365899,
-      "relativeVolume": 0.284170334367644,
-      "votes": {
-        "E": 1
-      },
-      "calls": {
-        "equal": {
-          "d": 1,
-          "p": 0.5
-        }
-      },
-      "weights": {
-        "E": 0.25
-      },
-      "agreement": 1,
-      "reliability": 0.5
-    },
-    {
-      "origin": "2026-12-23",
       "due": "2027-01-08",
-      "base": 25.73,
-      "category": "B",
-      "symbol": "SNDQ",
-      "market": "rising",
-      "volatility": "normal",
-      "stress": false,
-      "risk": "high",
-      "trend": -0.4362401402278703,
-      "gap": 0.03548264021365899,
-      "relativeVolume": 0.284170334367644,
-      "votes": {
-        "E": 1
-      },
-      "calls": {
-        "equal": {
-          "d": 1,
-          "p": 0.5
-        }
-      },
-      "weights": {
-        "E": 0.25
-      },
-      "agreement": 1,
-      "reliability": 0.5
-    },
-    {
-      "origin": "2026-12-23",
-      "due": "2026-12-31",
       "base": 10.51,
-      "category": "A",
+      "category": "B",
       "symbol": "SNK",
       "market": "rising",
       "volatility": "normal",
@@ -5386,27 +5912,55 @@
     {
       "origin": "2026-12-23",
       "due": "2027-01-08",
-      "base": 10.51,
+      "base": 23.97,
       "category": "B",
-      "symbol": "SNK",
+      "symbol": "SNOU",
       "market": "rising",
       "volatility": "normal",
       "stress": false,
       "risk": "high",
-      "trend": -0.37103530819868347,
-      "gap": -0.04472271914132375,
-      "relativeVolume": 0.9484354303452919,
+      "trend": -0.4,
+      "gap": -0.46661709711986343,
+      "relativeVolume": 1.0475635117631577,
       "votes": {
-        "E": 1
+        "F": -1
       },
       "calls": {
         "equal": {
-          "d": 1,
+          "d": -1,
           "p": 0.5
         }
       },
       "weights": {
-        "E": 0.25
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 23.97,
+      "category": "C",
+      "symbol": "SNOU",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.4,
+      "gap": -0.46661709711986343,
+      "relativeVolume": 1.0475635117631577,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -5441,6 +5995,34 @@
     },
     {
       "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 16.86,
+      "category": "B",
+      "symbol": "SOLT",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": -0.2924884599244649,
+      "gap": -0.04571759259259278,
+      "relativeVolume": 1.1175770961683902,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
       "due": "2026-12-31",
       "base": 35.91,
       "category": "A",
@@ -5509,18 +6091,25 @@
       "gap": -0.13047138047138052,
       "relativeVolume": 1.073297247183219,
       "votes": {
-        "E": 1
+        "E": 1,
+        "F": -1
       },
       "calls": {
         "equal": {
           "d": 1,
           "p": 0.5
+        },
+        "N2": {
+          "d": 1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
         }
       },
       "weights": {
-        "E": 0.25
+        "E": 0.16666666666666666,
+        "F": 0.16666666666666666
       },
-      "agreement": 1,
+      "agreement": 0,
       "reliability": 0.5
     },
     {
@@ -5537,16 +6126,42 @@
       "gap": -0.13047138047138052,
       "relativeVolume": 1.073297247183219,
       "votes": {
-        "E": 1
+        "E": 1,
+        "F": 1
       },
       "calls": {
         "equal": {
           "d": 1,
           "p": 0.5
+        },
+        "J": {
+          "d": 1,
+          "p": 0.5
+        },
+        "N1": {
+          "d": 1,
+          "p": 0.5,
+          "id": "af51addc2bac034f"
+        },
+        "N2": {
+          "d": 1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
+        },
+        "N3": {
+          "d": 1,
+          "p": 0.5,
+          "id": "dfb68e4e564d052f"
+        },
+        "N4": {
+          "d": 1,
+          "p": 0.5,
+          "id": "97b5cb27583a965a"
         }
       },
       "weights": {
-        "E": 0.25
+        "E": 0.16666666666666666,
+        "F": 0.16666666666666666
       },
       "agreement": 1,
       "reliability": 0.5
@@ -5603,6 +6218,34 @@
       },
       "weights": {
         "E": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 16.44,
+      "category": "C",
+      "symbol": "SPCM",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.4864376130198915,
+      "gap": 0.046511627906976605,
+      "relativeVolume": 0.31846601435070354,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -5907,6 +6550,90 @@
       "weights": {
         "A": 0.25,
         "D": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 23,
+      "category": "A",
+      "symbol": "TECX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.046405823475887065,
+      "gap": -0.006295399515738431,
+      "relativeVolume": 1.4907469832159237,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 23,
+      "category": "C",
+      "symbol": "TECX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.046405823475887065,
+      "gap": -0.006295399515738431,
+      "relativeVolume": 1.4907469832159237,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 53.805,
+      "category": "B",
+      "symbol": "TSAT",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.3687356906639532,
+      "gap": 0.003724725079815583,
+      "relativeVolume": 0.9455659652584135,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -6331,6 +7058,34 @@
     },
     {
       "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 19.01,
+      "category": "A",
+      "symbol": "UPSX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.14794685990338174,
+      "gap": -0.038310361092185885,
+      "relativeVolume": 4.0082992894684475,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
       "due": "2027-01-08",
       "base": 19.01,
       "category": "B",
@@ -6343,16 +7098,70 @@
       "gap": -0.038310361092185885,
       "relativeVolume": 4.0082992894684475,
       "votes": {
-        "C": 1
+        "C": 1,
+        "F": 1
       },
       "calls": {
         "equal": {
           "d": 1,
           "p": 0.5
+        },
+        "J": {
+          "d": 1,
+          "p": 0.5
+        },
+        "N1": {
+          "d": 1,
+          "p": 0.5,
+          "id": "af51addc2bac034f"
+        },
+        "N2": {
+          "d": 1,
+          "p": 0.5,
+          "id": "637144e2b8d29427"
+        },
+        "N3": {
+          "d": 1,
+          "p": 0.5,
+          "id": "dfb68e4e564d052f"
+        },
+        "N4": {
+          "d": 1,
+          "p": 0.5,
+          "id": "97b5cb27583a965a"
         }
       },
       "weights": {
-        "C": 0.25
+        "C": 0.25,
+        "F": 0.16666666666666666
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
+      "due": "2026-12-31",
+      "base": 19.01,
+      "category": "C",
+      "symbol": "UPSX",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.14794685990338174,
+      "gap": -0.038310361092185885,
+      "relativeVolume": 4.0082992894684475,
+      "votes": {
+        "F": -1
+      },
+      "calls": {
+        "equal": {
+          "d": -1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
       },
       "agreement": 1,
       "reliability": 0.5
@@ -6658,6 +7467,34 @@
     },
     {
       "origin": "2026-12-23",
+      "due": "2027-01-08",
+      "base": 9.94,
+      "category": "B",
+      "symbol": "WYY",
+      "market": "rising",
+      "volatility": "normal",
+      "stress": false,
+      "risk": "high",
+      "trend": 0.5828025477707004,
+      "gap": -0.009596928982725461,
+      "relativeVolume": 1.1521277759544908,
+      "votes": {
+        "F": 1
+      },
+      "calls": {
+        "equal": {
+          "d": 1,
+          "p": 0.5
+        }
+      },
+      "weights": {
+        "F": 0.25
+      },
+      "agreement": 1,
+      "reliability": 0.5
+    },
+    {
+      "origin": "2026-12-23",
       "due": "2026-12-31",
       "base": 52.8,
       "category": "C",
@@ -6839,5 +7676,6 @@
       "reliability": 0.5
     }
   ],
-  "stage": "preview"
+  "stage": "frozen",
+  "recorded": "2026-12-24T11:52:54.065Z"
 }
