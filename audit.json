@@ -39,8 +39,8 @@
       "category": "C",
       "method": "VolatileMomentum",
       "direction": "bear",
-      "reason": "price verification",
-      "level": 0,
+      "reason": "validation",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -50,8 +50,8 @@
       "category": "C",
       "method": "VolatileMomentum",
       "direction": "bear",
-      "reason": "price verification",
-      "level": 0,
+      "reason": "validation",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -105,8 +105,8 @@
       "category": "C",
       "method": "VolatileMomentum",
       "direction": "bear",
-      "reason": "price verification",
-      "level": 0,
+      "reason": "validation",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -415,6 +415,66 @@
     },
     {
       "alert": {
+        "symbol": "TERG",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 10.223,
+        "bullAbove": 11.75645,
+        "bearBelow": 8.68955,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 8.68955,
+        "wins": 14,
+        "n": 15,
+        "active": true,
+        "directionN": 15,
+        "bullFirstPct": 66.7,
+        "bearFirstPct": 26.7,
+        "bothSameDayPct": 0,
+        "neitherPct": 6.7
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "KLAG",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 11.468,
+        "bullAbove": 13.1882,
+        "bearBelow": 9.7478,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 9.7478,
+        "wins": 11,
+        "n": 12,
+        "active": true,
+        "directionN": 12,
+        "bullFirstPct": 66.7,
+        "bearFirstPct": 25,
+        "bothSameDayPct": 0,
+        "neitherPct": 8.3
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
         "symbol": "COHX",
         "category": "C",
         "method": "VolatileMomentum",
@@ -523,6 +583,36 @@
         "directionN": 8,
         "bullFirstPct": 62.5,
         "bearFirstPct": 37.5,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "CIEG",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 16.973,
+        "bullAbove": 19.51895,
+        "bearBelow": 14.42705,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 14.42705,
+        "wins": 7,
+        "n": 7,
+        "active": true,
+        "directionN": 7,
+        "bullFirstPct": 42.9,
+        "bearFirstPct": 57.1,
         "bothSameDayPct": 0,
         "neitherPct": 0
       },
@@ -655,13 +745,8 @@
     }
   ],
   "coverage": [
-    4534,
+    4566,
     4666
   ],
-  "priceIssues": [
-    "CIEG",
-    "KLAG",
-    "ONDU",
-    "TERG"
-  ]
+  "priceIssues": []
 }
