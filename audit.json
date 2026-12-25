@@ -1,56 +1,156 @@
 {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "reasons": [
     {
-      "symbol": "MSTZ",
-      "category": "C",
-      "method": "OnlineLogit",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "SMST",
-      "category": "C",
-      "method": "OnlineLogit",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "CYPH",
+      "symbol": "LABX",
       "category": "C",
       "method": "VolatileMomentum",
-      "reason": "forward evidence",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "MSTZ",
+      "symbol": "MULL",
       "category": "C",
       "method": "VolatileMomentum",
+      "direction": "bear",
       "reason": "forward evidence",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "RGTU",
-      "category": "A",
-      "method": "TrendPullback",
-      "reason": "validation",
+      "symbol": "MUU",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "forward evidence",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "RGTU",
-      "category": "B",
-      "method": "TrendPullback",
+      "symbol": "TERG",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "price verification",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "KLAG",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "price verification",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "COHX",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
       "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MVLL",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MRVU",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "COHH",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "CIEG",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "price verification",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ASTX",
+      "category": "C",
+      "method": "TrendPullback",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "HYNX",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SK",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SKUU",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bear",
+      "reason": "validation",
+      "level": 1,
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -58,107 +158,43 @@
     {
       "symbol": "MPG",
       "category": "C",
-      "method": "FailedBreakout",
-      "reason": "validation",
+      "method": "RangeExpansion",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "ALM",
+      "symbol": "ONDG",
       "category": "A",
-      "method": "GapFollowThrough",
-      "reason": "validation",
+      "method": "RangeExpansion",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "ALM",
-      "category": "B",
-      "method": "GapFollowThrough",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "ALM",
+      "symbol": "ONDG",
       "category": "C",
-      "method": "GapFollowThrough",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "PTRN",
-      "category": "A",
-      "method": "TrendPullback",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "PTRN",
-      "category": "B",
-      "method": "TrendPullback",
-      "reason": "validation",
+      "method": "RangeExpansion",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
       "symbol": "SA",
-      "category": "A",
-      "method": "ShockReversal",
-      "reason": "forward evidence",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "UUUG",
-      "category": "A",
-      "method": "GapFollowThrough",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "UUUG",
-      "category": "B",
-      "method": "GapFollowThrough",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "UUUG",
-      "category": "C",
-      "method": "GapFollowThrough",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "AGLT",
-      "category": "B",
-      "method": "RangeExpansion",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "AGLT",
       "category": "C",
       "method": "FailedBreakout",
-      "reason": "validation",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
@@ -166,89 +202,466 @@
     {
       "symbol": "AGLT",
       "category": "C",
-      "method": "RangeExpansion",
-      "reason": "validation",
+      "method": "ShockReversal",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "AMLX",
+      "symbol": "AVT",
       "category": "B",
       "method": "TrendPullback",
-      "reason": "forward evidence",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "CLMT",
+      "symbol": "DBEM",
+      "category": "C",
+      "method": "TrendPullback",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ONDU",
+      "category": "A",
+      "method": "RangeExpansion",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ONDU",
+      "category": "C",
+      "method": "RangeExpansion",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "PS",
+      "category": "A",
+      "method": "FailedBreakout",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "PS",
+      "category": "B",
+      "method": "FailedBreakout",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "PS",
+      "category": "C",
+      "method": "FailedBreakout",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "SCO",
       "category": "A",
       "method": "TrendPullback",
-      "reason": "validation",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "CLMT",
-      "category": "B",
-      "method": "TrendPullback",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "CLMT",
+      "symbol": "SNDK",
       "category": "C",
       "method": "TrendPullback",
-      "reason": "validation",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
-      "symbol": "CSBR",
+      "symbol": "TSEM",
       "category": "C",
-      "method": "VolatileMomentum",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "ERAS",
-      "category": "B",
       "method": "TrendPullback",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "LFGY",
-      "category": "B",
-      "method": "VolatileMomentum",
-      "reason": "validation",
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "NVDS",
-      "category": "B",
-      "method": "OnlineLogit",
-      "reason": "validation",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     }
   ],
   "approved": [],
-  "coverage": [
-    4554,
-    4641
+  "notifications": [
+    {
+      "alert": {
+        "symbol": "LABX",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 27.43,
+        "bullAbove": 31.5445,
+        "bearBelow": 23.3155,
+        "through": "2027-01-04",
+        "valWins": 3,
+        "valN": 3,
+        "threshold": 23.3155,
+        "wins": 15,
+        "n": 15,
+        "active": true,
+        "directionN": 15,
+        "bullFirstPct": 60,
+        "bearFirstPct": 40,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "MULL",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 9.69,
+        "bullAbove": 11.1435,
+        "bearBelow": 8.2365,
+        "through": "2027-01-04",
+        "valWins": 6,
+        "valN": 11,
+        "threshold": 8.2365,
+        "wins": 14,
+        "n": 15,
+        "active": true,
+        "directionN": 15,
+        "bullFirstPct": 53.3,
+        "bearFirstPct": 40,
+        "bothSameDayPct": 0,
+        "neitherPct": 6.7
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "MUU",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 13.49,
+        "bullAbove": 15.5135,
+        "bearBelow": 11.4665,
+        "through": "2027-01-04",
+        "valWins": 6,
+        "valN": 12,
+        "threshold": 11.4665,
+        "wins": 14,
+        "n": 15,
+        "active": true,
+        "directionN": 15,
+        "bullFirstPct": 53.3,
+        "bearFirstPct": 40,
+        "bothSameDayPct": 0,
+        "neitherPct": 6.7
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "COHX",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 50.51,
+        "bullAbove": 58.0865,
+        "bearBelow": 42.9335,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 42.9335,
+        "wins": 11,
+        "n": 11,
+        "active": true,
+        "directionN": 11,
+        "bullFirstPct": 54.5,
+        "bearFirstPct": 45.5,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "MVLL",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 9.68,
+        "bullAbove": 11.132,
+        "bearBelow": 8.228,
+        "through": "2027-01-04",
+        "valWins": 4,
+        "valN": 8,
+        "threshold": 8.228,
+        "wins": 10,
+        "n": 11,
+        "active": true,
+        "directionN": 11,
+        "bullFirstPct": 72.7,
+        "bearFirstPct": 18.2,
+        "bothSameDayPct": 0,
+        "neitherPct": 9.1
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "MRVU",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 40.26,
+        "bullAbove": 46.299,
+        "bearBelow": 34.221,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 34.221,
+        "wins": 10,
+        "n": 10,
+        "active": true,
+        "directionN": 10,
+        "bullFirstPct": 70,
+        "bearFirstPct": 30,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "COHH",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 31.02,
+        "bullAbove": 35.673,
+        "bearBelow": 26.367,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 26.367,
+        "wins": 8,
+        "n": 8,
+        "active": true,
+        "directionN": 8,
+        "bullFirstPct": 62.5,
+        "bearFirstPct": 37.5,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "ASTX",
+        "category": "C",
+        "method": "TrendPullback",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 18.06,
+        "bullAbove": 20.769,
+        "bearBelow": 15.351,
+        "through": "2027-01-04",
+        "valWins": 1,
+        "valN": 1,
+        "threshold": 15.351,
+        "wins": 6,
+        "n": 6,
+        "active": true,
+        "directionN": 6,
+        "bullFirstPct": 50,
+        "bearFirstPct": 50,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "HYNX",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 9.18,
+        "bullAbove": 10.557,
+        "bearBelow": 7.803,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 7.803,
+        "wins": 6,
+        "n": 6,
+        "active": true,
+        "directionN": 6,
+        "bullFirstPct": 33.3,
+        "bearFirstPct": 66.7,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "SK",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 9.86,
+        "bullAbove": 11.339,
+        "bearBelow": 8.381,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 8.381,
+        "wins": 6,
+        "n": 6,
+        "active": true,
+        "directionN": 6,
+        "bullFirstPct": 33.3,
+        "bearFirstPct": 66.7,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    },
+    {
+      "alert": {
+        "symbol": "SKUU",
+        "category": "C",
+        "method": "VolatileMomentum",
+        "direction": "bear",
+        "day": "2026-12-24",
+        "close": 10.17,
+        "bullAbove": 11.6955,
+        "bearBelow": 8.6445,
+        "through": "2027-01-04",
+        "valWins": 0,
+        "valN": 0,
+        "threshold": 8.6445,
+        "wins": 6,
+        "n": 6,
+        "active": true,
+        "directionN": 6,
+        "bullFirstPct": 33.3,
+        "bearFirstPct": 66.7,
+        "bothSameDayPct": 0,
+        "neitherPct": 0
+      },
+      "level": 1,
+      "forward": {
+        "wins": 0,
+        "n": 0,
+        "dates": 0
+      }
+    }
   ],
-  "priceIssues": []
+  "coverage": [
+    4534,
+    4666
+  ],
+  "priceIssues": [
+    "CIEG",
+    "KLAG",
+    "ONDU",
+    "TERG"
+  ]
 }
