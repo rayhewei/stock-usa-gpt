@@ -1,23 +1,23 @@
-# V1 paper research · 2026-12-23
+# V1 paper research · 2026-12-24
 
-Generation 32 tested 96 new rules plus 10 parents across 4522 of 4642 symbols.
+Generation 33 tested 96 new rules plus 10 parents across 4531 of 4671 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
 
 Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
-18 paper predictions for this close. 8 completed, 4 hits, 0 unresolved. 0 active rules qualified for the research shortlist.
+21 paper predictions for this close. 14 completed, 5 hits, 0 unresolved. 0 active rules qualified for the research shortlist.
 
 | Rule | Category | Hits / completed | Dates | Pending | Status |
 |---|---|---|---|---|---|
-| 08ebf64fe0fcb2dd2060 | A | 3/3 (100.0%) | 1 | 11 | collecting |
-| 8dfab2e6113ce22d6143 | A | 0/3 (0.0%) | 1 | 10 | collecting |
-| a456b75b2cb9ccdc1dff | A | 1/2 (50.0%) | 1 | 9 | collecting |
-| 8dfab2e6113ce22d6143 | B | — | 0 | 13 | collecting |
-| 08ebf64fe0fcb2dd2060 | B | — | 0 | 14 | collecting |
-| a456b75b2cb9ccdc1dff | B | — | 0 | 11 | collecting |
-| 7d579846d55d18915f3a | A | — | 0 | 1 | collecting |
+| 08ebf64fe0fcb2dd2060 | A | 4/5 (80.0%) | 2 | 12 | collecting |
+| 8dfab2e6113ce22d6143 | A | 0/5 (0.0%) | 2 | 11 | collecting |
+| a456b75b2cb9ccdc1dff | A | 1/4 (25.0%) | 2 | 10 | collecting |
+| 8dfab2e6113ce22d6143 | B | — | 0 | 16 | collecting |
+| 08ebf64fe0fcb2dd2060 | B | — | 0 | 17 | collecting |
+| a456b75b2cb9ccdc1dff | B | — | 0 | 14 | collecting |
+| 7d579846d55d18915f3a | A | — | 0 | 2 | collecting |
 | 4def84859d878e94c053 | B | — | 0 | 1 | collecting |
 | 6a8ddd555437b5dccb94 | C | — | 0 | 1 | collecting |
 | 6a8ddd555437b5dccb94 | A | — | 0 | 1 | collecting |
@@ -32,20 +32,23 @@ Category C counts moves strictly beyond 15% from the close in either direction w
 | e8ed2efe8c2a2c40c7c8 | A | — | 0 | 0 | collecting |
 | e8ed2efe8c2a2c40c7c8 | B | — | 0 | 0 | collecting |
 | 75680c35415e0c455d1b | C | — | 0 | 0 | collecting |
+| 00206a80f2676c8bda74 | A | — | 0 | 1 | collecting |
+| 2c2cda38ba26201a30fc | B | — | 0 | 1 | collecting |
+| 8b8401ab0be3e7a68457 | C | — | 0 | 0 | collecting |
 
 ## Historical leaders by category
 
 | Category | Rule | 2015–21 | 2022–25 | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | e8ed2efe8c2a2c40c7c8 | 92/136 (67.6%) | 85/144 (59.0%) | 52/102 (51.0%) |
-| A | 00206a80f2676c8bda74 | 169/288 (58.7%) | 181/326 (55.5%) | 131/251 (52.2%) |
-| A | 94d100b1d3ba4a5c6468 | 93/137 (67.9%) | 87/150 (58.0%) | 52/102 (51.0%) |
-| B | e8ed2efe8c2a2c40c7c8 | 102/129 (79.1%) | 81/131 (61.8%) | 47/81 (58.0%) |
-| B | 94d100b1d3ba4a5c6468 | 103/130 (79.2%) | 83/137 (60.6%) | 47/81 (58.0%) |
-| B | 2c2cda38ba26201a30fc | 204/294 (69.4%) | 192/334 (57.5%) | 187/303 (61.7%) |
-| C | 75680c35415e0c455d1b | 110/138 (79.7%) | 86/117 (73.5%) | 105/120 (87.5%) |
-| C | 8b8401ab0be3e7a68457 | 110/138 (79.7%) | 86/117 (73.5%) | 105/120 (87.5%) |
-| C | 0ef7dfd87470110deade | 126/163 (77.3%) | 109/152 (71.7%) | 135/152 (88.8%) |
+| A | 00206a80f2676c8bda74 | 169/288 (58.7%) | 184/329 (55.9%) | 130/254 (51.2%) |
+| A | 72dea9e7bc9e0a9c9718 | 169/285 (59.3%) | 157/279 (56.3%) | 134/260 (51.5%) |
+| A | 2c2cda38ba26201a30fc | 180/310 (58.1%) | 201/366 (54.9%) | 182/360 (50.6%) |
+| B | 2c2cda38ba26201a30fc | 205/293 (70.0%) | 198/340 (58.2%) | 183/304 (60.2%) |
+| B | 72dea9e7bc9e0a9c9718 | 201/278 (72.3%) | 157/267 (58.8%) | 132/209 (63.2%) |
+| B | e8ed2efe8c2a2c40c7c8 | 103/130 (79.2%) | 82/135 (60.7%) | 47/84 (56.0%) |
+| C | 75680c35415e0c455d1b | 111/139 (79.9%) | 87/120 (72.5%) | 108/124 (87.1%) |
+| C | 8b8401ab0be3e7a68457 | 111/139 (79.9%) | 87/120 (72.5%) | 108/124 (87.1%) |
+| C | 0ef7dfd87470110deade | 127/163 (77.9%) | 109/154 (70.8%) | 138/156 (88.5%) |
 
 ## Recent misses
 
@@ -53,5 +56,10 @@ Category C counts moves strictly beyond 15% from the close in either direction w
 - 2026-12-16 WULF A bearish · 8dfab2e6113ce22d6143 · opposite_move · short by 6.92 pp
 - 2026-12-16 KEEL A bearish · 8dfab2e6113ce22d6143 · below_target · short by 8.10 pp
 - 2026-12-16 APLD A bearish · a456b75b2cb9ccdc1dff · opposite_move · short by 5.27 pp
+- 2026-12-17 WOOF A bullish · 08ebf64fe0fcb2dd2060 · below_target · short by 10.29 pp
+- 2026-12-17 TSLL A bearish · 8dfab2e6113ce22d6143 · opposite_move · short by 10.23 pp
+- 2026-12-17 ALT A bearish · 8dfab2e6113ce22d6143 · opposite_move · short by 5.85 pp
+- 2026-12-17 RH A bearish · a456b75b2cb9ccdc1dff · below_target · short by 3.31 pp
+- 2026-12-17 GME A bearish · a456b75b2cb9ccdc1dff · below_target · short by 6.38 pp
 
 Full rule definitions, failure analysis and ledger are saved alongside this report.
