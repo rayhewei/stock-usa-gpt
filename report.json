@@ -19,13 +19,13 @@
     }
   },
   "operations": {
-    "messages": 757,
+    "messages": 762,
     "requests": 99,
-    "completed": 99,
-    "open": 1,
+    "completed": 100,
+    "open": 0,
     "escalated": 0,
     "channels": {
-      "supervision": 20,
+      "supervision": 25,
       "incidents": 9,
       "competition": 36,
       "regime": 31,
@@ -38,7 +38,7 @@
       "failures": 30
     },
     "duplicateVotesCollapsed": 70,
-    "meanResponseMs": 2388354.9393939395
+    "meanResponseMs": 2565170.19
   },
   "stats": [
     {
