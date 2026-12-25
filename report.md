@@ -1,6 +1,6 @@
 # V1 paper research · 2026-12-24
 
-Generation 34 tested 96 new rules plus 9 parents across 4534 of 4666 symbols.
+Generation 35 tested 96 new rules plus 9 parents across 4534 of 4666 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
@@ -40,15 +40,15 @@ Category C counts moves strictly beyond 15% from the close in either direction w
 
 | Category | Rule | 2015–21 | 2022–25 | 2026 to Dec 16 |
 |---|---|---|---|---|
+| A | a349c61f35888ffebfe0 | 151/251 (60.2%) | 165/290 (56.9%) | 115/226 (50.9%) |
 | A | 00206a80f2676c8bda74 | 169/288 (58.7%) | 184/329 (55.9%) | 133/258 (51.6%) |
 | A | 72dea9e7bc9e0a9c9718 | 169/285 (59.3%) | 157/279 (56.3%) | 136/262 (51.9%) |
-| A | 2c2cda38ba26201a30fc | 180/310 (58.1%) | 201/366 (54.9%) | 185/364 (50.8%) |
+| B | 8d43374c75afbe11b1a2 | 99/119 (83.2%) | 52/81 (64.2%) | 38/68 (55.9%) |
+| B | a349c61f35888ffebfe0 | 181/244 (74.2%) | 163/276 (59.1%) | 117/186 (62.9%) |
 | B | 2c2cda38ba26201a30fc | 205/293 (70.0%) | 198/340 (58.2%) | 186/307 (60.6%) |
-| B | 72dea9e7bc9e0a9c9718 | 201/278 (72.3%) | 157/267 (58.8%) | 134/211 (63.5%) |
-| B | 93c972638d04e5e0dbc3 | 153/204 (75.0%) | 105/175 (60.0%) | 118/182 (64.8%) |
+| C | 8274252144120f8068c5 | 830/1149 (72.2%) | 1379/2066 (66.7%) | 1036/1255 (82.5%) |
 | C | 75680c35415e0c455d1b | 111/139 (79.9%) | 87/120 (72.5%) | 109/126 (86.5%) |
 | C | 8b8401ab0be3e7a68457 | 111/139 (79.9%) | 87/120 (72.5%) | 109/126 (86.5%) |
-| C | 0ef7dfd87470110deade | 127/163 (77.9%) | 109/154 (70.8%) | 141/160 (88.1%) |
 
 ## Recent misses
 
