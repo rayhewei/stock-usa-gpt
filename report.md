@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-24
 
-4569 of 4666 symbols passed. 86 paper forecasts originated on this close. 26 completed misses across all dates.
+4605 of 4666 symbols passed. 86 paper forecasts originated on this close. 26 completed misses across all dates.
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
