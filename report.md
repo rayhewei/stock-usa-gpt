@@ -1,6 +1,6 @@
-# V1-E ensemble · 2026-12-23
+# V1-E ensemble · 2026-12-24
 
-4560 of 4642 symbols screened. 0 tickers with 0 qualifying method signals. 95 adaptive paper predictions.
+4573 of 4666 symbols screened. 0 tickers with 0 qualifying method signals. 125 adaptive paper predictions.
 
 Category C scores either move beyond 15% in five sessions. Direction shares use completed forecasts for the triggering method, ticker and hint. Both means both boundaries first crossed on the same day.
 
@@ -10,7 +10,7 @@ No current signal passed its own forward checks.
 
 ## Ballots by ticker and horizon
 
-agreement 80 · conflict 1439 · missing 222 · solo 1282 · abstain 10657
+agreement 158 · conflict 1172 · missing 225 · solo 1106 · abstain 11058
 
 ## Market-wide results for research
 
@@ -18,12 +18,12 @@ One method with a qualifying record for this ticker, category and direction is s
 
 | Method | Category | Side | Hits / completed | Origin dates | Overdue | Status |
 |---|---|---|---|---|---|---|
-| weighted | A | bull | 14/20 (70.0%) | 1 | 0 | research |
-| adaptive | A | bull | 14/20 (70.0%) | 1 | 0 | research |
+| weighted | A | bull | 17/25 (68.0%) | 2 | 0 | research |
+| adaptive | A | bull | 17/25 (68.0%) | 2 | 0 | research |
 | weighted | B | bull | — | 0 | 0 | research |
 | adaptive | B | bull | — | 0 | 0 | research |
-| weighted | A | bear | 0/8 (0.0%) | 1 | 0 | research |
-| adaptive | A | bear | 0/8 (0.0%) | 1 | 0 | research |
+| weighted | A | bear | 0/14 (0.0%) | 2 | 0 | research |
+| adaptive | A | bear | 0/14 (0.0%) | 2 | 0 | research |
 | weighted | B | bear | — | 0 | 0 | research |
 | adaptive | B | bear | — | 0 | 0 | research |
 | weighted | C | bear | — | 0 | 0 | research |
@@ -35,101 +35,131 @@ One method with a qualifying record for this ticker, category and direction is s
 
 | Symbol | Horizon | Direction | Through | Votes A/B/C/D |
 |---|---|---|---|---|
-| ELF | B | bull | 2027-01-08 | 0/1/0/1 |
-| FSLY | B | bull | 2027-01-08 | 0/1/0/1 |
-| LAZR | A | bull | 2026-12-31 | 0/1/0/1 |
-| LAZR | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| MU | A | bull | 2026-12-31 | 0/1/0/1 |
-| MU | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| SNPS | B | bull | 2027-01-08 | 0/1/0/1 |
-| NVDL | A | bull | 2026-12-31 | 1/2/0/1 |
-| ARQQ | A | bull | 2026-12-31 | 1/-1/0/1 |
-| ARQQ | B | bull | 2027-01-08 | 1/-1/0/1 |
-| ARWR | B | bull | 2027-01-08 | 0/1/0/1 |
-| ASTX | A | bear | 2026-12-31 | -1/-1/0/1 |
-| ASTX | B | bear | 2027-01-08 | -1/-1/0/1 |
-| BITB | A | bull | 2026-12-31 | 0/1/0/1 |
-| BITO | A | bull | 2026-12-31 | 0/1/0/1 |
-| BITY | A | bull | 2026-12-31 | 0/1/0/1 |
-| BLSH | A | bull | 2026-12-31 | 0/1/0/1 |
-| BLSH | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| BTC | A | bull | 2026-12-31 | 0/1/0/1 |
-| BTCO | A | bull | 2026-12-31 | 0/1/0/1 |
-| BTCW | A | bull | 2026-12-31 | 0/1/0/1 |
-| BZQ | A | bull | 2026-12-31 | NA/1/NA/1 |
-| BZQ | B | bull | 2027-01-08 | NA/1/NA/1 |
-| CBRG | A | bull | 2026-12-31 | 2/1/0/1 |
-| CBRG | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| CBRS | A | bull | 2026-12-31 | 1/1/0/1 |
-| CBRS | B | bull | 2027-01-08 | 1/1/0/1 |
-| CBRS | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| CBRX | A | bull | 2026-12-31 | 2/1/0/1 |
-| CBRX | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| CIEG | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| COHH | A | bull | 2026-12-31 | -1/1/0/1 |
-| COHH | B | bull | 2027-01-08 | -1/1/0/1 |
-| COHH | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| COHX | A | bull | 2026-12-31 | -1/1/0/1 |
-| COHX | B | bull | 2027-01-08 | -1/1/0/1 |
-| COHX | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| CRVS | B | bull | 2027-01-08 | 0/1/0/1 |
-| EET | A | bear | 2026-12-31 | NA/-1/NA/-1 |
-| EET | B | bear | 2027-01-08 | NA/-1/NA/-1 |
-| EZBC | A | bull | 2026-12-31 | 0/1/0/1 |
-| FBTC | A | bull | 2026-12-31 | 0/1/0/1 |
-| FLYT | A | bull | 2026-12-31 | 1/2/0/1 |
-| FLYT | B | bull | 2027-01-08 | 1/2/0/1 |
-| FRVO | B | bull | 2027-01-08 | 0/1/0/1 |
-| FRVO | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| GBTC | A | bull | 2026-12-31 | 0/1/0/1 |
-| GLOB | B | bull | 2027-01-08 | 0/1/0/1 |
-| HBMX | B | bear | 2027-01-08 | 0/-1/0/-1 |
-| HODL | A | bull | 2026-12-31 | 0/1/0/1 |
-| HY | A | bull | 2026-12-31 | 0/1/0/1 |
-| IBIT | A | bull | 2026-12-31 | 0/1/0/1 |
-| KMEM | A | bull | 2026-12-31 | 0/1/0/1 |
-| KMEM | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| LEUX | A | bull | 2026-12-31 | 1/2/0/1 |
-| LEUX | B | bull | 2027-01-08 | 1/2/0/1 |
-| MKSI | A | bull | 2026-12-31 | 0/1/0/1 |
-| MPWR | B | bull | 2027-01-08 | 0/1/0/1 |
-| NPCE | B | bear | 2027-01-08 | 0/-1/0/-1 |
-| NTSK | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| ORKA | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| PRGS | A | bear | 2026-12-31 | -1/-1/0/1 |
-| PRGS | B | bear | 2027-01-08 | -1/-1/0/1 |
-| PVLA | A | bull | 2026-12-31 | 0/1/0/1 |
-| PVLA | B | bull | 2027-01-08 | 0/1/0/1 |
-| QMCO | A | bull | 2026-12-31 | 0/1/0/1 |
-| QMCO | B | bull | 2027-01-08 | 0/1/0/1 |
-| QMCO | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| RIOX | B | bull | 2027-01-08 | 0/1/0/1 |
-| RKLB | B | bull | 2027-01-08 | 0/1/0/1 |
-| RMBX | A | bull | 2026-12-31 | 1/1/0/1 |
-| RMBX | B | bull | 2027-01-08 | 1/2/0/1 |
-| RMBX | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| SAMG | A | bull | 2026-12-31 | 0/1/0/1 |
-| SHAZ | A | bull | 2026-12-31 | -1/1/0/1 |
-| SHAZ | B | bull | 2027-01-08 | -1/1/0/1 |
-| SHAZ | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| SMHC | B | bull | 2027-01-08 | 0/1/0/1 |
-| SNDQ | A | bull | 2026-12-31 | 1/2/0/1 |
-| SNDQ | B | bull | 2027-01-08 | 1/2/0/1 |
-| SNK | A | bull | 2026-12-31 | 1/-1/0/1 |
-| SNK | B | bull | 2027-01-08 | 1/2/0/1 |
-| SPCG | A | bull | 2026-12-31 | 1/2/0/1 |
-| SPCG | B | bull | 2027-01-08 | 1/2/0/1 |
-| SPCH | A | bear | 2026-12-31 | -1/1/0/-1 |
-| SPCH | B | bear | 2027-01-08 | -1/2/0/-1 |
-| SPHR | A | bull | 2026-12-31 | 0/1/0/1 |
-| STXL | A | bull | 2026-12-31 | -1/1/0/1 |
-| STXL | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| TTAM | B | bear | 2027-01-08 | 0/-1/0/-1 |
-| UBOT | A | bear | 2026-12-31 | 0/-1/0/-1 |
-| VIR | B | bull | 2027-01-08 | 0/1/0/1 |
-| WDCX | A | bull | 2026-12-31 | 0/1/0/1 |
-| WDCX | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
-| XENE | C | Either direction (no completed history) | 2026-12-31 | 0/1/0/1 |
+| AMD | A | bull | 2027-01-04 | 0/1/0/1 |
+| CDNS | A | bull | 2027-01-04 | 0/1/0/1 |
+| CHPT | A | bull | 2027-01-04 | 1/1/0/0 |
+| CHPT | B | bull | 2027-01-11 | 1/1/0/0 |
+| COHR | A | bull | 2027-01-04 | 0/1/0/1 |
+| COHR | B | bull | 2027-01-11 | 0/1/0/1 |
+| LITE | A | bull | 2027-01-04 | 0/1/0/1 |
+| SNPS | A | bull | 2027-01-04 | 0/1/0/1 |
+| DRAM | A | bull | 2027-01-04 | 0/1/0/1 |
+| SOXS | A | bear | 2027-01-04 | -1/-1/0/1 |
+| ABCL | A | bull | 2027-01-04 | 0/1/0/1 |
+| ABCL | B | bull | 2027-01-11 | 0/1/0/1 |
+| ACLS | A | bull | 2027-01-04 | 0/1/0/1 |
+| AEIS | A | bull | 2027-01-04 | 0/1/0/1 |
+| AIP | B | bull | 2027-01-11 | 0/1/0/1 |
+| AIS | A | bull | 2027-01-04 | 0/1/0/1 |
+| AMBQ | A | bull | 2027-01-04 | 0/1/0/1 |
+| AMSC | A | bull | 2027-01-04 | 0/1/0/1 |
+| AOSL | A | bull | 2027-01-04 | 0/1/0/1 |
+| AOSL | B | bull | 2027-01-11 | 0/1/0/1 |
+| ASYS | A | bull | 2027-01-04 | 0/1/0/1 |
+| AVEX | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| AVXX | A | bull | 2027-01-04 | 0/1/0/1 |
+| BCAX | A | bull | 2027-01-04 | 0/1/0/1 |
+| BELFB | A | bull | 2027-01-04 | 0/1/0/1 |
+| BELFB | B | bull | 2027-01-11 | 0/1/0/1 |
+| BHVN | A | bull | 2027-01-04 | 0/1/0/1 |
+| BHVN | B | bull | 2027-01-11 | 0/1/0/1 |
+| BLZE | A | bull | 2027-01-04 | 0/1/0/1 |
+| BLZE | B | bull | 2027-01-11 | 0/1/0/1 |
+| BWAY | A | bull | 2027-01-04 | 0/1/0/1 |
+| CAPL | A | bull | 2027-01-04 | 0/1/0/1 |
+| CDNA | A | bull | 2027-01-04 | 0/1/0/1 |
+| CDNA | B | bull | 2027-01-11 | 0/1/0/1 |
+| CHPS | A | bull | 2027-01-04 | 0/1/0/1 |
+| CRVS | A | bull | 2027-01-04 | 0/1/0/1 |
+| DIOD | A | bull | 2027-01-04 | 0/1/0/1 |
+| DIOD | B | bull | 2027-01-11 | 0/1/0/1 |
+| DRUG | A | bull | 2027-01-04 | 0/1/0/1 |
+| DRUG | B | bull | 2027-01-11 | 0/1/0/1 |
+| DUOG | A | bull | 2027-01-04 | 0/1/NA/1 |
+| DUOG | B | bull | 2027-01-11 | 0/1/NA/1 |
+| EUV | A | bull | 2027-01-04 | 0/1/0/1 |
+| EUV | B | bull | 2027-01-11 | 0/1/0/1 |
+| FN | A | bull | 2027-01-04 | 0/1/0/1 |
+| FN | B | bull | 2027-01-11 | 0/1/0/1 |
+| FOTO | A | bull | 2027-01-04 | 0/1/0/1 |
+| FOTO | B | bull | 2027-01-11 | 0/1/0/1 |
+| FRVO | A | bull | 2027-01-04 | 0/1/0/1 |
+| GFS | A | bull | 2027-01-04 | 0/1/0/1 |
+| GFS | B | bull | 2027-01-11 | 0/1/0/1 |
+| GPCR | A | bull | 2027-01-04 | 0/1/0/1 |
+| GPCR | B | bull | 2027-01-11 | 0/1/0/1 |
+| HBMX | A | bull | 2027-01-04 | 0/1/0/1 |
+| IA | A | bull | 2027-01-04 | 1/2/0/1 |
+| IA | B | bull | 2027-01-11 | 1/2/0/1 |
+| INFQ | A | bull | 2027-01-04 | 0/1/0/1 |
+| INFQ | B | bull | 2027-01-11 | 0/1/0/1 |
+| IPX | A | bull | 2027-01-04 | 0/1/0/1 |
+| IQMX | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| IREZ | A | bull | 2027-01-04 | 1/2/0/1 |
+| IREZ | B | bull | 2027-01-11 | 1/2/0/1 |
+| KARD | A | bull | 2027-01-04 | 0/1/0/1 |
+| KEYS | B | bull | 2027-01-11 | 0/1/0/1 |
+| KNOP | B | bull | 2027-01-11 | 1/1/0/0 |
+| KOD | A | bull | 2027-01-04 | 0/1/0/1 |
+| KOD | B | bull | 2027-01-11 | 0/1/0/1 |
+| LABU | B | bull | 2027-01-11 | 0/1/0/1 |
+| MAZE | A | bull | 2027-01-04 | 0/1/0/1 |
+| MAZE | B | bull | 2027-01-11 | 0/1/0/1 |
+| MPWR | A | bull | 2027-01-04 | 0/1/0/1 |
+| MRAM | A | bull | 2027-01-04 | 0/1/0/1 |
+| MRNX | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| NVMI | A | bull | 2027-01-04 | 0/1/0/1 |
+| OKLO | A | bull | 2027-01-04 | 0/1/0/1 |
+| ONDG | A | bull | 2027-01-04 | 2/1/0/1 |
+| OPI | A | bull | 2027-01-04 | 0/1/0/1 |
+| OPI | B | bull | 2027-01-11 | 0/1/0/1 |
+| PCVX | B | bull | 2027-01-11 | 0/1/0/1 |
+| PLAY | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| PLSE | A | bull | 2027-01-04 | 0/1/0/1 |
+| PLSE | B | bull | 2027-01-11 | 0/1/0/1 |
+| PSI | A | bull | 2027-01-04 | 0/1/0/1 |
+| Q | A | bull | 2027-01-04 | 0/1/0/1 |
+| Q | B | bull | 2027-01-11 | 0/1/0/1 |
+| QID | A | bull | 2027-01-04 | 0/1/0/1 |
+| QID | B | bull | 2027-01-11 | 0/1/0/1 |
+| QNTU | B | bull | 2027-01-11 | 1/1/0/0 |
+| QTTB | A | bull | 2027-01-04 | 0/1/0/1 |
+| QTTB | B | bull | 2027-01-11 | 0/1/0/1 |
+| QTTB | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| RAPP | A | bull | 2027-01-04 | 0/1/0/1 |
+| RAPP | B | bull | 2027-01-11 | 0/1/0/1 |
+| RBLU | A | bull | 2027-01-04 | 1/1/0/0 |
+| RELL | A | bull | 2027-01-04 | 0/1/0/1 |
+| REW | A | bull | 2027-01-04 | 0/1/0/1 |
+| REW | B | bull | 2027-01-11 | 0/1/0/1 |
+| RPD | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| SAIL | C | Either direction (no completed history) | 2027-01-04 | 0/1/0/1 |
+| SANM | A | bull | 2027-01-04 | 0/1/0/1 |
+| SDGR | B | bull | 2027-01-11 | 0/1/0/1 |
+| SITM | A | bull | 2027-01-04 | 0/1/0/1 |
+| SMTC | A | bull | 2027-01-04 | 0/1/0/1 |
+| SMU | A | bull | 2027-01-04 | 1/2/0/1 |
+| SMU | B | bull | 2027-01-11 | 1/2/0/1 |
+| SPRX | A | bull | 2027-01-04 | 0/1/0/1 |
+| STXL | B | bull | 2027-01-11 | 0/1/0/1 |
+| STXX | A | bull | 2027-01-04 | 0/1/0/1 |
+| TEMT | B | bull | 2027-01-11 | 0/1/0/1 |
+| TWST | A | bull | 2027-01-04 | 1/2/0/1 |
+| TWST | B | bull | 2027-01-11 | 1/2/0/1 |
+| UNX | A | bull | 2027-01-04 | 1/2/0/1 |
+| UNX | B | bull | 2027-01-11 | 1/2/0/1 |
+| VECO | A | bull | 2027-01-04 | 0/1/0/1 |
+| VECO | B | bull | 2027-01-11 | 0/1/0/1 |
+| VIAV | B | bull | 2027-01-11 | 0/1/0/1 |
+| VPG | A | bull | 2027-01-04 | 0/1/0/1 |
+| WOLF | A | bull | 2027-01-04 | 0/1/0/1 |
+| WOLF | B | bull | 2027-01-11 | 0/1/0/1 |
+| WULX | A | bull | 2027-01-04 | 0/1/0/1 |
+| XENE | A | bull | 2027-01-04 | 0/1/0/1 |
+| XENE | B | bull | 2027-01-11 | 0/1/0/1 |
+| XNCR | B | bull | 2027-01-11 | 0/1/0/1 |
+| XNDX | A | bull | 2027-01-04 | 2/1/0/1 |
+| XNDX | B | bull | 2027-01-11 | 2/1/0/1 |
 
 [Full matrix](matrix.csv) · [Forward scores](forward.csv) · [Historical replay](replay.csv) · [Failure details](failures.json)
 
