@@ -138,6 +138,7 @@ jobs:
       - name: Send only confirmed V1-E alerts
         if: steps.eligibility.outputs.send == 'yes' && steps.receipt.outputs.cache-hit != 'true'
         env:
+          V1_DELIVERY_AUDIT: '1'
           V1_SOURCE: ensemble
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.SLACK_APP }}
         run: node V1/slack.cjs
@@ -146,3 +147,12 @@ jobs:
         with:
           path: slack-delivered.txt
           key: ensemble-dm-${{ needs.evaluate.outputs.day }}
+      - name: Record an empty ensemble check
+        if: steps.eligibility.outputs.send != 'yes' && hashFiles('results/summary.json') != ''
+        continue-on-error: true
+        run: node V1/director/receipt-sync.cjs quiet-ensemble
+      - name: Save encrypted ensemble delivery evidence
+        if: always() && steps.receipt.outputs.cache-hit != 'true' && hashFiles('delivery-receipt.json') != ''
+        continue-on-error: true
+        timeout-minutes: 2
+        run: bash V1/director/save-receipt.sh ensemble

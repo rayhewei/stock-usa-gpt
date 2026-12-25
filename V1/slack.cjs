@@ -16,7 +16,7 @@ async function main(){
  if(day!==latest()||day!==checked)throw Error('Stale scan or close checks')
  const warnings=[]
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
- const lines=new Map()
+ const lines=new Map(),items=[]
  let vision
  if(process.env.V1_VISION_READY==='success'&&process.env.V1_SOURCE!=='ensemble'){
   try{vision=require('./vision/contest.cjs').load()}catch{console.log('Vision evidence unavailable')}
@@ -67,9 +67,11 @@ async function main(){
   // Methods can share prediction dates. Keep each track record separate.
   if(!lines.has(key))lines.set(key,new Set())
   lines.get(key).add(record(a,either,item.forward))
+  if(process.env.V1_DELIVERY_AUDIT==='1')items.push({alert:a,level:item.level,line:[...lines.keys()].indexOf(key)})
  }
  const message=[...lines].map(([line,records])=>line+', '+[...records].join(' | ')).join('\n')
  if(process.argv.includes('--preview')){console.log(lines.size?message:'No alerts');return}
+ let accepted
  if(lines.size&&!token)warnings.push('SLACK_BOT_TOKEN missing. Slack delivery disabled.')
  else if(lines.size){
   if(message.length>35000)throw Error('Slack digest too large')
@@ -85,10 +87,20 @@ async function main(){
   }
   const data=await response.json()
   if(!response.ok||!data.ok||!data.channel?.startsWith('D'))throw Error('Slack DM failed: '+(data.error||response.status))
+  accepted=data
   break
   }
   fs.writeFileSync('slack-delivered.txt',day)
   console.log('Slack accepted DM for '+lines.size+' signals')
+ }
+ // Receipt collection is optional. Preserve the existing duplicate marker
+ // before recording evidence, even if the research export fails.
+ if(process.env.V1_DELIVERY_AUDIT==='1'&&(accepted||(!lines.size&&!warnings.length))){
+  try{
+   const source=process.env.V1_SOURCE==='ensemble'?'ensemble':'monitor'
+   const event=require('./director/deliveries.cjs').receipt({day,source,response:accepted,items})
+   fs.writeFileSync('delivery-receipt.json',JSON.stringify(event),{flag:'wx'})
+  }catch{console.log('::warning::Delivery evidence unavailable')}
  }
  for(const w of warnings)console.log('::warning::'+w)
  if(warnings.length&&process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n'+warnings.join('\n\n')+'\n')

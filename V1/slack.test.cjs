@@ -9,11 +9,13 @@ const base={day,symbol:'TEST',category:'A',direction:'bull',through:'2026-12-30'
  method:'TrendPullback',wins:5,n:5,valN:48,valWins:11}
 const either={...base,category:'C',threshold:115,bullAbove:115,bearBelow:85,wins:10,n:11,
  directionN:11,bullFirstPct:54.5,bearFirstPct:36.4,neitherPct:9.1}
-async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger,audit}={}){
+async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger,audit,record=false,accepted=true}={}){
  // Run the actual CLI in isolation. Both Slack and the receipt file are in memory.
  const sent=[],receipts=[],errors=[]
  const process={env:{SLACK_BOT_TOKEN:'stub',V1_SOURCE:ensemble?'ensemble':'monitor'},argv:[]}
+ if(record)process.env.V1_DELIVERY_AUDIT='1'
  const modules={
+  './director/deliveries.cjs':require('./director/deliveries.cjs'),
   './calendar.cjs':{latest:()=>day,next:require('./calendar.cjs').next},
   './categories.cjs':require('./categories.cjs'),'./direction.cjs':require('./direction.cjs'),
   './universe.cjs':require('./universe.cjs'),
@@ -33,11 +35,27 @@ async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledge
   fetch:async(url,options)=>{
    assert.equal(url,'https://slack.com/api/chat.postMessage')
    sent.push(JSON.parse(options.body).text)
-   return {ok:true,json:async()=>({ok:true,channel:'DTEST'})}
+   return {ok:true,json:async()=>({ok:accepted,channel:'DTEST',ts:Date.parse(day+'T23:00Z')/1000+'.000001'})}
   }
  })
  return {sent,receipts,errors,exitCode:process.exitCode}
 }
+test('opt-in receipts follow acceptance, retain the duplicate marker and omit the DM address',async()=>{
+ const other={...base,method:'VolumeBreakout'}
+ const result=await deliver([base,base,other],{record:true})
+ assert.deepEqual(result.errors,[])
+ assert.equal(result.sent.length,1)
+ assert.deepEqual(result.receipts[0],['slack-delivered.txt',day])
+ const [file,text]=result.receipts[1]
+ assert.equal(file,'delivery-receipt.json')
+ assert.doesNotMatch(text,/DTEST|stub|channel|recipient/)
+ assert.deepEqual(JSON.parse(text).items.map(i=>[i.method,i.level,i.line]),[[base.method,1,0],[other.method,1,0]])
+ const failed=await deliver([base],{record:true,accepted:false})
+ assert.equal(failed.exitCode,1)
+ assert.deepEqual(failed.receipts,[])
+ const ensemble=await deliver([{...base,group:'AD'}],{record:true,ensemble:true})
+ assert.equal(JSON.parse(ensemble.receipts[1][1]).items[0].method,'E/AD')
+})
 test('Slack shows per-method completed history without duplicate alerts or pooling',async()=>{
  const other={...base,method:'VolumeBreakout',wins:20,n:21}
  const b={...base,category:'B',direction:'bear',threshold:85,through:'2027-01-07',wins:8,n:8}

@@ -113,6 +113,7 @@ jobs:
       - name: Notify Slack
         if: steps.close.outputs.run == 'yes' && steps.receipt.outputs.cache-hit != 'true'
         env:
+          V1_DELIVERY_AUDIT: '1'
           V1_VISION_READY: ${{ steps.vision.outcome }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.SLACK_APP }}
         run: node V1/slack.cjs
@@ -121,3 +122,10 @@ jobs:
         with:
           path: slack-delivered.txt
           key: slack-dm-v1-${{ steps.close.outputs.day }}
+      - name: Save encrypted monitor delivery evidence
+        if: always() && steps.receipt.outputs.cache-hit != 'true' && hashFiles('delivery-receipt.json') != ''
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash V1/director/save-receipt.sh monitor
