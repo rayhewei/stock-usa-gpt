@@ -1,19 +1,19 @@
-# V1 research organization · 2026-12-23
+# V1 research organization · 2026-12-24
 
-frozen · 4522 of 4642 tickers · paper research only
+preview · 4534 of 4666 tickers · paper research only
 
 ## Input alignment
 
 | Agent | Close | Accepted votes | Dropped rows | Combined duplicates |
 |---|---|---:|---:|---:|
-| A | 2026-12-23 | 10 | 4 | 4 |
-| B | 2026-12-23 | 43 | 6 | 32 |
-| C | 2026-12-23 | 43 | 0 | 12 |
-| D | 2026-12-23 | 34 | 2 | 9 |
-| E | 2026-12-23 | 91 | 4 | 0 |
-| F | 2026-12-23 | 32 | 0 | 0 |
+| A | 2026-12-24 | 17 | 2 | 2 |
+| B | 2026-12-24 | 33 | 14 | 39 |
+| C | 2026-12-24 | 94 | 0 | 15 |
+| D | 2026-12-24 | 36 | 3 | 14 |
+| E | 2026-12-23 | — | — | — |
+| F | 2026-12-23 | — | — | — |
 | G | Local only | — | — | — |
-| I | 2026-12-23 | 25 | 0 | 0 |
+| I | 2026-12-24 | 29 | 0 | 0 |
 
 ## J and K · Forward contest
 
@@ -21,9 +21,9 @@ A preview can change before the next open. Only a frozen forecast can earn credi
 
 | Category | J calls | Completed | Hits | Precision | Eligible |
 |---|---:|---:|---:|---:|---|
-| A | 6 | 0 | 0 | Pending | No |
-| B | 9 | 0 | 0 | Pending | No |
-| C | 6 | 0 | 0 | Pending | No |
+| A | 2 | 0 | 0 | Pending | No |
+| B | 3 | 0 | 0 | Pending | No |
+| C | 3 | 0 | 0 | Pending | No |
 
 ## L · Error analysis
 
