@@ -1,36 +1,44 @@
 {
   "day": "2026-12-24",
   "scope": "cloud",
-  "stage": "waiting for independent forecasts",
+  "stage": "frozen",
   "policy": "e3826f3d781f11fe983ba1498d97d395ba7a51c4cca660a2f0ca8e7020129ea4",
   "source": "f257e571bbb405e12eb1ea6d24f7145121f565a07e377efacc642e6d9393b566",
   "counts": {
     "A": {
-      "original": 0,
-      "kept": 0
+      "original": 13,
+      "kept": 9
     },
     "B": {
-      "original": 0,
-      "kept": 0
+      "original": 8,
+      "kept": 7
     },
     "C": {
-      "original": 0,
-      "kept": 0
+      "original": 5,
+      "kept": 4
     }
   },
   "operations": {
-    "messages": 24,
-    "requests": 8,
-    "completed": 5,
-    "open": 4,
+    "messages": 757,
+    "requests": 99,
+    "completed": 99,
+    "open": 1,
     "escalated": 0,
     "channels": {
-      "supervision": 13,
-      "incidents": 8,
-      "competition": 3
+      "supervision": 20,
+      "incidents": 9,
+      "competition": 36,
+      "regime": 31,
+      "resources": 2,
+      "data": 5,
+      "findings": 388,
+      "opportunities": 26,
+      "disagreements": 7,
+      "requests": 203,
+      "failures": 30
     },
-    "duplicateVotesCollapsed": 0,
-    "meanResponseMs": 25390844.8
+    "duplicateVotesCollapsed": 70,
+    "meanResponseMs": 2388354.9393939395
   },
   "stats": [
     {
@@ -147,7 +155,7 @@
           "brier": null
         }
       ],
-      "pending": 0,
+      "pending": 9,
       "missing": 0,
       "blocks": 0,
       "zeroDays": 0,
@@ -281,7 +289,7 @@
           "brier": null
         }
       ],
-      "pending": 0,
+      "pending": 7,
       "missing": 0,
       "blocks": 0,
       "zeroDays": 0,
@@ -415,7 +423,7 @@
           "brier": null
         }
       ],
-      "pending": 0,
+      "pending": 4,
       "missing": 0,
       "blocks": 0,
       "zeroDays": 0,
@@ -437,6 +445,240 @@
     }
   ],
   "liveEnabled": false,
-  "chain": "4ed23f86e45a1f603188b1f3ca8f5087601e9e91edf9c0137327468560ca4de1",
-  "recorded": null
+  "chain": "25887bb963e3c1a6ecfa37c4631cf0d2b007e47d895fab85e548e219817547b4",
+  "recorded": "2026-12-25T14:41:06.584Z",
+  "architecture": {
+    "selected": {
+      "M": [
+        "stress",
+        "volatility",
+        "counterTrend"
+      ],
+      "L": [
+        "category",
+        "market",
+        "volatility",
+        "risk",
+        "stress"
+      ],
+      "N": [
+        "direction",
+        "votes"
+      ]
+    },
+    "trials": [
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "volatility",
+          "counterTrend"
+        ],
+        "n": 30,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 28,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "volatility",
+          "counterTrend"
+        ],
+        "n": 30,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 28,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "counterTrend"
+        ],
+        "n": 30,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 28,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "volatility"
+        ],
+        "n": 30,
+        "unique": 1,
+        "mismatches": 5,
+        "saved": 29,
+        "pass": false
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 30,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 25,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "market",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 30,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 28,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 30,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 25,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "risk",
+          "stress"
+        ],
+        "n": 30,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 25,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "stress"
+        ],
+        "n": 30,
+        "unique": 3,
+        "mismatches": 0,
+        "saved": 27,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "risk"
+        ],
+        "n": 30,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 25,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "direction",
+          "votes"
+        ],
+        "n": 30,
+        "unique": 26,
+        "mismatches": 0,
+        "saved": 4,
+        "pass": false
+      },
+      {
+        "id": "N",
+        "keys": [
+          "direction",
+          "votes"
+        ],
+        "n": 30,
+        "unique": 18,
+        "mismatches": 0,
+        "saved": 12,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "votes"
+        ],
+        "n": 30,
+        "unique": 26,
+        "mismatches": 0,
+        "saved": 4,
+        "pass": false
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "direction"
+        ],
+        "n": 30,
+        "unique": 8,
+        "mismatches": 20,
+        "saved": 22,
+        "pass": false
+      }
+    ],
+    "requests": 90,
+    "repeated": 65,
+    "recommendations": [
+      {
+        "owner": "K",
+        "change": "Reconcile origin prices before research handoff",
+        "sources": [
+          "B"
+        ],
+        "metric": "Rejected rows at identical closes"
+      },
+      {
+        "owner": "N",
+        "change": "Compare correlated votes and independent support in contested cases",
+        "metric": "Paired settled precision and missed moves"
+      }
+    ],
+    "integrity": {
+      "assignments": 30,
+      "expected": 90,
+      "exceptions": []
+    },
+    "trial": {
+      "status": "passed",
+      "injected": 30,
+      "matched": 30,
+      "falsePositives": 0
+    },
+    "plan": "7be90cac602815889a34eae64d7c250d52e64cc459afe9c14deb4f9c37180c62"
+  }
 }
