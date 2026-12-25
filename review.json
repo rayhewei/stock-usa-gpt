@@ -86,7 +86,7 @@
           "unclassified": 0
         }
       ],
-      "excluded": 140,
+      "excluded": 132,
       "invalid": 0,
       "overdue": 0
     },
@@ -266,7 +266,7 @@
           "unclassified": 0
         }
       ],
-      "excluded": 136,
+      "excluded": 134,
       "invalid": 0,
       "overdue": 0
     }
@@ -341,7 +341,7 @@
     {
       "topic": "Universe coverage",
       "priority": 3,
-      "reason": "140 excluded symbols. Check coverage bias.",
+      "reason": "132 excluded symbols. Check coverage bias.",
       "engine": "A"
     },
     {
@@ -359,7 +359,7 @@
     {
       "topic": "Universe coverage",
       "priority": 3,
-      "reason": "136 excluded symbols. Check coverage bias.",
+      "reason": "134 excluded symbols. Check coverage bias.",
       "engine": "C"
     }
   ],
