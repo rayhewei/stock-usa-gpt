@@ -298,5 +298,66 @@
         "liftPP": 3.8491897383997418
       }
     ]
+  },
+  {
+    "topic": "Nonroutine Insider Purchases and Extreme Stock Rebounds",
+    "question": "Can newly disclosed nonroutine insider purchases predict gains exceeding 15% within ten trading sessions for individual tickers in both rising and falling markets?",
+    "paper": "Decoding Inside Information",
+    "paperUrl": "https://www.nber.org/papers/w16454",
+    "dataset": "SEC Insider Transactions Data Sets and prospective EDGAR Form 4 filings",
+    "datasetUrl": "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",
+    "fieldsNeeded": "Filing acceptance timestamp, accession number, issuer and insider identifiers, historical ticker mapping, transaction date, purchase code, shares, price, ownership type, officer role, amendments, prior three years of disclosed transactions and verified closing prices.",
+    "risks": "Quarterly extracts lag public filings. Use original disclosure availability for prospective signals. Control for amendments, scheduled purchases, sparse insider histories, survivorship bias and corporate actions. Respect SEC access and redistribution terms.",
+    "falsification": "Compare nonroutine purchases against routine purchases and matched declines within each ticker and market regime on unseen dates. Reject incremental predictive value if gains fail to improve. Record historical and prospective hits and completions separately. Exclude pending outcomes.",
+    "experiment": "Category B bullish proxy tests whether volatile stocks experiencing unusually active, market-adjusted declines rebound beyond 15% within ten sessions. This proxy cannot establish insider activity. Require verified latest close above $9. Evaluate each ticker independently across both SPY regimes. No qualifying results established.",
+    "direction": 1,
+    "conditions": [
+      {
+        "field": "relative20",
+        "op": "<=",
+        "value": -4
+      },
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.25
+      },
+      {
+        "field": "residual5",
+        "op": "<=",
+        "value": -5
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "id": "fbd8fc2ba65a9411f274",
+    "firstSeen": "2026-12-24",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 17258,
+        "wins": 4436,
+        "peerRate": 0.2153855501738598,
+        "liftPP": 4.165466306058221
+      },
+      {
+        "category": "B",
+        "n": 14701,
+        "wins": 3787,
+        "peerRate": 0.2308544088648702,
+        "liftPP": 2.674711484100015
+      },
+      {
+        "category": "C",
+        "n": 17258,
+        "wins": 4474,
+        "peerRate": 0.21376141110374103,
+        "liftPP": 4.548067952089682
+      }
+    ]
   }
 ]
