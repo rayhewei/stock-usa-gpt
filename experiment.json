@@ -1,1 +1,1 @@
-{"round": 2, "cnn": ["cnn", 60, true, true], "vit": ["vit", 20, false, false]}
+{"round": 3, "cnn": ["cnn", 60, true, true], "vit": ["vit", 20, false, true]}
