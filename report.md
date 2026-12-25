@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-24
 
-4531 of 4669 symbols passed. 86 paper forecasts originated on this close. 26 completed misses across all dates.
+4569 of 4666 symbols passed. 86 paper forecasts originated on this close. 26 completed misses across all dates.
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
@@ -36,6 +36,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Mirrored Passive Aggressive Excursion Learning | A | 5420/20029 (27.1%) | 10698/45611 (23.5%) | 6659/21711 (30.7%) | — | 3 | collecting |
 | Mirrored Passive Aggressive Excursion Learning | B | 4243/18881 (22.5%) | 8695/44815 (19.4%) | 4900/18356 (26.7%) | — | 0 | screened out |
 | Mirrored Passive Aggressive Excursion Learning | C | 6237/20029 (31.1%) | 11968/45611 (26.2%) | 8090/21711 (37.3%) | — | 3 | collecting |
+| Volume Clock Path Signature Regression | A | 2158/8217 (26.3%) | 3895/17355 (22.4%) | 2787/8975 (31.1%) | — | 0 | collecting |
+| Volume Clock Path Signature Regression | B | 1854/7859 (23.6%) | 3462/17016 (20.3%) | 2005/7408 (27.1%) | — | 0 | collecting |
+| Volume Clock Path Signature Regression | C | 2578/8217 (31.4%) | 4211/17355 (24.3%) | 3238/8975 (36.1%) | — | 0 | collecting |
 
 ## Recent paper misses
 
