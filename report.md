@@ -1,9 +1,9 @@
 # V1-H supervision
-2026-12-26T00:10:45.340Z · US close 2026-12-24
+2026-12-26T06:07:15.963Z · US close 2026-12-24
 
 | Agent | Last snapshot | Health | Completed trials A / B / C |
 |---|---|---|---|
-| A | 2026-12-24 | healthy | 14 / 0 / 0 |
+| A | 2026-12-24 | retry requested | 14 / 0 / 0 |
 | B | 2026-12-24 | healthy | 17 / 0 / 12 |
 | C | 2026-12-24 | healthy | 3 / 0 / 0 |
 | D | 2026-12-24 | healthy | 17 / 0 / 0 |
@@ -20,7 +20,7 @@ V1-B prioritizes category A. V1-D investigates category C.
 Next search budget for V1-A is 96 rules and V1-C is 48 sequences.
 
 ## Operations
-No exceptions detected.
+- A retry requested
 
 ## V1-O board
 [Most recent board checkpoint](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.md) · 2026-12-24 · frozen · open requests 0 · escalations 0
@@ -31,14 +31,14 @@ Suggested research focus · monitor calibration
 
 ## 7 calendar days
 5 closing snapshots.
-- A had 1 unresolved snapshots. Check the most recent run.
+- A had 2 unresolved snapshots. Check the most recent run.
 - C had 1 unresolved snapshots. Check the most recent run.
 - I had 2 unresolved snapshots. Check the most recent run.
 - J had 2 unresolved snapshots. Check the most recent run.
 
 ## 30 calendar days
 5 closing snapshots.
-- A had 1 unresolved snapshots. Check the most recent run.
+- A had 2 unresolved snapshots. Check the most recent run.
 - C had 1 unresolved snapshots. Check the most recent run.
 - I had 2 unresolved snapshots. Check the most recent run.
 - J had 2 unresolved snapshots. Check the most recent run.

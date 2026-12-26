@@ -1,8 +1,8 @@
 {
   "day": "2026-12-24",
-  "checked": "2026-12-26T00:10:45.340Z",
+  "checked": "2026-12-26T06:07:15.963Z",
   "attempts": {
-    "A": 1,
+    "A": 2,
     "B": 1,
     "monitor": 1,
     "C": 1,
@@ -15,7 +15,7 @@
       "day": "2026-12-24",
       "run": 51863753086,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 5,
@@ -39,7 +39,7 @@
     },
     "B": {
       "day": "2026-12-24",
-      "run": 51715686576,
+      "run": 51888899909,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -65,7 +65,7 @@
     },
     "C": {
       "day": "2026-12-24",
-      "run": 51864954310,
+      "run": 51889940119,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -91,7 +91,7 @@
     },
     "D": {
       "day": "2026-12-24",
-      "run": 51851798529,
+      "run": 51887685425,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -169,7 +169,7 @@
     },
     "monitor": {
       "day": "2026-12-24",
-      "run": 51711445529,
+      "run": 51884527074,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -201,7 +201,7 @@
     },
     "I": {
       "day": "2026-12-24",
-      "run": 51711615576,
+      "run": 51884552911,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -596,6 +596,18 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2026-12-26T06:07:15.963Z",
+      "id": "A",
+      "action": "retry",
+      "run": 51863753086
+    },
+    {
+      "time": "2026-12-26T06:07:15.963Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
@@ -612,17 +624,17 @@
       {
         "category": "A",
         "loss": 4.716337371068829,
-        "order": 0
+        "order": 1
       },
       {
         "category": "C",
         "loss": 2.240909090909091,
-        "order": 2
+        "order": 0
       },
       {
         "category": "B",
         "loss": 0,
-        "order": 1
+        "order": 2
       }
     ]
   },
@@ -630,7 +642,7 @@
     "A": 96,
     "C": 48
   },
-  "round": 124878,
+  "round": 124879,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -1378,7 +1390,7 @@
     },
     "2026-12-24": {
       "A": {
-        "health": "healthy",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 5,
@@ -1586,5 +1598,7 @@
       }
     }
   },
-  "issues": []
+  "issues": [
+    "A retry requested"
+  ]
 }
