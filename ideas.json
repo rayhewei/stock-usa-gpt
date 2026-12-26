@@ -359,5 +359,61 @@
         "liftPP": 4.548067952089682
       }
     ]
+  },
+  {
+    "topic": "Trading Halts and Post-Resumption Extreme Moves",
+    "question": "Does a volatility pause followed by resumed trading increase the probability of a Category C move within five sessions, across both rising and falling markets?",
+    "paper": "Volume, Volatility, and New York Stock Exchange Trading Halts",
+    "paperUrl": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1540-6261.1994.tb04425.x",
+    "dataset": "NYSE Trading Halts and Historical LULD Pauses",
+    "datasetUrl": "https://www.nyse.com/trade/trading-halts",
+    "fieldsNeeded": "Archive timestamped halt notices, symbol, listing exchange, halt reason, start and resumption times, repeat pauses, verified signal close above $9, market regime and subsequent five-session highs and lows.",
+    "risks": "Limited historical retention, redistribution restrictions, revised timestamps, selection bias and changing halt rules. Historical NYSE findings may not generalize to modern volatility pauses. No ticker qualifies from this proposal alone.",
+    "falsification": "Compare resumed stocks with same-ticker nonhalt observations matched on volatility, volume and market regime. Reject incremental value if unseen Category C hit rates fail to improve in either regime. Separate historical and prospective counts.",
+    "experiment": "Test elevated volatility, unusual volume and absolute market-relative displacement on the downside as a daily proxy for trading disruption. This does not establish a halt. Score moves strictly beyond 15% either way within five sessions from signal close. Bearish direction is only a hint.",
+    "direction": -1,
+    "conditions": [
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.8
+      },
+      {
+        "field": "residual5",
+        "op": "<=",
+        "value": -5
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 3.5
+      }
+    ],
+    "id": "5addb39ed0091c10a15d",
+    "firstSeen": "2026-12-24",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 9334,
+        "wins": 2348,
+        "peerRate": 0.20909333970344557,
+        "liftPP": 4.246012076366393
+      },
+      {
+        "category": "B",
+        "n": 8599,
+        "wins": 1991,
+        "peerRate": 0.20789798647173888,
+        "liftPP": 2.3640564522562793
+      },
+      {
+        "category": "C",
+        "n": 9334,
+        "wins": 2916,
+        "peerRate": 0.25220345223860546,
+        "liftPP": 6.020280445734481
+      }
+    ]
   }
 ]

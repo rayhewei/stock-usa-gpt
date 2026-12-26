@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-24
 
-Round 33 evaluated 56 distinct rules across 4574 of 4666 symbols. 53 paper forecasts for this close. 0 forward qualifications.
+Round 34 evaluated 57 distinct rules across 4574 of 4666 symbols. 53 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -23,7 +23,7 @@ Round 33 evaluated 56 distinct rules across 4574 of 4666 symbols. 53 paper forec
 - C · Move size — A bear had 1 below-target losses in 1 completed forecasts. Test volatility filters.
 - A · Universe coverage — 132 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
-- B · Universe coverage — 61 excluded symbols. Check coverage bias.
+- B · Universe coverage — 64 excluded symbols. Check coverage bias.
 - C · Universe coverage — 134 excluded symbols. Check coverage bias.
 
 Seven-day review. Assign 40% of research time to C for its fewest completed origin dates in 30 days. Allocate 30% to each other engine.
@@ -33,6 +33,18 @@ Thirty-day review. Continue collection. At least one engine has fewer than 20 co
 ## Proposed domains
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
+
+### Trading Halts and Post-Resumption Extreme Moves
+
+Does a volatility pause followed by resumed trading increase the probability of a Category C move within five sessions, across both rising and falling markets?
+
+[Paper](https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1540-6261.1994.tb04425.x) · [Dataset](https://www.nyse.com/trade/trading-halts) · Pending data review
+
+Proxy tested · bear relVol>=1.8 residual5<=-5 vol20>=3.5
+
+- A · 2348/9334 (25.2%) · 4.25 percentage points versus peers
+- B · 1991/8599 (23.2%) · 2.36 percentage points versus peers
+- C · 2916/9334 (31.2%) · 6.02 percentage points versus peers
 
 ### Nonroutine Insider Purchases and Extreme Stock Rebounds
 
@@ -93,18 +105,6 @@ Proxy tested · bull beta60>=0.8 relVol>=1.4 residual5>=3 vol20>=2.5
 - A · 1721/6360 (27.1%) · 4.84 percentage points versus peers
 - B · 1488/5400 (27.6%) · 3.40 percentage points versus peers
 - C · 1934/6360 (30.4%) · 7.58 percentage points versus peers
-
-### FDA Drug Recall Severity and Delayed Market Reactions
-
-Does the first public disclosure of a Class I drug recall increase the probability of a subsequent 11% five-day stock decline compared with less severe recalls?
-
-[Paper](https://www.sciencedirect.com/science/article/pii/S0148619516301254) · [Dataset](https://open.fda.gov/apis/drug/enforcement/) · Pending data review
-
-Proxy tested · bear relVol>=1.5 residual5<=-4 spy20>=-2 vol20>=2
-
-- A · 950/5011 (19.0%) · 2.62 percentage points versus peers
-- B · 825/4511 (18.3%) · 1.44 percentage points versus peers
-- C · 1141/5012 (22.8%) · 3.80 percentage points versus peers
 
 ## Exploratory rankings
 
