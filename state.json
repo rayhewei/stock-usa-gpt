@@ -1,6 +1,6 @@
 {
   "day": "2026-12-24",
-  "checked": "2026-12-27T07:01:39.948Z",
+  "checked": "2026-12-27T14:23:59.701Z",
   "attempts": {
     "A": 2,
     "B": 1,
@@ -13,7 +13,7 @@
   "agents": {
     "A": {
       "day": "2026-12-24",
-      "run": 52044389323,
+      "run": 52092100186,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -65,7 +65,7 @@
     },
     "C": {
       "day": "2026-12-24",
-      "run": 52046960458,
+      "run": 52096695886,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -93,7 +93,7 @@
       "day": "2026-12-24",
       "run": 52069998484,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "review",
       "scores": {
         "A": {
           "wins": 6,
@@ -644,6 +644,12 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2026-12-27T14:23:59.701Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
@@ -660,17 +666,17 @@
       {
         "category": "A",
         "loss": 4.716337371068829,
-        "order": 1
+        "order": 0
       },
       {
         "category": "C",
         "loss": 2.240909090909091,
-        "order": 0
+        "order": 2
       },
       {
         "category": "B",
         "loss": 0,
-        "order": 2
+        "order": 1
       }
     ]
   },
@@ -678,7 +684,7 @@
     "A": 96,
     "C": 48
   },
-  "round": 124885,
+  "round": 124887,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -1495,7 +1501,7 @@
         }
       },
       "D": {
-        "health": "healthy",
+        "health": "review",
         "scores": {
           "A": {
             "wins": 6,
@@ -1634,5 +1640,7 @@
       }
     }
   },
-  "issues": []
+  "issues": [
+    "D review"
+  ]
 }
