@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-24
 
-4605 of 4666 symbols passed. 86 paper forecasts originated on this close. 26 completed misses across all dates.
+4603 of 4666 symbols passed. 86 paper forecasts originated on this close. 26 completed misses across all dates.
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
@@ -42,6 +42,9 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | Bivariate Marked Hawkes Excursion Process | A | 3651/11488 (31.8%) | 6780/24931 (27.2%) | 3432/11216 (30.6%) | — | 0 | collecting |
 | Bivariate Marked Hawkes Excursion Process | B | 2226/7080 (31.4%) | 4204/16013 (26.3%) | 2048/6881 (29.8%) | — | 0 | collecting |
 | Bivariate Marked Hawkes Excursion Process | C | 4348/11488 (37.8%) | 7640/24931 (30.6%) | 4390/11216 (39.1%) | — | 0 | collecting |
+| Kernel Excursion Witness Discriminant | A | 1443/5830 (24.8%) | 3313/11059 (30.0%) | 2213/6206 (35.7%) | — | 0 | collecting |
+| Kernel Excursion Witness Discriminant | B | 1344/6397 (21.0%) | 3693/14288 (25.8%) | 2256/6947 (32.5%) | — | 0 | collecting |
+| Kernel Excursion Witness Discriminant | C | 1863/5830 (32.0%) | 3828/11059 (34.6%) | 2689/6206 (43.3%) | — | 0 | collecting |
 
 ## Recent paper misses
 
