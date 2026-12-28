@@ -1,6 +1,6 @@
 # V1-C candle research · 2026-12-24
 
-Round 45 covered 4532 of 4666 symbols. 68 named patterns and 68 generated sequences were tested.
+Round 46 covered 4532 of 4666 symbols. 68 named patterns and 68 generated sequences were tested.
 
 ## Forward testing
 
