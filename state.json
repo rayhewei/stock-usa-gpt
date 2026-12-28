@@ -1,11 +1,11 @@
 {
   "day": "2026-12-24",
-  "checked": "2026-12-28T02:27:12.168Z",
+  "checked": "2026-12-28T10:15:42.014Z",
   "attempts": {
     "A": 2,
     "B": 1,
     "monitor": 1,
-    "C": 1,
+    "C": 2,
     "E": 1,
     "J": 1,
     "D": 2
@@ -13,9 +13,9 @@
   "agents": {
     "A": {
       "day": "2026-12-24",
-      "run": 52183735907,
+      "run": 52211953981,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "review",
       "scores": {
         "A": {
           "wins": 5,
@@ -65,9 +65,9 @@
     },
     "C": {
       "day": "2026-12-24",
-      "run": 52186849127,
+      "run": 52216147074,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 2,
@@ -91,7 +91,7 @@
     },
     "D": {
       "day": "2026-12-24",
-      "run": 52171411873,
+      "run": 52248084809,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -668,6 +668,18 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2026-12-28T10:15:42.014Z",
+      "id": "C",
+      "action": "retry",
+      "run": 52216147074
+    },
+    {
+      "time": "2026-12-28T10:15:42.014Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
@@ -684,17 +696,17 @@
       {
         "category": "A",
         "loss": 4.716337371068829,
-        "order": 0
+        "order": 2
       },
       {
         "category": "C",
         "loss": 2.240909090909091,
-        "order": 2
+        "order": 1
       },
       {
         "category": "B",
         "loss": 0,
-        "order": 1
+        "order": 0
       }
     ]
   },
@@ -702,7 +714,7 @@
     "A": 96,
     "C": 48
   },
-  "round": 124890,
+  "round": 124892,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -1450,7 +1462,7 @@
     },
     "2026-12-24": {
       "A": {
-        "health": "healthy",
+        "health": "review",
         "scores": {
           "A": {
             "wins": 5,
@@ -1496,7 +1508,7 @@
         }
       },
       "C": {
-        "health": "healthy",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 2,
@@ -1658,5 +1670,8 @@
       }
     }
   },
-  "issues": []
+  "issues": [
+    "A review",
+    "C retry requested"
+  ]
 }
