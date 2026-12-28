@@ -1,6 +1,6 @@
 {
   "day": "2026-12-24",
-  "checked": "2026-12-28T10:15:42.014Z",
+  "checked": "2026-12-28T20:52:14.653Z",
   "attempts": {
     "A": 2,
     "B": 1,
@@ -13,7 +13,7 @@
   "agents": {
     "A": {
       "day": "2026-12-24",
-      "run": 52211953981,
+      "run": 52282790952,
       "conclusion": "success",
       "health": "review",
       "scores": {
@@ -65,9 +65,9 @@
     },
     "C": {
       "day": "2026-12-24",
-      "run": 52216147074,
+      "run": 52295317481,
       "conclusion": "success",
-      "health": "retry requested",
+      "health": "review",
       "scores": {
         "A": {
           "wins": 2,
@@ -91,7 +91,7 @@
     },
     "D": {
       "day": "2026-12-24",
-      "run": 52248084809,
+      "run": 52368658649,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -680,12 +680,18 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2026-12-28T20:52:14.653Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
     "day": "2026-12-24",
     "stage": "frozen",
-    "open": 0,
+    "open": 2,
     "escalated": 0,
     "priorities": {}
   },
@@ -714,7 +720,7 @@
     "A": 96,
     "C": 48
   },
-  "round": 124892,
+  "round": 124895,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -1508,7 +1514,7 @@
         }
       },
       "C": {
-        "health": "retry requested",
+        "health": "review",
         "scores": {
           "A": {
             "wins": 2,
@@ -1672,6 +1678,6 @@
   },
   "issues": [
     "A review",
-    "C retry requested"
+    "C review"
   ]
 }
