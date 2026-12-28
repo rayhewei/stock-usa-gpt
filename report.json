@@ -19,14 +19,14 @@
     }
   },
   "operations": {
-    "messages": 775,
-    "requests": 104,
-    "completed": 103,
+    "messages": 779,
+    "requests": 105,
+    "completed": 104,
     "open": 2,
-    "escalated": 0,
+    "escalated": 1,
     "channels": {
-      "supervision": 33,
-      "incidents": 14,
+      "supervision": 35,
+      "incidents": 16,
       "competition": 36,
       "regime": 31,
       "resources": 2,
@@ -38,7 +38,7 @@
       "failures": 30
     },
     "duplicateVotesCollapsed": 70,
-    "meanResponseMs": 3064211.349514563
+    "meanResponseMs": 3401995
   },
   "stats": [
     {
@@ -661,6 +661,11 @@
           "B"
         ],
         "metric": "Rejected rows at identical closes"
+      },
+      {
+        "owner": "H",
+        "change": "Review ownership and fallback for escalated incidents",
+        "metric": "Open minutes and recurrence"
       },
       {
         "owner": "N",

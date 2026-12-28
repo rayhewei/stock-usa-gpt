@@ -4,7 +4,7 @@ cloud · frozen · paper comparison only
 
 ## H · Collaboration activity
 
-775 messages, 103 completed requests, 2 open requests, 0 escalations.
+779 messages, 104 completed requests, 2 open requests, 1 escalations.
 
 ## K · Independent measurement
 
@@ -16,8 +16,8 @@ cloud · frozen · paper comparison only
 
 ## Review channels
 
-- supervision · 33
-- incidents · 14
+- supervision · 35
+- incidents · 16
 - competition · 36
 - regime · 31
 - resources · 2
@@ -39,4 +39,5 @@ Disposable fault test · passed
 Repeated computations in eligible review groups · 65 of 90
 Next-close shared review candidates · M, L, N
 - K · Reconcile origin prices before research handoff
+- H · Review ownership and fallback for escalated incidents
 - N · Compare correlated votes and independent support in contested cases
