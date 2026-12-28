@@ -415,5 +415,61 @@
         "liftPP": 6.020280445734481
       }
     ]
+  },
+  {
+    "topic": "Cybersecurity Incident Disclosures and Extreme Stock Moves",
+    "question": "Do newly disclosed cybersecurity incidents involving confidential data increase the probability of Category C extreme moves in both rising and falling markets?",
+    "paper": "The economic cost of publicly announced information security breaches: empirical evidence from the stock market",
+    "paperUrl": "https://journals.sagepub.com/doi/abs/10.3233/JCS-2003-11308",
+    "dataset": "SEC EDGAR Form 8-K Item 1.05 Cybersecurity Incident Disclosures",
+    "datasetUrl": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "fieldsNeeded": "CIK, point-in-time ticker mapping, accession number, dissemination timestamp, incident discovery date, materiality determination date, confidential data exposure, operational disruption, amendment status, verified closing prices and market regime.",
+    "risks": "Disclosure delays, prior news, incomplete incident descriptions, sparse repeat events, changing reporting requirements and survivorship bias. Respect SEC fair access rules and verify redistribution rights for filing text.",
+    "falsification": "Compare each ticker's prospective event outcomes with its own volatility-matched non-event dates in rising and falling SPY regimes. Reject the hypothesis if either regime shows no improvement. Exclude pending outcomes.",
+    "experiment": "Daily proxy for unexpected adverse information, without direct cybersecurity evidence. Test elevated volatility, unusual volume and negative market-adjusted returns. Score Category C when price moves strictly beyond 15% either way within five sessions from signal close. Bearish hint only. Require verified latest close above $9.",
+    "direction": -1,
+    "conditions": [
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "residual5",
+        "op": "<=",
+        "value": -5
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "id": "5654cc4bc80463b7c3d1",
+    "firstSeen": "2026-12-24",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 17153,
+        "wins": 3693,
+        "peerRate": 0.185581411841911,
+        "liftPP": 2.9716203735539017
+      },
+      {
+        "category": "B",
+        "n": 15224,
+        "wins": 3033,
+        "peerRate": 0.18369837783825269,
+        "liftPP": 1.5526530201684252
+      },
+      {
+        "category": "C",
+        "n": 17153,
+        "wins": 4493,
+        "peerRate": 0.2160640202700051,
+        "liftPP": 4.587266718991446
+      }
+    ]
   }
 ]

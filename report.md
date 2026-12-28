@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-24
 
-Round 41 evaluated 58 distinct rules across 4574 of 4666 symbols. 53 paper forecasts for this close. 0 forward qualifications.
+Round 42 evaluated 57 distinct rules across 4573 of 4666 symbols. 53 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -23,7 +23,7 @@ Round 41 evaluated 58 distinct rules across 4574 of 4666 symbols. 53 paper forec
 - C · Move size — A bear had 1 below-target losses in 1 completed forecasts. Test volatility filters.
 - A · Universe coverage — 132 excluded symbols. Check coverage bias.
 - A · Signal coverage — C bull has no recorded forecasts.
-- B · Universe coverage — 61 excluded symbols. Check coverage bias.
+- B · Universe coverage — 63 excluded symbols. Check coverage bias.
 - C · Universe coverage — 134 excluded symbols. Check coverage bias.
 
 Seven-day review. Assign 40% of research time to C for its fewest completed origin dates in 30 days. Allocate 30% to each other engine.
@@ -33,6 +33,18 @@ Thirty-day review. Continue collection. At least one engine has fewer than 20 co
 ## Proposed domains
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
+
+### Cybersecurity Incident Disclosures and Extreme Stock Moves
+
+Do newly disclosed cybersecurity incidents involving confidential data increase the probability of Category C extreme moves in both rising and falling markets?
+
+[Paper](https://journals.sagepub.com/doi/abs/10.3233/JCS-2003-11308) · [Dataset](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · Pending data review
+
+Proxy tested · bear relVol>=1.5 residual5<=-5 vol20>=3
+
+- A · 3693/17153 (21.5%) · 2.97 percentage points versus peers
+- B · 3033/15224 (19.9%) · 1.55 percentage points versus peers
+- C · 4493/17153 (26.2%) · 4.59 percentage points versus peers
 
 ### Trading Halts and Post-Resumption Extreme Moves
 
@@ -94,33 +106,21 @@ Proxy tested · bull beta60>=0.8 relVol>=1.5 residual5>=2 vol20>=3
 - B · 1307/4125 (31.7%) · 3.62 percentage points versus peers
 - C · 1673/4851 (34.5%) · 7.46 percentage points versus peers
 
-### Federal Contract Awards and Delayed Stock Repricing
-
-Can a prospective engine linking newly published federal contract awards to listed companies detect unusually large subsequent stock moves across rising and falling markets?
-
-[Paper](https://www.sciencedirect.com/science/article/pii/S0165176525001727) · [Dataset](https://www.usaspending.gov/download_center/award_data_archive) · Pending data review
-
-Proxy tested · bull beta60>=0.8 relVol>=1.4 residual5>=3 vol20>=2.5
-
-- A · 1721/6360 (27.1%) · 4.84 percentage points versus peers
-- B · 1488/5400 (27.6%) · 3.40 percentage points versus peers
-- C · 1934/6360 (30.4%) · 7.58 percentage points versus peers
-
 ## Exploratory rankings
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 368/809 (45.5%) | 729/1820 (40.1%) | 335/882 (38.0%) |
-| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 678/1572 (43.1%) | 1017/2650 (38.4%) | 503/1279 (39.3%) |
-| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 570/1425 (40.0%) | 1333/3525 (37.8%) | 528/1437 (36.7%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 295/614 (48.0%) | 601/1330 (45.2%) | 256/603 (42.5%) |
-| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 514/1124 (45.7%) | 806/1903 (42.4%) | 347/851 (40.8%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 336/750 (44.8%) | 760/1820 (41.8%) | 315/755 (41.7%) |
-| C | bear rank20>=0.9 ret60<=-25 vol20>=5 | 391/809 (48.3%) | 886/1820 (48.7%) | 541/882 (61.3%) |
-| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/809 (48.3%) | 886/1820 (48.7%) | 541/882 (61.3%) |
-| C | bear rank20>=0.25 ret60<=-25 vol20>=5 | 1911/4143 (46.1%) | 1854/4262 (43.5%) | 1087/1998 (54.4%) |
+| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 369/809 (45.6%) | 729/1820 (40.1%) | 335/882 (38.0%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 679/1572 (43.2%) | 1017/2649 (38.4%) | 502/1279 (39.2%) |
+| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 572/1425 (40.1%) | 1334/3525 (37.8%) | 528/1435 (36.8%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 295/613 (48.1%) | 603/1331 (45.3%) | 256/603 (42.5%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 515/1123 (45.9%) | 806/1901 (42.4%) | 347/850 (40.8%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 335/743 (45.1%) | 762/1821 (41.8%) | 315/755 (41.7%) |
+| C | bear rank20>=0.9 ret60<=-25 vol20>=5 | 391/809 (48.3%) | 886/1820 (48.7%) | 542/882 (61.5%) |
+| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/809 (48.3%) | 886/1820 (48.7%) | 542/882 (61.5%) |
+| C | bear rank20>=0.25 ret60<=-25 vol20>=5 | 1914/4142 (46.2%) | 1852/4260 (43.5%) | 1087/1997 (54.4%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
