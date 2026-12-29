@@ -1,6 +1,6 @@
 # V1 paper research · 2026-12-28
 
-Generation 47 tested 96 new rules plus 10 parents across 4527 of 4663 symbols.
+Generation 48 tested 72 new rules plus 10 parents across 4527 of 4663 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
