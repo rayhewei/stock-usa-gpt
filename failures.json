@@ -142,5 +142,53 @@
     "hit": null,
     "reason": "below_target",
     "shortfall": 0.06383890720678288
+  },
+  {
+    "id": "08ebf64fe0fcb2dd2060",
+    "symbol": "MPT",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-18",
+    "base": 2.15,
+    "due": "2026-12-28",
+    "status": "loss",
+    "settled": "2026-12-28",
+    "best": 0.05581395348837215,
+    "worst": 0.009302325581395321,
+    "hit": null,
+    "reason": "below_target",
+    "shortfall": 0.05418604651162785
+  },
+  {
+    "id": "08ebf64fe0fcb2dd2060",
+    "symbol": "TMC",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-18",
+    "base": 2.18,
+    "due": "2026-12-28",
+    "status": "loss",
+    "settled": "2026-12-28",
+    "best": 0.10091743119266061,
+    "worst": 0.18807339449541272,
+    "hit": null,
+    "reason": "opposite_move",
+    "shortfall": 0.009082568807339389
+  },
+  {
+    "id": "8dfab2e6113ce22d6143",
+    "symbol": "AI",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-18",
+    "base": 4.81,
+    "due": "2026-12-28",
+    "status": "loss",
+    "settled": "2026-12-28",
+    "best": 0.0363825363825363,
+    "worst": 0.05925155925155923,
+    "hit": null,
+    "reason": "below_target",
+    "shortfall": 0.0736174636174637
   }
 ]
