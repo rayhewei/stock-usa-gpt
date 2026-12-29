@@ -1,7 +1,7 @@
 {
   "day": "2026-12-28",
   "scope": "cloud",
-  "stage": "waiting for independent forecasts",
+  "stage": "window closed",
   "policy": "e3826f3d781f11fe983ba1498d97d395ba7a51c4cca660a2f0ca8e7020129ea4",
   "source": "f257e571bbb405e12eb1ea6d24f7145121f565a07e377efacc642e6d9393b566",
   "counts": {
@@ -19,18 +19,18 @@
     }
   },
   "operations": {
-    "messages": 23,
-    "requests": 7,
-    "completed": 6,
-    "open": 3,
-    "escalated": 0,
+    "messages": 31,
+    "requests": 8,
+    "completed": 8,
+    "open": 2,
+    "escalated": 1,
     "channels": {
-      "supervision": 13,
-      "incidents": 7,
-      "competition": 3
+      "supervision": 16,
+      "incidents": 9,
+      "competition": 6
     },
-    "duplicateVotesCollapsed": 0,
-    "meanResponseMs": 33177938.666666668
+    "duplicateVotesCollapsed": 131,
+    "meanResponseMs": 31787737.125
   },
   "stats": [
     {
