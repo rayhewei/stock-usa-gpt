@@ -1,6 +1,6 @@
 # V1 paper research · 2026-12-28
 
-Generation 48 tested 72 new rules plus 10 parents across 4527 of 4663 symbols.
+Generation 49 tested 72 new rules plus 10 parents across 4527 of 4663 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
@@ -45,7 +45,7 @@ Category C counts moves strictly beyond 15% from the close in either direction w
 |---|---|---|---|---|
 | A | 14ec0b22b38ee716caa7 | 82/119 (68.9%) | 84/139 (60.4%) | 47/96 (49.0%) |
 | A | 937bd7be73222703afd6 | 138/240 (57.5%) | 233/419 (55.6%) | 33/85 (38.8%) |
-| A | a349c61f35888ffebfe0 | 151/251 (60.2%) | 161/286 (56.3%) | 115/220 (52.3%) |
+| A | ee43fcf546e1b3d25f92 | 90/134 (67.2%) | 88/150 (58.7%) | 52/101 (51.5%) |
 | B | 14ec0b22b38ee716caa7 | 93/114 (81.6%) | 79/126 (62.7%) | 45/78 (57.7%) |
 | B | 49720000c18ac3e37133 | 117/143 (81.8%) | 72/115 (62.6%) | 56/96 (58.3%) |
 | B | 8d43374c75afbe11b1a2 | 99/119 (83.2%) | 52/81 (64.2%) | 37/65 (56.9%) |
