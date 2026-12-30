@@ -1,17 +1,17 @@
-# V1-F paper research for 2026-12-28
+# V1-F paper research for 2026-12-29
 
-4593 symbols. V1-E matched forecasts available for 100 ticker/category pairs.
+4589 symbols. V1-E matched forecasts available for 62 ticker/category pairs.
 
 ## 2026 retrospective results
 
 |Category|Training|Hits|Trials|Hit rate|Brier score|Constant baseline Brier|
 |---|---|---:|---:|---:|---:|---:|
-|A|pretrained|5140|11036|46.57%|0.058249|0.072087|
-|A|scratch|5040|10853|46.44%|0.058263|0.072087|
-|B|pretrained|3907|8835|44.22%|0.063442|0.07851|
-|B|scratch|3707|8289|44.72%|0.063353|0.07851|
-|C|pretrained|6677|10214|65.37%|0.050923|0.073594|
-|C|scratch|6618|10106|65.49%|0.050734|0.073594|
+|A|pretrained|4690|9575|48.98%|0.058113|0.071788|
+|A|scratch|4693|9730|48.23%|0.058242|0.071788|
+|B|pretrained|2416|4568|52.89%|0.063348|0.07803|
+|B|scratch|2618|5088|51.45%|0.063381|0.07803|
+|C|pretrained|6693|10310|64.92%|0.050514|0.07314|
+|C|scratch|6949|11022|63.05%|0.050334|0.07314|
 
 Lower Brier scores mean smaller probability errors. The 40% screen is for paper research. Category C uses the first crossing and counts either side as a hit.
 
@@ -19,20 +19,20 @@ Lower Brier scores mean smaller probability errors. The 40% screen is for paper 
 
 |Category|Strategy|New|Hits|Settled|Dates|Status|
 |---|---|---:|---:|---:|---:|---|
-|A|pretrained|8|23|50|2|collecting|
-|A|scratch|8|22|45|2|collecting|
-|A|adaptive-F|6|22|45|2|collecting|
-|A|E-only|42|7|22|2|collecting|
+|A|pretrained|4|24|54|3|collecting|
+|A|scratch|5|25|53|3|collecting|
+|A|adaptive-F|4|25|53|3|collecting|
+|A|E-only|28|9|27|3|collecting|
 |A|E+F|4|3|4|1|collecting|
-|B|pretrained|14|0|0|0|collecting|
-|B|scratch|8|0|0|0|collecting|
-|B|adaptive-F|18|0|0|0|collecting|
-|B|E-only|45|0|0|0|collecting|
-|B|E+F|6|0|0|0|collecting|
-|C|pretrained|2|32|62|2|collecting|
-|C|scratch|1|28|57|2|collecting|
-|C|adaptive-F|1|29|59|2|collecting|
-|C|E-only|13|0|0|0|collecting|
+|B|pretrained|0|0|0|0|collecting|
+|B|scratch|0|0|0|0|collecting|
+|B|adaptive-F|0|0|0|0|collecting|
+|B|E-only|24|0|0|0|collecting|
+|B|E+F|7|0|0|0|collecting|
+|C|pretrained|2|33|68|3|collecting|
+|C|scratch|1|30|66|3|collecting|
+|C|adaptive-F|2|31|67|3|collecting|
+|C|E-only|10|0|1|1|collecting|
 |C|E+F|0|0|0|0|collecting|
 
 No Slack delivery from V1-F. Forward results are separate from historical model selection.
