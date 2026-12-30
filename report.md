@@ -1,10 +1,10 @@
 # V1-O research board · 2026-12-29
 
-cloud · waiting for independent forecasts · paper comparison only
+cloud · window closed · paper comparison only
 
 ## H · Collaboration activity
 
-18 messages, 3 completed requests, 5 open requests, 0 escalations.
+30 messages, 7 completed requests, 3 open requests, 1 escalations.
 
 ## K · Independent measurement
 
@@ -16,9 +16,9 @@ cloud · waiting for independent forecasts · paper comparison only
 
 ## Review channels
 
-- supervision · 9
-- incidents · 6
-- competition · 3
+- supervision · 15
+- incidents · 9
+- competition · 6
 
 [Comparison metrics](report.json) · [Searchable HTML download](board.html) · [Daily records](days)
 
