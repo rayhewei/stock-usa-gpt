@@ -471,5 +471,66 @@
         "liftPP": 4.587266718991446
       }
     ]
+  },
+  {
+    "topic": "CEO Turnover Uncertainty and Extreme Stock Moves",
+    "question": "Do unexpected CEO departures with interim replacements increase the probability of a Category C move in both rising and falling markets?",
+    "paper": "The Impact of CEO Turnover on Equity Volatility",
+    "paperUrl": "https://www.newyorkfed.org/research/staff_reports/sr166.html",
+    "dataset": "SEC EDGAR Submissions API and Form 8-K Item 5.02 disclosures",
+    "datasetUrl": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "fieldsNeeded": "Capture first public dissemination time, accession number, historical ticker mapping, CEO departure reason, interim status, successor origin, concurrent disclosures, verified signal close above $9 and subsequent five-session highs and lows.",
+    "risks": "Departure reasons may be ambiguous. Earlier announcements, concurrent earnings, sparse events and survivorship bias can distort results. Respect SEC fair-access rules and third-party exhibit rights.",
+    "falsification": "Compare unseen turnover events with same-ticker controls matched on volatility, volume and SPY regime. Reject the proposed effect if Category C frequency fails to improve in either regime. Record historical and prospective hits and completions separately.",
+    "experiment": "Test unusually active, volatile stocks with negative beta-adjusted returns as an uncertainty proxy. This does not establish CEO turnover. Score moves strictly beyond 15% either way from signal close within five sessions. Evaluate each ticker independently across both SPY regimes. No results yet.",
+    "direction": -1,
+    "conditions": [
+      {
+        "field": "beta60",
+        "op": ">=",
+        "value": 0.8
+      },
+      {
+        "field": "relVol",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "residual5",
+        "op": "<=",
+        "value": -3
+      },
+      {
+        "field": "vol20",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "id": "6371bafd11878d799032",
+    "firstSeen": "2026-12-29",
+    "status": "dataset review required",
+    "comparison": [
+      {
+        "category": "A",
+        "n": 16188,
+        "wins": 3470,
+        "peerRate": 0.18376679525397177,
+        "liftPP": 3.0589518064535755
+      },
+      {
+        "category": "B",
+        "n": 14228,
+        "wins": 2822,
+        "peerRate": 0.1806848926300044,
+        "liftPP": 1.7656406217338878
+      },
+      {
+        "category": "C",
+        "n": 16188,
+        "wins": 4192,
+        "peerRate": 0.21068086130904268,
+        "liftPP": 4.827639097660102
+      }
+    ]
   }
 ]

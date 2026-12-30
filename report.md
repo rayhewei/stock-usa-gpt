@@ -1,46 +1,53 @@
 # V1-D research discovery · 2026-12-29
 
-Round 48 evaluated 58 distinct rules across 4487 of 4666 symbols. 72 paper forecasts for this close. 0 forward qualifications.
+Round 49 evaluated 59 distinct rules across 4558 of 4660 symbols. 72 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
 | Engine | As of | Pending | Completed hits | Opposite moves | Below target | Missing |
 |---|---|---|---|---|---|---|
-| A | 2026-12-28 | 136 | 1/7 (14.3%) | 4 | 2 | 0 |
-| B | 2026-12-28 | 343 | 5/26 (19.2%) | 5 | 16 | 0 |
-| C | 2026-12-28 | 220 | 5/11 (45.5%) | 0 | 6 | 0 |
+| A | 2026-12-29 | 199 | 2/11 (18.2%) | 4 | 5 | 0 |
+| B | 2026-12-29 | 437 | 7/50 (14.0%) | 8 | 35 | 0 |
+| C | 2026-12-29 | 274 | 6/15 (40.0%) | 0 | 9 | 0 |
 
-- A · Refresh stale ledger — Latest snapshot dated 2026-12-28
-- A · Resolve data gaps — 0 missing windows, 4 overdue, 0 invalid entries.
-- B · Refresh stale ledger — Latest snapshot dated 2026-12-28
-- B · Resolve data gaps — 0 missing windows, 24 overdue, 0 invalid entries.
-- C · Refresh stale ledger — Latest snapshot dated 2026-12-28
-- C · Resolve data gaps — 0 missing windows, 4 overdue, 0 invalid entries.
-- A · Forward evidence — 3 distinct completed origin dates out of 20 for review. 136 pending.
-- A · Direction errors — A bear had 4 opposite moves in 7 completed forecasts. Test market regime controls.
-- A · Move size — A bear had 2 below-target losses in 7 completed forecasts. Test volatility filters.
-- B · Forward evidence — 3 distinct completed origin dates out of 20 for review. 343 pending.
-- B · Direction errors — A bull had 3 opposite moves in 4 completed forecasts. Test market regime controls.
-- B · Move size — A bull had 1 below-target losses in 4 completed forecasts. Test volatility filters.
-- B · Direction errors — A bear had 2 opposite moves in 11 completed forecasts. Test market regime controls.
-- B · Move size — A bear had 6 below-target losses in 11 completed forecasts. Test volatility filters.
-- B · Move size — C bull had 1 below-target losses in 2 completed forecasts. Test volatility filters.
-- B · Move size — C bear had 8 below-target losses in 9 completed forecasts. Test volatility filters.
-- C · Forward evidence — 2 distinct completed origin dates out of 20 for review. 220 pending.
-- C · Move size — A bull had 2 below-target losses in 6 completed forecasts. Test volatility filters.
-- C · Move size — A bear had 3 below-target losses in 3 completed forecasts. Test volatility filters.
-- C · Move size — C bear had 1 below-target losses in 1 completed forecasts. Test volatility filters.
-- A · Universe coverage — 136 excluded symbols. Check coverage bias.
-- B · Universe coverage — 73 excluded symbols. Check coverage bias.
-- C · Universe coverage — 138 excluded symbols. Check coverage bias.
+- A · Forward evidence — 4 distinct completed origin dates out of 20 for review. 199 pending.
+- A · Direction errors — A bear had 4 opposite moves in 10 completed forecasts. Test market regime controls.
+- A · Move size — A bear had 4 below-target losses in 10 completed forecasts. Test volatility filters.
+- A · Move size — C bear had 1 below-target losses in 1 completed forecasts. Test volatility filters.
+- B · Forward evidence — 4 distinct completed origin dates out of 20 for review. 437 pending.
+- B · Direction errors — A bull had 6 opposite moves in 9 completed forecasts. Test market regime controls.
+- B · Move size — A bull had 3 below-target losses in 9 completed forecasts. Test volatility filters.
+- B · Direction errors — A bear had 2 opposite moves in 18 completed forecasts. Test market regime controls.
+- B · Move size — A bear had 12 below-target losses in 18 completed forecasts. Test volatility filters.
+- B · Move size — C bull had 5 below-target losses in 7 completed forecasts. Test volatility filters.
+- B · Move size — C bear had 15 below-target losses in 16 completed forecasts. Test volatility filters.
+- C · Forward evidence — 3 distinct completed origin dates out of 20 for review. 274 pending.
+- C · Move size — A bull had 2 below-target losses in 7 completed forecasts. Test volatility filters.
+- C · Move size — A bear had 4 below-target losses in 4 completed forecasts. Test volatility filters.
+- C · Move size — C bear had 3 below-target losses in 3 completed forecasts. Test volatility filters.
+- A · Universe coverage — 127 excluded symbols. Check coverage bias.
+- B · Universe coverage — 74 excluded symbols. Check coverage bias.
+- C · Universe coverage — 129 excluded symbols. Check coverage bias.
 
-Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
+Seven-day review. Assign 40% of research time to C for its fewest completed origin dates in 30 days. Allocate 30% to each other engine.
 
-Thirty-day review. Resolve ledger gaps before comparing engines.
+Thirty-day review. Continue collection. At least one engine has fewer than 20 completed origin dates in the last 30 days.
 
 ## Proposed domains
 
 Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.
+
+### CEO Turnover Uncertainty and Extreme Stock Moves
+
+Do unexpected CEO departures with interim replacements increase the probability of a Category C move in both rising and falling markets?
+
+[Paper](https://www.newyorkfed.org/research/staff_reports/sr166.html) · [Dataset](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · Pending data review
+
+Proxy tested · bear beta60>=0.8 relVol>=1.5 residual5<=-3 vol20>=3
+
+- A · 3470/16188 (21.4%) · 3.06 percentage points versus peers
+- B · 2822/14228 (19.8%) · 1.77 percentage points versus peers
+- C · 4192/16188 (25.9%) · 4.83 percentage points versus peers
 
 ### Cybersecurity Incident Disclosures and Extreme Stock Moves
 
@@ -102,33 +109,21 @@ Proxy tested · bull relVol>=1.4 residual5<=-4 vol20>=3
 - B · 10879/36265 (30.0%) · 3.34 percentage points versus peers
 - C · 13958/42684 (32.7%) · 6.19 percentage points versus peers
 
-### Patent Grant Surprises and Extreme Stock Moves
-
-Do unusually large weekly patent grant counts relative to an issuer's historical baseline predict extreme five-session stock moves across rising and falling markets?
-
-[Paper](https://www.nber.org/papers/w17769) · [Dataset](https://catalog.data.gov/dataset/patent-grant-bibliographic-text-1976-present) · Pending data review
-
-Proxy tested · bull beta60>=0.8 relVol>=1.5 residual5>=2 vol20>=3
-
-- A · 1517/4851 (31.3%) · 5.53 percentage points versus peers
-- B · 1307/4125 (31.7%) · 3.62 percentage points versus peers
-- C · 1673/4851 (34.5%) · 7.46 percentage points versus peers
-
 ## Exploratory rankings
 
 Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 363/800 (45.4%) | 722/1798 (40.2%) | 326/839 (38.9%) |
-| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 676/1564 (43.2%) | 1006/2612 (38.5%) | 487/1217 (40.0%) |
-| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 564/1412 (39.9%) | 1317/3470 (38.0%) | 518/1391 (37.2%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 289/605 (47.8%) | 593/1312 (45.2%) | 246/571 (43.1%) |
-| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 512/1115 (45.9%) | 792/1871 (42.3%) | 338/811 (41.7%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 328/734 (44.7%) | 750/1796 (41.8%) | 304/720 (42.2%) |
-| C | bear rank20>=0.9 ret60<=-25 vol20>=5 | 388/800 (48.5%) | 874/1798 (48.6%) | 520/839 (62.0%) |
-| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 388/800 (48.5%) | 874/1798 (48.6%) | 520/839 (62.0%) |
-| C | bear rank20>=0.25 ret60<=-25 vol20>=5 | 1903/4108 (46.3%) | 1828/4210 (43.4%) | 1051/1911 (55.0%) |
+| A | bull rank20>=0.9 ret60<=-25 vol20>=5 | 366/807 (45.4%) | 723/1805 (40.1%) | 328/852 (38.5%) |
+| A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 677/1572 (43.1%) | 1008/2618 (38.5%) | 490/1238 (39.6%) |
+| A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 567/1419 (40.0%) | 1324/3491 (37.9%) | 523/1410 (37.1%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 293/612 (47.9%) | 593/1316 (45.1%) | 249/581 (42.9%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 511/1121 (45.6%) | 796/1878 (42.4%) | 339/824 (41.1%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 333/747 (44.6%) | 752/1802 (41.7%) | 307/730 (42.1%) |
+| C | bear rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 874/1805 (48.4%) | 528/852 (62.0%) |
+| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 874/1805 (48.4%) | 528/852 (62.0%) |
+| C | bear rank20>=0.25 ret60<=-25 vol20>=5 | 1909/4130 (46.2%) | 1830/4213 (43.4%) | 1062/1933 (54.9%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
