@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-29
 
-Round 49 evaluated 59 distinct rules across 4558 of 4660 symbols. 72 paper forecasts for this close. 0 forward qualifications.
+Round 50 evaluated 59 distinct rules across 4559 of 4659 symbols. 72 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -47,7 +47,7 @@ Proxy tested · bear beta60>=0.8 relVol>=1.5 residual5<=-3 vol20>=3
 
 - A · 3470/16188 (21.4%) · 3.06 percentage points versus peers
 - B · 2822/14228 (19.8%) · 1.77 percentage points versus peers
-- C · 4192/16188 (25.9%) · 4.83 percentage points versus peers
+- X · 4192/16188 (25.9%) · 4.83 percentage points versus peers
 
 ### Cybersecurity Incident Disclosures and Extreme Stock Moves
 
@@ -59,7 +59,7 @@ Proxy tested · bear relVol>=1.5 residual5<=-5 vol20>=3
 
 - A · 3693/17153 (21.5%) · 2.97 percentage points versus peers
 - B · 3033/15224 (19.9%) · 1.55 percentage points versus peers
-- C · 4493/17153 (26.2%) · 4.59 percentage points versus peers
+- X · 4493/17153 (26.2%) · 4.59 percentage points versus peers
 
 ### Trading Halts and Post-Resumption Extreme Moves
 
@@ -71,7 +71,7 @@ Proxy tested · bear relVol>=1.8 residual5<=-5 vol20>=3.5
 
 - A · 2348/9334 (25.2%) · 4.25 percentage points versus peers
 - B · 1991/8599 (23.2%) · 2.36 percentage points versus peers
-- C · 2916/9334 (31.2%) · 6.02 percentage points versus peers
+- X · 2916/9334 (31.2%) · 6.02 percentage points versus peers
 
 ### Nonroutine Insider Purchases and Extreme Stock Rebounds
 
@@ -83,7 +83,7 @@ Proxy tested · bull relative20<=-4 relVol>=1.25 residual5<=-5 vol20>=3
 
 - A · 4436/17258 (25.7%) · 4.17 percentage points versus peers
 - B · 3787/14701 (25.8%) · 2.67 percentage points versus peers
-- C · 4474/17258 (25.9%) · 4.55 percentage points versus peers
+- X · 4474/17258 (25.9%) · 4.55 percentage points versus peers
 
 ### Earnings Disclosure Volume and Delayed Stock Repricing
 
@@ -95,7 +95,7 @@ Proxy tested · bull relVol>=1.5 residual5>=3 ret60>=-15 vol20>=2.5
 
 - A · 4964/25182 (19.7%) · 3.49 percentage points versus peers
 - B · 4267/21889 (19.5%) · 1.90 percentage points versus peers
-- C · 4766/25182 (18.9%) · 3.85 percentage points versus peers
+- X · 4766/25182 (18.9%) · 3.85 percentage points versus peers
 
 ### Settlement Fail Surprises and Extreme Stock Moves
 
@@ -107,11 +107,11 @@ Proxy tested · bull relVol>=1.4 residual5<=-4 vol20>=3
 
 - A · 12700/42684 (29.8%) · 4.90 percentage points versus peers
 - B · 10879/36265 (30.0%) · 3.34 percentage points versus peers
-- C · 13958/42684 (32.7%) · 6.19 percentage points versus peers
+- X · 13958/42684 (32.7%) · 6.19 percentage points versus peers
 
 ## Exploratory rankings
 
-Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.
+Category X scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.
 
 | Category | Rule | Development | Validation | 2026 to Dec 16 |
 |---|---|---|---|---|
@@ -119,11 +119,11 @@ Category C scores a move strictly above 15% in either direction from the signal 
 | A | bull rank20>=0.75 ret60<=-25 vol20>=5 | 677/1572 (43.1%) | 1008/2618 (38.5%) | 490/1238 (39.6%) |
 | A | bull rank20>=0.9 ret60<=-10 vol20>=5 | 567/1419 (40.0%) | 1324/3491 (37.9%) | 523/1410 (37.1%) |
 | B | bull rank20>=0.9 ret60<=-25 vol20>=5 | 293/612 (47.9%) | 593/1316 (45.1%) | 249/581 (42.9%) |
-| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 511/1121 (45.6%) | 796/1878 (42.4%) | 339/824 (41.1%) |
-| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 333/747 (44.6%) | 752/1802 (41.7%) | 307/730 (42.1%) |
-| C | bear rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 874/1805 (48.4%) | 528/852 (62.0%) |
-| C | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 874/1805 (48.4%) | 528/852 (62.0%) |
-| C | bear rank20>=0.25 ret60<=-25 vol20>=5 | 1909/4130 (46.2%) | 1830/4213 (43.4%) | 1062/1933 (54.9%) |
+| B | bull rank20>=0.75 ret60<=-25 vol20>=5 | 511/1121 (45.6%) | 795/1878 (42.3%) | 339/824 (41.1%) |
+| B | bull rank20>=0.9 ret60<=-25 vol20>=4 | 333/747 (44.6%) | 752/1803 (41.7%) | 307/730 (42.1%) |
+| X | bear rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 875/1805 (48.5%) | 528/852 (62.0%) |
+| X | bull rank20>=0.9 ret60<=-25 vol20>=5 | 391/807 (48.5%) | 875/1805 (48.5%) | 528/852 (62.0%) |
+| X | bear rank20>=0.25 ret60<=-25 vol20>=5 | 1909/4130 (46.2%) | 1829/4212 (43.4%) | 1062/1933 (54.9%) |
 
 Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.
 
