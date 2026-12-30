@@ -1,13 +1,24 @@
 'use strict'
 
+const {spec,hitChange,isEither}=require('./categories.cjs')
+// Only the original three targets had a unique (h,t) pair. Keep older
+// directional callers working and carry an explicit category for D.
+function scoringRule(h,t,category){
+  if(category===undefined&&h===15&&t===.5)category='C15'
+  if(category===undefined)return {either:isEither(h,t),hit:x=>x>t+1e-10}
+  const rule=spec(category)
+  if(rule.h!==h||rule.t!==t)throw Error('Inconsistent category horizon or threshold')
+  return {either:rule.either,hit:change=>hitChange(change,category)}
+}
+
 // Each call starts fresh for one ticker and one horizon. Signals are known at close.
-function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=null) {
+function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=null, category) {
   const names = ['VolumeBreakout', 'TrendPullback', 'GapFollowThrough',
     'FailedBreakout', 'ShockReversal', 'RangeExpansion', 'VolatileMomentum',
     'OnlineLogit']
   const methods = names.map(name => ({ name, signals: Array(rows.length).fill(0) }))
   const features = []
-  const either=require('./categories.cjs').isEither(h,t)
+  const {either,hit}=scoringRule(h,t,category)
   const weights = (either?[1,-1,0]:[1,-1]).map(() => [-2.2, ...Array(10).fill(0)])
   const clip = x => Math.min(2, Math.max(-2, x))
   const probability = (w, x) => 1 / (1 + Math.exp(-w.reduce((v, a, k) => v + a*x[k], 0)))
@@ -54,8 +65,8 @@ function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=nul
       const base = rows[b].close
       let up = 0, down = 0
       for (let j = b+1; j <= i; j++) {
-        if (rows[j].high/base-1 > t+1e-10) up = 1
-        if (1-rows[j].low/base > t+1e-10) down = 1
+        if (hit(rows[j].high/base-1)) up = 1
+        if (hit(1-rows[j].low/base)) down = 1
       }
       const x = features[b], rate = step / Math.sqrt(1 + trained/500)
       weights.forEach((w,d) => {
@@ -75,4 +86,4 @@ function research(rows, h, t, cutoff='2026', step=.04, floor=.25, confidence=nul
   return methods
 }
 
-module.exports = {research}
+module.exports = {research,scoringRule}

@@ -1,13 +1,15 @@
 const {counts,rates}=require('./direction.cjs')
-const {categories,spec,targets,isEither}=require('./categories.cjs')
-const groups=categories.map(c=>[c,spec(c).h,spec(c).t])
+const {monitorCategories,spec,targets}=require('./categories.cjs')
+const {research,scoringRule}=require('./research.cjs')
 const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
 if(require('node:worker_threads').isMainThread)process.chdir(__dirname)
 const read=p=>fs.readFileSync(p,'utf8').trim()
 const {universe,eligible,minimum}=require('./universe.cjs')
 const {above90}=require('./qualification.cjs')
 const day=latest()
-const write=(p,s)=>{fs.writeFileSync(p+'.tmp',s);fs.renameSync(p+'.tmp',p)}
+const isolated=require.main===module&&process.argv.includes('--fifteen-only')
+const output=isolated?'supervisor/private/fifteen/':''
+const write=(p,s)=>{p=output+p;fs.writeFileSync(p+'.tmp',s);fs.renameSync(p+'.tmp',p)}
 const csv=(p,rows,emptyHeader)=>write(p,[rows.length?Object.keys(rows[0]).join(','):emptyHeader,...rows.map(r=>Object.values(r).map(v=>JSON.stringify(v)).join(','))].join('\n')+'\n')
 function bars(symbol,asOf=day){
  if(!/^[A-Z.-]+$/.test(symbol))throw Error(symbol)
@@ -22,13 +24,13 @@ function bars(symbol,asOf=day){
  if(last!==asOf)throw Error(symbol+' stale '+last+' expected '+asOf)
  return rows
 }
-function outcome(rows,i,h,t,d){
+function outcome(rows,i,h,t,d,category,rule=scoringRule(h,t,category)){
  const base=rows[i].close
- if(isEither(h,t)){
+ if(rule.either){
   let firstHit='',firstSide='',extreme=0,upHit=false,downHit=false
   for(const r of rows.slice(i+1,i+h+1)){
    const up=r.high/base-1,down=1-r.low/base
-   const u=up>t+1e-10,v=down>t+1e-10
+   const u=rule.hit(up),v=rule.hit(down)
    if(!firstHit&&(u||v)){firstHit=r.date;firstSide=u&&v?'both':u?'up':'down'}
    upHit||=u;downHit||=v
    if(up>Math.abs(extreme))extreme=up
@@ -39,16 +41,26 @@ function outcome(rows,i,h,t,d){
  let hit='',max=-Infinity
  for(let j=i+1;j<=i+h;j++){
  let r=rows[j],change=d*((d===1?r.high:r.low)/base-1)
- if(change>t+1e-10&&!hit)hit=r.date
+ if(rule.hit(change)&&!hit)hit=r.date
  max=Math.max(max,change)
  }
  return {firstHit:hit,extremePct:+(100*d*max).toFixed(4),firstSide:hit?(d===1?'up':'down'):'',hintHit:!!hit}
 }
-function score(rows,signals,h,t,d,start,end,log){
+function startIndex(rows,start){
+ let lo=0,hi=rows.length
+ while(lo<hi){
+  const mid=(lo+hi)>>>1
+  if(rows[mid].date<start)lo=mid+1
+  else hi=mid
+ }
+ return lo
+}
+function score(rows,signals,h,t,d,start,end,log,category){
+ const rule=scoringRule(h,t,category)
  let n=0,w=0
- for(let i=0;i+h<rows.length;i++){
- if(rows[i].date<start||rows[i+h].date>=end||signals[i]!==d)continue
- let result=outcome(rows,i,h,t,d)
+ for(let i=startIndex(rows,start);i+h<rows.length&&rows[i+h].date<end;i++){
+ if(signals[i]!==d)continue
+ let result=outcome(rows,i,h,t,d,category,rule)
  n++;if(result.firstHit)w++
  if(log)log({date:rows[i].date,close:rows[i].close,through:rows[i+h].date,...result})
  i+=h-1
@@ -56,9 +68,8 @@ function score(rows,signals,h,t,d,start,end,log){
  return {w,n,pct:n?+(w*100/n).toFixed(2):''}
 }
 module.exports={score,outcome,bars,evaluate}
-function evaluate(symbols,coverage){
- const {research}=require('./research.cjs')
-
+function evaluate(symbols,coverage,{categories=monitorCategories,challengers=true}={}){
+ const groups=categories.map(c=>[c,spec(c).h,spec(c).t,spec(c).either])
  const audit=[],shadow=[],stats=[],events=[],watch=[],snapshot=[],alerts=[]
  for(const symbol of symbols){
  let rows
@@ -73,22 +84,23 @@ function evaluate(symbols,coverage){
  }
  audit.push({symbol,status:'scanned',first:rows[0].date,last:day,rows:rows.length,reason:''})
  const {close}=rows.at(-1)
- for(const [category,h,t] of groups){
- const methods=research(rows,h,t)
- shadow.push(...require('./evolve.cjs')(rows,h,t,score,symbol,category))
+ const firstLive=startIndex(rows,'2026')
+ for(const [category,h,t,either] of groups){
+ const methods=research(rows,h,t,'2026',.04,.25,null,category)
+ if(challengers)shadow.push(...require('./evolve.cjs')(rows,h,t,score,symbol,category))
  let pool=[]
  for(const {name,signals} of methods){
  if(signals.length!==rows.length)throw Error(name)
  for(const d of [1,-1]){
  const key={symbol,category,method:name,direction:d===1?'bull':'bear'}
- const val=score(rows,signals,h,t,d,'2022','2026')
- const test=score(rows,signals,h,t,d,'2026','2027',r=>events.push({...key,...r}))
- const sides=category==='C'?counts():null
- const live=score(rows,signals,h,t,d,'2026','9999',sides?e=>sides[e.firstSide||'neither']++:undefined)
+ const val=score(rows,signals,h,t,d,'2022','2026',undefined,category)
+ const test=score(rows,signals,h,t,d,'2026','2027',r=>events.push({...key,...r}),category)
+ const sides=either?counts():null
+ const live=score(rows,signals,h,t,d,'2026','9999',sides?e=>sides[e.firstSide||'neither']++:undefined,category)
  const split=rates(sides)
  let eligible=0
- for(let i=0;i<rows.length-1;i++){
-  if(rows[i].date>='2026'&&i>=eligible&&signals[i]===d)eligible=i+h
+ for(let i=firstLive;i<rows.length-1;i++){
+  if(i>=eligible&&signals[i]===d)eligible=i+h
  }
  const active=signals.at(-1)===d && rows.length-1>=eligible
  const r={...key,valWins:val.w,valN:val.n,valPct:val.pct,testWins:test.w,testN:test.n,testPct:test.pct,monitorWins:live.w,monitorN:live.n,active,selected:false,...split}
@@ -108,10 +120,14 @@ function evaluate(symbols,coverage){
  return {audit,shadow,stats,events,watch,snapshot,alerts}
 }
 async function main(){
+ // A catch-up research run cannot replace live evidence or publish forecasts.
+ const categories=isolated?['C15','D']:monitorCategories
+ const options=isolated?{categories,challengers:false}:{}
+ if(isolated)fs.mkdirSync(output,{recursive:true})
  const coverage=fs.existsSync('coverage.json')?JSON.parse(read('coverage.json')):{}
  const {all,symbols,requested,closes,below,missing}=universe(day)
  const {audit,shadow,stats,events,watch,snapshot,alerts}=symbols.length>=1000?
-  await require('./parallel-scan.cjs').run(symbols,coverage,day):evaluate(symbols,coverage)
+  await require('./parallel-scan.cjs').run(symbols,coverage,day,false,options):evaluate(symbols,coverage,options)
  if(latest()!==day||audit.length!==symbols.length||audit.some((r,i)=>r.symbol!==symbols[i]))throw Error('Scan date or symbol order changed')
  if(snapshot.some(r=>r.close!==closes.get(r.symbol)))throw Error('Close changed during scan')
  const bySymbol=new Map(audit.map(r=>[r.symbol,r]))
@@ -142,12 +158,15 @@ async function main(){
  const priceScreen={minimum,total:all.length,above:symbols.length,atOrBelow:below.length,missing:missing.length}
  const report={day,requested,priceScreen,scanned:snapshot.length/categories.length,excluded,summary,alerts}
  const result={...report,watch,snapshot,leaders:shadow.filter(x=>x.leader)}
+ if(isolated){report.researchOnly=true;result.researchOnly=true}
  write('latest.json',JSON.stringify(result,null,2))
  write('summary.json',JSON.stringify(report,null,2))
- fs.mkdirSync('history',{recursive:true})
- const id=require('node:crypto').createHash('sha256').update(JSON.stringify([categories,priceScreen,records])).digest('hex').slice(0,12)
- const path='history/'+day+'-'+id+'.json'
- if(!fs.existsSync(path))write(path,JSON.stringify(result,null,2))
+ if(!isolated){
+  fs.mkdirSync('history',{recursive:true})
+  const id=require('node:crypto').createHash('sha256').update(JSON.stringify([categories,priceScreen,records])).digest('hex').slice(0,12)
+  const path='history/'+day+'-'+id+'.json'
+  if(!fs.existsSync(path))write(path,JSON.stringify(result,null,2))
+ }
  console.log(JSON.stringify({day,priceScreen,scanned:report.scanned,excluded:excluded.length,summary}))
  if(!snapshot.length&&requested)throw Error('No valid history. See universe.csv')
 }

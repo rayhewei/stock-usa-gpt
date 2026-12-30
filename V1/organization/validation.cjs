@@ -2,7 +2,7 @@
 // V1-K is the sole owner of issue time, maturity, the comparison sample and vetoes.
 const assert=require('node:assert/strict'),crypto=require('node:crypto')
 const {session,next,latest}=require('../calendar.cjs')
-const {spec}=require('../categories.cjs')
+const {spec,hitChange}=require('../categories.cjs')
 const {canIssue}=require('../lab/forward.cjs')
 const {windowFor}=require('../settlement.cjs')
 const digest=obj=>crypto.createHash('sha256').update(JSON.stringify(obj)).digest('hex')
@@ -30,10 +30,10 @@ function validate(s){
   if(r.calls.J)assert(Object.keys(r.votes).length>=2)
   for(const [id,d] of Object.entries(r.votes)){
    assert(s.sources[id]?.day===s.day&&s.sources[id].hash&&[1,-1,2].includes(d))
-   assert(d!==2||r.category==='C')
+   assert(d!==2||spec(r.category).either)
   }
   for(const [id,p] of Object.entries(r.calls)){
-   assert(models.includes(id)&&([1,-1].includes(p.d)||r.category==='C'&&p.d===2))
+   assert(models.includes(id)&&([1,-1].includes(p.d)||spec(r.category).either&&p.d===2))
    assert(Number.isFinite(p.p)&&p.p>=0&&p.p<=1)
   }
   assert(r.calls.equal)
@@ -84,7 +84,7 @@ function settle(events,day,data){
    const w=windowFor(data(r.symbol),origin,r.base,r.category,r.due)
    if(!w.bars){missing.push({symbol:r.symbol,category:r.category,origin,reason:w.missingReason});return}
    const up=w.bars.map(b=>b.high/r.base-1),down=w.bars.map(b=>1-b.low/r.base)
-   const first=v=>w.bars[v.findIndex(x=>x>spec(r.category).t+1e-10)]?.date||null
+   const first=v=>w.bars[v.findIndex(x=>hitChange(x,r.category))]?.date||null
    outcomes.push({origin,index,up:Math.max(...up),down:Math.max(...down),firstUp:first(up),firstDown:first(down),last:w.bars.at(-1).close/r.base-1})
   })
  }
@@ -92,8 +92,8 @@ function settle(events,day,data){
  return missing
 }
 function won(r,o,d){
- const {t,either}=spec(r.category)
- return (either?Math.max(o.up,o.down):d===1?o.up:o.down)>t+1e-10
+ const {either}=spec(r.category)
+ return hitChange(either?Math.max(o.up,o.down):d===1?o.up:o.down,r.category)
 }
 function history(events,policy){
  const done=[]

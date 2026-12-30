@@ -48,7 +48,7 @@ async function main(){
   if(!eligible(a.close)){console.log('Outside price screen',a.symbol,category);continue}
   const item=decision(a)
   if(!item){console.log('V1-H withheld',a.symbol,category);continue}
-  const {h,either}=spec(a.category)
+  const {h,either,inclusive}=spec(a.category)
   const {bullAbove,bearBelow}=targets(a.close,a.category)
   if(either&&(a.bullAbove!==bullAbove||a.bearBelow!==bearBelow))throw Error('Invalid '+category+' barriers')
   if(!Number.isSafeInteger(a.n)||a.n<1||!Number.isSafeInteger(a.wins)||a.wins*10<=a.n*9||a.wins>a.n)throw Error('Invalid prediction record')
@@ -58,8 +58,11 @@ async function main(){
    warnings.push('Close unconfirmed for '+a.symbol);continue
   }
   const up=a.direction==='bull'
+  if(a.category==='D')require('./direction.cjs').firstMove(a)
+  if(inclusive&&!either&&Math.abs(a.threshold-(up?bullAbove:bearBelow))>.000001)throw Error('Invalid Category C target')
   const side=either?require('./direction.cjs').label(a):up?'Bullish':'Bearish'
-  const target=either?'above $'+bullAbove+' or below $'+bearBelow:(up?'above $':'below $')+a.threshold
+  const upper=(inclusive?'at or above $':'above $')+bullAbove,lower=(inclusive?'at or below $':'below $')+bearBelow
+  const target=either?upper+' or '+lower:inclusive?(up?upper:lower):(up?'above $':'below $')+a.threshold
   let confirmation=''
   try{
    if(vision&&require('./vision/contest.cjs').confirmed(vision,a))confirmation=' (V1-I confirmed)'

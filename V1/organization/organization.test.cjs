@@ -6,6 +6,22 @@ const day='2026-12-22',recorded='2026-12-23T04:00:00Z',due=next(day,5)
 const sources=Object.fromEntries(AI.peers.map(id=>[id,{day,hash:'hash',picks:[]}]))
 const r={origin:day,due,symbol:'AXTI',base:100,market:'rising',category:'A',votes:{A:1,B:1},calls:{J:{p:.5,d:1},equal:{p:.5,d:1}}}
 const slate={day,recorded,sources,trainedThrough:'',dataHash:'data',policy:'test',requested:100,scanned:99,rows:[r]}
+test('K distinguishes the 15-session directional and either-side outcomes from legacy X',()=>{
+ const c={...r,category:'C15',due:next(day,15)}
+ const d={...c,category:'D',votes:{A:2},calls:{equal:{p:.5,d:2}}}
+ K.validate({...slate,rows:[c,d]})
+ assert.throws(()=>K.validate({...slate,rows:[{...c,due}]}))
+ assert.throws(()=>K.validate({...slate,rows:[{...d,category:'C15'}]}))
+ for(const sign of [1,-1]){
+  const o=sign===1?{up:.5,down:.49}:{up:.49,down:.5}
+  assert.equal(K.won(c,o,sign),true)
+  assert.equal(K.won(c,o,-sign),false)
+  assert.equal(K.won(d,o,2),true)
+  assert.equal(K.won(d,o,-sign),true)
+  assert.equal(K.won(d,{up:.499999,down:.499999},2),false)
+ }
+ assert.equal(K.won({...r,category:'C'},{up:.15,down:.15},2),false)
+})
 test('new panels only train on current closes above $9 and count unknown quotes against coverage',()=>{
  const screen={day,symbols:['UP'],below:['DOWN'],missing:[],requested:1,closes:new Map([['UP',9.01],['DOWN',9]])}
  const read=(symbol,date)=>{

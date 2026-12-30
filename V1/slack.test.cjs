@@ -34,6 +34,7 @@ async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledge
   require:id=>{assert.ok(Object.hasOwn(modules,id),id);return modules[id]},
   fetch:async(url,options)=>{
    assert.equal(url,'https://slack.com/api/chat.postMessage')
+   assert.equal(options.headers.Authorization,'Bearer stub')
    sent.push(JSON.parse(options.body).text)
    return {ok:true,json:async()=>({ok:accepted,channel:'DTEST',ts:Date.parse(day+'T23:00Z')/1000+'.000001'})}
   }
@@ -89,6 +90,48 @@ test('Category X reports either-side hits and first-direction frequencies while 
  assert.deepEqual(JSON.parse(receipts[1][1]).items.map(r=>[r.category,r.line]),[['C',0]])
  assert.match(sent[0],/Bullish first 54\.5% \/ Bearish first 36\.4%/)
  assert.match(sent[0],/above \$115 or below \$85, TrendPullback — 11 completed predictions, 10 hits, 90\.91% historical accuracy \(either direction\)/)
+})
+test('15-session bullish C and two-sided D keep inclusive targets and distinct accepted receipts',async()=>{
+ const through='2027-01-14'
+ const c={...base,category:'C15',through,threshold:150,bullAbove:150,bearBelow:50}
+ // Six bullish first, four bearish first, one same-day tie and one miss.
+ const d={...c,category:'D',n:12,wins:11,directionN:12,bullFirstPct:50,bearFirstPct:33.3,bothSameDayPct:8.3,neitherPct:8.3}
+ const {sent,receipts,errors}=await deliver([c,d,d],{record:true})
+ assert.deepEqual(errors,[])
+ assert.deepEqual(sent,[
+  'Level 1 — Historical opportunity | Category C, TEST, Bullish, 15 trading days through 2027-01-14, at or above $150, TrendPullback — 5 completed predictions, 5 hits, 100.00% historical accuracy\n'+
+  'Level 1 — Historical opportunity | Category D, TEST, Bullish first 50% / Bearish first 33.3% / Both same day 8.3% / Neither 8.3% (historical n=12), 15 trading days through 2027-01-14, at or above $150 or at or below $50, TrendPullback — 12 completed predictions, 11 hits, 91.67% historical accuracy (either direction)'
+ ])
+ assert.deepEqual(receipts[0],['slack-delivered.txt',day])
+ assert.equal(receipts[1][0],'delivery-receipt.json')
+ assert.doesNotMatch(receipts[1][1],/stub|recipient|channel|DTEST/)
+ const event=JSON.parse(receipts[1][1])
+ assert.equal(event.kind,'accepted')
+ assert.equal(event.recorded,day+'T23:00:00.000Z')
+ const fields={ticker:'TEST',method:'TrendPullback',hint:'bull',level:1,base:100,due:through}
+ assert.deepEqual(event.items,[
+  {...fields,category:'C15',line:0,wins:5,n:5},
+  {...fields,category:'D',line:1,wins:11,n:12,first:{bullPct:50,bearPct:33.3,bothPct:8.3,neitherPct:8.3}}
+ ])
+ const {check}=require('./director/deliveries.cjs')
+ check([event],'monitor')
+ event.items[1].first.bullPct=55
+ assert.throws(()=>check([event],'monitor'))
+ const rejected=await deliver([c,d],{record:true,accepted:false})
+ assert.equal(rejected.exitCode,1)
+ assert.deepEqual(rejected.receipts,[])
+})
+test('invalid C and D windows, targets or historical first-touch evidence cannot be sent',async()=>{
+ const c={...base,category:'C15',through:'2027-01-14',threshold:150,bullAbove:150,bearBelow:50}
+ const d={...c,category:'D',directionN:5,bullFirstPct:60,bearFirstPct:40,bothSameDayPct:0,neitherPct:0}
+ for(const invalid of [{...c,threshold:115},{...c,through:either.through},{...d,bearBelow:85},
+  {...d,through:either.through},{...d,directionN:4},{...d,bullFirstPct:undefined},
+  {...d,bullFirstPct:40,neitherPct:20}]){
+  const result=await deliver([invalid],{record:true})
+  assert.equal(result.exitCode,1)
+  assert.deepEqual(result.sent,[])
+  assert.deepEqual(result.receipts,[])
+ }
 })
 test('ensemble uses the ticker agreement record, independent of direction and adaptive counts',async()=>{
  const {sent}=await deliver([{...either,group:'ABD',method:'V1-E adaptive 25/25',wins:19,n:20}],{ensemble:true})

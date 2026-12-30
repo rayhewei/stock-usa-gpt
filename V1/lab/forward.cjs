@@ -1,7 +1,7 @@
 'use strict'
 const {session,next} = require('../calendar.cjs')
 
-const {categories,spec}=require('../categories.cjs')
+const {monitorCategories,spec,hitChange}=require('../categories.cjs')
 const key = ({id,category}) => JSON.stringify([id,category])
 const series = ({id,category,symbol}) => JSON.stringify([id,category,symbol])
 const {windowFor,originClose}=require('../settlement.cjs')
@@ -13,19 +13,27 @@ function settle(entry,day,rows) {
   const {t:threshold,either} = spec(category)
   const window=windowFor(rows,origin,base,category,due)
   if(!window.bars)return {...entry,status:'missing',...window}
-  let best = -Infinity, worst = -Infinity, hit = null
+  let best = -Infinity, worst = -Infinity, hit = null, firstSide = 'neither'
   for (const r of window.bars) {
     const date=r.date
     const up = r.high/base-1, down = 1-r.low/base
     best = Math.max(best,either ? Math.max(up,down) : direction === 1 ? up : down)
     worst = Math.max(worst,direction === 1 ? down : up)
-    if (!hit && best > threshold+1e-10) hit = date
+    if (!hit && hitChange(best,category)) {
+      hit = date
+      if (category === 'D') {
+        const bull = hitChange(up,category), bear = hitChange(down,category)
+        firstSide = bull && bear ? 'both' : bull ? 'up' : 'down'
+      }
+    }
   }
   const result = {...entry,status:hit ? 'win' : 'loss',settled:day,best,worst,hit}
+  // Daily bars cannot identify which side crossed first on a two-sided day.
+  if (category === 'D') result.firstSide = firstSide
   delete result.missingDate
   delete result.missingReason
   if (!hit) {
-    result.reason = worst > threshold+1e-10 ? 'opposite_move' : 'below_target'
+    result.reason = hitChange(worst,category) ? 'opposite_move' : 'below_target'
     result.shortfall = Math.max(0,threshold-best)
   }
   return result
@@ -86,7 +94,7 @@ function advance(previous,day,bySymbol,picks,now=new Date()) {
   // Freeze the complete slate on first issue. Reruns may repair missing bars.
   if (!same || migrate) for (const {id,symbol,category,direction} of picks) {
     if (same && category !== 'C') continue
-    if (!id || !symbol || !categories.includes(category) || ![1,-1].includes(direction))
+    if (!id || !symbol || !monitorCategories.includes(category) || ![1,-1].includes(direction))
       throw new Error('Invalid paper forecast')
     const k = series({id,symbol,category})
     if (blocked.has(k)) continue

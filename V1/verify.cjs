@@ -55,7 +55,7 @@ function assess(close,sources,history,alerts){
    const rows=history.slice(0,-1).concat({...q,date:gap[0].day})
    for(const a of gap){
     const {h,t}=require('./categories.cjs').spec(a.category)
-    const signal=research(rows,h,t).find(r=>r.name===a.method).signals.at(-1)
+    const signal=research(rows,h,t,'2026',.04,.25,null,a.category).find(r=>r.name===a.method).signals.at(-1)
     if(signal!==(a.direction==='bull'?1:-1))return 'review'
    }
   }

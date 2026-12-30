@@ -3,7 +3,8 @@
 // notification cannot establish which lines Slack actually accepted.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {next,session}=require('../calendar.cjs')
-const {spec,targets}=require('../categories.cjs')
+const {spec,targets,monitorCategories}=require('../categories.cjs')
+const {firstMove}=require('../direction.cjs')
 const {above90}=require('../qualification.cjs')
 const {eligible:inScope}=require('../universe.cjs')
 const {clock,digest,won}=require('../organization/validation.cjs')
@@ -26,11 +27,12 @@ function receipt({day,source,response,items,now=new Date()}){
   const {symbol:ticker,category,direction:hint,close:base,through:due,wins,n}=a
   assert(a.day===day)
   const target=targets(base,category)
-  if(category==='C')assert(a.bullAbove===target.bullAbove&&a.bearBelow===target.bearBelow)
+  if(spec(category).either)assert(a.bullAbove===target.bullAbove&&a.bearBelow===target.bearBelow)
   else assert(Math.abs(a.threshold-(hint==='bull'?target.bullAbove:target.bearBelow))<.000001)
   if(source==='ensemble')assert(typeof a.group==='string'&&a.group)
   const method=source==='ensemble'?'E/'+a.group:a.method
   const r={line,ticker,category,method,hint,level,base,due,wins,n}
+  if(category==='D')r.first=firstMove(a)
   const key=identity(r)
   if(unique.has(key))assert.deepEqual(unique.get(key),r)
   unique.set(key,r)
@@ -55,14 +57,21 @@ function check(events,source){
   if(previous)assert(e.day>previous.day||e.day===previous.day&&previous.kind==='empty'&&e.kind==='accepted'&&e.recorded>=previous.recorded)
   const methods=new Set(),lines=new Map()
   for(const r of e.items){
-   assert(Object.keys(r).sort().join(',')==='base,category,due,hint,level,line,method,n,ticker,wins')
+   assert(monitorCategories.includes(r.category))
+   const isD=r.category==='D'
+   assert(Object.keys(r).sort().join(',')===(isD?'base,category,due,first,hint,level,line,method,n,ticker,wins':'base,category,due,hint,level,line,method,n,ticker,wins'))
+   if(isD){
+    const f=r.first
+    assert.deepEqual(f,firstMove({n:r.n,wins:r.wins,directionN:r.n,bullFirstPct:f.bullPct,
+     bearFirstPct:f.bearPct,bothSameDayPct:f.bothPct,neitherPct:f.neitherPct}))
+   }
    assert(typeof r.ticker==='string'&&/^[A-Z]+(?:[.-][A-Z]+)*$/.test(r.ticker)&&inScope(r.base))
    assert(typeof r.method==='string'&&(source==='ensemble'?/^E\/[a-zA-Z0-9_-]+$/:/^[a-zA-Z0-9_-]+$/).test(r.method))
    assert(['bull','bear'].includes(r.hint)&&[1,2].includes(r.level)&&(source!=='ensemble'||r.level===2))
    assert(r.n>=5&&above90(r.wins,r.n)&&r.due===next(e.day,spec(r.category).h))
    assert(Number.isSafeInteger(r.line)&&r.line>=0&&!methods.has(identity(r)))
    methods.add(identity(r))
-   const key=[r.ticker,r.category,r.category==='C'?'either':r.hint,r.level,r.base].join(':')
+   const key=[r.ticker,r.category,spec(r.category).either?'either':r.hint,r.level,r.base].join(':')
    if(lines.has(r.line))assert.equal(lines.get(r.line),key)
    lines.set(r.line,key)
   }
@@ -97,7 +106,7 @@ function deliveries({day,eligible,dir=directory,load=require('../learning/scanne
    messages++
    for(const item of e.items){
     const {ticker,category,method,hint,level,base,due,line}=item
-    const signal=[source,e.day,line].join('/'),direction=category==='C'?'either':hint
+    const signal=[source,e.day,line].join('/'),direction=spec(category).either?'either':hint
     const r={id:signal+'/'+identity(item),signal,source,owner:source==='ensemble'?'E':'A',
      ticker,category,method,direction,hint,level,origin:e.day,base,due,eligible:eligible.has(ticker),
      hitsAtIssue:item.wins,completedAtIssue:item.n,status:'pending',hit:null}

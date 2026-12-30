@@ -149,3 +149,47 @@ test('incorrect expiry and duplicate final bar cannot count as an early win',()=
  rows.splice(5,0,rows[5])
  assert.equal(run(s,6,rows).entries[0].missingReason,'missing_or_duplicate_session')
 })
+
+test('15-session C and D are inclusive, independent of X and frozen on first issue',()=>{
+ const rows=bars(16)
+ rows[0].high=160
+ rows[0].low=40
+ rows[16].high=160
+ rows[16].low=40
+ const picks=['C','C15','D'].map(category=>({...pick,category}))
+ const issued=run(null,0,rows,[...picks,...picks])
+ assert.deepEqual(issued.entries.map(e=>e.due),[date(5),date(15),date(15)])
+ const old=run(null,0,rows,[picks[0]])
+ const same=advance(old,origin,new Map([['X',rows]]),picks,new Date('2026-12-17T22:00:00Z'))
+ assert.deepEqual(same,old)
+ const pending=run(issued,14,rows,picks.slice(1))
+ assert.deepEqual(pending.entries.map(e=>e.status),['loss','pending','pending'])
+ assert.deepEqual(run(issued,16,rows).entries.map(e=>e.status),['loss','loss','loss'])
+ rows[15].high=149.99999
+ rows[15].low=50.00001
+ assert.equal(run(issued,15,rows).entries[2].firstSide,'neither')
+ rows[15].low=50
+ const down=run(issued,15,rows)
+ assert.deepEqual(down.entries.map(e=>e.status),['loss','loss','win'])
+ assert.equal(down.entries[1].reason,'opposite_move')
+ assert.equal(down.entries[2].firstSide,'down')
+ assert.equal(down.entries[2].hit,date(15))
+ const bearish=run(null,0,rows,[{...picks[1],direction:-1}])
+ assert.equal(run(bearish,15,rows).entries[0].status,'win')
+ rows[15].high=150
+ const both=run(issued,15,rows)
+ assert.deepEqual(both.entries.map(e=>e.status),['loss','win','win'])
+ assert.equal(both.entries[2].firstSide,'both')
+ rows[2].high=150
+ const missing=run(issued,15,rows.filter((_,i)=>i!==14))
+ assert.equal(missing.entries[2].status,'missing')
+ assert.equal(missing.stats[2].n,0)
+ const repaired=run(missing,15,rows,picks.slice(1))
+ assert.equal(repaired.entries[2].firstSide,'up')
+ assert.equal(repaired.entries[2].hit,date(2))
+ assert.equal(repaired.entries.length,3) // A same-close repair cannot add a late pick.
+ assert.deepEqual(run(repaired,15,rows,picks),repaired)
+ const renewed=run(issued,15,rows,picks.slice(1))
+ assert.equal(renewed.entries.length,5)
+ assert.deepEqual(renewed.entries.slice(-2).map(e=>e.origin),[date(15),date(15)])
+})

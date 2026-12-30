@@ -64,6 +64,28 @@ test('same method on a losing stock cannot veto a standard alert',()=>{
  assert.equal(check().approved.length,0)
  assert.deepEqual(check().notifications.map(x=>x.level),[1])
 })
+test('15-day C and D retain independent history, price checks and level gates for the same ticker',()=>{
+ const quote={symbol:'AAA',status:'matched',close:100}
+ const a={symbol:'AAA',category:'C15',day,through:next(day,15),method:'solo',direction:'bull',close:100,n:5,wins:5,valN:12,valWins:2}
+ const d={...a,category:'D'}
+ const data=new Map([['AAA',[{date:day,close:100}]],['SPY',Array(21).fill({close:100})]])
+ const prior={day:'2026-12-17',entries:[],stats:[]}
+ for(let i=0;i<20;i++)for(const symbol of ['AAA','BBB']){
+  const origin=next('2025-01-02',15*i)
+  prior.entries.push({symbol,origin,due:next(origin,15),category:'C15',id:symbol+'/solo/bull',direction:1,
+   base:100,regime:i<5?'rising':'falling',status:symbol==='AAA'?'win':'loss'})
+ }
+ const run=(alerts,checks=[quote],previous=prior)=>screen({day,alerts,scanned:2,requested:2},previous,data,checks,new Date(now))
+ const result=run([a,d,{...a,method:'weak',n:10,wins:9}])
+ assert.deepEqual(result.notifications.map(x=>[x.level,x.alert.category,x.forward.n]),[[2,'C15',20],[1,'D',0]])
+ assert.deepEqual(result.approved,[a])
+ assert.deepEqual(run([a,d],[],prior).notifications,[])
+ assert.deepEqual(run([a,d],[{...quote,close:100.01}],prior).notifications,[])
+ assert.deepEqual(run([{...a,through:next(day,5)},{...d,category:'C'}]).notifications,[])
+ assert.deepEqual(run([{...d,method:'alternate'}],[quote],result.ledger).notifications,[])
+ prior.entries[0].status='loss'
+ assert.equal(run([a]).notifications[0].level,1)
+})
 test('ensemble approval uses only the matching ballot and triggering ticker record',()=>{
  const s={n:20,dates:20,wins:20,rising:{wins:10,n:10},falling:{wins:10,n:10}}
  const a={symbol:'TEST',category:'C',direction:'bear',group:'AB',day,through:'2026-12-28',close:100,wins:20,n:20}

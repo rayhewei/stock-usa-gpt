@@ -1,7 +1,8 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const {advance,canIssue}=require('../lab/forward.cjs')
-const {latest}=require('../calendar.cjs')
+const {latest,next}=require('../calendar.cjs')
+const {monitorCategories,spec}=require('../categories.cjs')
 const {eligible}=require('../universe.cjs')
 const {qualifyingMethods}=require('../ensemble/consensus.cjs')
 const {above90}=require('../qualification.cjs')
@@ -20,15 +21,21 @@ function screen(summary,prior,data,checks,now=new Date()){
  const regime=!market||market.length<21?'unknown':market.at(-1).close>=market.at(-21).close?'rising':'falling'
  const timely=canIssue(day,now)
  const inScope=a=>eligible(a.close)&&data.get(a.symbol)?.at(-1)?.close===a.close
- const picks=timely?alerts.filter(inScope).map(a=>({...a,id:id(a),direction:a.direction==='bull'?1:-1})):[]
+ // Keep legacy X records (stored C) separate from the 15-session C15 and D
+ // forecasts, even when all three use the same ticker, method and side.
+ const validWindow=a=>monitorCategories.includes(a.category)&&['bull','bear'].includes(a.direction)&&
+  (a.day===undefined||a.day===day)&&(a.through===undefined||a.through===next(day,spec(a.category).h))
+ const picks=timely?alerts.filter(a=>inScope(a)&&validWindow(a)).map(a=>({...a,id:id(a),direction:a.direction==='bull'?1:-1})):[]
  const ledger=advance(prior,day,data,picks,now)
  for(const e of ledger.entries)if(!e.regime&&e.origin===day)e.regime=regime
  // Keep approved exclusively for forward validation and desktop consumers.
  const reasons=[],notifications=[]
  const approved=alerts.filter(a=>{
   const s=ledger.stats.find(s=>s.id===id(a)&&s.category===a.category)
-  const fresh=ledger.entries.some(e=>e.id===id(a)&&e.category===a.category&&e.origin===day&&e.base===a.close)
-  const blocked=!inScope(a)?'price screen':!timely?'expired':summary.scanned<.9*summary.requested?'coverage':!fresh?'overlap or changed price':
+  const fresh=validWindow(a)&&ledger.entries.some(e=>e.id===id(a)&&e.category===a.category&&e.origin===day&&e.base===a.close&&
+   e.direction===(a.direction==='bull'?1:-1)&&e.due===next(day,spec(a.category).h)&&e.status==='pending')
+  const blocked=!inScope(a)?'price screen':!timely?'expired':!validWindow(a)?'invalid forecast window':
+    summary.scanned<.9*summary.requested?'coverage':!fresh?'overlap or changed price':
     !rate(a)||a.n<5?'historical evidence':
     !checks.some(c=>c.symbol===a.symbol&&c.close===a.close&&c.status==='matched')?'price verification':null
   const reason=blocked||(regime==='unknown'?'unknown regime':!Number.isInteger(a.valN)||a.valN<10||!(a.valWins>0)?'validation':
