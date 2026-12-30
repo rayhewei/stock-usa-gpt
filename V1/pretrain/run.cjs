@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path')
 const {modelRows}=require('./inputs.cjs'),{latest,next}=require('../calendar.cjs')
-const {spec,targets,categories}=require('../categories.cjs')
+const {spec,targets,categories,categoryLabel}=require('../categories.cjs')
 const {advance,canIssue}=require('../lab/forward.cjs')
 const root=path.join(__dirname,'work')
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f+'.json'),'utf8'))
@@ -59,11 +59,11 @@ function run(){
  '|---|---|---:|---:|---:|---:|---:|']
  for(const [j,c] of categories.entries())for(const [name,m] of Object.entries(f.models)){
   const [w,n]=m.hitsAndTrials[j]
-  lines.push('|'+[c,name,w,n,n?(100*w/n).toFixed(2)+'%':'—',m.testBrier[j],f.baselineBrier[j]].join('|')+'|')
+  lines.push('|'+[categoryLabel(c),name,w,n,n?(100*w/n).toFixed(2)+'%':'—',m.testBrier[j],f.baselineBrier[j]].join('|')+'|')
  }
- lines.push('','Lower Brier scores mean smaller probability errors. The 40% screen is for paper research. Category C uses the first crossing and counts either side as a hit.',
+ lines.push('','Lower Brier scores mean smaller probability errors. The 40% screen is for paper research. Category X uses the first crossing and counts either side as a hit.',
  '','## Frozen forward results','','|Category|Strategy|New|Hits|Settled|Dates|Status|','|---|---|---:|---:|---:|---:|---|')
- for(const s of ledger.stats)lines.push('|'+[s.category,s.id,issued.filter(e=>e.category===s.category&&e.id===s.id).length,s.wins,s.n,s.origins,s.status].join('|')+'|')
+ for(const s of ledger.stats)lines.push('|'+[categoryLabel(s.category),s.id,issued.filter(e=>e.category===s.category&&e.id===s.id).length,s.wins,s.n,s.origins,s.status].join('|')+'|')
  lines.push('','No Slack delivery from V1-F. Forward results are separate from historical model selection.','')
  const {predictions,...results}=f
  write('report.md',lines.join('\n'))

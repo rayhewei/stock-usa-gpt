@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto')
 const {researchInputs,settlementRows}=require('./inputs.cjs'),{latest}=require('../calendar.cjs')
 const {generate,signal}=require('./discover.cjs'),{evaluate}=require('./backtest.cjs')
-const {categories}=require('../categories.cjs')
+const {categories,categoryLabel}=require('../categories.cjs')
 const {advance,needsC,canIssue}=require('./forward.cjs')
 const dir=path.join(__dirname,'output')
 const file=name=>path.join(dir,name)
@@ -86,15 +86,15 @@ function run(){
  const report=['# V1 paper research · '+day,'',
   'Generation '+state.generation+' tested '+budget+' new rules plus '+parents.length+' parents across '+data.size+' of '+requested+' symbols.',
   'The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.','',
-  '## Forward results','','Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
+  '## Forward results','','Category X counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
   today.length+' paper predictions for this close. '+complete.length+' completed, '+complete.filter(e=>e.status==='win').length+' hits, '+ledger.entries.filter(e=>e.status==='missing').length+' unresolved. '+promoted.length+' active rules qualified for the research shortlist.','',
   '| Rule | Category | Hits / completed | Dates | Pending | Status |','|---|---|---|---|---|---|',
-  ...cohort.map(r=>{const s=currentStats.find(s=>key(r)===key(s));return '| '+[r.id,r.category,s?metric(s):'—',s?.origins||0,s?.pending||0,s?.status||'collecting'].join(' | ')+' |'}),
+  ...cohort.map(r=>{const s=currentStats.find(s=>key(r)===key(s));return '| '+[r.id,categoryLabel(r.category),s?metric(s):'—',s?.origins||0,s?.pending||0,s?.status||'collecting'].join(' | ')+' |'}),
   '','## Historical leaders by category','',
   '| Category | Rule | 2015–21 | 2022–25 | 2026 to Dec 16 |','|---|---|---|---|---|',
-  ...categories.flatMap(c=>tests.filter(t=>t.category===c&&t.rank>0).slice(0,3).map(t=>'| '+[c,t.rule.id,metric(t.development),metric(t.validation),metric(t.replay)].join(' | ')+' |')),
+  ...categories.flatMap(c=>tests.filter(t=>t.category===c&&t.rank>0).slice(0,3).map(t=>'| '+[categoryLabel(c),t.rule.id,metric(t.development),metric(t.validation),metric(t.replay)].join(' | ')+' |')),
   '','## Recent misses','',
-  ...complete.filter(e=>e.status==='loss').slice(-12).map(e=>'- '+e.origin+' '+e.symbol+' '+e.category+' '+(e.direction===1?'bullish':'bearish')+' · '+e.id+' · '+e.reason+' · short by '+(e.shortfall*100).toFixed(2)+' pp'),
+  ...complete.filter(e=>e.status==='loss').slice(-12).map(e=>'- '+e.origin+' '+e.symbol+' '+categoryLabel(e.category)+' '+(e.direction===1?'bullish':'bearish')+' · '+e.id+' · '+e.reason+' · short by '+(e.shortfall*100).toFixed(2)+' pp'),
   '','Full rule definitions, failure analysis and ledger are saved alongside this report.','']
  for(const [name,body] of [['report.md',report.join('\n')],['candidates.json',JSON.stringify({day,seed,tests},null,2)],['failures.json',JSON.stringify(ledger.failures,null,2)],['state.json',JSON.stringify(state)]]){
   fs.writeFileSync(file(name+'.tmp'),body);fs.renameSync(file(name+'.tmp'),file(name))

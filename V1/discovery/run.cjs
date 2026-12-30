@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path')
 const {researchInputs,settlementRows}=require('../lab/inputs.cjs'),{latest,next}=require('../calendar.cjs')
-const {categories}=require('../categories.cjs')
+const {categories,categoryLabel}=require('../categories.cjs')
 const {canIssue,advance,needsC}=require('../lab/forward.cjs')
 const {features}=require('./features.cjs'),{analyze}=require('./gaps.cjs')
 const {proposal,discover,evaluate,digest}=require('./experiments.cjs')
@@ -87,10 +87,10 @@ function run(){
   '## Proposed domains','',
   'Sources are research leads. External datasets are not ingested. Proxy results use only existing market prices and volumes. The 2022–25 comparison matches non-signalling peers by date and volatility bin with at least five peers. It cannot establish causality.','',
   ...ideas.slice(-6).reverse().flatMap(i=>['### '+i.topic,'',i.question,'','[Paper]('+i.paperUrl+') · [Dataset]('+i.datasetUrl+') · Pending data review','',
-   'Proxy tested · '+text(i),'',...i.comparison.map(x=>'- '+x.category+' · '+fmt(x)+' · '+(x.n?x.liftPP.toFixed(2)+' percentage points versus peers':'insufficient matches')),'']),
-  '## Exploratory rankings','','Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.','',
+   'Proxy tested · '+text(i),'',...i.comparison.map(x=>'- '+categoryLabel(x.category)+' · '+fmt(x)+' · '+(x.n?x.liftPP.toFixed(2)+' percentage points versus peers':'insufficient matches')),'']),
+  '## Exploratory rankings','','Category X scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only.','',
   '| Category | Rule | Development | Validation | 2026 to Dec 16 |','|---|---|---|---|---|',
-  ...categories.flatMap(c=>tests.filter(t=>t.category===c&&t.rank>0).slice(0,3).map(t=>'| '+[c,text(t.rule),fmt(t.dev),fmt(t.validation),fmt(t.replay)].join(' | ')+' |')),
+  ...categories.flatMap(c=>tests.filter(t=>t.category===c&&t.rank>0).slice(0,3).map(t=>'| '+[categoryLabel(c),text(t.rule),fmt(t.dev),fmt(t.validation),fmt(t.replay)].join(' | ')+' |')),
   '','Historical screens are selection-biased. Only prospective observations count toward qualification. Paper research only.',
   '','[Study plans](ideas.json) · [Review](review.json) · [Tests](tests.json) · [Forward ledger](state.json)','']
  write('ideas.json',JSON.stringify(ideas,null,2));write('review.json',JSON.stringify(review,null,2))

@@ -2,7 +2,7 @@
 const {load,confirm}=require('./inputs.cjs')
 const {settlementRows}=require('../lab/inputs.cjs')
 const {next}=require('../calendar.cjs')
-const {categories}=require('../categories.cjs')
+const {categories,categoryLabel}=require('../categories.cjs')
 const {advance,canIssue,needsC}=require('../lab/forward.cjs')
 const {contexts,references}=require('./context.cjs')
 const {rank,scoreSymbol}=require('./score.cjs')
@@ -75,15 +75,15 @@ async function run(){
  const qualified=ledger.stats.filter(x=>x.status==='qualified')
  const report=['# V1-C candle research · '+day,'',
   'Round '+state.generation+' covered '+rows.size+' of '+(rows.size+excluded.length)+' symbols. '+names.length+' named patterns and '+motifs.length+' generated sequences were tested.','',
-  '## Forward testing','','Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
+  '## Forward testing','','Category X counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.','',
   today.length+' paper predictions for this close. '+ledger.stats.reduce((n,s)=>n+s.n,0)+' completed across all dates. '+qualified.length+' qualified strategies. No live notifications.','',
   '| Ticker | Category | Direction | Close | Through | Rule |','|---|---|---|---|---|---|',
-  ...today.map(e=>'| '+[e.symbol,e.category,e.direction>0?'bullish':'bearish',e.base,e.due,e.id].join(' | ')+' |'),
+  ...today.map(e=>'| '+[e.symbol,categoryLabel(e.category),e.direction>0?'bullish':'bearish',e.base,e.due,e.id].join(' | ')+' |'),
   '','## Historical leaders','',
   'Ranked using the earlier windows only. These exploratory hit rates are subject to selection bias. They do not measure option returns.','',
   '| Category | Pattern and filter | 2015–21 | 2022–25 | 2026 through Dec 16 |','|---|---|---|---|---|',
-  ...categories.flatMap(c=>['daily','weekly','motif'].flatMap(k=>tests.filter(t=>t.category===c&&t.kind===k&&t.rank>0).slice(0,2).map(t=>'| '+[c,t.id,fmt(t.dev),fmt(t.val),fmt(t.replay)].join(' | ')+' |'))),
-  '','## Forward qualifications','',...qualified.map(s=>'- '+key(s)+' · '+fmt(s)),
+  ...categories.flatMap(c=>['daily','weekly','motif'].flatMap(k=>tests.filter(t=>t.category===c&&t.kind===k&&t.rank>0).slice(0,2).map(t=>'| '+[categoryLabel(c),t.id,fmt(t.dev),fmt(t.val),fmt(t.replay)].join(' | ')+' |'))),
+  '','## Forward qualifications','',...qualified.map(s=>'- '+categoryLabel(s.category)+'/'+s.id+' · '+fmt(s)),
   '','## Recent failures','',...ledger.failures.slice(-10).map(e=>'- '+e.symbol+' '+e.origin+' '+e.id+' · '+e.reason),
   '','[Ticker results](tickers.csv) · [Full scores](scores.json) · [Paper ledger](state.json)','']
  save('scores.json',{day,seed,names,motifs,references,tests})

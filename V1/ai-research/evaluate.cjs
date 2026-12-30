@@ -8,7 +8,7 @@ const out=path.join(__dirname,'output')
 const file=n=>path.join(out,n+'.json')
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex')
 const display=r=>r?.n?r.wins+'/'+r.n+' ('+(100*r.wins/r.n).toFixed(1)+'%)':'—'
-const {categories,spec}=require('../categories.cjs')
+const {categories,spec,categoryLabel}=require('../categories.cjs')
 function score(rows,signals,k,start,end,stat){
  const {h,t,either}=spec(categories[k])
  for(let i=63;i+h<rows.length;i++){
@@ -98,17 +98,17 @@ async function run(){
  const state={version:1,day,ledger,candidates,excluded,source:process.env.GITHUB_SHA||'local'}
  const feedback=candidates.slice(-12).map(c=>({family:c.p.family,id:c.id,error:c.error||null,development:c.history?.map(r=>r.dev)||[]}))
  const report=['# V1-B research · '+day,'',data.size+' of '+requested+' symbols passed. '+ledger.entries.filter(e=>e.origin===day&&data.has(e.symbol)).length+' paper forecasts originated on this close. '+ledger.failures.length+' completed misses across all dates.','',
- 'Category C scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.','',
+ 'Category X scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.','',
  '| Family | Category | 2015–21 | 2022–25 | 2026 through Dec 16 | Forward | Pending | Research status |',
  '|---|---|---|---|---|---|---|---|']
  for(const c of candidates){
   if(c.error){report.push('| '+c.p.family+' | — | — | — | — | — | — | '+c.error+' |');continue}
   for(const r of c.history){
    const stat=ledger.stats.find(s=>s.id===c.id&&s.category===r.category)
-   report.push('| '+[c.p.family,r.category,display(r.dev),display(r.validation),display(r.replay),display(stat),stat?.pending||0,c.archived?'archived':!r.admitted?'screened out':stat?.status||'collecting'].join(' | ')+' |')
+   report.push('| '+[c.p.family,categoryLabel(r.category),display(r.dev),display(r.validation),display(r.replay),display(stat),stat?.pending||0,c.archived?'archived':!r.admitted?'screened out':stat?.status||'collecting'].join(' | ')+' |')
   }
  }
- report.push('','## Recent paper misses','',...ledger.failures.slice(-10).map(e=>'- '+e.symbol+' '+e.category+' '+e.origin+' · '+e.reason+' · '+(100*e.shortfall).toFixed(2)+' percentage points short'))
+ report.push('','## Recent paper misses','',...ledger.failures.slice(-10).map(e=>'- '+e.symbol+' '+categoryLabel(e.category)+' '+e.origin+' · '+e.reason+' · '+(100*e.shortfall).toFixed(2)+' percentage points short'))
  for(const [name,value] of [['feedback',feedback],['state',state]]){
   fs.writeFileSync(file(name)+'.tmp',JSON.stringify(value));fs.renameSync(file(name)+'.tmp',file(name))
  }
