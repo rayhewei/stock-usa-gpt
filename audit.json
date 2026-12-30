@@ -182,7 +182,7 @@
       "category": "B",
       "method": "TrendPullback",
       "direction": "bear",
-      "reason": "historical evidence",
+      "reason": "overlap or changed price",
       "level": 0,
       "wins": 0,
       "n": 0,
@@ -249,6 +249,17 @@
       "method": "GapFollowThrough",
       "direction": "bull",
       "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ONX",
+      "category": "A",
+      "method": "TrendPullback",
+      "direction": "bear",
+      "reason": "overlap or changed price",
       "level": 0,
       "wins": 0,
       "n": 0,
@@ -456,10 +467,10 @@
     }
   ],
   "coverage": [
-    4528,
-    4674
+    4586,
+    4659
   ],
   "priceIssues": [
-    "SOXL"
+    "ONX"
   ]
 }
