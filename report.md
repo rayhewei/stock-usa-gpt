@@ -1,10 +1,10 @@
 # V1-C candle research · 2026-12-29
 
-Round 53 covered 4531 of 4660 symbols. 68 named patterns and 57 generated sequences were tested.
+Round 54 covered 4531 of 4660 symbols. 68 named patterns and 57 generated sequences were tested.
 
 ## Forward testing
 
-Category C counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
+Category X counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
 58 paper predictions for this close. 34 completed across all dates. 0 qualified strategies. No live notifications.
 
@@ -28,17 +28,17 @@ Category C counts moves strictly beyond 15% from the close in either direction w
 | IONQ | A | bullish | 32.05 | 2027-01-06 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
 | IONX | A | bullish | 10.12 | 2027-01-06 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
 | IONQ | B | bullish | 32.05 | 2027-01-13 | motif/Motif-2bd5a12b2f37acf4/bull/A+B |
-| XNDX | C | bullish | 17.89 | 2027-01-06 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| AVXX | C | bullish | 13.41 | 2027-01-06 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| XNDX | X | bullish | 17.89 | 2027-01-06 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
+| AVXX | X | bullish | 13.41 | 2027-01-06 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
 | UBRL | A | bearish | 9.07 | 2027-01-06 | daily/Bearish Marubozu/bear/B |
-| HUBG | C | bearish | 18.22 | 2027-01-06 | daily/Bearish Opening Marubozu/bear/B |
-| CPXR | C | bearish | 15.796 | 2027-01-06 | daily/Bearish Opening Marubozu/bear/B |
+| HUBG | X | bearish | 18.22 | 2027-01-06 | daily/Bearish Opening Marubozu/bear/B |
+| CPXR | X | bearish | 15.796 | 2027-01-06 | daily/Bearish Opening Marubozu/bear/B |
 | IONQ | A | bullish | 32.05 | 2027-01-06 | motif/Motif-fd6eb9c5f20fd78b/bull/A+B |
 | IONX | A | bullish | 10.12 | 2027-01-06 | motif/Motif-fd6eb9c5f20fd78b/bull/A+B |
 | XNDX | B | bullish | 17.89 | 2027-01-13 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
 | AVXX | B | bullish | 13.41 | 2027-01-13 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
-| NVDS | C | bearish | 22.769 | 2027-01-06 | motif/Motif-233216724ea47ac9/bear/A+B |
-| NBIZ | C | bearish | 38.56 | 2027-01-06 | motif/Motif-233216724ea47ac9/bear/A+B |
+| NVDS | X | bearish | 22.769 | 2027-01-06 | motif/Motif-233216724ea47ac9/bear/A+B |
+| NBIZ | X | bearish | 38.56 | 2027-01-06 | motif/Motif-233216724ea47ac9/bear/A+B |
 | UPSX | B | bearish | 16.39 | 2027-01-13 | daily/Bearish Opening Marubozu/bear/A+B |
 | XNDX | A | bullish | 17.89 | 2027-01-06 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
 | AVXX | A | bullish | 13.41 | 2027-01-06 | motif/Motif-99b6ca14ea5f84c3/bull/A+B |
@@ -51,7 +51,7 @@ Category C counts moves strictly beyond 15% from the close in either direction w
 | UNX | B | bullish | 15.22 | 2027-01-13 | motif/Motif-8956b6262d9b071f/bull/A |
 | WFG | A | bearish | 60.55 | 2027-01-06 | daily/Bearish Long-Legged Doji/bear/A |
 | CERY | B | bearish | 25.88 | 2027-01-13 | daily/Bearish Marubozu/bear/A+B |
-| WFG | C | bearish | 60.55 | 2027-01-06 | daily/Bearish Long-Legged Doji/bear/A |
+| WFG | X | bearish | 60.55 | 2027-01-06 | daily/Bearish Long-Legged Doji/bear/A |
 | USGG | A | bullish | 14.68 | 2027-01-06 | motif/Motif-037d92344a348255/bull/A |
 | USAX | A | bullish | 19.8 | 2027-01-06 | motif/Motif-037d92344a348255/bull/A |
 | WOR | A | bullish | 66.33 | 2027-01-06 | motif/Motif-037d92344a348255/bull/A |
@@ -87,12 +87,12 @@ Ranked using the earlier windows only. These exploratory hit rates are subject t
 | B | weekly/Tweezer Bottom/bull/B | 58/242 (24.0%) | 108/423 (25.5%) | 42/129 (32.6%) |
 | B | motif/Motif-037d92344a348255/bull/A | 281/806 (34.9%) | 517/1649 (31.4%) | 234/726 (32.2%) |
 | B | motif/Motif-faf2327936ac950a/bull/A+B | 234/698 (33.5%) | 485/1560 (31.1%) | 248/691 (35.9%) |
-| C | daily/Bearish Closing Marubozu/bear/A+B | 190/488 (38.9%) | 325/915 (35.5%) | 125/370 (33.8%) |
-| C | daily/Bearish Closing Marubozu/bear/B | 517/1451 (35.6%) | 809/2833 (28.6%) | 303/1085 (27.9%) |
-| C | weekly/Bearish Closing Marubozu/bear/B | 122/409 (29.8%) | 347/1277 (27.2%) | 156/519 (30.1%) |
-| C | weekly/Bearish Closing Marubozu/bear/A+B | 46/158 (29.1%) | 114/384 (29.7%) | 62/184 (33.7%) |
-| C | motif/Motif-31883e56df7ab790/bear/A+B | 125/192 (65.1%) | 151/293 (51.5%) | 41/101 (40.6%) |
-| C | motif/Motif-7788c48f60028cee/bear/A+B | 91/156 (58.3%) | 103/205 (50.2%) | 21/63 (33.3%) |
+| X | daily/Bearish Closing Marubozu/bear/A+B | 190/488 (38.9%) | 325/915 (35.5%) | 125/370 (33.8%) |
+| X | daily/Bearish Closing Marubozu/bear/B | 517/1451 (35.6%) | 809/2833 (28.6%) | 303/1085 (27.9%) |
+| X | weekly/Bearish Closing Marubozu/bear/B | 122/409 (29.8%) | 347/1277 (27.2%) | 156/519 (30.1%) |
+| X | weekly/Bearish Closing Marubozu/bear/A+B | 46/158 (29.1%) | 114/384 (29.7%) | 62/184 (33.7%) |
+| X | motif/Motif-31883e56df7ab790/bear/A+B | 125/192 (65.1%) | 151/293 (51.5%) | 41/101 (40.6%) |
+| X | motif/Motif-7788c48f60028cee/bear/A+B | 91/156 (58.3%) | 103/205 (50.2%) | 21/63 (33.3%) |
 
 ## Forward qualifications
 
