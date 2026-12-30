@@ -1,6 +1,6 @@
 {
   "day": "2026-12-29",
-  "stage": "preview",
+  "stage": "frozen",
   "policy": "f257e571bbb405e12eb1ea6d24f7145121f565a07e377efacc642e6d9393b566",
   "scanned": 4533,
   "requested": 4660,
@@ -34,12 +34,18 @@
       "collapsed": 33
     },
     "E": {
-      "day": "2026-12-28",
-      "stale": true
+      "day": "2026-12-29",
+      "hash": "1f004973c5d31bd7210a0af946cac58ec95da887a584b72681011d92b577014d",
+      "rejected": 0,
+      "accepted": 62,
+      "collapsed": 0
     },
     "F": {
-      "day": "2026-12-28",
-      "stale": true
+      "day": "2026-12-29",
+      "hash": "3c4f46d06a097447634dda501a0897706542c7f07c636ffcec5ca6a42d018f3d",
+      "rejected": 0,
+      "accepted": 6,
+      "collapsed": 0
     },
     "G": {
       "localOnly": true
@@ -218,8 +224,8 @@
     "N": "controlled evolution"
   },
   "counts": {
-    "A": 4,
-    "B": 5,
+    "A": 12,
+    "B": 9,
     "C": 9
   },
   "stats": [
@@ -1465,7 +1471,8 @@
   },
   "missing": 0,
   "failures": 0,
-  "chain": "2c5ef14c7e0973b94daf1a3b8f23b863c5c8c7180b935569a826a731b0a3aa33",
-  "elapsedSeconds": 16.272,
+  "recorded": "2026-12-30T12:11:28.811Z",
+  "chain": "0edf583873a6b075c018ef6aff2d76214ed9931d101d54f159293f0a693b1c90",
+  "elapsedSeconds": 20.864,
   "liveEnabled": false
 }
