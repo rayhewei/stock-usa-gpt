@@ -19,14 +19,14 @@
     }
   },
   "operations": {
-    "messages": 6,
-    "requests": 0,
+    "messages": 12,
+    "requests": 3,
     "completed": 2,
-    "open": 1,
+    "open": 4,
     "escalated": 1,
     "channels": {
-      "incidents": 1,
-      "supervision": 2,
+      "incidents": 4,
+      "supervision": 5,
       "competition": 3
     },
     "duplicateVotesCollapsed": 0,
