@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-30
 
-4511 of 4643 symbols passed. 113 paper forecasts originated on this close. 108 completed misses across all dates.
+4512 of 4643 symbols passed. 113 paper forecasts originated on this close. 108 completed misses across all dates.
 
 Category X scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
@@ -48,6 +48,9 @@ Category X scores a move strictly above 15% in either direction from the signal 
 | Self Normalized Excursion Block Bootstrap | A | 2651/8788 (30.2%) | 4919/17345 (28.4%) | 3189/8971 (35.5%) | — | 6 | collecting |
 | Self Normalized Excursion Block Bootstrap | B | 1996/8188 (24.4%) | 4317/17600 (24.5%) | 2371/7850 (30.2%) | — | 6 | collecting |
 | Self Normalized Excursion Block Bootstrap | X | 3488/8788 (39.7%) | 6141/17345 (35.4%) | 3911/8971 (43.6%) | — | 6 | collecting |
+| Directional Excursion Quantile Transport | A | 1351/4057 (33.3%) | 3673/10609 (34.6%) | 3170/7191 (44.1%) | — | 0 | collecting |
+| Directional Excursion Quantile Transport | B | 1796/6479 (27.7%) | 4474/16086 (27.8%) | 2919/8184 (35.7%) | — | 0 | collecting |
+| Directional Excursion Quantile Transport | X | 1937/4057 (47.7%) | 4742/10609 (44.7%) | 4330/7191 (60.2%) | — | 0 | collecting |
 
 ## Recent paper misses
 
