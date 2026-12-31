@@ -270,5 +270,53 @@
     "hit": null,
     "reason": "below_target",
     "shortfall": 0.0629098178587293
+  },
+  {
+    "id": "8dfab2e6113ce22d6143",
+    "symbol": "SOXS",
+    "category": "A",
+    "direction": -1,
+    "origin": "2026-12-22",
+    "base": 37.76,
+    "due": "2026-12-30",
+    "status": "loss",
+    "settled": "2026-12-30",
+    "best": 0.06167902542372883,
+    "worst": 0.0805084745762712,
+    "hit": null,
+    "reason": "below_target",
+    "shortfall": 0.04832097457627117
+  },
+  {
+    "id": "8dfab2e6113ce22d6143",
+    "symbol": "AMDL",
+    "category": "A",
+    "direction": 1,
+    "origin": "2026-12-22",
+    "base": 36.07,
+    "due": "2026-12-30",
+    "status": "loss",
+    "settled": "2026-12-30",
+    "best": 0.06736900471305796,
+    "worst": 0.035209315220404824,
+    "hit": null,
+    "reason": "below_target",
+    "shortfall": 0.042630995286942044
+  },
+  {
+    "id": "a456b75b2cb9ccdc1dff",
+    "symbol": "BE",
+    "category": "A",
+    "direction": 1,
+    "origin": "2026-12-22",
+    "base": 207.01,
+    "due": "2026-12-30",
+    "status": "loss",
+    "settled": "2026-12-30",
+    "best": 0.06632529829476841,
+    "worst": 0.02864595913240897,
+    "hit": null,
+    "reason": "below_target",
+    "shortfall": 0.04367470170523159
   }
 ]
