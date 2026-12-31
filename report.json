@@ -1,9 +1,9 @@
 {
   "day": "2026-12-30",
   "scope": "cloud",
-  "stage": "waiting for independent forecasts",
+  "stage": "window closed",
   "policy": "e3826f3d781f11fe983ba1498d97d395ba7a51c4cca660a2f0ca8e7020129ea4",
-  "source": "f257e571bbb405e12eb1ea6d24f7145121f565a07e377efacc642e6d9393b566",
+  "source": "e5a44fa7f0e81ad992a3a4ddc7bba570fc9264e584365aa8b95a0ae299c830f1",
   "counts": {
     "A": {
       "original": 0,
@@ -19,18 +19,18 @@
     }
   },
   "operations": {
-    "messages": 26,
-    "requests": 8,
-    "completed": 6,
-    "open": 5,
-    "escalated": 1,
+    "messages": 38,
+    "requests": 10,
+    "completed": 9,
+    "open": 4,
+    "escalated": 3,
     "channels": {
-      "incidents": 9,
-      "supervision": 14,
-      "competition": 3
+      "incidents": 13,
+      "supervision": 19,
+      "competition": 6
     },
-    "duplicateVotesCollapsed": 0,
-    "meanResponseMs": 35375597.666666664
+    "duplicateVotesCollapsed": 153,
+    "meanResponseMs": 33364382.444444444
   },
   "stats": [
     {
@@ -147,7 +147,7 @@
           "brier": null
         }
       ],
-      "pending": 9,
+      "pending": 0,
       "missing": 0,
       "blocks": 0,
       "zeroDays": 0,
@@ -281,7 +281,7 @@
           "brier": null
         }
       ],
-      "pending": 7,
+      "pending": 0,
       "missing": 0,
       "blocks": 0,
       "zeroDays": 0,
@@ -415,7 +415,7 @@
           "brier": null
         }
       ],
-      "pending": 4,
+      "pending": 0,
       "missing": 0,
       "blocks": 0,
       "zeroDays": 0,
