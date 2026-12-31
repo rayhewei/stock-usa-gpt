@@ -1,16 +1,20 @@
 {
   "day": "2026-12-30",
-  "checked": "2026-12-31T01:45:05.550Z",
+  "checked": "2026-12-31T08:39:30.282Z",
   "attempts": {
     "B": 1,
-    "monitor": 1
+    "monitor": 1,
+    "A": 1,
+    "C": 1,
+    "F": 1,
+    "J": 1
   },
   "agents": {
     "A": {
       "day": "2026-12-30",
       "run": 52870243787,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 10,
@@ -33,14 +37,14 @@
       }
     },
     "B": {
-      "day": "2026-12-29",
-      "run": 52672316016,
+      "day": "2026-12-30",
+      "run": 52896363794,
       "conclusion": "success",
-      "health": "retry requested",
+      "health": "healthy",
       "scores": {
         "A": {
-          "wins": 8,
-          "n": 49,
+          "wins": 13,
+          "n": 72,
           "missing": 0,
           "qualified": 0
         },
@@ -51,8 +55,8 @@
           "qualified": 0
         },
         "C": {
-          "wins": 12,
-          "n": 45,
+          "wins": 19,
+          "n": 68,
           "missing": 0,
           "qualified": 0
         }
@@ -62,7 +66,7 @@
       "day": "2026-12-30",
       "run": 52872357570,
       "conclusion": "success",
-      "health": "healthy",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 7,
@@ -86,7 +90,7 @@
     },
     "D": {
       "day": "2026-12-30",
-      "run": 52853664108,
+      "run": 52923478614,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -111,15 +115,15 @@
       }
     },
     "E": {
-      "day": "2026-12-29",
-      "run": 52706936368,
+      "day": "2026-12-30",
+      "run": 52927322277,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "healthy",
       "scores": {
         "A": {
-          "wins": 23,
-          "n": 55,
-          "missing": 0,
+          "wins": 72,
+          "n": 195,
+          "missing": 5,
           "qualified": 0
         },
         "B": {
@@ -129,8 +133,8 @@
           "qualified": 0
         },
         "C": {
-          "wins": 0,
-          "n": 1,
+          "wins": 6,
+          "n": 25,
           "missing": 0,
           "qualified": 0
         }
@@ -140,7 +144,7 @@
       "day": "2026-12-29",
       "run": 52719564730,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 86,
@@ -163,10 +167,10 @@
       }
     },
     "monitor": {
-      "day": "2026-12-29",
-      "run": 52666729650,
+      "day": "2026-12-30",
+      "run": 52890137528,
       "conclusion": "success",
-      "health": "retry requested",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 0,
@@ -188,23 +192,23 @@
         }
       },
       "priceIssues": [
-        "ONX"
+        "APHU"
       ],
       "approved": 0,
       "coverage": [
-        4586,
-        4659
+        4520,
+        4643
       ]
     },
     "I": {
-      "day": "2026-12-29",
-      "run": 52666999859,
+      "day": "2026-12-30",
+      "run": 52890437103,
       "conclusion": "success",
-      "health": "waiting upstream",
+      "health": "healthy",
       "scores": {
         "A": {
-          "wins": 0,
-          "n": 0,
+          "wins": 7,
+          "n": 11,
           "missing": 0,
           "qualified": 0
         },
@@ -217,7 +221,7 @@
         "C": {
           "wins": 0,
           "n": 0,
-          "missing": 0,
+          "missing": 5,
           "qualified": 0
         }
       }
@@ -226,7 +230,7 @@
       "day": "2026-12-29",
       "run": 52827389438,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 0,
@@ -809,12 +813,42 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2026-12-31T08:39:30.282Z",
+      "id": "A",
+      "action": "retry",
+      "run": 52870243787
+    },
+    {
+      "time": "2026-12-31T08:39:30.282Z",
+      "id": "C",
+      "action": "retry",
+      "run": 52872357570
+    },
+    {
+      "time": "2026-12-31T08:39:30.282Z",
+      "id": "F",
+      "action": "retry",
+      "run": 52719564730
+    },
+    {
+      "time": "2026-12-31T08:39:30.282Z",
+      "id": "J",
+      "action": "retry",
+      "run": 52827389438
+    },
+    {
+      "time": "2026-12-31T08:39:30.282Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
     "day": "2026-12-30",
     "stage": "waiting for independent forecasts",
-    "open": 1,
+    "open": 4,
     "escalated": 1,
     "priorities": {}
   },
@@ -824,18 +858,18 @@
     "rank": [
       {
         "category": "A",
-        "loss": 7.0701301760507915,
-        "order": 0
+        "loss": 8.465427339205096,
+        "order": 2
       },
       {
         "category": "C",
-        "loss": 7.017986798679868,
-        "order": 2
+        "loss": 7.765241700640653,
+        "order": 1
       },
       {
         "category": "B",
         "loss": 0,
-        "order": 1
+        "order": 0
       }
     ]
   },
@@ -843,7 +877,7 @@
     "A": 72,
     "C": 36
   },
-  "round": 124908,
+  "round": 124910,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -2218,7 +2252,7 @@
     },
     "2026-12-30": {
       "A": {
-        "health": "healthy",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 10,
@@ -2241,11 +2275,11 @@
         }
       },
       "B": {
-        "health": "retry requested",
+        "health": "healthy",
         "scores": {
           "A": {
-            "wins": 8,
-            "n": 49,
+            "wins": 13,
+            "n": 72,
             "missing": 0,
             "qualified": 0
           },
@@ -2256,15 +2290,15 @@
             "qualified": 0
           },
           "C": {
-            "wins": 12,
-            "n": 45,
+            "wins": 19,
+            "n": 68,
             "missing": 0,
             "qualified": 0
           }
         }
       },
       "C": {
-        "health": "healthy",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 7,
@@ -2310,12 +2344,12 @@
         }
       },
       "E": {
-        "health": "waiting",
+        "health": "healthy",
         "scores": {
           "A": {
-            "wins": 23,
-            "n": 55,
-            "missing": 0,
+            "wins": 72,
+            "n": 195,
+            "missing": 5,
             "qualified": 0
           },
           "B": {
@@ -2325,15 +2359,15 @@
             "qualified": 0
           },
           "C": {
-            "wins": 0,
-            "n": 1,
+            "wins": 6,
+            "n": 25,
             "missing": 0,
             "qualified": 0
           }
         }
       },
       "F": {
-        "health": "waiting",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 86,
@@ -2356,7 +2390,7 @@
         }
       },
       "monitor": {
-        "health": "retry requested",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 0,
@@ -2379,11 +2413,11 @@
         }
       },
       "I": {
-        "health": "waiting upstream",
+        "health": "healthy",
         "scores": {
           "A": {
-            "wins": 0,
-            "n": 0,
+            "wins": 7,
+            "n": 11,
             "missing": 0,
             "qualified": 0
           },
@@ -2396,13 +2430,13 @@
           "C": {
             "wins": 0,
             "n": 0,
-            "missing": 0,
+            "missing": 5,
             "qualified": 0
           }
         }
       },
       "J": {
-        "health": "waiting",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 0,
@@ -2427,9 +2461,10 @@
     }
   },
   "issues": [
-    "B retry requested",
-    "Price review ONX",
-    "monitor retry requested",
-    "I waiting upstream"
+    "A retry requested",
+    "C retry requested",
+    "F retry requested",
+    "Price review APHU",
+    "J retry requested"
   ]
 }
