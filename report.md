@@ -1,6 +1,6 @@
 # V1 research organization · 2026-12-30
 
-preview · 4513 of 4643 tickers · paper research only
+frozen · 4513 of 4643 tickers · paper research only
 
 ## Input alignment
 
@@ -11,7 +11,7 @@ preview · 4513 of 4643 tickers · paper research only
 | C | 2026-12-30 | 38 | 0 | 3 |
 | D | 2026-12-30 | 21 | 11 | 57 |
 | E | 2026-12-30 | 39 | 1 | 0 |
-| F | 2026-12-29 | — | — | — |
+| F | 2026-12-30 | 152 | 0 | 0 |
 | G | Local only | — | — | — |
 | I | 2026-12-30 | 17 | 0 | 0 |
 
@@ -21,9 +21,9 @@ A preview can change before the next open. Only a frozen forecast can earn credi
 
 | Category | J calls | Completed | Hits | Precision | Eligible |
 |---|---:|---:|---:|---:|---|
-| A | 2 | 0 | 0 | Pending | No |
+| A | 12 | 0 | 0 | Pending | No |
 | B | 2 | 0 | 0 | Pending | No |
-| C | 6 | 0 | 0 | Pending | No |
+| C | 19 | 0 | 0 | Pending | No |
 
 ## L · Error analysis
 
