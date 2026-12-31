@@ -2,5 +2,258 @@
   "counts": {},
   "byAgent": {},
   "failures": [],
-  "missing": []
+  "missing": [
+    {
+      "symbol": "ALLO",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "ALLO",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "BRAG",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "BRAG",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "CABA",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "CNDT",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "CSTE",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "CSTE",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "ENLV",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "ENLV",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "FATE",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "FATE",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "FFAI",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "FFAI",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "IHRT",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "IHRT",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "LCTX",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "LCTX",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "MNTK",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "MNTK",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "MSTU",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "revised_close"
+    },
+    {
+      "symbol": "MVST",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "MVST",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NAK",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NNOX",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NNOX",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NPWR",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NPWR",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NSPR",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "NSPR",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SES",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SES",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SMUP",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SMUP",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SOC",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SOC",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SOGP",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "SOGP",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "TE",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "TE",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "UPLD",
+      "category": "A",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    },
+    {
+      "symbol": "UPLD",
+      "category": "C",
+      "origin": "2026-12-22",
+      "reason": "missing_origin"
+    }
+  ]
 }
