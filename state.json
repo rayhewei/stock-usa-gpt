@@ -1,18 +1,21 @@
 {
   "day": "2026-12-30",
-  "checked": "2026-12-30T21:13:02.221Z",
-  "attempts": {},
+  "checked": "2026-12-31T01:45:05.550Z",
+  "attempts": {
+    "B": 1,
+    "monitor": 1
+  },
   "agents": {
     "A": {
-      "day": "2026-12-29",
-      "run": 52812295752,
+      "day": "2026-12-30",
+      "run": 52870243787,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "healthy",
       "scores": {
         "A": {
-          "wins": 7,
-          "n": 23,
-          "missing": 1,
+          "wins": 10,
+          "n": 29,
+          "missing": 2,
           "qualified": 0
         },
         "B": {
@@ -33,7 +36,7 @@
       "day": "2026-12-29",
       "run": 52672316016,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 8,
@@ -56,15 +59,15 @@
       }
     },
     "C": {
-      "day": "2026-12-29",
-      "run": 52815742574,
+      "day": "2026-12-30",
+      "run": 52872357570,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 7,
-          "n": 27,
-          "missing": 4,
+          "n": 30,
+          "missing": 8,
           "qualified": 0
         },
         "B": {
@@ -75,21 +78,21 @@
         },
         "C": {
           "wins": 2,
-          "n": 7,
-          "missing": 0,
+          "n": 8,
+          "missing": 1,
           "qualified": 0
         }
       }
     },
     "D": {
-      "day": "2026-12-29",
-      "run": 52793266093,
+      "day": "2026-12-30",
+      "run": 52853664108,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "healthy",
       "scores": {
         "A": {
-          "wins": 8,
-          "n": 38,
+          "wins": 16,
+          "n": 50,
           "missing": 0,
           "qualified": 0
         },
@@ -101,7 +104,7 @@
         },
         "C": {
           "wins": 0,
-          "n": 0,
+          "n": 3,
           "missing": 0,
           "qualified": 0
         }
@@ -163,7 +166,7 @@
       "day": "2026-12-29",
       "run": 52666729650,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "retry requested",
       "scores": {
         "A": {
           "wins": 0,
@@ -197,7 +200,7 @@
       "day": "2026-12-29",
       "run": 52666999859,
       "conclusion": "success",
-      "health": "waiting",
+      "health": "waiting upstream",
       "scores": {
         "A": {
           "wins": 0,
@@ -788,12 +791,30 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2026-12-31T01:45:05.550Z",
+      "id": "B",
+      "action": "retry",
+      "run": 52672316016
+    },
+    {
+      "time": "2026-12-31T01:45:05.550Z",
+      "id": "monitor",
+      "action": "retry",
+      "run": 52666729650
+    },
+    {
+      "time": "2026-12-31T01:45:05.550Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
-    "day": "2026-12-29",
-    "stage": "window closed",
-    "open": 3,
+    "day": "2026-12-30",
+    "stage": "waiting for independent forecasts",
+    "open": 1,
     "escalated": 1,
     "priorities": {}
   },
@@ -803,18 +824,18 @@
     "rank": [
       {
         "category": "A",
-        "loss": 7.194157694455332,
-        "order": 2
+        "loss": 7.0701301760507915,
+        "order": 0
       },
       {
         "category": "C",
-        "loss": 4.982272512965583,
-        "order": 1
+        "loss": 7.017986798679868,
+        "order": 2
       },
       {
         "category": "B",
         "loss": 0,
-        "order": 0
+        "order": 1
       }
     ]
   },
@@ -822,7 +843,7 @@
     "A": 72,
     "C": 36
   },
-  "round": 124907,
+  "round": 124908,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -2197,12 +2218,12 @@
     },
     "2026-12-30": {
       "A": {
-        "health": "waiting",
+        "health": "healthy",
         "scores": {
           "A": {
-            "wins": 7,
-            "n": 23,
-            "missing": 1,
+            "wins": 10,
+            "n": 29,
+            "missing": 2,
             "qualified": 0
           },
           "B": {
@@ -2220,7 +2241,7 @@
         }
       },
       "B": {
-        "health": "waiting",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 8,
@@ -2243,12 +2264,12 @@
         }
       },
       "C": {
-        "health": "waiting",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 7,
-            "n": 27,
-            "missing": 4,
+            "n": 30,
+            "missing": 8,
             "qualified": 0
           },
           "B": {
@@ -2259,18 +2280,18 @@
           },
           "C": {
             "wins": 2,
-            "n": 7,
-            "missing": 0,
+            "n": 8,
+            "missing": 1,
             "qualified": 0
           }
         }
       },
       "D": {
-        "health": "waiting",
+        "health": "healthy",
         "scores": {
           "A": {
-            "wins": 8,
-            "n": 38,
+            "wins": 16,
+            "n": 50,
             "missing": 0,
             "qualified": 0
           },
@@ -2282,7 +2303,7 @@
           },
           "C": {
             "wins": 0,
-            "n": 0,
+            "n": 3,
             "missing": 0,
             "qualified": 0
           }
@@ -2335,7 +2356,7 @@
         }
       },
       "monitor": {
-        "health": "waiting",
+        "health": "retry requested",
         "scores": {
           "A": {
             "wins": 0,
@@ -2358,7 +2379,7 @@
         }
       },
       "I": {
-        "health": "waiting",
+        "health": "waiting upstream",
         "scores": {
           "A": {
             "wins": 0,
@@ -2406,6 +2427,9 @@
     }
   },
   "issues": [
-    "Price review ONX"
+    "B retry requested",
+    "Price review ONX",
+    "monitor retry requested",
+    "I waiting upstream"
   ]
 }
