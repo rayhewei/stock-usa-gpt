@@ -130,7 +130,42 @@ test('forward-only evidence uses its own denominator and never borrows historica
  assert.equal(calls,0)
  assert.equal(m.historyMoves,undefined)
  assert.equal(m.forwardMoves[0].highPct,22)
+ assert.deepEqual([m.bullPct,m.bearPct,m.bothPct,m.neitherPct],[50,0,0,50])
  assert.equal(validEvidence(r,r.origin),true)
  m.completed=0
  assert.equal(validEvidence(r,r.origin),false)
+})
+
+test('X and D recover first sides from original crossing sessions, including ties and misses',()=>{
+ for(const [category,n] of [['C',5],['D',15]]){
+  const f=fixture(),r=f.signal(),m=r.methods[0]
+  const windows=[0,n,2*n].map(i=>windowAt(i,n)),rows=bars(5*n)
+  Object.assign(r,{category,origin:date(n*4),due:date(n*5)})
+  Object.assign(m,{hits:3,completed:4,forwardHits:0,forwardCompleted:0})
+  rows[1].high=151
+  rows[2].low=40
+  rows[n+1].low=49
+  rows[n+3].high=170
+  rows[2*n+1].high=151
+  rows[2*n+1].low=49
+  rows[2*n+2].high=200
+  rows[4*n+1].low=1 // after issue
+  const options={load:(_,day)=>rows.filter(x=>x.date<=day),historical:()=>windows}
+  const enrich=hitBook(options)
+  enrich([r],null,r.origin)
+  assert.deepEqual([m.bullPct,m.bearPct,m.bothPct,m.neitherPct],[25,25,25,25])
+  const prior=structuredClone(r)
+  for(const k of ['bullPct','bearPct','bothPct','neitherPct'])delete prior.methods[0][k]
+  const cached=structuredClone(prior)
+  enrich([cached],{rows:[prior]},r.origin)
+  assert.deepEqual(cached,r)
+  const conflict=structuredClone(prior)
+  conflict.methods[0].bullPct=50
+  enrich([conflict],{rows:[prior]},r.origin)
+  assert.equal(conflict.methods[0].bearPct,undefined)
+  const incomplete=structuredClone(prior)
+  rows.splice(n+1,1)
+  hitBook(options)([incomplete],{rows:[prior]},r.origin)
+  assert.equal(incomplete.methods[0].bullPct,undefined)
+ }
 })

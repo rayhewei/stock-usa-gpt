@@ -18,6 +18,10 @@ From the December 31, 2026 refresh, Data & definitions shows how many optionable
 
 ## Hit details
 
+On the **Slack signals** tab, each X or D method shows the share of its completed predictions in which the bullish target or bearish target was reached first. Open a signal to see the sample size, same-day ties and misses. The percentages are historical frequencies, with forward results labeled separately. Several methods on one signal keep separate percentages.
+
+The dashboard reads the distribution stored with the alert. For older receipts without this information, it checks each verified winning window through the original signal date and uses the original completed count for the denominator. An incomplete record is marked unavailable. No later price outcome enters this calculation.
+
 Select **View hit moves** on a delivered Slack signal. The table for each method lists the forecast date and closing price, the first session that reached the target, the end of its trading window and the largest qualifying stock move with its date. **Export hits** downloads one row per winning prediction. The regular CSV also includes the moves per method.
 
 * A, B and C show the highest high for a bullish call or the lowest low for a bearish call. A signed percentage equals 100 × (extreme / forecast close − 1). These percentages measure the underlying stock. They do not estimate option returns.

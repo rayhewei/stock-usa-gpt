@@ -231,7 +231,7 @@ function universe(d){
   return {...t,category:t.cats.sort().join(''),best:t.methods[0]}
  }).sort((a,b)=>rank(a.best,b.best)||a.ticker.localeCompare(b.ticker))
 }
-const hasSides=m=>m?.completed>0&&Number.isFinite(m.bullPct)&&Number.isFinite(m.bearPct)
+const hasSides=m=>m?.completed>0&&[m.bullPct,m.bearPct].every(x=>Number.isFinite(x)&&x>=0&&x<=100)
 const sideFacts=m=>[['Bullish first',pct(m.bullPct)],['Bearish first',pct(m.bearPct)],['Both same day',pct(m.bothPct)],['Neither',pct(m.neitherPct)]]
 function firstMoves(m){
  if(!hasSides(m))return 'First-move data unavailable'
@@ -239,8 +239,20 @@ function firstMoves(m){
 }
 function direction(m,c=m?.category){
  if(!twoSided(c)&&m?.direction!=='either')return '<span class="'+(m?.direction==='bull'?'up':'down')+'">'+icon(m?.direction==='bull'?'up':'down')+' '+cap(m?.direction)+'</span>'
- if(!hasSides(m))return c==='D'?'<span class="sub">First move unavailable</span>':'Either direction'
- return '<div class="direction" title="'+firstMoves(m)+'" aria-label="'+firstMoves(m)+'"><div class="numline"><span class="up">↗ '+pct(m.bullPct)+'</span><span class="down">↘ '+pct(m.bearPct)+'</span></div><div class="stack"><i style="width:'+m.bullPct+'%"></i><i style="width:'+m.bearPct+'%"></i></div></div>'
+ if(!hasSides(m))return '<span class="sub">First move unavailable</span>'
+ return '<div class="direction" title="'+firstMoves(m)+'">'+
+  '<div class="numline up">Bullish <b>'+pct(m.bullPct)+'</b></div>'+
+  '<div class="numline down">Bearish <b>'+pct(m.bearPct)+'</b></div>'+
+  '<div class="stack" aria-hidden="true"><i style="width:'+m.bullPct+'%"></i><i style="width:'+m.bearPct+'%"></i></div></div>'
+}
+function signalMethods(r){
+ const sent=twoSided(r.category)?r.methods.filter(m=>issued(r,m)).sort(rank):[]
+ return sent.length?sent:[r.best]
+}
+function signalCell(r,render){
+ const methods=signalMethods(r)
+ if(methods.length===1)return render(methods[0])
+ return methods.map(m=>'<div class="signal-method"><span class="sub">'+methodName(m)+'</span>'+render(m)+'</div>').join('')
 }
 function targets(r){
  const exact=inclusive(r.category)
@@ -262,7 +274,7 @@ function tableRow(r){
  }
  const m=r.best
  if(tab==='signals')return rowStart(r)+td('Category',category(r.category))+td('Close',price(r.close),'strong')+
-  td('Targets',targets(r))+td('First move',direction(m,r.category))+td('Accuracy',score(m))+
+  td('Targets',targets(r))+td('First move',signalCell(r,x=>direction(x,r.category)))+td('Accuracy',signalCell(r,score))+
   td('Notification','<span class="lvl '+(r.level===2?'validated':'')+'">'+levels[r.level]+'</span>')+'<td class="cell-state">'+pill(r.delivered)+'</td>'
  return rowStart(r)+'<td class="cell-state">'+r.cats.map(tag).join(' ')+'</td>'+td('Close',price(r.close),'strong')+
   td('Representative method',methodName(m)+'<span class="sub">'+esc(m.source)+' · Category '+m.category+'</span>')+
@@ -323,7 +335,7 @@ function list(){
   hint.innerHTML=(dirty?action('reset','Reset filters','link'):'')+(signal&&dues.size===1?'Through '+format([...dues][0]):num(total)+' '+(signal?'signals':'tickers'))
  }
  $('caption').textContent=hist?'Five or more completed historical predictions. Changes compare adjacent sessions with matching research coverage.':signal?
-  'Open a delivered signal for each historical and forward hit. D and X count either direction. Gray indicates same-day ties or neither target.':
+  'For D and X, bullish and bearish show how often each target was reached first in past predictions. Gray covers same-day ties and misses. Open a signal for details.':
   'One method above 90% qualifies. The table shows the largest qualifying sample per ticker. Open a ticker for all method records.'
 }
 
@@ -338,7 +350,7 @@ function facts(entries){
 function methodLine(m){
  const details=[m.source?.length===1?'V1-'+m.source:m.source,m.category?'Category '+m.category:'',cap(m.direction),m.hint&&m.hint!==m.direction?cap(m.hint)+' hint':'',m.validated?'Validated':''].filter(Boolean).join(' · ')
  return '<div class="method"><div><strong>'+methodName(m)+'</strong><span class="sub">'+esc(details)+'</span>'+
-  (m.category==='D'?'<span class="sub first-moves">'+firstMoves(m)+'</span>':'')+
+  (twoSided(m.category)&&(hasSides(m)||m.category==='D'||m.basis)?'<span class="sub first-moves">'+firstMoves(m)+'</span>':'')+
   (m.policy?'<small title="'+esc(m.policy)+'">Policy '+esc(m.policy.slice(0,10))+'</small>':'')+'</div><div><b>'+pct(rate(m))+'</b><span class="sub">'+m.hits+' / '+m.completed+' hits</span>'+
   (m.basis?'<small>'+(m.basis==='forward'?'Forward':'Historical')+'</small>':'')+'</div></div>'
 }
@@ -404,8 +416,10 @@ function openRow(r){
   facts([['Close',price(r.close)],[exact?'At or above':'Target above',price(r.upper)],[exact?'At or below':'Target below',price(r.lower)],['Origin',format(r.origin)],['Through',format(r.due)],['Outcome',stateName(r.status)]])+
   '<p>'+descriptions[r.category]+' The thresholds refer to the underlying price.</p>'
  if(r.delivered===false&&r.approved)body+='<p>Approved in the monitor audit. The confirmed Slack message did not include this signal.</p>'
- if(twoSided(r.category))body+='<h3>Historical first move</h3>'+(hasSides(m)?facts(sideFacts(m))+
-  '<p>Based on '+m.completed+' completed predictions for '+methodName(m)+'. These frequencies describe past outcomes.</p>':'<p>First-move data unavailable for '+methodName(m)+'.</p>')
+ if(twoSided(r.category))body+='<h3>Which target was reached first?</h3>'+
+  '<p>These percentages use all predictions completed by the signal date. When both targets were reached on the same day, their order is unknown.</p>'+
+  signalMethods(r).map(x=>'<p><b>'+methodName(x)+'</b> · '+num(x.completed)+' completed '+(x.basis==='forward'?'forward':'historical')+' predictions</p>'+
+   (hasSides(x)?'<div class="first-targets">'+facts(sideFacts(x))+'</div>':'<p>First-move data unavailable for this method.</p>')).join('')
  body+=(r.delivered?hitEvidence(r):'<h3>Method evidence</h3>'+r.methods.map(x=>methodLine({...x,category:r.category})+'<p>'+(x.basis==='forward'?'Forward accuracy':'Historical accuracy')+(x.forwardCompleted!=null?' · '+(x.forwardCompleted?x.forwardHits+'/'+x.forwardCompleted+' completed forward hits':'No completed forward outcomes'):'')+'</p>').join(''))+
   '<h3>Source</h3><p>'+esc(r.source)+'</p>'
  show(r.ticker+' · Category '+r.category,body)

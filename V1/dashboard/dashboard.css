@@ -93,8 +93,15 @@ td .glyph{width:15px;height:15px}
 .cat-label,.fraction{font-size:12px;color:#65757f;margin-left:7px}
 .align-r{text-align:right}.strong{font-weight:600}.arrow-col{width:27px;color:#81939a;padding-left:0}
 .up{color:var(--up)}.down{color:var(--down)}
-.direction{min-width:116px;max-width:136px}
-.numline{font-size:12px;font-weight:600;margin-bottom:5px;gap:8px}
+.direction{min-width:112px;max-width:134px;padding:6px 0;font-variant-numeric:tabular-nums}
+.numline{font-size:14px;line-height:1.35;font-weight:500;gap:6px}
+.direction .stack{margin-top:4px}
+.signal-method{padding:6px 0}
+.signal-method+.signal-method{border-top:1px solid var(--line)}
+.signal-method>.sub{margin-bottom:3px;font-weight:600;white-space:normal}
+.first-targets .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.first-targets .facts div:first-child b{color:var(--up)}
+.first-targets .facts div:nth-child(2) b{color:var(--down)}
 .stack{background:#e1e8ea;display:flex;justify-content:space-between;height:5px;border-radius:5px;overflow:hidden}
 .stack i{background:#20a180}.stack i+i{background:#df7880}
 .target{display:flex;gap:4px;align-items:center;line-height:1.5;font-size:12.5px;font-weight:500}

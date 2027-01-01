@@ -39,6 +39,31 @@ for(const file of ['app.js','online/ui/app.js']){
  // The hosted viewer has its own Git checkout. If present, require its UI files.
  const options=file.startsWith('online/')&&!fs.existsSync(path.join(__dirname,'online'))
   ?{skip:'Separate dashboard site checkout is absent'}:{}
+ test(file+' shows both first-target rates for each delivered X and D method without pooling',options,async()=>{
+  const v=viewer(fs.readFileSync(path.join(__dirname,file),'utf8'))
+  const text=el=>el.innerHTML.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
+  const m={direction:'either',hint:'bull',method:'Test',basis:'historical',delivered:true,hits:11,completed:12,
+   bullPct:50,bearPct:41.7,bothPct:0,neitherPct:8.3}
+  for(const key of ['C','D']){
+   const category=key==='C'?'X':'D'
+   const raw={ticker:'TEST',origin:'2026-12-29',due:key==='D'?'2027-01-21':'2027-01-06',direction:'either',
+    category:key,close:100,level:1,approved:true,delivered:true,methods:[
+     {...m,method:'Withheld',delivered:false,bullPct:91.7,bearPct:0},
+     {...m,method:'Other',hint:'bear',basis:'forward',completed:5,hits:5,bullPct:0,bearPct:80,bothPct:20,neitherPct:0},m]}
+   const d=v.viewIndex({days:[{day:raw.origin,signals:{rows:[raw],coverage:'observed'}}]}).days[0]
+   const [r]=v.select(d,'signals',category,[raw])
+   assert.match(text(v.nodes.list),/Test Bullish 50% Bearish 41.7% Other Bullish 0% Bearish 80%/)
+   assert.doesNotMatch(text(v.nodes.list),/Withheld|91.7%/)
+   v.openRow(r)
+   const detail=text(v.nodes.content)
+   assert.match(detail,/12 completed historical predictions/)
+   assert.match(detail,/5 completed forward predictions/)
+   assert.match(detail,/Both same day 20% Neither 0%/)
+   assert.match(detail,/Both same day 0% Neither 8.3%/)
+   assert.match(await v.csv(),/"50","41.7","0","8.3"/)
+   assert.match(v.direction({...m,bearPct:null},category),/unavailable/)
+  }
+ })
  test(file+' maps saved category records once and preserves method owners',options,()=>{
   const js=fs.readFileSync(path.join(__dirname,file),'utf8')
   const helpers=js.slice(js.indexOf('const viewRow='),js.indexOf('const cats='))

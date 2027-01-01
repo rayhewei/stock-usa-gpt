@@ -5,6 +5,7 @@ const {spec,hitChange}=require('../categories.cjs')
 const {next,session}=require('../calendar.cjs')
 const {windowFor}=require('../settlement.cjs')
 const {signalPrices}=require('./signal-prices.cjs')
+const {counts,rates,firstMove}=require('../direction.cjs')
 
 function date(d){
  return typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&
@@ -88,6 +89,40 @@ const sameRow=(a,b)=>a.ticker===b.ticker&&a.category===b.category&&a.origin===b.
  a.direction===b.direction&&a.close===b.close&&a.level===b.level
 const sameMethod=(a,b)=>a.method===b.method&&a.direction===b.direction&&a.hint===b.hint&&
  a.basis===b.basis&&a.hits===b.hits&&a.completed===b.completed
+// Older receipts can lack the split even though the exact winning windows
+// were verified. Read the first crossing bar, never the later extreme date.
+function recoverSides(r,m,saved,bars){
+ if(!spec(r.category).either||!count(m.completed)||!m.completed||!count(m.hits)||m.hits>m.completed)return
+ const keys=['bullPct','bearPct','bothPct','neitherPct']
+ if(keys.every(k=>m[k]!=null))return
+ const matches=split=>keys.every(k=>m[k]==null||m[k]===split[k])
+ if(saved&&keys.every(k=>Number.isFinite(saved[k]))&&matches(saved)){
+  for(const k of keys)m[k]=saved[k]
+  return
+ }
+ const list=m.basis==='forward'?m.forwardMoves:m.historyMoves
+ if(!validList(r,list,m.hits))return
+ const rows=bars(r.ticker,r.origin)
+ if(rows?.at(-1)?.date!==r.origin||rows.at(-1).close!==r.close)return
+ const sides=counts()
+ sides.neither=m.completed-m.hits
+ for(const x of list){
+  const {bars:window}=windowFor(rows,x.origin,x.base,r.category,x.due)
+  if(!window)return
+  let found=false
+  for(const b of window){
+   const up=hitChange(b.high/x.base-1,r.category),down=hitChange(1-b.low/x.base,r.category)
+   if(!up&&!down)continue
+   if(b.date!==x.first)return
+   sides[up&&down?'both':up?'up':'down']++
+   found=true
+   break
+  }
+  if(!found)return
+ }
+ const split=firstMove({...rates(sides),n:m.completed,wins:m.hits})
+ if(matches(split))Object.assign(m,split)
+}
 function hitBook({load=signalPrices,historical=require('./historical-hits.cjs').historical,
  forward=require('./forward-hits.cjs').forwardBook({load})}={}){
  const cache=new Map()
@@ -147,6 +182,7 @@ function hitBook({load=signalPrices,historical=require('./historical-hits.cjs').
     if(!delivered(r,m))continue
     const saved=old?.methods.find(x=>sameMethod(x,m)&&delivered(r,x))
     enrichMethod(r,m,saved)
+    recoverSides(r,m,saved,bars)
    }
    if(r.status==='win'&&r.due<=asOf){
     const x=move(r,{origin:r.origin,due:r.due,base:r.close},bars(r.ticker,r.due))

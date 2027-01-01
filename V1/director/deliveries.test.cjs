@@ -5,6 +5,7 @@ const {deliveries,receipt,check}=require('./deliveries.cjs')
 const {append,decrypt,store,sync}=require('./receipt-sync.cjs')
 const {initialize}=require('./receipt-crypto.cjs')
 const {next}=require('../calendar.cjs')
+const {digest}=require('../organization/validation.cjs')
 const day='2026-12-22',due=next(day,5),now=new Date(day+'T21:10Z')
 const response={ok:true,channel:'DFICTION',ts:Date.parse(day+'T21:30Z')/1000+'.123456',message:'private'}
 const alert={day,through:due,category:'A',method:'TrendPullback',direction:'bull',wins:5,n:5,symbol:'TEST',close:100,threshold:111}
@@ -53,6 +54,43 @@ test('strict thresholds, no backdating, Category C scores both sides and B waits
  assert.deepEqual(score(due,85).rows.map(r=>r.hit),[false,null,false])
  assert.deepEqual(score(next(day,10),84.99).rows.map(r=>r.hit),[false,true,true])
  assert.deepEqual(score('2026-12-21',84.99).rows,[])
+})
+test('X receipts preserve each delivered method’s first moves including ties and misses',()=>{
+ const x={category:'C',bullAbove:115,bearBelow:85,wins:11,n:12,directionN:12,
+  bullFirstPct:50,bearFirstPct:33.3,bothSameDayPct:8.3,neitherPct:8.3}
+ const event=accepted(item(0,x),item(1,{...x,method:'Other',bullFirstPct:0,bearFirstPct:83.3}))
+ assert.deepEqual(event.items.map(r=>r.first),[
+  {bullPct:50,bearPct:33.3,bothPct:8.3,neitherPct:8.3},
+  {bullPct:0,bearPct:83.3,bothPct:8.3,neitherPct:8.3}
+ ])
+ const unverified=item(0,{...x,directionN:11})
+ for(const items of [[unverified,item(0,x)],[item(0,x),unverified]]){
+  assert.deepEqual(accepted(...items).items,[event.items[0]])
+ }
+ const ensemble=change=>receipt({day,source:'ensemble',response,items:[item(0,{...x,group:'adaptive',...change},2)]})
+ assert.deepEqual(ensemble({}).items[0].first,event.items[0].first)
+ for(const patch of [{directionN:11},{bothSameDayPct:undefined},{bullFirstPct:58.3,neitherPct:0}]){
+  const old=ensemble(patch)
+  assert(!Object.hasOwn(old.items[0],'first'))
+  assert.deepEqual(check([old],'ensemble'),[old])
+ }
+})
+test('X permits legacy receipts but validates present first moves, D requires them and A rejects them',()=>{
+ const x={category:'C',bullAbove:115,bearBelow:85}
+ const legacy=accepted(item(0,x))
+ assert(!Object.hasOwn(legacy.items[0],'first'))
+ assert.deepEqual(check([legacy],'monitor'),[legacy])
+ const first={bullPct:60,bearPct:40,bothPct:0,neitherPct:0}
+ const changed=(event,fields)=>{
+  const {hash,...body}=event
+  body.items=[{...body.items[0],...fields}]
+  return {...body,hash:digest(body)}
+ }
+ for(const invalid of [null,{...first,extra:0},{...first,bearPct:35},{...first,bearPct:20,neitherPct:20}]){
+  assert.throws(()=>check([changed(legacy,{first:invalid})],'monitor'))
+ }
+ assert.throws(()=>check([changed(legacy,{category:'D',due:next(day,15)})],'monitor'))
+ assert.throws(()=>check([changed(accepted(item()),{first})],'monitor'))
 })
 test('incomplete or revised history is unresolved and earns zero credit',t=>{
  const options=fixture(t)

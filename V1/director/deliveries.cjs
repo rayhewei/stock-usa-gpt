@@ -33,8 +33,19 @@ function receipt({day,source,response,items,now=new Date()}){
   const method=source==='ensemble'?'E/'+a.group:a.method
   const r={line,ticker,category,method,hint,level,base,due,wins,n}
   if(category==='D')r.first=firstMove(a)
-  const key=identity(r)
-  if(unique.has(key))assert.deepEqual(unique.get(key),r)
+  const key=identity(r),prior=unique.get(key)
+  if(category==='C'){
+   // X receipts predate first-move fields. Keep delivery evidence even if
+   // the alert lacks a verified split for this exact method and sample.
+   if(a.directionN===n){
+    try{r.first=firstMove(a)}catch{/* Incomplete legacy distribution. */}
+   }
+   if(prior&&(prior.first||r.first)){
+    prior.first??=r.first
+    r.first??=prior.first
+   }
+  }
+  if(prior)assert.deepEqual(prior,r)
   unique.set(key,r)
  }
  const body={day,source,kind:accepted?'accepted':'empty',recorded:now.toISOString().slice(0,16)+':00.000Z',items:[...unique.values()]}
@@ -58,10 +69,11 @@ function check(events,source){
   const methods=new Set(),lines=new Map()
   for(const r of e.items){
    assert(monitorCategories.includes(r.category))
-   const isD=r.category==='D'
-   assert(Object.keys(r).sort().join(',')===(isD?'base,category,due,first,hint,level,line,method,n,ticker,wins':'base,category,due,hint,level,line,method,n,ticker,wins'))
-   if(isD){
+   const hasFirst=r.category==='D'||(r.category==='C'&&Object.hasOwn(r,'first'))
+   assert(Object.keys(r).sort().join(',')===(hasFirst?'base,category,due,first,hint,level,line,method,n,ticker,wins':'base,category,due,hint,level,line,method,n,ticker,wins'))
+   if(hasFirst){
     const f=r.first
+    assert(f&&typeof f==='object')
     assert.deepEqual(f,firstMove({n:r.n,wins:r.wins,directionN:r.n,bullFirstPct:f.bullPct,
      bearFirstPct:f.bearPct,bothSameDayPct:f.bothPct,neitherPct:f.neitherPct}))
    }
