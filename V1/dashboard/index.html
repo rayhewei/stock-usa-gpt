@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>StockUSA · Daily signals</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7160'/%3E%3Cpath stroke='white' stroke-width='4' d='M8 24V14M16 20V8M24 16V4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header><div class="wrap head">
+ <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#087963"/><g stroke="#fff" stroke-linecap="round"><path d="M10 14v14M18 7v18M26 5v15" stroke-width="1.6"/><path d="M10 18v6M18 11v9M26 9v6" stroke-width="4.6"/></g></svg>StockUSA<span>V1</span></div>
+ <nav aria-label="Dashboard views"><button id="daily" data-do="daily" aria-current="page">Daily view</button><button id="history" data-do="history">History</button></nav>
+ <div class="utility"><button class="status" data-do="status" title="Data sources and refresh status"><i></i><span id="sync">Auto-refresh</span></button><button id="refresh" class="icon" data-do="refresh" aria-label="Check for updates" title="Check for updates"></button><button id="help" class="icon" data-do="status" aria-label="How to read this dashboard" title="Data and definitions"></button></div>
+</div></header>
+<main class="wrap">
+ <div class="intro"><div><h1 id="title">Signal dashboard</h1><div id="stamp" class="muted">Loading local market data…</div></div>
+ <div id="calendar" class="actions"></div></div>
+ <div id="warning" role="status"></div>
+ <section id="metrics" class="cards" aria-label="Trading session summary"></section>
+ <section id="panel" class="panel" aria-label="Research and delivery records" hidden>
+  <div id="tools"></div>
+  <div id="list"></div>
+ </section>
+ <footer><span id="caption"></span><button data-do="status" class="link">Data &amp; definitions</button></footer>
+ <noscript>Enable JavaScript in this browser to read the local dashboard.</noscript>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><article id="content"></article></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

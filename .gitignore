@@ -7,6 +7,14 @@
 !/StockData/OptionUniverse/refresh.cjs
 !/StockData/OptionUniverse/refresh.test.cjs
 !/StockData/OptionUniverse/active.json
+!/StockData/OptionUniverse/expand.cjs
+!/StockData/OptionUniverse/diagnostics/
+/StockData/OptionUniverse/diagnostics/*
+!/StockData/OptionUniverse/diagnostics/20261231/
+/StockData/OptionUniverse/diagnostics/20261231/*
+!/StockData/OptionUniverse/diagnostics/20261231/README.md
+!/StockData/OptionUniverse/diagnostics/20261231/audit.cjs
+!/StockData/OptionUniverse/diagnostics/20261231/exports.cjs
 /V1/*.csv
 !/V1/optionable.csv
 /V1/*.log

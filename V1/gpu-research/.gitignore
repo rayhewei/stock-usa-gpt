@@ -1,0 +1,9 @@
+.venv/
+work/
+__pycache__/
+*.log
+*.whl
+*.part
+*.tmp
+node-path.txt
+PAUSE
