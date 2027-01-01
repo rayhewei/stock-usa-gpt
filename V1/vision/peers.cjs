@@ -41,8 +41,8 @@ async function main(){
  const file=path.join(work,'peers.json.gz')
  const score=require('./work/scores.json'),day=latest(),frozen=load()
  if(day!==score.day||day!==frozen?.day||score.round!==frozen.round)throw Error('Waiting for frozen slate')
- const {closes}=require('../universe.cjs').universe(day)
- score.scores=Object.fromEntries(Object.entries(score.scores).filter(([s,p])=>closes.get(s)===p[0]))
+ const {symbols,closes}=require('../universe.cjs').universe(day),allowed=new Set(symbols)
+ score.scores=Object.fromEntries(Object.entries(score.scores).filter(([s,p])=>allowed.has(s)&&closes.get(s)===p[0]))
  const ledger=fs.existsSync(file)?JSON.parse(z.gunzipSync(fs.readFileSync(file))):{rows:[],dates:{}}
  const {bars}=require('../scan.cjs')
  const cache=new Map()

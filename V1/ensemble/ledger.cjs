@@ -4,7 +4,7 @@ const {counts,rates}=require('../direction.cjs')
 const {next}=require('../calendar.cjs')
 const {decide,measures,status,key,qualifyingMethods,tickerPass}=require('./consensus.cjs')
 const {windowFor}=require('../settlement.cjs')
-const {eligible}=require('../universe.cjs')
+const {passesScreen}=require('../universe.cjs')
 const pair=()=>({wins:0,n:0})
 function tickerStat(state,symbol,m,category,d){
  const id=[symbol,m,category,d].join('/')
@@ -90,7 +90,7 @@ function issue(state,day,rows,model,cReady=true){
  for(const r of state.open)for(const m of Object.keys(r.decisions))blocked.add([r.symbol,r.category,m].join('/'))
  const alerts=[],issued=[]
  for(const r of rows){
-  if(!eligible(r.close))continue
+  if(!passesScreen(r.close,r.volume))continue
   if(!r.votes.some(v=>v===1||v===-1))continue
   const pred=model.predict(r),decisions=decide(r.votes)
   for(const m of ['weighted','stack','adaptive'])decisions[m]=pred[m]
@@ -104,7 +104,7 @@ function issue(state,day,rows,model,cReady=true){
   }
   if(!Object.keys(accepted).length)continue
   const through=next(day,spec(r.category).h)
-  const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,votes:r.votes,decisions:accepted}
+  const record={symbol:r.symbol,category:r.category,regime:r.regime,origin:day,due:through,close:r.close,volume:r.volume,votes:r.votes,decisions:accepted}
   state.open.push(record)
   const matches=qualifyingMethods(record,state.byTicker)
   const adaptive=state.byTicker[[r.symbol,'adaptive',r.category,accepted.adaptive].join('/')]
@@ -115,7 +115,7 @@ function issue(state,day,rows,model,cReady=true){
    const d=accepted[qualified.group],levels=targets(r.close,r.category)
    const evidence=state.byTicker[[r.symbol,qualified.group,r.category,d].join('/')]
    const methodSplit=r.category==='C'?rates(evidence.sides):{}
-   alerts.push({symbol:r.symbol,category:r.category,day,through,close:r.close,direction:d===1?'bull':'bear',
+   alerts.push({symbol:r.symbol,category:r.category,day,through,close:r.close,volume:r.volume,direction:d===1?'bull':'bear',
     threshold:d===1?levels.bullAbove:levels.bearBelow,...(spec(r.category).either?levels:{}),...qualified,...methodSplit})
   }
  }

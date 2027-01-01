@@ -1,0 +1,27 @@
+# Daily market data and generated outputs stay on this PC.
+/output/
+/StockData/*
+!/StockData/OptionUniverse/
+/StockData/OptionUniverse/*
+!/StockData/OptionUniverse/README.md
+!/StockData/OptionUniverse/refresh.cjs
+!/StockData/OptionUniverse/refresh.test.cjs
+!/StockData/OptionUniverse/active.json
+/V1/*.csv
+!/V1/optionable.csv
+/V1/*.log
+/V1/*.json
+/V1/*.tmp
+/V1/report.md
+/V1/node-path.txt
+/V1/history/
+/V1/**/work/
+/V1/**/private/
+/V1/**/results/
+/V1/dashboard/online/
+__pycache__/
+*.pyc
+*.pem
+*.sqlite*
+*.env
+.env.*

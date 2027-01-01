@@ -4,7 +4,7 @@ const {latest,next}=require('../calendar.cjs')
 const {spec}=require('../categories.cjs')
 const K=require('./validation.cjs'),AI=require('./intelligence.cjs'),{collect}=require('./sources.cjs')
 const {bars}=require('../scan.cjs')
-const {universe,minimum,eligible}=require('../universe.cjs')
+const {universe,minimum,minimumVolume,passesScreen}=require('../universe.cjs')
 const work=path.join(__dirname,'work')
 const file=name=>path.join(work,name)
 const cloud=process.env.GITHUB_ACTIONS==='true'
@@ -25,7 +25,8 @@ function pricePanel(screen,read=bars,retain=()=>{}){
   let rows
   try{rows=read(s,screen.day)}catch{continue}
   const last=rows.at(-1)
-  if(last?.date!==screen.day||!eligible(last.close)||last.close!==screen.closes.get(s))continue
+  if(last?.date!==screen.day||!passesScreen(last.close,last.volume)||
+     last.close!==screen.closes.get(s)||last.volume!==screen.volumes.get(s))continue
   const f=AI.features(rows)
   if(f)prices.set(s,f)
   retain(s,rows)
@@ -102,10 +103,11 @@ async function run(){
  const last=events.findLast(e=>e.kind==='issue'&&e.slate.policy===policy)?.slate
  const evolution=old?.evolution||AI.evolve(day,last?.evolution,done,feedback)
  const market=old?.market||AI.regime(prices)
- const rows=old?.rows||AI.combine(AI.panel(day,prices,sources,market),AI.knowledge(done),evolution.population)
+ const rows=old?.rows||AI.combine(AI.panel(day,prices,sources,market).map(r=>({...r,volume:screen.volumes.get(r.symbol)})),
+  AI.knowledge(done),evolution.population)
  const inputs=Object.fromEntries(Object.entries(sources).map(([id,{picks,...meta}])=>[id,meta]))
  const slate=old||{day,sources:inputs,policy,dataHash:K.digest([...prices]),trainedThrough:done.map(x=>x.r.due).sort().at(-1)||'',
-    scanned:prices.size,requested:screen.requested,minCloseExclusive:minimum,market,evolution,rows}
+    scanned:prices.size,requested:screen.requested,minCloseExclusive:minimum,minVolumeExclusive:minimumVolume,market,evolution,rows}
  let stage=old?'frozen':plan(day,inputs,Date.now())
  if(!old&&stage==='frozen'){
   if(!rows.length||Object.values(inputs).filter(x=>x.accepted>0).length<2)stage='waiting'

@@ -1,12 +1,40 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
-const {parse,assess}=require('./verify.cjs')
+const {parse,assess,deliveryScreen}=require('./verify.cjs')
 const day='2026-12-16',q={open:100,high:105,low:95,close:100,volume:100}
-test('price confirmation cannot round across the strict $9 boundary',()=>{
- const feeds={nasdaq:{...q,close:9},stockAnalysis:{...q,close:9.001}}
- assert.equal(assess(9.001,feeds,null,[]),'review')
- assert.equal(assess(9,feeds,null,[]),'review')
- feeds.nasdaq.close=9.001
- assert.equal(assess(9.001,feeds,null,[]),'matched')
+test('price confirmation cannot round across the strict $3 boundary',()=>{
+ const feeds={nasdaq:{...q,close:3},stockAnalysis:{...q,close:3.001}}
+ assert.equal(assess(3.001,feeds,null,[]),'review')
+ assert.equal(assess(3,feeds,null,[]),'review')
+ feeds.nasdaq.close=3.001
+ assert.equal(assess(3.001,feeds,null,[]),'matched')
+})
+test('both verification paths require a listed ticker, fresh close and qualifying share volume',t=>{
+ const fs=require('node:fs'),path=require('node:path')
+ const root=fs.mkdtempSync(path.join(__dirname,'.verify-'))
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}))
+ fs.mkdirSync(path.join(root,'V1'))
+ fs.writeFileSync(path.join(root,'StockTicker.txt'),'TEST\nRETIRED\n')
+ const a={day,symbol:'TEST',close:3.001,volume:100001}
+ for(const mode of [true,false])assert.equal(deliveryScreen(day,mode,root)(a),false)
+ fs.writeFileSync(path.join(root,'V1/optionable.csv'),
+  'symbol,exchange,ETF,matchingOCCRoot,OCC,Cboe,Nasdaq\nTEST,Q,N,Y,Y,Y,Y\nOTHER,Q,N,Y,Y,Y,Y\n')
+ // The separate ensemble publisher has a frozen alert and no price cache.
+ const publish=deliveryScreen(day,true,root)
+ assert.equal(publish(a),true)
+ for(const changes of [{symbol:'RETIRED'},{symbol:'OTHER'},{day:'2026-12-15'},{close:3},
+   {volume:100000},{volume:undefined},{volume:100001.2}])assert.equal(publish({...a,...changes}),false)
+ const monitor=deliveryScreen(day,false,root)
+ assert.equal(monitor(a),false)
+ fs.mkdirSync(path.join(root,'StockData'))
+ const write=(volume,date=day)=>fs.writeFileSync(path.join(root,'StockData/TEST.csv'),
+  'date,open,high,low,close,volume\n'+date+',3,4,2,3.001,'+volume+'\n')
+ write(100001)
+ assert.equal(monitor(a),true)
+ assert.equal(monitor({...a,close:3.002}),false)
+ write(100000)
+ assert.equal(monitor(a),false)
+ write(100001,'2026-12-15')
+ assert.equal(monitor(a),false)
 })
 test('a missing primary needs two distinct feeds, disagreement never passes',()=>{
  assert.equal(assess(100,{nasdaq:null,stockAnalysis:q},null,[]),'unavailable')

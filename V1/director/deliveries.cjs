@@ -6,7 +6,7 @@ const {next,session}=require('../calendar.cjs')
 const {spec,targets,monitorCategories}=require('../categories.cjs')
 const {firstMove}=require('../direction.cjs')
 const {above90}=require('../qualification.cjs')
-const {eligible:inScope}=require('../universe.cjs')
+const {eligibleAtIssue:inScope}=require('../universe.cjs')
 const {clock,digest,won}=require('../organization/validation.cjs')
 const {windowFor}=require('../settlement.cjs')
 const sources=['monitor','ensemble']
@@ -65,7 +65,7 @@ function check(events,source){
     assert.deepEqual(f,firstMove({n:r.n,wins:r.wins,directionN:r.n,bullFirstPct:f.bullPct,
      bearFirstPct:f.bearPct,bothSameDayPct:f.bothPct,neitherPct:f.neitherPct}))
    }
-   assert(typeof r.ticker==='string'&&/^[A-Z]+(?:[.-][A-Z]+)*$/.test(r.ticker)&&inScope(r.base))
+   assert(typeof r.ticker==='string'&&/^[A-Z]+(?:[.-][A-Z]+)*$/.test(r.ticker)&&inScope(r.base,e.day))
    assert(typeof r.method==='string'&&(source==='ensemble'?/^E\/[a-zA-Z0-9_-]+$/:/^[a-zA-Z0-9_-]+$/).test(r.method))
    assert(['bull','bear'].includes(r.hint)&&[1,2].includes(r.level)&&(source!=='ensemble'||r.level===2))
    assert(r.n>=5&&above90(r.wins,r.n)&&r.due===next(e.day,spec(r.category).h))

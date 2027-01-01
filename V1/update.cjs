@@ -31,8 +31,24 @@ async function download(s,type){
 }
 const previous=fs.existsSync(report)?JSON.parse(fs.readFileSync(report,'utf8')):{}
 const coverage={},queue=target?[target]:process.argv.includes('--precision')?symbols.filter(s=>previous[s]?.last<day&&previous[s]?.reason==='Inconsistent overlap'&&previous[s]?.rows>=20&&read(path.join(out,require('./price-file.cjs').priceFile(s))).at(-1)?.[4]<=1):symbols.slice()
+// An already running full updater holds its own roster and coverage map.
+// Add just the missing new files without replacing that process's report.
+const additions=process.argv.includes('--new-listings')
+const catchUp=process.argv.includes('--catch-up')
+if(catchUp){
+ if(additions||target||process.argv.includes('--offline'))throw Error('Invalid catch-up request')
+ const active=require('./universe.cjs').optionable()
+ const tail=queue.filter(s=>active.has(s)&&previous[s]?.last<day).reverse()
+ queue.splice(0,queue.length,...tail)
+}
+if(additions){
+ if(target||process.argv.includes('--offline'))throw Error('Expected a fresh listing update')
+ const active=require('./universe.cjs').optionable()
+ const missing=queue.filter(s=>active.has(s)&&!previous[s]&&!fs.existsSync(path.join(out,require('./price-file.cjs').priceFile(s))))
+ queue.splice(0,queue.length,...missing)
+}
 const funds=new Set('SPY QQQ IWM DIA VOO IVV VTI RSP SPYM OEF MDY IJH IJR IWN IWO IWF IWD XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY SMH SOXX IGV XBI KRE KBE GDX XOP XME XRT XHB JETS MSOS MOO DRAM MAGS ARKK EEM EFA IEFA IEMG VEA KWEB FXI EWZ EWY EWJ ASHR TQQQ SQQQ SOXL SOXS SPXL SPXS UPRO TNA TZA TSLL TSLR NVDL AMDL MSTU SMCX CONL'.split(' '))
-const optionList=path.join(out,'OptionUniverse','universe.csv')
+const optionList=require('./universe.cjs').optionFile()
 if(!fs.existsSync(optionList)){
  for(const symbol of fs.readFileSync(path.join(__dirname,'etfs.txt'),'utf8').trim().split(/\s+/))funds.add(symbol)
 }else{
@@ -41,8 +57,8 @@ if(!fs.existsSync(optionList)){
   if(etf==='Y')funds.add(symbol)
  }
 }
-async function alternate(s){
- const url='https://api.stockanalysis.com/api/symbol/'+(funds.has(s)?'e':'s')+'/'+s+'/history?range=Max'
+async function alternate(s,range='Max'){
+ const url='https://api.stockanalysis.com/api/symbol/'+(funds.has(s)?'e':'s')+'/'+s+'/history?range='+range
  const data=await fetchHistory(url)
  if(!Array.isArray(data)||!data.length)throw Error('No alternate data')
  return data.reverse().filter(r=>r.t>= '2015-01-01'&&r.t<=day).map(r=>[r.t,r.o,r.h,r.l,r.c,Number.isFinite(r.v)?Math.round(r.v):NaN])
@@ -102,7 +118,21 @@ async function update(s){
   old=read(p)
   rows=old
   const repair=target===s||process.argv.includes('--repair')&&previous[s]?.reason
-  if(process.argv.includes('--offline')){
+  if(catchUp){
+   // A separate full refresh may be reading this roster in normal order.
+   // Only append a corroborated tail and leave its coverage report alone.
+   if(!old.length||old.at(-1)[0]>=day||confirmation)return
+   const recent=await alternate(s,'1M')
+   if(!recent.length||recent.at(-1)[0]!==day||validate(recent)[1])throw Error('No current bars')
+   const common=new Map(recent.map(b=>[b[0],b]))
+   const overlap=old.filter(b=>common.has(b[0])).slice(-10)
+   if(overlap.length<5||overlap.some(b=>[1,2,3,4].some(k=>Math.abs(common.get(b[0])[k]/b[k]-1)>.001)))throw Error('Recheck full history')
+   const tail=recent.filter(b=>b[0]>old.at(-1)[0])
+   if(next(old.at(-1)[0])!==tail[0]?.[0]||JSON.stringify(read(p))!==JSON.stringify(old))throw Error('Changed or incomplete history')
+   rows=old.concat(tail)
+   source='StockAnalysis with matching overlap'
+   write(p,header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n')
+  }else if(process.argv.includes('--offline')){
    reason=validate(rows)[1]||previous[s]?.reason||''
    if(validate(rows)[1])throw Error(reason)
   }else if(!repair&&!confirmation&&old.length>=20&&old.at(-1)[0]<day&&old.at(-1)[4]<=1&&!validate(old)[1]){
@@ -173,11 +203,16 @@ async function update(s){
  if(Object.keys(coverage).length%20===0)save()
 }
 function save(){
- write(report,JSON.stringify(Object.fromEntries(symbols.map(s=>[s,coverage[s]||previous[s]])),null,2)+'\n')
+ if(catchUp){
+  const dir=path.join(__dirname,'supervisor/private')
+  fs.mkdirSync(dir,{recursive:true})
+  write(path.join(dir,'catch-up.json'),JSON.stringify({day,coverage}))
+ }else if(additions)console.log('New listings',JSON.stringify(coverage))
+ else write(report,JSON.stringify(Object.fromEntries(symbols.map(s=>[s,coverage[s]||previous[s]])),null,2)+'\n')
  console.log(Object.keys(coverage).length,'done',Object.values(coverage).filter(r=>r.status==='ok').length,'ok')
 }
 async function worker(){while(queue.length)await update(queue.shift())}
-Promise.all(Array.from({length:12},worker)).then(()=>{
+Promise.all(Array.from({length:catchUp?8:12},worker)).then(()=>{
  if(target&&coverage[target].status!=='ok')throw Error(coverage[target].reason)
  save()
 })

@@ -22,7 +22,7 @@ Category A requires a high more than 11% above or low more than 11% below the si
 
 Apply the [ticker policy](../ticker-policy.txt) separately to every method, ticker, category and direction. A single engine, an engine combination or a trained selector can qualify independently when it issues a forecast. Only the participating engines must provide the inputs for that method. Additional qualifying methods are optional. Report each method's own hits and completed dates. Count a ticker once per category.
 
-For Slack delivery the supervisor checks the triggering method's frozen decision and ticker record. It must exceed 90% on at least 20 distinct completed forecast dates and exceed 90% on at least five dates in each SPY regime, with no missing outcomes. A previously qualified record retires at 90% or below. The verified close must exceed $9. Category X direction shares come from the triggering method. The other methods' performance and market-wide results cannot veto an eligible signal. Earlier forecasts stay frozen. The system never places trades.
+For Slack delivery the supervisor checks the triggering method's frozen decision and ticker record. It must exceed 90% on at least 20 distinct completed forecast dates and exceed 90% on at least five dates in each SPY regime, with no missing outcomes. A previously qualified record retires at 90% or below. The underlying must have listed options, a verified close above $3 and same-session volume above 100,000 shares. Category X direction shares come from the triggering method. The other methods' performance and market-wide results cannot veto an eligible signal. Earlier forecasts stay frozen. The system never places trades.
 
 ## Local checks
 

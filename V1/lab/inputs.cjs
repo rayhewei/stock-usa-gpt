@@ -1,8 +1,8 @@
 'use strict'
 const {bars}=require('../scan.cjs')
-const {eligible,universe}=require('../universe.cjs')
+const {passesScreen,universe}=require('../universe.cjs')
 
-// Research uses complete histories only for stocks passing the current price screen.
+// Keep the entire history of each currently eligible option underlying.
 function researchInputs(day,minHistory,screen=universe(day),read=bars){
  const {symbols,requested,missing}=screen
  const data=new Map(),errors=Object.fromEntries(missing.map(s=>[s,'Missing current close']))
@@ -10,7 +10,9 @@ function researchInputs(day,minHistory,screen=universe(day),read=bars){
   try{
    const rows=read(symbol,day)
    const last=rows.at(-1)
-   if(last?.date!==day||!eligible(last.close))throw Error('Ineligible current close')
+   if(last?.date!==day||!passesScreen(last.close,last.volume)||
+      screen.closes&&screen.closes.get(symbol)!==last.close||
+      screen.volumes&&screen.volumes.get(symbol)!==last.volume)throw Error('Ineligible or revised current bar')
    if(rows.length<minHistory)throw Error('Insufficient history')
    data.set(symbol,rows)
   }catch(e){errors[symbol]=e.message}

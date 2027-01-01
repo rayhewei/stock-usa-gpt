@@ -50,7 +50,7 @@ function matrix(signals,data,active=categories){
    const bull=votes.filter(x=>x===1).length,bear=votes.filter(x=>x===-1).length
    const label=votes.includes(null)?'missing':votes.includes(2)||bull*bear?'conflict':bull+bear>=2?'agreement':bull+bear===1?'solo':'abstain'
    counts[label]++
-   rows.push({symbol,category,close:r.at(-1).close,regime:regimeName,raw,votes,dependent,label})
+   rows.push({symbol,category,close:r.at(-1).close,volume:r.at(-1).volume,regime:regimeName,raw,votes,dependent,label})
   }
  }
  return {rows,details,counts}
@@ -79,7 +79,7 @@ async function run(){
  for(const a of alerts){
   a.method='V1-E '+a.group+', '+a.level
  }
- const summary={day,scanned:data.size,requested,excluded,identities,counts,regime:regime(data),alerts,cIssued:cReady}
+ const summary={day,source:'ensemble',scanned:data.size,requested,excluded,identities,counts,regime:regime(data),alerts,cIssued:cReady}
  const prior=name=>append?fs.readFileSync(file(name),'utf8').trimEnd().split(/\r?\n/).slice(1):[]
  const previousMatrix=[]
  // A same-close migration extends the original ballots without reconstructing A/B.

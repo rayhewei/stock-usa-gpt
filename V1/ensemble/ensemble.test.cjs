@@ -6,8 +6,8 @@ const {next}=require('../calendar.cjs')
 const {replay}=require('./replay.cjs')
 const day='2026-03-02'
 const model={predict:()=>({adaptive:1,weighted:1,stack:0})}
-const pick={symbol:'TEST',category:'A',regime:'rising',close:100,votes:[1,1,0,0]}
-const bars=Array.from({length:12},(_,i)=>({date:next(day,i),close:100,high:111,low:89}))
+const pick={symbol:'TEST',category:'A',regime:'rising',close:100,volume:100001,votes:[1,1,0,0]}
+const bars=Array.from({length:12},(_,i)=>({date:next(day,i),close:100,high:111,low:89,volume:100001}))
 test('all subsets, majority, tied direction and unavailable data',()=>{
  assert.equal(new Set(names).size,15)
  const votes=decide([1,1,-1,null])
@@ -19,7 +19,20 @@ test('all subsets, majority, tied direction and unavailable data',()=>{
 test('a dependent confirmation cannot vote twice',()=>{
  const s={A:[[1,0,1,0]],B:[[1,0,1,null]],C:[[1,1,1,1]],dependent:{A:true,B:false}}
  const {rows}=matrix(new Map([['TEST',s]]),new Map([['TEST',bars]]))
+ assert.equal(rows[0].volume,bars.at(-1).volume)
  assert.deepEqual(rows[0].votes,[1,0,0,0]);assert.equal(rows[1].label,'missing')
+})
+test('ballots require the strict volume and close thresholds, but legacy entries still settle',()=>{
+ for(const changes of [{close:3},{volume:100000},{volume:undefined}]){
+  assert.equal(issue(empty(),day,[{...pick,...changes}],model).issued.length,0)
+ }
+ const ledger=empty()
+ assert.equal(issue(ledger,day,[{...pick,close:4}],model).issued[0].volume,100001)
+ delete ledger.open[0].volume
+ const data=bars.map(b=>({...b,low:2,high:4,close:b.date===day?4:2,volume:0}))
+ mature(ledger,next(day,5),new Map([['TEST',data]]))
+ assert.equal(ledger.open.length,0)
+ assert.equal(ledger.training.length,1)
 })
 test('no overlap or duplicate issue, missing data blocks and later repair settles only once',()=>{
  const t=empty()

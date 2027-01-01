@@ -116,8 +116,11 @@ function main(){
  const summary=require('../summary.json')
  const scores=read('scores.json'),prior=load()
  if(summary.day!==latest()||scores.day!==summary.day)throw Error('Stale inputs')
- const {closes}=require('../universe.cjs').universe(summary.day)
- if(Object.entries(scores.scores).some(([s,p])=>closes.get(s)!==p[0]))throw Error('Revised chart close')
+ const input=read('input.json')
+ require('../pretrain/inputs.cjs').validateInput(input)
+ const allowed=new Set(input.included.map(([s])=>s))
+ if(input.day!==summary.day||Object.keys(scores.scores).length!==allowed.size||
+    Object.entries(scores.scores).some(([s,p])=>!allowed.has(s)||input.closes[s]!==p[0]))throw Error('Revised chart screen')
  const {bars}=require('../scan.cjs'),cache=new Map()
  const state=advance(prior,scores,summary,s=>{
   if(!cache.has(s)){try{cache.set(s,bars(s))}catch{cache.set(s,[])}}

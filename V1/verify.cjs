@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs')
-const {eligible}=require('./universe.cjs')
+const {eligible,passesScreen,screened,tickers,optionable}=require('./universe.cjs')
 const {execFile}=require('node:child_process')
 const curl=require('node:util').promisify(execFile)
 const number=x=>Number(String(x).replace(/[$,]/g,''))
@@ -62,13 +62,29 @@ function assess(close,sources,history,alerts){
  }
  return 'matched'
 }
+function deliveryScreen(day,ensemble=false,base){
+ // The separate GitHub ensemble publishing job receives only its frozen
+ // ballots. Check that volume against the current option list and roster.
+ if(ensemble){
+  let listed,roster
+  try{listed=optionable(base);roster=new Set(tickers(base))}
+  catch{return ()=>false}
+  return a=>a.day===day&&listed.has(a.symbol)&&roster.has(a.symbol)&&passesScreen(a.close,a.volume)
+ }
+ return a=>{
+  try{return a.day===day&&screened(a.symbol,day,a.close,base)}
+  catch{return false}
+ }
+}
 async function main(){
  process.chdir(__dirname)
- const {day,alerts}=JSON.parse(fs.readFileSync('summary.json'))
- const queue=[...new Set(alerts.filter(a=>eligible(a.close)).map(a=>a.symbol))],checks=[]
+ const {day,alerts,source}=JSON.parse(fs.readFileSync('summary.json'))
+ if(day!==require('./calendar.cjs').latest())throw Error('Stale scan')
+ const allowed=alerts.filter(deliveryScreen(day,source==='ensemble'))
+ const queue=[...new Set(allowed.map(a=>a.symbol))],checks=[]
  async function worker(){
   while(queue.length){
-   const symbol=queue.shift(),items=alerts.filter(a=>a.symbol===symbol),close=items[0].close,errors=[]
+   const symbol=queue.shift(),items=allowed.filter(a=>a.symbol===symbol),close=items[0].close,errors=[]
    if(!/^[A-Z.-]+$/.test(symbol)||!Number.isFinite(close)||close<=0||items.some(a=>a.close!==close||a.day!==day))throw Error('Invalid quote request')
    const [nasdaq,stockAnalysis]=await Promise.all(['nasdaq','stockAnalysis'].map(p=>lookup(p,symbol,day,errors)))
    const sources={nasdaq,stockAnalysis}
@@ -83,5 +99,5 @@ async function main(){
  fs.writeFileSync('quote-check.json',JSON.stringify({day,checks},null,2))
  for(const c of checks)console.log(c.symbol,c.status,Object.keys(c.sources).filter(k=>c.sources[k]).join(', '),c.errors.length+' failed requests')
 }
-module.exports={assess,parse}
+module.exports={assess,parse,deliveryScreen}
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1})

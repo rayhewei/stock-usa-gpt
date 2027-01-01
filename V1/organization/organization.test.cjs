@@ -22,18 +22,21 @@ test('K distinguishes the 15-session directional and either-side outcomes from l
  }
  assert.equal(K.won({...r,category:'C'},{up:.15,down:.15},2),false)
 })
-test('new panels only train on current closes above $9 and count unknown quotes against coverage',()=>{
- const screen={day,symbols:['UP'],below:['DOWN'],missing:[],requested:1,closes:new Map([['UP',9.01],['DOWN',9]])}
+test('new panels enforce both current thresholds and count unknown bars against coverage',()=>{
+ const screen={day,symbols:['UP'],below:['DOWN'],missing:[],requested:1,closes:new Map([['UP',3.01],['DOWN',3]]),
+  volumes:new Map([['UP',100001],['DOWN',100001]])}
  const read=(symbol,date)=>{
   assert.equal(symbol,'UP')
-  return Array.from({length:61},(_,i)=>({date,open:5,close:i===60?9.01:5,volume:10}))
+  return Array.from({length:61},(_,i)=>({date,open:2,close:i===60?3.01:2,volume:i===60?100001:10}))
  }
  const panel=pricePanel(screen,read)
- assert.equal(panel.get('UP').base,9.01)
+ assert.equal(panel.get('UP').base,3.01)
  assert.equal(panel.size,1)
  assert.throws(()=>pricePanel({...screen,missing:['UNKNOWN'],requested:2},read),/coverage/)
  assert.throws(()=>pricePanel(screen,()=>read('UP','2026-12-21')),/coverage/)
- assert.throws(()=>pricePanel(screen,()=>[...read('UP',day),{date:day,close:9}]),/coverage/)
+ for(const [close,volume] of [[3,100001],[3.01,100000],[3.01,100002],[3.01,undefined]]){
+  assert.throws(()=>pricePanel(screen,()=>[...read('UP',day),{date:day,close,volume}]),/coverage/)
+ }
 })
 test('K enforces the price screen for new votes and can replay older issued votes',()=>{
  for(const base of [8.99,9,9.01]){
@@ -43,6 +46,14 @@ test('K enforces the price screen for new votes and can replay older issued vote
   if(base>9)K.validate(screened)
   else assert.throws(()=>K.validate(screened))
  }
+})
+test('K enforces the issue-time volume cutoff while keeping pre-screen slates valid',()=>{
+ const screened={...slate,minCloseExclusive:3,minVolumeExclusive:100000}
+ for(const [base,volume] of [[3,100001],[3.01,100000],[3.01,undefined]]){
+  assert.throws(()=>K.validate({...screened,rows:[{...r,base,volume}]}))
+ }
+ K.validate({...screened,rows:[{...r,base:3.01,volume:100001}]})
+ K.validate(slate)
 })
 test('K checks market boundaries, future training dates and incomplete coverage',()=>{
  K.validate(slate)

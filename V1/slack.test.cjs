@@ -9,7 +9,7 @@ const base={day,symbol:'TEST',category:'A',direction:'bull',through:'2026-12-30'
  method:'TrendPullback',wins:5,n:5,valN:48,valWins:11}
 const either={...base,category:'C',threshold:115,bullAbove:115,bearBelow:85,wins:10,n:11,
  directionN:11,bullFirstPct:54.5,bearFirstPct:36.4,neitherPct:9.1}
-async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger,audit,record=false,accepted=true}={}){
+async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledger,audit,record=false,accepted=true,volume=100001,listed=true}={}){
  // Run the actual CLI in isolation. Both Slack and the receipt file are in memory.
  const sent=[],receipts=[],errors=[]
  const process={env:{SLACK_BOT_TOKEN:'stub',V1_SOURCE:ensemble?'ensemble':'monitor'},argv:[]}
@@ -18,7 +18,11 @@ async function deliver(alerts,{approved=alerts,matched=true,ensemble=false,ledge
   './director/deliveries.cjs':require('./director/deliveries.cjs'),
   './calendar.cjs':{latest:()=>day,next:require('./calendar.cjs').next},
   './categories.cjs':require('./categories.cjs'),'./direction.cjs':require('./direction.cjs'),
-  './universe.cjs':require('./universe.cjs'),
+  './verify.cjs':{deliveryScreen:(date,mode)=>{
+   assert.equal(mode,ensemble)
+   assert.equal(date,day)
+   return a=>listed&&require('./universe.cjs').passesScreen(a.close,volume)
+  }},
   './summary.json':{day,alerts,scanned:1,requested:1},
   './quote-check.json':{day,checks:matched?[{symbol:'TEST',status:'matched',close:alerts[0].close}]:[]},
   './supervisor/private/audit.json':audit||{day,approved:[],notifications:approved.map(alert=>({alert,level:1}))},'./lab/forward.cjs':{canIssue:()=>true},
@@ -144,7 +148,7 @@ test('an eligible ticker reaches Slack despite losing peers and no market replay
  const {train}=require('./ensemble/learn.cjs')
  const {next}=require('./calendar.cjs')
  const ledger=empty()
- const pick={symbol:'TEST',category:'A',close:100,regime:'rising',votes:[1,1,0,0]}
+ const pick={symbol:'TEST',category:'A',close:100,volume:100001,regime:'rising',votes:[1,1,0,0]}
  const own=Array.from({length:20},(_,i)=>{
   const origin=next('2026-01-02',6*i)
   return {...pick,origin,due:next(origin,5),regime:i%2?'rising':'falling',up:true,down:false}
@@ -177,7 +181,7 @@ test('one bearish method can reach Slack alone even if other engines abstain or 
  const s={n:20,dates:20,wins:20,missing:0,origins:Object.fromEntries(Array.from({length:20},(_,i)=>[i,true])),
   rising:{n:10,wins:10},falling:{n:10,wins:10},unknown:{n:0,wins:0},sides:{up:3,down:17,both:0,neither:0}}
  for(const c of ['A','B','C'])ledger.byTicker['TEST/D/'+c+'/-1']=s
- const picks=['A','B','C'].map(category=>({symbol:'TEST',category,regime:'falling',close:100,votes:[null,0,1,-1]}))
+ const picks=['A','B','C'].map(category=>({symbol:'TEST',category,regime:'falling',close:100,volume:100001,votes:[null,0,1,-1]}))
  const {alerts}=issue(ledger,day,picks,require('./ensemble/learn.cjs').train([],day))
  assert.deepEqual(alerts.map(a=>a.group),['D','D','D'])
  const {sent,errors}=await deliver(alerts,{ensemble:true,ledger})
@@ -187,8 +191,19 @@ test('one bearish method can reach Slack alone even if other engines abstain or 
  assert.match(sent[0],/Category X, TEST, Bullish first 15% \/ Bearish first 85%.*V1-E D/)
  assert.deepEqual((await deliver(alerts,{ensemble:true,ledger,matched:false})).sent,[])
 })
+test('both Slack paths recheck the live screen, even with approval and price verification',async()=>{
+ const pick={...base,close:4,threshold:4.44}
+ for(const ensemble of [false,true]){
+  for(const change of [{volume:100000},{volume:0},{listed:false}]){
+   const r=await deliver([pick],{ensemble,...change})
+   assert.deepEqual(r.errors,[])
+   assert.deepEqual(r.sent,[])
+  }
+  assert.equal((await deliver([pick],{ensemble})).sent.length,1)
+ }
+})
 test('no sends or receipts without approval, price match and a valid record above 90%',async()=>{
- for(const ensemble of [false,true])for(const close of [8.99,9,undefined,NaN]){
+ for(const ensemble of [false,true])for(const close of [2.99,3,undefined,NaN]){
   const r=await deliver([{...base,close}],{ensemble})
   assert.deepEqual(r.errors,[])
   assert.deepEqual(r.sent,[])

@@ -60,7 +60,12 @@ function target(a){
 const out=[
  '# V1 closing scan for '+day,
  '',
- p.above+' of '+p.total+' tickers closed above $'+p.minimum+'. '+p.atOrBelow+' closed at or below the cutoff. '+p.missing+' lacked a valid close.',
+ ...(p.minimumVolume?[
+  p.optionable+' of '+p.total+' roster entries have listed US options. '+p.above+' closed above $'+p.minimum+
+  ' and traded more than '+p.minimumVolume.toLocaleString('en-US')+' shares in that session.',
+  '',p.atOrBelow+' closed at or below the price cutoff. '+p.lowVolume+' cleared the price cutoff but missed the volume requirement. '+
+  p.missing+' optionable tickers lacked a valid current bar. [Full screen including volumes](screen.csv)'
+ ]:[p.above+' of '+p.total+' tickers closed above $'+p.minimum+'. '+p.atOrBelow+' closed at or below the cutoff. '+p.missing+' lacked a valid close.']),
  '',
  scanned+' tickers passed all data checks. The coverage denominator of '+requested+' includes missing closes. [Full coverage](universe.csv) · [All forecasts](snapshot.csv) · '+links.join(' · '),
  ...(extended?['','Category C requires a rise of at least 50% for a bullish forecast or a fall of at least 50% for a bearish forecast. Category D counts either move. Both use intraday stock highs and lows in the next 15 trading sessions, measured from the signal close.']:[]),

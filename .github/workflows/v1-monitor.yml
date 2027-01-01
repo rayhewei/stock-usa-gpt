@@ -93,6 +93,7 @@ jobs:
             V1/category-d.csv
             V1/snapshot.csv
             V1/universe.csv
+            V1/screen.csv
             V1/scores.csv
             V1/quote-check.json
             V1/summary.json

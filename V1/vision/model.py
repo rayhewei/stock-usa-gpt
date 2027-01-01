@@ -120,6 +120,16 @@ def fit(data,groups,latest,cfg,seed):
     return out
 
 
+def validate_screen(info, data, ends):
+    last = data[ends - 1, 4:6]
+    if (not np.isfinite(last).all()
+            or not np.all(last[:, 0] > info.get("minimumClose", np.inf))
+            or not np.all(last[:, 1] > info.get("minimumVolume", np.inf))
+            or any(info['closes'][symbol] != close or info['volumes'][symbol] != volume
+                   for (symbol, _), (close, volume) in zip(info['included'], last))):
+        raise ValueError('Stale or ineligible chart inputs. Run prepare.cjs.')
+
+
 def main():
     torch.set_num_threads(2)
     t=time.time()
@@ -129,8 +139,7 @@ def main():
     data=np.memmap(ROOT/'bars.bin',dtype='float64',mode='r').reshape(-1,6)
     assert ends[-1]==len(data) and np.all(data[ends-1,0]==int(info['day'].replace('-','')))
     closes=data[ends-1,4]
-    if not np.all(np.isfinite(closes)&(closes>info.get('minimumClose',np.inf))):
-        raise ValueError('Stale or ineligible chart inputs. Run prepare.cjs.')
+    validate_screen(info,data,ends)
     prior=ROOT/'experiment.json'
     history=json.loads(prior.read_text()) if prior.exists() else {}
     round_id=history.get('round',0)+1

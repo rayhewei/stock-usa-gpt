@@ -1,0 +1,41 @@
+{
+  "day": "20261231",
+  "total": 5930,
+  "optionable": 5908,
+  "ETFs": 2141,
+  "nonETF": 3767,
+  "additions": [
+    "AMBX",
+    "BRVE",
+    "CAGE",
+    "CTRN",
+    "QC",
+    "SMDS",
+    "SPTX"
+  ],
+  "retained": 22,
+  "matched": {
+    "OCC": 5908,
+    "Cboe": 5232,
+    "Nasdaq": 4178
+  },
+  "unmatchedOCC": 60,
+  "sources": {
+    "occ": {
+      "url": "https://marketdata.theocc.com/daily-delo-download?reportDate=20261231&format=txt",
+      "sha256": "02cbdc64f6729083eebc67e6ecfd2ce38a7d045e4d28d3d7633eced7f257c49a"
+    },
+    "cboe": {
+      "url": "https://www.cboe.com/us/options/symboldir/equity_index_options/?download=csv",
+      "sha256": "1037009a59fa9f4fa9f390c3eda7411dc265600dae79a707da88a60e8d053b95"
+    },
+    "nasdaq": {
+      "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt",
+      "sha256": "d315c11466b88f571cd4d69d6a80701f955c7354c6140b78c2bfdcc00f2ad01d"
+    },
+    "options": {
+      "url": "https://www.nasdaqtrader.com/dynamic/SymDir/options.txt",
+      "sha256": "36c4fb1591b8f1a5a087384de9e1c0c80b4c3c14e274bad457378c4f3695b7db"
+    }
+  }
+}

@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const {advance,canIssue}=require('../lab/forward.cjs')
 const {latest,next}=require('../calendar.cjs')
 const {monitorCategories,spec}=require('../categories.cjs')
-const {eligible}=require('../universe.cjs')
+const {passesScreen,screened}=require('../universe.cjs')
 const {qualifyingMethods}=require('../ensemble/consensus.cjs')
 const {above90}=require('../qualification.cjs')
 const id=a=>[a.symbol,a.method,a.direction].join('/')
@@ -15,12 +15,18 @@ function pass(s,entries){
   return new Set(a.map(e=>e.origin)).size>=5&&rate({n:a.length,wins:a.filter(e=>e.status==='win').length})
  })
 }
-function screen(summary,prior,data,checks,now=new Date()){
+function screen(summary,prior,data,checks,now=new Date(),checkScreen=screened){
  const {day,alerts}=summary
  const market=data.get('SPY')||data.get('QQQ')
  const regime=!market||market.length<21?'unknown':market.at(-1).close>=market.at(-21).close?'rising':'falling'
  const timely=canIssue(day,now)
- const inScope=a=>eligible(a.close)&&data.get(a.symbol)?.at(-1)?.close===a.close
+ const allowed=new Set(alerts.filter(a=>{
+  const bar=data.get(a.symbol)?.at(-1)
+  if(bar?.date!==day||bar.close!==a.close||!passesScreen(bar.close,bar.volume))return false
+  try{return checkScreen(a.symbol,day,a.close)}
+  catch{return false}
+ }))
+ const inScope=a=>allowed.has(a)
  // Keep legacy X records (stored C) separate from the 15-session C15 and D
  // forecasts, even when all three use the same ticker, method and side.
  const validWindow=a=>monitorCategories.includes(a.category)&&['bull','bear'].includes(a.direction)&&
@@ -49,10 +55,10 @@ function screen(summary,prior,data,checks,now=new Date()){
  return {day,ledger,reasons,approved,notifications}
 }
 function ensemblePass(a,state){
- if(!eligible(a.close)||!['bull','bear'].includes(a.direction))return false
+ if(!passesScreen(a.close,a.volume)||!['bull','bear'].includes(a.direction))return false
  const d=a.direction==='bull'?1:-1
  const ballot=state.open?.find(e=>e.symbol===a.symbol&&e.origin===a.day&&e.category===a.category&&
-  e.close===a.close&&e.due===a.through&&e.decisions?.[a.group]===d)
+  e.close===a.close&&e.volume===a.volume&&e.due===a.through&&e.decisions?.[a.group]===d)
  if(!ballot)return false
  return qualifyingMethods(ballot,state.byTicker).some(m=>a.group===m.group&&a.wins===m.wins&&a.n===m.n)
 }

@@ -4,7 +4,7 @@ const {research,scoringRule}=require('./research.cjs')
 const fs=require('node:fs'),{next,latest,session}=require('./calendar.cjs')
 if(require('node:worker_threads').isMainThread)process.chdir(__dirname)
 const read=p=>fs.readFileSync(p,'utf8').trim()
-const {universe,eligible,minimum}=require('./universe.cjs')
+const {universe,passesScreen,minimum,minimumVolume,summary:screenSummary}=require('./universe.cjs')
 const {above90}=require('./qualification.cjs')
 const day=latest()
 const isolated=require.main===module&&process.argv.includes('--fifteen-only')
@@ -76,7 +76,7 @@ function evaluate(symbols,coverage,{categories=monitorCategories,challengers=tru
  try {
    if(coverage[symbol]?.status==='error')throw Error(coverage[symbol].reason||'refresh failed')
    rows=bars(symbol)
-   if(!eligible(rows.at(-1).close))throw Error('Close outside price screen')
+   if(!passesScreen(rows.at(-1).close,rows.at(-1).volume))throw Error('Close or volume outside screen')
    if(rows.length<61)throw Error('Insufficient history for 60-session features')
  }catch(e){
    audit.push({symbol,status:'excluded',first:coverage[symbol]?.first||'',last:coverage[symbol]?.last||'',rows:coverage[symbol]?.rows||0,reason:e.message.replaceAll('"',"'")})
@@ -125,7 +125,9 @@ async function main(){
  const options=isolated?{categories,challengers:false}:{}
  if(isolated)fs.mkdirSync(output,{recursive:true})
  const coverage=fs.existsSync('coverage.json')?JSON.parse(read('coverage.json')):{}
- const {all,symbols,requested,closes,below,missing}=universe(day)
+ const screen=universe(day)
+ const {all,symbols,requested,closes,volumes}=screen
+ const inactive=new Set(screen.inactive)
  const {audit,shadow,stats,events,watch,snapshot,alerts}=symbols.length>=1000?
   await require('./parallel-scan.cjs').run(symbols,coverage,day,false,options):evaluate(symbols,coverage,options)
  if(latest()!==day||audit.length!==symbols.length||audit.some((r,i)=>r.symbol!==symbols[i]))throw Error('Scan date or symbol order changed')
@@ -133,11 +135,15 @@ async function main(){
  const bySymbol=new Map(audit.map(r=>[r.symbol,r]))
  const records=all.map(symbol=>{
   const meta=coverage[symbol],close=closes.get(symbol)
-  const row=bySymbol.get(symbol)||{symbol,status:close===undefined?'excluded':'price',first:meta?.first||'',last:meta?.last||'',rows:meta?.rows||0,
-   reason:close===undefined?'No valid close for '+day:'Close at or below $'+minimum}
+  const status=inactive.has(symbol)?'unlisted':close===undefined?'excluded':close<=minimum?'price':'volume'
+  const row=bySymbol.get(symbol)||{symbol,status,first:meta?.first||'',last:meta?.last||'',rows:meta?.rows||0,
+   reason:status==='unlisted'?'No current option listing':status==='excluded'?'No valid daily bar for '+day:
+    status==='volume'?'Volume at or below '+minimumVolume:'Close at or below $'+minimum}
   return {...row,close:close??''}
  })
  csv('universe.csv',records,'symbol,status,first,last,rows,reason,close')
+ csv('screen.csv',records.map(r=>({symbol:r.symbol,day,optionable:!inactive.has(r.symbol),
+  close:r.close,volume:volumes.get(r.symbol)??'',status:r.status,reason:r.reason})))
  const excluded=records.filter(x=>x.status==='excluded')
  csv('challengers.csv',shadow,'symbol,category,step,floor,direction,recentWins,recentN,forwardWins,forwardN,active,leader')
  csv('scores.csv',stats,'symbol,category,method,direction,valWins,valN,valPct,testWins,testN,testPct,monitorWins,monitorN,active,selected,directionN,bullFirstPct,bearFirstPct,bothSameDayPct,neitherPct')
@@ -155,7 +161,7 @@ async function main(){
    const subset=watch.filter(x=>x.category===category)
    return {category,selected:picks.length,hits,n,pct:n?+(100*hits/n).toFixed(2):null,watch:subset.length,perfect:subset.filter(x=>x.wins===x.n).length,maxN:Math.max(0,...subset.map(x=>x.n)),alerts:subset.filter(x=>x.active).length}
  })
- const priceScreen={minimum,total:all.length,above:symbols.length,atOrBelow:below.length,missing:missing.length}
+ const priceScreen=screenSummary(screen)
  const report={day,requested,priceScreen,scanned:snapshot.length/categories.length,excluded,summary,alerts}
  const result={...report,watch,snapshot,leaders:shadow.filter(x=>x.leader)}
  if(isolated){report.researchOnly=true;result.researchOnly=true}

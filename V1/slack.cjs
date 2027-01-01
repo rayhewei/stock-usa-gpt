@@ -1,5 +1,5 @@
 const fs=require('node:fs'),{latest,next}=require('./calendar.cjs')
-const {eligible}=require('./universe.cjs')
+const {deliveryScreen}=require('./verify.cjs')
 const {categoryLabel,spec,targets}=require('./categories.cjs')
 const {day,alerts,scanned,requested}=require('./summary.json')
 const {checks,day:checked}=require('./quote-check.json')
@@ -15,6 +15,7 @@ function record(a,either,forward){
 }
 async function main(){
  if(day!==latest()||day!==checked)throw Error('Stale scan or close checks')
+ const allowed=deliveryScreen(day,process.env.V1_SOURCE==='ensemble')
  const warnings=[]
  if(scanned<requested*.9)warnings.push('Less than 90% of the universe was scanned')
  const lines=new Map(),items=[]
@@ -45,7 +46,7 @@ async function main(){
  }
  for(const a of alerts){
   const category=categoryLabel(a.category)
-  if(!eligible(a.close)){console.log('Outside price screen',a.symbol,category);continue}
+  if(!allowed(a)){console.log('Outside option, price or volume screen',a.symbol,category);continue}
   const item=decision(a)
   if(!item){console.log('V1-H withheld',a.symbol,category);continue}
   const {h,either,inclusive}=spec(a.category)
