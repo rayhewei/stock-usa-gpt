@@ -1,122 +1,122 @@
 {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "stage": "frozen",
-  "policy": "e5a44fa7f0e81ad992a3a4ddc7bba570fc9264e584365aa8b95a0ae299c830f1",
-  "scanned": 4513,
-  "requested": 4643,
+  "policy": "b38c8ada5af674b713ae8f4883e1feb4089d55cda27d34f2159d0a02b11ba659",
+  "scanned": 4008,
+  "requested": 4062,
   "sources": {
     "A": {
-      "day": "2026-12-30",
-      "hash": "e28d150d71c7679d5cfcce3fde54147ebaaefd6bb9a69959e926e3c850b91cc2",
-      "rejected": 0,
-      "accepted": 36,
-      "collapsed": 20
+      "day": "2026-12-31",
+      "hash": "9bb4d1cee9db192646c32c240c7eb635b06124920f0f51699ec881d1b4452db8",
+      "rejected": 9,
+      "accepted": 22,
+      "collapsed": 32
     },
     "B": {
-      "day": "2026-12-30",
-      "hash": "a2eb7049d4f603f425c28323fe648605b195aff39e8c4f76db25138eef48b02e",
-      "rejected": 7,
-      "accepted": 33,
-      "collapsed": 73
+      "day": "2026-12-31",
+      "hash": "14c32f3742c0499a153119e3c346ba0025ad44c0669428e13ba4c38a5a46b8d6",
+      "rejected": 57,
+      "accepted": 54,
+      "collapsed": 14
     },
     "C": {
-      "day": "2026-12-30",
-      "hash": "0f67dfed14ef2477362c4e49eae0126a86f8252b3cbac61696dd8ff7445027c0",
-      "rejected": 0,
-      "accepted": 38,
-      "collapsed": 3
+      "day": "2026-12-31",
+      "hash": "871027baf8506bb8499c9609f00f193cad91e243bc545a3beeb8993eb4d21fc2",
+      "rejected": 36,
+      "accepted": 65,
+      "collapsed": 16
     },
     "D": {
-      "day": "2026-12-30",
-      "hash": "09df503a1ff495689df963306c827b79717e4cbbfdaf93713ce6d9b9807562d4",
-      "rejected": 11,
-      "accepted": 21,
-      "collapsed": 57
+      "day": "2026-12-31",
+      "hash": "4983a3a1358c3961fd9816e86b248ba90efc8f215ff4fdaf4572a8a8f98f9f99",
+      "rejected": 61,
+      "accepted": 23,
+      "collapsed": 10
     },
     "E": {
-      "day": "2026-12-30",
-      "hash": "becf68eac3d89310794a391bd19cce27dc4087f427bf2ab2cb9c05e2dc2d146e",
-      "rejected": 1,
-      "accepted": 39,
+      "day": "2026-12-31",
+      "hash": "98440bf47352abe7eb6878264de7a90a577648b6847856f381b047cd8a074779",
+      "rejected": 0,
+      "accepted": 119,
       "collapsed": 0
     },
     "F": {
-      "day": "2026-12-30",
-      "hash": "524508ec21bdec8e5a561be38cfe453d32c0f7f37da29eab8c0eb5a3584641ce",
+      "day": "2026-12-31",
+      "hash": "59f1412e05d04962ba344910ca58d7a500338f49b60af053c52bdc057619593d",
       "rejected": 0,
-      "accepted": 152,
+      "accepted": 127,
       "collapsed": 0
     },
     "G": {
       "localOnly": true
     },
     "I": {
-      "day": "2026-12-30",
-      "hash": "135202c340535d87cb7dc950a46e0026366c00f351bebb040d9e4b875f22a183",
-      "rejected": 0,
-      "accepted": 17,
+      "day": "2026-12-31",
+      "hash": "9565788ae1a25cf1c400bb85159f086f323e00117072179b3707451bd856adb5",
+      "rejected": 6,
+      "accepted": 15,
       "collapsed": 0
     }
   },
   "market": {
     "market": "falling",
-    "stress": false,
+    "stress": true,
     "volatility": "normal",
-    "breadth": 0.28783514292045204,
+    "breadth": 0.2372754491017964,
     "rotation": [
       [
         "XLC",
-        0.03255478402020029
+        0.030297549063941442
       ],
       [
         "XLRE",
-        0.016758494031221316
-      ],
-      [
-        "XLV",
-        -0.0018253221970241373
+        -0.002055263758849013
       ],
       [
         "XLK",
-        -0.00718859490153434
+        -0.006582556226001013
       ],
       [
         "XLE",
-        -0.008242193691551769
+        -0.014142049025769987
+      ],
+      [
+        "XLV",
+        -0.022737162750217643
       ],
       [
         "XLI",
-        -0.012527937889660223
-      ],
-      [
-        "XLU",
-        -0.020277967646388673
-      ],
-      [
-        "XLF",
-        -0.025158339197748236
-      ],
-      [
-        "XLP",
-        -0.02673442333186038
+        -0.032127808988764106
       ],
       [
         "XLY",
-        -0.03072234577052957
+        -0.03732696110744893
+      ],
+      [
+        "XLF",
+        -0.040377556371263834
+      ],
+      [
+        "XLP",
+        -0.04134395112904987
+      ],
+      [
+        "XLU",
+        -0.042247191011235974
       ],
       [
         "XLB",
-        -0.04970986460348159
+        -0.05120248254460824
       ]
     ],
     "spy": {
-      "base": 730.29,
-      "trend": -0.01185305459711794,
-      "week": 0.00218196788801972,
-      "vol": 0.012406168024491297,
-      "previous": 0.014887133991843556,
-      "relativeVolume": 0.6123424440330182,
-      "gap": 0.00020372961006143164
+      "base": 723.41,
+      "trend": -0.020910591993070438,
+      "week": -0.015018245193617052,
+      "vol": 0.012583889028332445,
+      "previous": 0.014861926206182437,
+      "relativeVolume": 1.2793785618015703,
+      "gap": -0.001795479776867226
     }
   },
   "evolution": {
@@ -130,28 +130,28 @@
         "id": "97b5cb27583a965a"
       },
       {
-        "support": 2,
-        "margin": 0.15,
-        "trend": "any",
-        "liquidity": 1.25,
-        "risk": "any",
-        "id": "799e4cc168782297"
-      },
-      {
-        "support": 2,
-        "margin": 0.15,
-        "trend": "any",
-        "liquidity": 0,
-        "risk": "high",
-        "id": "af51addc2bac034f"
-      },
-      {
         "support": 3,
         "margin": 0.15,
         "trend": "any",
         "liquidity": 0,
         "risk": "any",
         "id": "a84540ecf14f5b3c"
+      },
+      {
+        "support": 2,
+        "margin": 0.15,
+        "trend": "follow",
+        "liquidity": 0,
+        "risk": "any",
+        "id": "eedaf87fdc3bd070"
+      },
+      {
+        "support": 1,
+        "margin": 0.15,
+        "trend": "any",
+        "liquidity": 0,
+        "risk": "any",
+        "id": "275e79768c78a529"
       }
     ],
     "fitness": [],
@@ -167,9 +167,9 @@
     "N": "controlled evolution"
   },
   "counts": {
-    "A": 12,
-    "B": 2,
-    "C": 19
+    "A": 3,
+    "B": 3,
+    "C": 22
   },
   "stats": [
     {
@@ -1442,8 +1442,8 @@
   },
   "missing": 42,
   "failures": 0,
-  "recorded": "2026-12-31T12:39:48.461Z",
-  "chain": "c95284347d73434f093c7d16015190cb17b55dd75cfc9975cc6091c61f07d142",
-  "elapsedSeconds": 17.193,
+  "recorded": "2027-01-01T13:06:55.337Z",
+  "chain": "42dbfe6e265b0a2b08c196c6a45746da385455a3054fd9ef0b9d4e04bf231c5b",
+  "elapsedSeconds": 17.387,
   "liveEnabled": false
 }
