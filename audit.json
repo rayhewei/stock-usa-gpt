@@ -1,53 +1,53 @@
 {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "reasons": [
     {
-      "symbol": "CYPH",
+      "symbol": "SMST",
       "category": "C",
       "method": "OnlineLogit",
       "direction": "bull",
-      "reason": "forward evidence",
-      "level": 1,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "IREX",
-      "category": "C",
-      "method": "TrendPullback",
-      "direction": "bear",
       "reason": "validation",
       "level": 1,
+      "wins": 1,
+      "n": 1,
+      "dates": 1
+    },
+    {
+      "symbol": "CYPH",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bull",
+      "reason": "forward evidence",
+      "level": 1,
+      "wins": 1,
+      "n": 1,
+      "dates": 1
+    },
+    {
+      "symbol": "COZX",
+      "category": "C",
+      "method": "FailedBreakout",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
       "wins": 0,
       "n": 0,
       "dates": 0
     },
     {
       "symbol": "CYPH",
-      "category": "C",
-      "method": "ShockReversal",
-      "direction": "bear",
-      "reason": "forward evidence",
-      "level": 1,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "VOR",
-      "category": "A",
-      "method": "FailedBreakout",
-      "direction": "bull",
-      "reason": "historical evidence",
-      "level": 0,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "VOR",
       "category": "B",
+      "method": "RangeExpansion",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "FIRY",
+      "category": "C",
       "method": "FailedBreakout",
       "direction": "bull",
       "reason": "historical evidence",
@@ -57,21 +57,10 @@
       "dates": 0
     },
     {
-      "symbol": "CONI",
-      "category": "A",
-      "method": "TrendPullback",
-      "direction": "bull",
-      "reason": "historical evidence",
-      "level": 0,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "CONI",
+      "symbol": "LITE",
       "category": "C",
       "method": "TrendPullback",
-      "direction": "bull",
+      "direction": "bear",
       "reason": "historical evidence",
       "level": 0,
       "wins": 0,
@@ -79,7 +68,7 @@
       "dates": 0
     },
     {
-      "symbol": "KARD",
+      "symbol": "APHU",
       "category": "C",
       "method": "VolumeBreakout",
       "direction": "bear",
@@ -90,8 +79,19 @@
       "dates": 0
     },
     {
-      "symbol": "MQQQ",
+      "symbol": "DRMY",
       "category": "C",
+      "method": "VolumeBreakout",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ASST",
+      "category": "A",
       "method": "OnlineLogit",
       "direction": "bull",
       "reason": "historical evidence",
@@ -101,10 +101,54 @@
       "dates": 0
     },
     {
-      "symbol": "BB",
+      "symbol": "ARQQ",
+      "category": "C15",
+      "method": "VolatileMomentum",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "ARQQ",
+      "category": "D",
+      "method": "VolatileMomentum",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DRMY",
+      "category": "B",
+      "method": "VolumeBreakout",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MRNY",
+      "category": "B",
+      "method": "ShockReversal",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "DAL",
       "category": "A",
       "method": "GapFollowThrough",
-      "direction": "bull",
+      "direction": "bear",
       "reason": "historical evidence",
       "level": 0,
       "wins": 0,
@@ -112,9 +156,31 @@
       "dates": 0
     },
     {
-      "symbol": "BB",
+      "symbol": "DAL",
       "category": "B",
       "method": "GapFollowThrough",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "LAZR",
+      "category": "C",
+      "method": "TrendPullback",
+      "direction": "bear",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTQ",
+      "category": "A",
+      "method": "VolatileMomentum",
       "direction": "bull",
       "reason": "historical evidence",
       "level": 0,
@@ -123,53 +189,53 @@
       "dates": 0
     },
     {
-      "symbol": "BB",
+      "symbol": "AXTQ",
+      "category": "B",
+      "method": "VolatileMomentum",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTQ",
+      "category": "C",
+      "method": "VolatileMomentum",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "AXTQ",
+      "category": "D",
+      "method": "VolatileMomentum",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "FIVE",
+      "category": "B",
+      "method": "OnlineLogit",
+      "direction": "bull",
+      "reason": "historical evidence",
+      "level": 0,
+      "wins": 0,
+      "n": 0,
+      "dates": 0
+    },
+    {
+      "symbol": "MRNY",
       "category": "C",
       "method": "GapFollowThrough",
-      "direction": "bull",
-      "reason": "historical evidence",
-      "level": 0,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "APHU",
-      "category": "A",
-      "method": "FailedBreakout",
-      "direction": "bull",
-      "reason": "historical evidence",
-      "level": 0,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "APHU",
-      "category": "B",
-      "method": "FailedBreakout",
-      "direction": "bull",
-      "reason": "historical evidence",
-      "level": 0,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "APHU",
-      "category": "C",
-      "method": "FailedBreakout",
-      "direction": "bull",
-      "reason": "historical evidence",
-      "level": 0,
-      "wins": 0,
-      "n": 0,
-      "dates": 0
-    },
-    {
-      "symbol": "NCLD",
-      "category": "A",
-      "method": "TrendPullback",
       "direction": "bear",
       "reason": "historical evidence",
       "level": 0,
@@ -178,10 +244,10 @@
       "dates": 0
     },
     {
-      "symbol": "NCLD",
+      "symbol": "TME",
       "category": "B",
       "method": "TrendPullback",
-      "direction": "bear",
+      "direction": "bull",
       "reason": "historical evidence",
       "level": 0,
       "wins": 0,
@@ -189,10 +255,10 @@
       "dates": 0
     },
     {
-      "symbol": "PR",
+      "symbol": "UPLT",
       "category": "A",
-      "method": "TrendPullback",
-      "direction": "bear",
+      "method": "VolumeBreakout",
+      "direction": "bull",
       "reason": "historical evidence",
       "level": 0,
       "wins": 0,
@@ -204,98 +270,68 @@
   "notifications": [
     {
       "alert": {
-        "symbol": "CYPH",
+        "symbol": "SMST",
         "category": "C",
         "method": "OnlineLogit",
         "direction": "bull",
-        "day": "2026-12-30",
-        "close": 19.95,
-        "bullAbove": 22.9425,
-        "bearBelow": 16.9575,
-        "through": "2027-01-07",
-        "valWins": 88,
-        "valN": 164,
-        "threshold": 22.9425,
-        "wins": 39,
-        "n": 43,
+        "day": "2026-12-31",
+        "close": 42.07,
+        "bullAbove": 48.3805,
+        "bearBelow": 35.7595,
+        "through": "2027-01-08",
+        "valWins": 3,
+        "valN": 5,
+        "threshold": 48.3805,
+        "wins": 46,
+        "n": 50,
         "active": true,
-        "directionN": 43,
-        "bullFirstPct": 55.8,
-        "bearFirstPct": 34.9,
+        "directionN": 50,
+        "bullFirstPct": 48,
+        "bearFirstPct": 44,
         "bothSameDayPct": 0,
-        "neitherPct": 9.3
+        "neitherPct": 8
       },
       "level": 1,
       "forward": {
-        "wins": 0,
-        "n": 0,
-        "dates": 0
-      }
-    },
-    {
-      "alert": {
-        "symbol": "IREX",
-        "category": "C",
-        "method": "TrendPullback",
-        "direction": "bear",
-        "day": "2026-12-30",
-        "close": 9.89,
-        "bullAbove": 11.3735,
-        "bearBelow": 8.4065,
-        "through": "2027-01-07",
-        "valWins": 0,
-        "valN": 0,
-        "threshold": 8.4065,
-        "wins": 6,
-        "n": 6,
-        "active": true,
-        "directionN": 6,
-        "bullFirstPct": 50,
-        "bearFirstPct": 50,
-        "bothSameDayPct": 0,
-        "neitherPct": 0
-      },
-      "level": 1,
-      "forward": {
-        "wins": 0,
-        "n": 0,
-        "dates": 0
+        "wins": 1,
+        "n": 1,
+        "dates": 1
       }
     },
     {
       "alert": {
         "symbol": "CYPH",
         "category": "C",
-        "method": "ShockReversal",
-        "direction": "bear",
-        "day": "2026-12-30",
-        "close": 19.95,
-        "bullAbove": 22.9425,
-        "bearBelow": 16.9575,
-        "through": "2027-01-07",
-        "valWins": 16,
-        "valN": 20,
-        "threshold": 16.9575,
-        "wins": 5,
-        "n": 5,
+        "method": "VolatileMomentum",
+        "direction": "bull",
+        "day": "2026-12-31",
+        "close": 19.61,
+        "bullAbove": 22.5515,
+        "bearBelow": 16.6685,
+        "through": "2027-01-08",
+        "valWins": 30,
+        "valN": 42,
+        "threshold": 22.5515,
+        "wins": 11,
+        "n": 12,
         "active": true,
-        "directionN": 5,
-        "bullFirstPct": 60,
-        "bearFirstPct": 40,
+        "directionN": 12,
+        "bullFirstPct": 50,
+        "bearFirstPct": 41.7,
         "bothSameDayPct": 0,
-        "neitherPct": 0
+        "neitherPct": 8.3
       },
       "level": 1,
       "forward": {
-        "wins": 0,
-        "n": 0,
-        "dates": 0
+        "wins": 1,
+        "n": 1,
+        "dates": 1
       }
     }
   ],
   "coverage": [
-    4520,
-    4643
+    4548,
+    4629
   ],
   "priceIssues": [
     "APHU"
