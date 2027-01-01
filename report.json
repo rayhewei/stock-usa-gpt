@@ -1,36 +1,44 @@
 {
   "day": "2026-12-31",
   "scope": "cloud",
-  "stage": "waiting for independent forecasts",
+  "stage": "frozen",
   "policy": "e3826f3d781f11fe983ba1498d97d395ba7a51c4cca660a2f0ca8e7020129ea4",
-  "source": "e5a44fa7f0e81ad992a3a4ddc7bba570fc9264e584365aa8b95a0ae299c830f1",
+  "source": "b38c8ada5af674b713ae8f4883e1feb4089d55cda27d34f2159d0a02b11ba659",
   "counts": {
     "A": {
-      "original": 0,
+      "original": 3,
       "kept": 0
     },
     "B": {
-      "original": 0,
+      "original": 3,
       "kept": 0
     },
     "C": {
-      "original": 0,
+      "original": 22,
       "kept": 0
     }
   },
   "operations": {
-    "messages": 27,
-    "requests": 8,
-    "completed": 6,
-    "open": 6,
-    "escalated": 2,
+    "messages": 851,
+    "requests": 104,
+    "completed": 104,
+    "open": 4,
+    "escalated": 6,
     "channels": {
-      "supervision": 14,
-      "incidents": 10,
-      "competition": 3
+      "supervision": 18,
+      "incidents": 14,
+      "competition": 38,
+      "regime": 33,
+      "resources": 2,
+      "data": 5,
+      "findings": 457,
+      "opportunities": 28,
+      "disagreements": 20,
+      "requests": 204,
+      "failures": 32
     },
-    "duplicateVotesCollapsed": 0,
-    "meanResponseMs": 30747722.666666668
+    "duplicateVotesCollapsed": 72,
+    "meanResponseMs": 2321751.7115384615
   },
   "stats": [
     {
@@ -437,6 +445,250 @@
     }
   ],
   "liveEnabled": false,
-  "chain": "25887bb963e3c1a6ecfa37c4631cf0d2b007e47d895fab85e548e219817547b4",
-  "recorded": null
+  "chain": "27efd1bc9b119836fbe470a6a37bc76a8b8b70f1cc51a95d10e9294e6cac960f",
+  "recorded": "2027-01-01T18:49:07.078Z",
+  "architecture": {
+    "selected": {
+      "M": [
+        "stress",
+        "volatility",
+        "counterTrend"
+      ],
+      "L": [
+        "category",
+        "market",
+        "volatility",
+        "risk",
+        "stress"
+      ],
+      "N": [
+        "category",
+        "direction",
+        "votes"
+      ]
+    },
+    "trials": [
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "volatility",
+          "counterTrend"
+        ],
+        "n": 32,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 30,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "volatility",
+          "counterTrend"
+        ],
+        "n": 32,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 30,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "counterTrend"
+        ],
+        "n": 32,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 30,
+        "pass": true
+      },
+      {
+        "id": "M",
+        "keys": [
+          "stress",
+          "volatility"
+        ],
+        "n": 32,
+        "unique": 1,
+        "mismatches": 5,
+        "saved": 31,
+        "pass": false
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 32,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 27,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "market",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 32,
+        "unique": 2,
+        "mismatches": 0,
+        "saved": 30,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "volatility",
+          "risk",
+          "stress"
+        ],
+        "n": 32,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 27,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "risk",
+          "stress"
+        ],
+        "n": 32,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 27,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "stress"
+        ],
+        "n": 32,
+        "unique": 3,
+        "mismatches": 0,
+        "saved": 29,
+        "pass": true
+      },
+      {
+        "id": "L",
+        "keys": [
+          "category",
+          "market",
+          "volatility",
+          "risk"
+        ],
+        "n": 32,
+        "unique": 5,
+        "mismatches": 0,
+        "saved": 27,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "direction",
+          "votes"
+        ],
+        "n": 32,
+        "unique": 15,
+        "mismatches": 0,
+        "saved": 17,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "direction",
+          "votes"
+        ],
+        "n": 32,
+        "unique": 12,
+        "mismatches": 0,
+        "saved": 20,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "votes"
+        ],
+        "n": 32,
+        "unique": 15,
+        "mismatches": 0,
+        "saved": 17,
+        "pass": true
+      },
+      {
+        "id": "N",
+        "keys": [
+          "category",
+          "direction"
+        ],
+        "n": 32,
+        "unique": 6,
+        "mismatches": 9,
+        "saved": 26,
+        "pass": false
+      }
+    ],
+    "requests": 96,
+    "repeated": 74,
+    "recommendations": [
+      {
+        "owner": "K",
+        "change": "Reconcile origin prices before research handoff",
+        "sources": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "I"
+        ],
+        "metric": "Rejected rows at identical closes"
+      },
+      {
+        "owner": "H",
+        "change": "Review ownership and fallback for escalated incidents",
+        "metric": "Open minutes and recurrence"
+      },
+      {
+        "owner": "N",
+        "change": "Compare correlated votes and independent support in contested cases",
+        "metric": "Paired settled precision and missed moves"
+      }
+    ],
+    "integrity": {
+      "assignments": 32,
+      "expected": 96,
+      "exceptions": []
+    },
+    "trial": {
+      "status": "passed",
+      "injected": 30,
+      "matched": 30,
+      "falsePositives": 0
+    },
+    "plan": "e937425a46e3a0fe6f0a560dcbe07d96f2cd7646e18b7bc5964680b2f2bacdc4"
+  }
 }
