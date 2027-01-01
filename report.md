@@ -1,13 +1,13 @@
 # V1 paper research · 2026-12-31
 
-Generation 57 tested 72 new rules plus 11 parents across 4508 of 4629 symbols.
+Generation 58 tested 72 new rules plus 10 parents across 4008 of 4062 symbols.
 The live monitor and Slack alerts are independent. Repeated historical searches can overfit. Only forward outcomes count toward qualification.
 
 ## Forward results
 
 Category X counts moves strictly beyond 15% from the close in either direction within five sessions. Its direction is a hint.
 
-63 paper predictions for this close. 47 completed, 17 hits, 2 unresolved. 0 active rules qualified for the research shortlist.
+54 paper predictions for this close. 47 completed, 17 hits, 2 unresolved. 0 active rules qualified for the research shortlist.
 
 | Rule | Category | Hits / completed | Dates | Pending | Status |
 |---|---|---|---|---|---|
@@ -52,15 +52,15 @@ Category X counts moves strictly beyond 15% from the close in either direction w
 
 | Category | Rule | 2015–21 | 2022–25 | 2026 to Dec 16 |
 |---|---|---|---|---|
-| A | 14ec0b22b38ee716caa7 | 82/118 (69.5%) | 76/125 (60.8%) | 43/90 (47.8%) |
-| A | a349c61f35888ffebfe0 | 150/247 (60.7%) | 157/274 (57.3%) | 108/208 (51.9%) |
-| A | 937bd7be73222703afd6 | 136/236 (57.6%) | 227/406 (55.9%) | 32/84 (38.1%) |
-| B | 8d43374c75afbe11b1a2 | 99/118 (83.9%) | 51/77 (66.2%) | 33/62 (53.2%) |
-| B | 14ec0b22b38ee716caa7 | 92/113 (81.4%) | 72/113 (63.7%) | 41/74 (55.4%) |
-| B | 49720000c18ac3e37133 | 116/142 (81.7%) | 69/108 (63.9%) | 53/93 (57.0%) |
-| X | 4f35aaa663ee817572ff | 873/1147 (76.1%) | 1238/1830 (67.7%) | 1229/1489 (82.5%) |
-| X | 1d1f745ef3cc8f47aba7 | 823/1141 (72.1%) | 1302/1961 (66.4%) | 964/1164 (82.8%) |
-| X | 8274252144120f8068c5 | 823/1141 (72.1%) | 1302/1961 (66.4%) | 964/1164 (82.8%) |
+| A | 8c611327e7f721fb85de | 810/1468 (55.2%) | 1621/2889 (56.1%) | 992/1771 (56.0%) |
+| A | 937bd7be73222703afd6 | 178/295 (60.3%) | 304/548 (55.5%) | 41/106 (38.7%) |
+| A | 14ec0b22b38ee716caa7 | 105/162 (64.8%) | 134/245 (54.7%) | 50/88 (56.8%) |
+| B | 8d43374c75afbe11b1a2 | 104/129 (80.6%) | 74/127 (58.3%) | 35/61 (57.4%) |
+| B | 8c611327e7f721fb85de | 641/1228 (52.2%) | 1403/2546 (55.1%) | 844/1449 (58.2%) |
+| B | 49720000c18ac3e37133 | 121/154 (78.6%) | 96/170 (56.5%) | 55/92 (59.8%) |
+| X | 513239bab7d54028b297 | 143/180 (79.4%) | 192/259 (74.1%) | 98/125 (78.4%) |
+| X | 4f35aaa663ee817572ff | 1117/1468 (76.1%) | 1960/2889 (67.8%) | 1400/1771 (79.1%) |
+| X | 8c611327e7f721fb85de | 1117/1468 (76.1%) | 1960/2889 (67.8%) | 1400/1771 (79.1%) |
 
 ## Recent misses
 
