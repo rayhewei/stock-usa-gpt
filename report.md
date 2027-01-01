@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-31
 
-4554 of 4629 symbols passed. 125 paper forecasts originated on this close. 163 completed misses across all dates.
+4552 of 4629 symbols passed. 125 paper forecasts originated on this close. 163 completed misses across all dates.
 
 Category X scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
