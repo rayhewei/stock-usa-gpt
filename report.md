@@ -1,6 +1,6 @@
 # V1-B research · 2026-12-31
 
-4552 of 4629 symbols passed. 125 paper forecasts originated on this close. 163 completed misses across all dates.
+4554 of 4629 symbols passed. 125 paper forecasts originated on this close. 163 completed misses across all dates.
 
 Category X scores a move strictly above 15% in either direction from the signal close within the next five trading sessions. Direction is a hint only. Historical results are exploratory. Qualification uses only recorded forward outcomes. This job cannot alter live alerts.
 
@@ -51,6 +51,9 @@ Category X scores a move strictly above 15% in either direction from the signal 
 | Directional Excursion Quantile Transport | A | 1351/4057 (33.3%) | 3673/10609 (34.6%) | 3170/7191 (44.1%) | — | 3 | collecting |
 | Directional Excursion Quantile Transport | B | 1796/6479 (27.7%) | 4474/16086 (27.8%) | 2919/8184 (35.7%) | — | 3 | collecting |
 | Directional Excursion Quantile Transport | X | 1937/4057 (47.7%) | 4742/10609 (44.7%) | 4330/7191 (60.2%) | — | 3 | collecting |
+| Ordered Excursion Probability Regression | A | 864/2231 (38.7%) | 1552/3717 (41.8%) | 1430/2829 (50.5%) | — | 0 | collecting |
+| Ordered Excursion Probability Regression | B | 623/1790 (34.8%) | 1390/3437 (40.4%) | 1084/2259 (48.0%) | — | 0 | collecting |
+| Ordered Excursion Probability Regression | X | 1178/2231 (52.8%) | 2043/3717 (55.0%) | 1961/2829 (69.3%) | — | 0 | collecting |
 
 ## Recent paper misses
 
