@@ -1,6 +1,6 @@
 # V1-D research discovery · 2026-12-31
 
-Round 58 evaluated 59 distinct rules across 3981 of 4059 symbols. 35 paper forecasts for this close. 0 forward qualifications.
+Round 59 evaluated 60 distinct rules across 3981 of 4059 symbols. 35 paper forecasts for this close. 0 forward qualifications.
 
 ## Existing engines
 
@@ -38,7 +38,7 @@ Round 58 evaluated 59 distinct rules across 3981 of 4059 symbols. 35 paper forec
 - C · Move size — C bull had 3 below-target losses in 5 completed forecasts. Test volatility filters.
 - C · Move size — C bear had 7 below-target losses in 7 completed forecasts. Test volatility filters.
 - A · Universe coverage — 54 excluded symbols. Check coverage bias.
-- B · Universe coverage — 75 excluded symbols. Check coverage bias.
+- B · Universe coverage — 51 excluded symbols. Check coverage bias.
 - C · Universe coverage — 54 excluded symbols. Check coverage bias.
 
 Seven-day review. Split research time equally across engines. Review the last seven days of due forecasts separately from open windows.
