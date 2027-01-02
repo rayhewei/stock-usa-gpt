@@ -1,11 +1,11 @@
 # V1-H supervision
-2027-01-01T18:48:50.117Z · US close 2026-12-31
+2027-01-02T00:16:43.062Z · US close 2026-12-31
 
 | Agent | Last snapshot | Health | Completed trials A / B / C |
 |---|---|---|---|
-| A | 2026-12-31 | retry requested | 38 / 8 / 1 |
+| A | 2026-12-31 | healthy | 38 / 8 / 1 |
 | B | 2026-12-31 | healthy | 99 / 6 / 95 |
-| C | 2026-12-31 | retry requested | 52 / 7 / 18 |
+| C | 2026-12-31 | healthy | 52 / 7 / 18 |
 | D | 2026-12-31 | healthy | 68 / 8 / 9 |
 | E | 2026-12-31 | healthy | 238 / 30 / 44 |
 | F | 2026-12-31 | healthy | 1781 / 0 / 2196 |
@@ -20,13 +20,11 @@ V1-B prioritizes category A. V1-D investigates category C.
 Next search budget for V1-A is 72 rules and V1-C is 36 sequences.
 
 ## Operations
-- A retry requested
-- C retry requested
 - Price review APHU
 - K unresolved outcomes 42
 
 ## V1-O board
-[Most recent board checkpoint](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.md) · 2026-12-31 · waiting for independent forecasts · open requests 6 · escalations 2
+[Most recent board checkpoint](https://github.com/rayhewei/stock-usa-gpt/blob/codex/v1-o-state/report.md) · 2026-12-31 · frozen · open requests 4 · escalations 6
 
 ## Independent research
 frozen · J adaptive votes · K forward audit · L miss attribution · M market regime · N controlled evolution
@@ -34,14 +32,14 @@ Suggested research focus · price reconciliation
 
 ## 7 calendar days
 4 closing snapshots.
-- A had 2 unresolved snapshots. Check the most recent run.
-- C had 2 unresolved snapshots. Check the most recent run.
+- A had 1 unresolved snapshots. Check the most recent run.
+- C had 1 unresolved snapshots. Check the most recent run.
 - D had 1 unresolved snapshots. Check the most recent run.
 
 ## 30 calendar days
 9 closing snapshots.
-- A had 4 unresolved snapshots. Review scheduling and dependencies.
-- C had 4 unresolved snapshots. Review scheduling and dependencies.
+- A had 3 unresolved snapshots. Review scheduling and dependencies.
+- C had 3 unresolved snapshots. Review scheduling and dependencies.
 - D had 1 unresolved snapshots. Check the most recent run.
 - I had 2 unresolved snapshots. Check the most recent run.
 - J had 2 unresolved snapshots. Check the most recent run.

@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "checked": "2027-01-01T18:48:50.117Z",
+  "checked": "2027-01-02T00:16:43.062Z",
   "attempts": {
     "B": 1,
     "monitor": 1,
@@ -12,9 +12,9 @@
   "agents": {
     "A": {
       "day": "2026-12-31",
-      "run": 53128404240,
+      "run": 53183214015,
       "conclusion": "success",
-      "health": "retry requested",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 13,
@@ -64,9 +64,9 @@
     },
     "C": {
       "day": "2026-12-31",
-      "run": 53134574889,
+      "run": 53204907511,
       "conclusion": "success",
-      "health": "retry requested",
+      "health": "healthy",
       "scores": {
         "A": {
           "wins": 18,
@@ -90,7 +90,7 @@
     },
     "D": {
       "day": "2026-12-31",
-      "run": 53143628764,
+      "run": 53209405435,
       "conclusion": "success",
       "health": "healthy",
       "scores": {
@@ -927,13 +927,19 @@
       "action": "assign",
       "B": "A",
       "D": "C"
+    },
+    {
+      "time": "2027-01-02T00:16:43.062Z",
+      "action": "assign",
+      "B": "A",
+      "D": "C"
     }
   ],
   "board": {
     "day": "2026-12-31",
-    "stage": "waiting for independent forecasts",
-    "open": 6,
-    "escalated": 2,
+    "stage": "frozen",
+    "open": 4,
+    "escalated": 6,
     "priorities": {}
   },
   "assignments": {
@@ -943,17 +949,17 @@
       {
         "category": "A",
         "loss": 10.521245331193128,
-        "order": 1
+        "order": 0
       },
       {
         "category": "C",
         "loss": 10.273204434334719,
-        "order": 0
+        "order": 2
       },
       {
         "category": "B",
         "loss": 5.069047619047619,
-        "order": 2
+        "order": 1
       }
     ]
   },
@@ -961,7 +967,7 @@
     "A": 72,
     "C": 36
   },
-  "round": 124918,
+  "round": 124920,
   "daily": {
     "2026-12-18": {
       "A": {
@@ -2545,7 +2551,7 @@
     },
     "2026-12-31": {
       "A": {
-        "health": "retry requested",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 13,
@@ -2591,7 +2597,7 @@
         }
       },
       "C": {
-        "health": "retry requested",
+        "health": "healthy",
         "scores": {
           "A": {
             "wins": 18,
@@ -2754,8 +2760,6 @@
     }
   },
   "issues": [
-    "A retry requested",
-    "C retry requested",
     "Price review APHU",
     "K unresolved outcomes 42"
   ]
